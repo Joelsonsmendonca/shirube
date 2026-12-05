@@ -100,6 +100,12 @@ const Map<String, String> esBundle = <String, String>{
   'sync.bt_refresh': 'Listar emparejados',
   'sync.now': 'Sincronizar ahora',
   'sync.success': 'Sincronizado correctamente ({reviews} repasos en total).',
+  'home.review_due_today': 'Para repasar hoy: {count}',
+  'home.review_next_tomorrow': 'Todo al día. Próximo repaso mañana: {count}',
+  'home.review_next_in_days':
+      'Todo al día. Próximo repaso en {days} días: {count}',
+  'home.review_not_started': 'Aprende tu primer lote para empezar los repasos.',
+  'home.review_now': 'Repasar ahora',
   'review.title': 'Repaso FSRS',
   'review.start_now': 'Repasar pendientes ({count})',
   'review.all_caught_up': 'Todo al día hoy',

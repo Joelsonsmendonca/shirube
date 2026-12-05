@@ -18,6 +18,7 @@ export 'src/i18n/parity_checker.dart';
 export 'src/notifications/reminder_scheduler.dart';
 export 'src/srs/civil_date.dart';
 export 'src/srs/fsrs.dart';
+export 'src/srs/review_forecast.dart';
 export 'src/srs/review_log.dart';
 export 'src/srs/streak_calculator.dart';
 export 'src/stroke/kanjivg_parser.dart';

@@ -101,6 +101,13 @@ const Map<String, String> ptBrBundle = <String, String>{
   'sync.bt_refresh': 'Listar pareados',
   'sync.now': 'Sincronizar agora',
   'sync.success': 'Sincronizado com sucesso ({reviews} revisões no total).',
+  'home.review_due_today': 'Para revisar hoje: {count}',
+  'home.review_next_tomorrow': 'Tudo em dia. Próxima revisão amanhã: {count}',
+  'home.review_next_in_days':
+      'Tudo em dia. Próxima revisão em {days} dias: {count}',
+  'home.review_not_started':
+      'Aprenda o primeiro lote para começar as revisões.',
+  'home.review_now': 'Revisar agora',
   'review.title': 'Revisão FSRS',
   'review.start_now': 'Revisar pendentes ({count})',
   'review.all_caught_up': 'Tudo em dia hoje',

@@ -99,6 +99,12 @@ const Map<String, String> enBundle = <String, String>{
   'sync.bt_refresh': 'Scan paired',
   'sync.now': 'Sync now',
   'sync.success': 'Synced cleanly ({reviews} reviews total).',
+  'home.review_due_today': 'Due today: {count}',
+  'home.review_next_tomorrow': 'All caught up. Next review tomorrow: {count}',
+  'home.review_next_in_days':
+      'All caught up. Next review in {days} days: {count}',
+  'home.review_not_started': 'Learn your first batch to start reviews.',
+  'home.review_now': 'Review now',
   'review.title': 'FSRS review',
   'review.start_now': 'Review due ({count})',
   'review.all_caught_up': 'All caught up today',

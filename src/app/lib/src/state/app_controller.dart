@@ -136,6 +136,14 @@ class AppController extends ChangeNotifier {
 
   int get dueReviewCount => dueStudyItems.length;
 
+  ReviewForecast get reviewForecast {
+    final known = <String>{for (final item in catalog.items) item.id};
+    return ReviewForecast.compute(
+      cards: _cards.values.where((c) => known.contains(c.itemId)),
+      today: todayLocal,
+    );
+  }
+
   List<StudyItem> get dueStudyItems {
     final today = todayLocal;
     final itemsById = <String, StudyItem>{
