@@ -10,6 +10,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../app_version.dart';
+
 abstract interface class SecureVault {
   Future<String?> readApiKey();
   Future<void> writeApiKey(String? key);
@@ -246,7 +248,7 @@ class ServerlessUpdateService {
   ServerlessUpdateService({
     this.manifestUrl =
         'https://github.com/Joelsonsmendonca/shirube/releases/latest/download/latest.json',
-    this.currentVersion = '0.1.0',
+    this.currentVersion = appVersion,
     http.Client? httpClient,
   }) : _client = httpClient ?? http.Client();
 

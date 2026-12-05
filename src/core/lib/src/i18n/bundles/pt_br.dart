@@ -61,6 +61,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'settings.backup_export': 'Exportar backup JSON',
   'settings.backup_import': 'Importar backup JSON',
   'settings.update_section': 'Atualizações do app',
+  'settings.installed_version': 'v{version}',
   'settings.update_check': 'Verificar GitHub Releases',
   'settings.update_up_to_date':
       'Você já está na versão mais recente ({version}).',
