@@ -182,6 +182,7 @@ class WordEntry {
     required this.text,
     required this.reading,
     required this.translations,
+    this.example,
   });
 
   final String id;
@@ -190,6 +191,7 @@ class WordEntry {
   final String text;
   final String reading;
   final Map<String, String> translations;
+  final WordExample? example;
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
       LocaleRegistry.resolveLocalizedMap(
@@ -197,6 +199,25 @@ class WordEntry {
         locale,
         fallbackLocale: fallbackLocale,
       );
+}
+
+/// A short sentence that uses the word, read aloud offline.
+@immutable
+class WordExample {
+  const WordExample({
+    required this.sentence,
+    required this.reading,
+    required this.translations,
+    required this.audio,
+  });
+
+  final String sentence;
+  final String reading;
+  final Map<String, String> translations;
+  final String audio;
+
+  String translationFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(translations, locale, fallbackLocale);
 }
 
 String _localized(Map<String, String> map, String locale, String fallback) =>

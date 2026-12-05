@@ -11,6 +11,16 @@
         "en": "shoes",
         "pt-BR": "sapatos",
         "es": "zapatos"
+      },
+      "example": {
+        "sentence": "くつ を かいます。",
+        "reading": "kutsu o kaimasu.",
+        "translations": {
+          "en": "I will buy shoes.",
+          "pt-BR": "Vou comprar sapatos.",
+          "es": "Voy a comprar zapatos."
+        },
+        "audio": "w_kutsu"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "shirt",
         "pt-BR": "camisa",
         "es": "camisa"
+      },
+      "example": {
+        "sentence": "しろい シャツ です。",
+        "reading": "shiroi shatsu desu.",
+        "translations": {
+          "en": "It is a white shirt.",
+          "pt-BR": "É uma camisa branca.",
+          "es": "Es una camisa blanca."
+        },
+        "audio": "w_shatsu"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "trousers",
         "pt-BR": "calça",
         "es": "pantalón"
+      },
+      "example": {
+        "sentence": "くろい ズボン です。",
+        "reading": "kuroi zubon desu.",
+        "translations": {
+          "en": "They are black trousers.",
+          "pt-BR": "É uma calça preta.",
+          "es": "Es un pantalón negro."
+        },
+        "audio": "w_zubon"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "necktie",
         "pt-BR": "gravata",
         "es": "corbata"
+      },
+      "example": {
+        "sentence": "あおい ネクタイ です。",
+        "reading": "aoi nekutai desu.",
+        "translations": {
+          "en": "It is a blue tie.",
+          "pt-BR": "É uma gravata azul.",
+          "es": "Es una corbata azul."
+        },
+        "audio": "w_nekutai"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "button",
         "pt-BR": "botão",
         "es": "botón"
+      },
+      "example": {
+        "sentence": "この ボタン は ちいさい です。",
+        "reading": "kono botan wa chiisai desu.",
+        "translations": {
+          "en": "This button is small.",
+          "pt-BR": "Este botão é pequeno.",
+          "es": "Este botón es pequeño."
+        },
+        "audio": "w_botan"
       }
     }
   ]

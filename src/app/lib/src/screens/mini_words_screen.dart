@@ -169,6 +169,49 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                           ),
                         ],
                       ),
+                      if (word.example case final example?) ...<Widget>[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    example.sentence,
+                                    style: TextStyle(
+                                      fontFamily: 'NotoSerifJP',
+                                      fontSize: 18,
+                                      color: palette.inkPrimary,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    example.reading,
+                                    style: TextStyle(
+                                        fontSize: 13,
+                                        color: palette.inkSecondary),
+                                  ),
+                                  Text(
+                                    example.translationFor(c.uiLocale),
+                                    style: TextStyle(
+                                        fontSize: 13,
+                                        height: 1.4,
+                                        color: palette.inkSecondary),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: c.t('lesson.listen'),
+                              onPressed: () =>
+                                  c.playSentenceAudio(example.audio),
+                              icon: Icon(Icons.record_voice_over_outlined,
+                                  size: 20, color: palette.inkSecondary),
+                            ),
+                          ],
+                        ),
+                      ],
                       if (open == _Open.practice && _drill != null) ...<Widget>[
                         const SizedBox(height: 16),
                         WordDrillView(

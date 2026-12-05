@@ -23,6 +23,8 @@ void main() {
               case final String audio)
             audio,
       ],
+      for (final word in content.words)
+        if (word.example case final example?) example.audio,
     };
     final missing = <String>[
       for (final id in ids)

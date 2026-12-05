@@ -93,6 +93,11 @@ def lesson_items() -> list[tuple[str, str]]:
             # A listening question with no example behind it speaks its answer.
             spoken_text = exercise.get("sentence") if exercise["type"] == "meaning" else exercise["answer"]
             items[audio] = sentence_text(spoken_text)
+    for path in index["words"]:
+        for word in json.loads((CATALOG / path).read_text(encoding="utf-8"))["words"]:
+            example = word.get("example")
+            if example is not None:
+                items[example["audio"]] = sentence_text(example["sentence"])
     return [(f"sentence_{audio}", text) for audio, text in items.items()]
 
 

@@ -27,6 +27,7 @@ class StudyContentCodec {
               'text',
               'reading',
               'translations',
+              'example',
             }),
             ids),
     ]);
@@ -188,8 +189,19 @@ class StudyContentCodec {
       text: o.string('text'),
       reading: o.string('reading'),
       translations: o.localized('translations'),
+      example: o.raw['example'] == null
+          ? null
+          : _wordExample(_Obj(o.raw['example'], '${o.path}.example',
+              const <String>{'sentence', 'reading', 'translations', 'audio'})),
     );
   }
+
+  static WordExample _wordExample(_Obj o) => WordExample(
+        sentence: o.string('sentence'),
+        reading: o.string('reading'),
+        translations: o.localized('translations'),
+        audio: _audio(o, 'audio')!,
+      );
 
   static final RegExp _audioId = RegExp(r'^[a-z0-9_]+$');
 

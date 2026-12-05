@@ -111,6 +111,9 @@ void main() {
         .pumpWidget(host(c, Scaffold(body: MiniWordsScreen(controller: c))));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Já sei ler'), findsNothing);
+    final first = c.unlockedMiniWords.first;
+    expect(find.text(first.example!.sentence), findsOneWidget);
+    expect(find.text(first.example!.translationFor('pt-BR')), findsOneWidget);
 
     await tester.tap(find.byTooltip('Praticar').first);
     await tester.pumpAndSettle();
