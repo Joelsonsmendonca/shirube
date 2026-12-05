@@ -1,21 +1,33 @@
 #!/usr/bin/env python3
 """Reproducibly subsets NotoSansJP and NotoSerifJP to Latin (pt-BR/en/es),
-full Hiragana, full Katakana, CJK punctuation, and Shirube's Kanji glyphs.
+full Hiragana, full Katakana, CJK punctuation, and every kanji the app shows.
 
 Reduces bundled font size from ~23 MB to < 1.5 MB while keeping 100% offline
-crisp typography across all 6 platforms.
+crisp typography across all 6 platforms. A subset cannot gain glyphs back, so
+it always starts from the original variable fonts (Google Fonts, OFL-1.1):
+ofl/notosansjp/NotoSansJP[wght].ttf and ofl/notoserifjp/NotoSerifJP[wght].ttf,
+saved as NotoSansJP.ttf and NotoSerifJP.ttf in one folder.
 
-Usage (requires fonttools + brotli in a venv):
-    python3 tool/subset_fonts.py
+Usage, from src/app:
+    uv run --with fonttools python tool/subset_fonts.py <folder with the originals>
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 APP_ROOT = Path(__file__).resolve().parent.parent
 FONTS_DIR = APP_ROOT / "assets" / "fonts"
+CORE = APP_ROOT.parent / "core"
+# Every kanji in the catalog (kanji, words, lessons, readings) and in the UI
+# strings; test/font_coverage_test.dart fails when one is left out.
+TEXT_SOURCES = [
+    *sorted((CORE / "assets" / "catalog").rglob("*.json")),
+    *sorted((CORE / "lib" / "src" / "i18n" / "bundles").glob("*.dart")),
+]
+KANJI = re.compile(r"[\u3400-\u4DBF\u4E00-\u9FFF]")
 
 # Unicode ranges:
 # - U+0020-007E: Basic Latin
@@ -38,33 +50,38 @@ UNICODE_RANGES = ",".join([
 ])
 
 
-def subset_font(font_path: Path) -> None:
-    before = font_path.stat().st_size
-    tmp_out = font_path.with_suffix(".subset.ttf")
+def app_kanji() -> str:
+    found = {ch for path in TEXT_SOURCES for ch in KANJI.findall(path.read_text(encoding="utf-8"))}
+    return ",".join(f"U+{ord(ch):04X}" for ch in sorted(found))
+
+
+def subset_font(source: Path, target: Path, unicodes: str) -> None:
     subprocess.run(
         [
             sys.executable,
             "-m",
             "fontTools.subset",
-            str(font_path),
-            f"--unicodes={UNICODE_RANGES}",
+            str(source),
+            f"--unicodes={unicodes}",
             "--layout-features=*",
             "--name-IDs=*",
-            f"--output-file={tmp_out}",
+            f"--output-file={target}",
         ],
         check=True,
     )
-    tmp_out.replace(font_path)
-    after = font_path.stat().st_size
-    print(f"{font_path.name}: {before / 1024 / 1024:.2f} MB -> {after / 1024:.1f} KB")
+    print(f"{target.name}: {source.stat().st_size / 1024 / 1024:.2f} MB -> {target.stat().st_size / 1024:.1f} KB")
 
 
 def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    originals = Path(sys.argv[1])
+    unicodes = f"{UNICODE_RANGES},{app_kanji()}"
     for name in ("NotoSansJP.ttf", "NotoSerifJP.ttf"):
-        target = FONTS_DIR / name
-        if not target.exists():
-            raise SystemExit(f"Font not found: {target}")
-        subset_font(target)
+        source = originals / name
+        if not source.exists():
+            raise SystemExit(f"Font not found: {source}")
+        subset_font(source, FONTS_DIR / name, unicodes)
 
 
 if __name__ == "__main__":
