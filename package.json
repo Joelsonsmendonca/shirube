@@ -1,0 +1,17 @@
+{
+  "name": "shirube",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, local-first Japanese learning companion for Android, iOS, Web, and Desktop",
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm typecheck && pnpm lint && pnpm test"
+  }
+}

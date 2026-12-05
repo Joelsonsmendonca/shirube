@@ -1,0 +1,7 @@
+{
+  "name": "@shirube/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Native Android & iOS client for Shirube (Expo, React Native Skia, S Pen & Apple Pencil)"
+}

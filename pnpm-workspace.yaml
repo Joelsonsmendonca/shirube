@@ -1,0 +1,5 @@
+packages:
+  - "src/shared"
+  - "src/backend"
+  - "src/frontend/mobile"
+  - "src/frontend/web"

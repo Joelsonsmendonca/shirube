@@ -1,0 +1,33 @@
+# Setup: pre-commit install
+# Run on all files: pre-commit run --all-files
+repos:
+  # main only receives pull requests coming from dev.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: ['--branch', 'main']
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: '(pnpm-lock\.yaml|package-lock\.json)$'
+
+  - repo: local
+    hooks:
+      - id: block-secret-files
+        name: block secret files (.env, tokens, keys)
+        language: fail
+        entry: 'Secret files must never be committed. Remove from staging:'
+        files: '(^|/)(\.env(\..+)?|[^/]*token[^/]*\.json|.*\.(pem|key|keystore|jks))$'
+        exclude: '(^|/)\.env\.example$'
+
+      # detect-secrets does not flag Portuguese variable names.
+      - id: block-portuguese-secrets
+        name: block secrets in Portuguese variable names (senha, chave, segredo)
+        language: pygrep
+        entry: '(?i)\b(senha|chave|segredo)\w*["'']?\s*[:=]\s*["''][^"'']{8,}["'']'
+        types: [text]
+        exclude: '(pnpm-lock\.yaml|package-lock\.json|\.pre-commit-config\.yaml)$'

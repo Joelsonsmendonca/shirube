@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment & secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+*token*.json
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Build outputs
+dist/
+build/
+.expo/
+.vite/
+src-tauri/target/
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.AppImage
+*.deb
+
+# Local databases & runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+coverage/
+.turbo/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

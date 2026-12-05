@@ -1,0 +1,8 @@
+{
+  "name": "@shirube/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "API-first REST/JSON server for Shirube (Fastify, PostgreSQL, Drizzle, auth, offline-first sync)"
+}

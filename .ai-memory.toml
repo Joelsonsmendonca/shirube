@@ -1,0 +1,10 @@
+# ai-memory project scope for everything inside shirube.
+# Without this file, the project name can drift across nested workspaces
+# (shared, backend, mobile, web) and fragment session memory.
+workspace = "default"
+project = "shirube"
+
+# Inject pinned pages and rules (_rules/) at session start.
+[briefing]
+inject_on_session_start = "true"
+max_chars = 4000
