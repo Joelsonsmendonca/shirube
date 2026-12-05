@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:mo_to",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 5,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Partículas も (Também) e と (E)",
       "es": "Partículas も (También) y と (Y)"
     },
-    "explanations": {
-      "en": "も replaces は to mean \"also / too\". と connects complete lists of nouns (\"A and B\").",
-      "pt-BR": "も substitui は com sentido de \"também\". と liga substantivos numa lista (\"A e B\").",
-      "es": "も reemplaza a は con sentido de \"también\". と une sustantivos (\"A y B\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "も replaces は to mean \"also / too\". と connects complete lists of nouns (\"A and B\").",
+          "pt-BR": "も substitui は com sentido de \"também\". と liga substantivos numa lista (\"A e B\").",
+          "es": "も reemplaza a は con sentido de \"también\". と une sustantivos (\"A y B\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "わたし も がくせい です。",
+        "audio": "mo_to_1",
         "tokens": [
           {
             "surface": "わたし",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "いぬ と ねこ です。",
+        "audio": "mo_to_2",
         "tokens": [
           {
             "surface": "いぬ",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:mo_to:drill_1",
         "prompt": {
-          "en": "ねこ ___ いぬ です。 (a cat and a dog)",
-          "pt-BR": "ねこ ___ いぬ です。 (um gato e um cachorro)",
-          "es": "ねこ ___ いぬ です。 (un gato y un perro)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "ねこ ＿ いぬ です。 (a cat and a dog)",
         "options": [
           "と",
           "か",
           "へ"
         ],
-        "correctOption": "と"
+        "answer": "と"
       }
     ]
   }

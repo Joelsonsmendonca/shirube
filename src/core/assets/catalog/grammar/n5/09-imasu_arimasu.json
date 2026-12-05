@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:imasu_arimasu",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 9,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Existência: います (Seres vivos) vs. あります (Objetos)",
       "es": "Existencia: います (Seres vivos) vs. あります (Objetos)"
     },
-    "explanations": {
-      "en": "Use います for people and animals, and あります for objects and plants. Mark the location with に.",
-      "pt-BR": "Use います para pessoas e animais, e あります para objetos e plantas. O lugar leva に.",
-      "es": "Usa います para personas y animales, y あります para objetos y plantas. El lugar lleva に."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Use います for people and animals, and あります for objects and plants. Mark the location with に.",
+          "pt-BR": "Use います para pessoas e animais, e あります para objetos e plantas. O lugar leva に.",
+          "es": "Usa います para personas y animales, y あります para objetos y plantas. El lugar lleva に."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "いえ に ねこ が います。",
+        "audio": "imasu_arimasu_1",
         "tokens": [
           {
             "surface": "いえ",
@@ -68,6 +74,7 @@
       },
       {
         "sentence": "いえ に ほん が あります。",
+        "audio": "imasu_arimasu_2",
         "tokens": [
           {
             "surface": "いえ",
@@ -117,20 +124,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:imasu_arimasu:drill_1",
         "prompt": {
-          "en": "いえ に いぬ が ___。 (a dog is at home)",
-          "pt-BR": "いえ に いぬ が ___。 (há um cachorro em casa)",
-          "es": "いえ に いぬ が ___。 (hay un perro en casa)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "いえ に いぬ が ＿。 (a dog is at home)",
         "options": [
           "います",
           "あります",
           "です"
         ],
-        "correctOption": "います"
+        "answer": "います"
       }
     ]
   }

@@ -79,14 +79,14 @@ void main() {
   });
 
   group('StudyContentCodec.parseGrammarLesson', () {
-    test('rejects a drill whose answer is not one of its options', () {
+    test('rejects an exercise whose answer is not one of its options', () {
       final doc = jsonDecode(
           File('${StudyContent.catalogDir}/grammar/pre-n5/01-wa_desu.json')
               .readAsStringSync()) as Map<String, Object?>;
       final lesson = doc['lesson']! as Map<String, Object?>;
-      final drill =
-          (lesson['drills']! as List<Object?>).first! as Map<String, Object?>;
-      drill['correctOption'] = 'ぬ';
+      final exercise = (lesson['exercises']! as List<Object?>).first!
+          as Map<String, Object?>;
+      exercise['answer'] = 'ぬ';
       expect(() => StudyContentCodec.parseGrammarLesson(jsonEncode(doc)),
           _domainError('CATALOG_INVALID_FIELD'));
     });
@@ -177,7 +177,9 @@ void main() {
     for (final lesson in content.lessons) {
       for (final l in <String>['pt-BR', 'en', 'es']) {
         expect(lesson.titles[l], isNotNull, reason: '${lesson.id} $l');
-        expect(lesson.explanations[l], isNotNull, reason: '${lesson.id} $l');
+        for (final step in lesson.steps) {
+          expect(step.body[l], isNotNull, reason: '${lesson.id} $l');
+        }
       }
     }
   });

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:mashita",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 12,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "ました — Passado dos verbos",
       "es": "ました — Pasado de los verbos"
     },
-    "explanations": {
-      "en": "Change ます to ました for the past (\"did\"), and to ませんでした for the negative past (\"did not\").",
-      "pt-BR": "Troque ます por ました para o passado (\"fiz\") e por ませんでした para o negativo no passado (\"não fiz\").",
-      "es": "Cambia ます por ました para el pasado (\"hice\") y por ませんでした para el negativo en pasado (\"no hice\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Change ます to ました for the past (\"did\"), and to ませんでした for the negative past (\"did not\").",
+          "pt-BR": "Troque ます por ました para o passado (\"fiz\") e por ませんでした para o negativo no passado (\"não fiz\").",
+          "es": "Cambia ます por ました para el pasado (\"hice\") y por ませんでした para el negativo en pasado (\"no hice\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "きのう すし を たべました。",
+        "audio": "mashita_1",
         "tokens": [
           {
             "surface": "きのう",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "けさ なにも たべませんでした。",
+        "audio": "mashita_2",
         "tokens": [
           {
             "surface": "けさ",
@@ -93,20 +100,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:mashita:drill_1",
         "prompt": {
-          "en": "きのう ほん を よみ___。",
-          "pt-BR": "きのう ほん を よみ___。",
-          "es": "きのう ほん を よみ___。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "きのう ほん を よみ＿。",
         "options": [
           "ました",
           "ます",
           "ません"
         ],
-        "correctOption": "ました"
+        "answer": "ました"
       }
     ]
   }

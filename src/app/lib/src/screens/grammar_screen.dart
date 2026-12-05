@@ -110,7 +110,9 @@ class _GrammarScreenState extends State<GrammarScreen> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          lesson.explanationFor(c.uiLocale),
+                          lesson.steps
+                              .map((step) => step.bodyFor(c.uiLocale))
+                              .join('\n\n'),
                           style: TextStyle(
                             fontSize: 14,
                             height: 1.5,
@@ -175,9 +177,11 @@ class _GrammarScreenState extends State<GrammarScreen> {
                         );
                       }),
                       const SizedBox(height: 8),
-                      ...lesson.drills.map((drill) {
+                      ...lesson.exercises
+                          .whereType<ChooseExercise>()
+                          .map((drill) {
                         final picked = _selectedAnswers[drill.srsItemId];
-                        final isCorrect = picked == drill.correctOption;
+                        final isCorrect = picked == drill.answer;
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
@@ -189,6 +193,15 @@ class _GrammarScreenState extends State<GrammarScreen> {
                                 color: palette.inkPrimary,
                               ),
                             ),
+                            if (drill.sentence case final sentence?)
+                              Text(
+                                sentence,
+                                style: TextStyle(
+                                  fontFamily: 'NotoSerifJP',
+                                  fontSize: 18,
+                                  color: palette.inkPrimary,
+                                ),
+                              ),
                             const SizedBox(height: 8),
                             Wrap(
                               spacing: 8,
@@ -204,7 +217,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
                                             opt);
                                     await c.recordReview(
                                       itemId: drill.srsItemId,
-                                      rating: opt == drill.correctOption
+                                      rating: drill.isCorrect(opt)
                                           ? FsrsRating.good
                                           : FsrsRating.again,
                                     );

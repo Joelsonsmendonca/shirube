@@ -32,22 +32,26 @@ class StudyContentCodec {
     ]);
   }
 
+  /// Lessons moved to version 2 when they became step-by-step lessons; words
+  /// and kanji stay on version 1.
+  static const int lessonSchemaVersion = 2;
+
   static GrammarLesson parseGrammarLesson(String raw) {
     final doc =
         _Obj(_decode(raw), 'root', const <String>{'schemaVersion', 'lesson'});
-    _checkVersion(doc);
-    return _lesson(
-        _Obj(doc.raw['lesson'], 'lesson', const <String>{
-          'id',
-          'language',
-          'level',
-          'order',
-          'titles',
-          'explanations',
-          'examples',
-          'drills',
-        }),
-        <String>{});
+    _checkVersion(doc, lessonSchemaVersion);
+    return _lesson(_Obj(doc.raw['lesson'], 'lesson', const <String>{
+      'id',
+      'language',
+      'kind',
+      'level',
+      'order',
+      'titles',
+      'steps',
+      'examples',
+      'exercises',
+      'before',
+    }));
   }
 
   static final RegExp _hiragana = RegExp(r'^[\u3041-\u3096]+$');
@@ -156,13 +160,13 @@ class StudyContentCodec {
     }
   }
 
-  static void _checkVersion(_Obj doc) {
+  static void _checkVersion(_Obj doc, [int expected = schemaVersion]) {
     final version = doc.raw['schemaVersion'];
     if (version is! int) {
       throw const DomainError(
           'CATALOG_INVALID_FIELD', <String, Object?>{'field': 'schemaVersion'});
     }
-    if (version != schemaVersion) {
+    if (version != expected) {
       throw DomainError(
           'CATALOG_UNSUPPORTED_VERSION', <String, Object?>{'version': version});
     }
@@ -180,62 +184,176 @@ class StudyContentCodec {
     );
   }
 
-  static GrammarLesson _lesson(_Obj o, Set<String> drillIds) {
+  static final RegExp _audioId = RegExp(r'^[a-z0-9_]+$');
+
+  /// A screen holds one idea; more than three sentences stops fitting a phone
+  /// without scrolling.
+  static const int maxStepSentences = 3;
+  static final RegExp _sentenceEnd = RegExp(r'[.!?](\s|$)|[。！？]');
+
+  static GrammarLesson _lesson(_Obj o) {
+    final kind = switch (o.raw['kind']) {
+      'grammar' => LessonKind.grammar,
+      'writing' => LessonKind.writing,
+      _ => o.fail('kind'),
+    };
+    final before = o.raw['before'];
+    if (kind == LessonKind.writing
+        ? before is! String || before.trim().isEmpty
+        : before != null) {
+      o.fail('before');
+    }
+    final steps = <LessonStep>[
+      for (final (i, item) in o.list('steps').indexed)
+        _step(_Obj(
+            item, '${o.path}.steps[$i]', const <String>{'body', 'pattern'})),
+    ];
+    if (steps.isEmpty) o.fail('steps');
+    final exerciseIds = <String>{};
+    final exercises = <LessonExercise>[
+      for (final (i, item) in o.list('exercises').indexed)
+        _exercise(item, '${o.path}.exercises[$i]', exerciseIds),
+    ];
+    if (exercises.isEmpty) o.fail('exercises');
     return GrammarLesson(
       id: o.string('id'),
       language: o.string('language'),
+      kind: kind,
       level: o.string('level'),
       order: o.integer('order'),
       titles: o.localized('titles'),
-      explanations: o.localized('explanations'),
-      examples: <GrammarExample>[
+      steps: List<LessonStep>.unmodifiable(steps),
+      examples: List<GrammarExample>.unmodifiable(<GrammarExample>[
         for (final (i, item) in o.list('examples').indexed)
           _example(_Obj(item, '${o.path}.examples[$i]',
-              const <String>{'sentence', 'tokens', 'translations'})),
-      ],
-      drills: <GrammarDrill>[
-        for (final (i, item) in o.list('drills').indexed)
-          _drill(
-              _Obj(item, '${o.path}.drills[$i]', const <String>{
-                'srsItemId',
-                'prompt',
-                'options',
-                'correctOption',
-              }),
-              drillIds),
-      ],
+              const <String>{'sentence', 'audio', 'tokens', 'translations'})),
+      ]),
+      exercises: List<LessonExercise>.unmodifiable(exercises),
+      before: before as String?,
     );
+  }
+
+  static LessonStep _step(_Obj o) {
+    final body = o.localized('body');
+    for (final entry in body.entries) {
+      if (_sentenceEnd.allMatches(entry.value).length > maxStepSentences) {
+        o.fail('body.${entry.key}');
+      }
+    }
+    final pattern = o.raw['pattern'];
+    if (pattern != null && (pattern is! String || pattern.trim().isEmpty)) {
+      o.fail('pattern');
+    }
+    return LessonStep(body: body, pattern: pattern as String?);
   }
 
   static GrammarExample _example(_Obj o) => GrammarExample(
         sentence: o.string('sentence'),
+        audio: _audio(o, 'audio')!,
         tokens: <GrammarToken>[
           for (final (i, item) in o.list('tokens').indexed)
             _token(_Obj(item, '${o.path}.tokens[$i]',
-                const <String>{'surface', 'gloss'})),
+                const <String>{'surface', 'reading', 'gloss'})),
         ],
         translations: o.localized('translations'),
       );
 
-  static GrammarToken _token(_Obj o) =>
-      GrammarToken(surface: o.string('surface'), gloss: o.localized('gloss'));
+  static String? _audio(_Obj o, String key, {bool optional = false}) {
+    if (optional && o.raw[key] == null) return null;
+    final id = o.string(key);
+    if (!_audioId.hasMatch(id)) o.fail(key);
+    return id;
+  }
 
-  static GrammarDrill _drill(_Obj o, Set<String> drillIds) {
-    final options = <String>[
-      for (final (i, opt) in o.list('options').indexed)
-        if (opt is String && opt.trim().isNotEmpty)
-          opt
-        else
-          o.fail('options[$i]'),
+  static GrammarToken _token(_Obj o) => GrammarToken(
+        surface: o.string('surface'),
+        reading: o.raw['reading'] == null ? null : o.string('reading'),
+        gloss: o.localized('gloss'),
+      );
+
+  static List<String> _texts(_Obj o, String key, {bool allowEmpty = false}) {
+    final out = <String>[
+      for (final (i, v) in o.list(key).indexed)
+        if (v is String && v.trim().isNotEmpty) v else o.fail('$key[$i]'),
     ];
-    final correct = o.string('correctOption');
-    if (!options.contains(correct)) o.fail('correctOption');
-    return GrammarDrill(
-      srsItemId: o.unique('srsItemId', drillIds),
-      prompt: o.localized('prompt'),
-      options: List<String>.unmodifiable(options),
-      correctOption: correct,
-    );
+    if (!allowEmpty && out.isEmpty) o.fail(key);
+    return out;
+  }
+
+  static LessonExercise _exercise(Object? raw, String path, Set<String> ids) {
+    final type = raw is Map<String, Object?> ? raw['type'] : null;
+    switch (type) {
+      case 'choose':
+        final o = _Obj(raw, path, const <String>{
+          'type',
+          'srsItemId',
+          'prompt',
+          'sentence',
+          'audio',
+          'options',
+          'answer'
+        });
+        final options = _texts(o, 'options');
+        final answer = o.string('answer');
+        if (options.length < 2 || options.toSet().length != options.length) {
+          o.fail('options');
+        }
+        if (!options.contains(answer)) o.fail('answer');
+        if (o.raw['sentence'] == null && o.raw['audio'] == null) {
+          o.fail('sentence');
+        }
+        return ChooseExercise(
+          srsItemId: o.unique('srsItemId', ids),
+          prompt: o.localized('prompt'),
+          sentence: o.raw['sentence'] == null ? null : o.string('sentence'),
+          audio: _audio(o, 'audio', optional: true),
+          options: List<String>.unmodifiable(options),
+          answer: answer,
+        );
+      case 'meaning':
+        final o = _Obj(raw, path, const <String>{
+          'type',
+          'srsItemId',
+          'prompt',
+          'sentence',
+          'audio',
+          'options',
+          'answer'
+        });
+        final options = <Map<String, String>>[
+          for (final (i, option) in o.list('options').indexed)
+            _Obj(<String, Object?>{'option': option}, '${o.path}.options[$i]',
+                const <String>{'option'}).localized('option'),
+        ];
+        if (options.length < 2) o.fail('options');
+        final answer = o.integer('answer');
+        if (answer < 0 || answer >= options.length) o.fail('answer');
+        return MeaningExercise(
+          srsItemId: o.unique('srsItemId', ids),
+          prompt: o.localized('prompt'),
+          sentence: o.string('sentence'),
+          audio: _audio(o, 'audio', optional: true),
+          options: List<Map<String, String>>.unmodifiable(options),
+          answer: answer,
+        );
+      case 'build':
+        final o = _Obj(raw, path,
+            const <String>{'type', 'srsItemId', 'prompt', 'blocks', 'extra'});
+        final blocks = _texts(o, 'blocks');
+        final extra = _texts(o, 'extra', allowEmpty: true);
+        if (blocks.length < 2) o.fail('blocks');
+        // A decoy equal to a real block would make two orders look right.
+        if (extra.any(blocks.contains)) o.fail('extra');
+        return BuildExercise(
+          srsItemId: o.unique('srsItemId', ids),
+          prompt: o.localized('prompt'),
+          blocks: List<String>.unmodifiable(blocks),
+          extra: List<String>.unmodifiable(extra),
+        );
+      default:
+        throw DomainError(
+            'CATALOG_INVALID_FIELD', <String, Object?>{'field': '$path.type'});
+    }
   }
 }
 

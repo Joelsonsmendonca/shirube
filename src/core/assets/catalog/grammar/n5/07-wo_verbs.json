@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:wo_verbs",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 7,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Objeto Direto を + Verbos Essenciais",
       "es": "Objeto Directo を + Verbos Esenciales"
     },
-    "explanations": {
-      "en": "Japanese places the verb at the end. Mark the object receiving the action with を (pronounced \"o\").",
-      "pt-BR": "Em japonês o verbo vai no final. Marque o objeto que recebe a ação com を (lido \"o\").",
-      "es": "En japonés el verbo va al final. Marca el objeto de la acción con を (se lee \"o\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Japanese places the verb at the end. Mark the object receiving the action with を (pronounced \"o\").",
+          "pt-BR": "Em japonês o verbo vai no final. Marque o objeto que recebe a ação com を (lido \"o\").",
+          "es": "En japonés el verbo va al final. Marca el objeto de la acción con を (se lee \"o\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "すし を たべます。",
+        "audio": "wo_verbs_1",
         "tokens": [
           {
             "surface": "すし",
@@ -52,6 +58,7 @@
       },
       {
         "sentence": "みず を のみます。",
+        "audio": "wo_verbs_2",
         "tokens": [
           {
             "surface": "みず",
@@ -85,20 +92,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:wo_verbs:drill_1",
         "prompt": {
-          "en": "すし ___ たべます。",
-          "pt-BR": "すし ___ たべます。",
-          "es": "すし ___ たべます。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "すし ＿ たべます。",
         "options": [
           "を",
           "の",
           "か"
         ],
-        "correctOption": "を"
+        "answer": "を"
       }
     ]
   }

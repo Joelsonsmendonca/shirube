@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:ni_de_e",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 8,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Lugar e Movimento: に, で e へ",
       "es": "Lugar y Movimiento: に, で y へ"
     },
-    "explanations": {
-      "en": "Use で where an action happens, に for destination/specific time, and へ (pronounced \"e\") for direction.",
-      "pt-BR": "Use で onde uma ação acontece, に para destino/horário exato, e へ (lido \"e\") para direção.",
-      "es": "Usa で donde ocurre una acción, に para destino u hora exacta, y へ (se lee \"e\") para dirección."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Use で where an action happens, に for destination/specific time, and へ (pronounced \"e\") for direction.",
+          "pt-BR": "Use で onde uma ação acontece, に para destino/horário exato, e へ (lido \"e\") para direção.",
+          "es": "Usa で donde ocurre una acción, に para destino u hora exacta, y へ (se lee \"e\") para dirección."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "えき へ いきます。",
+        "audio": "ni_de_e_1",
         "tokens": [
           {
             "surface": "えき",
@@ -52,6 +58,7 @@
       },
       {
         "sentence": "いえ で たべます。",
+        "audio": "ni_de_e_2",
         "tokens": [
           {
             "surface": "いえ",
@@ -85,20 +92,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:ni_de_e:drill_1",
         "prompt": {
-          "en": "いえ ___ すし を たべます。 (at home)",
-          "pt-BR": "いえ ___ すし を たべます。 (em casa)",
-          "es": "いえ ___ すし を たべます。 (en casa)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "いえ ＿ すし を たべます。 (at home)",
         "options": [
           "で",
           "を",
           "か"
         ],
-        "correctOption": "で"
+        "answer": "で"
       }
     ]
   }

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:kara_made",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 15,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "から / まで — De ... até ...",
       "es": "から / まで — Desde ... hasta ..."
     },
-    "explanations": {
-      "en": "から marks where or when something starts, まで where or when it ends.",
-      "pt-BR": "から marca onde ou quando algo começa, e まで onde ou quando termina.",
-      "es": "から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "から marks where or when something starts, まで where or when it ends.",
+          "pt-BR": "から marca onde ou quando algo começa, e まで onde ou quando termina.",
+          "es": "から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "うち から えき まで あるきます。",
+        "audio": "kara_made_1",
         "tokens": [
           {
             "surface": "うち",
@@ -68,6 +74,7 @@
       },
       {
         "sentence": "げつようび から きんようび まで はたらきます。",
+        "audio": "kara_made_2",
         "tokens": [
           {
             "surface": "げつようび",
@@ -117,20 +124,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:kara_made:drill_1",
         "prompt": {
-          "en": "くじ ___ ごじ まで べんきょう します。",
-          "pt-BR": "くじ ___ ごじ まで べんきょう します。",
-          "es": "くじ ___ ごじ まで べんきょう します。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "くじ ＿ ごじ まで べんきょう します。",
         "options": [
           "から",
           "まで",
           "を"
         ],
-        "correctOption": "から"
+        "answer": "から"
       }
     ]
   }

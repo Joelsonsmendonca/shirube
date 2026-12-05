@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:wa_desu",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 1,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "A は B です — Frase básica",
       "es": "A は B です — Identidad básica"
     },
-    "explanations": {
-      "en": "Use は (pronounced \"wa\") to set the topic and です to state politely what it is.",
-      "pt-BR": "Use は (lido \"wa\") para marcar o tema e です para afirmar educadamente o que ele é.",
-      "es": "Usa は (se lee \"wa\") para marcar el tema y です para afirmar con cortesía qué es."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Use は (pronounced \"wa\") to set the topic and です to state politely what it is.",
+          "pt-BR": "Use は (lido \"wa\") para marcar o tema e です para afirmar educadamente o que ele é.",
+          "es": "Usa は (se lee \"wa\") para marcar el tema y です para afirmar con cortesía qué es."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "わたし は がくせい です。",
+        "audio": "wa_desu_1",
         "tokens": [
           {
             "surface": "わたし",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "これ は ねこ です。",
+        "audio": "wa_desu_2",
         "tokens": [
           {
             "surface": "これ",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:wa_desu:drill_1",
         "prompt": {
-          "en": "わたし ___ がくせい です。",
-          "pt-BR": "わたし ___ がくせい です。",
-          "es": "わたし ___ がくせい です。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "わたし ＿ がくせい です。",
         "options": [
           "は",
           "を",
           "に"
         ],
-        "correctOption": "は"
+        "answer": "は"
       }
     ]
   }

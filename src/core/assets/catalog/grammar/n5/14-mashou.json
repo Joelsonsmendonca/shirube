@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:mashou",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 14,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "ましょう / ませんか — Convidar",
       "es": "ましょう / ませんか — Invitar"
     },
-    "explanations": {
-      "en": "ましょう means \"let's ...\" and ませんか politely invites: \"won't you ...?\"",
-      "pt-BR": "ましょう quer dizer \"vamos ...\" e ませんか faz um convite educado: \"que tal ...?\"",
-      "es": "ましょう significa \"vamos a ...\" y ませんか invita con cortesía: \"¿por qué no ...?\""
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "ましょう means \"let's ...\" and ませんか politely invites: \"won't you ...?\"",
+          "pt-BR": "ましょう quer dizer \"vamos ...\" e ませんか faz um convite educado: \"que tal ...?\"",
+          "es": "ましょう significa \"vamos a ...\" y ませんか invita con cortesía: \"¿por qué no ...?\""
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "こうえん に いきましょう。",
+        "audio": "mashou_1",
         "tokens": [
           {
             "surface": "こうえん",
@@ -52,6 +58,7 @@
       },
       {
         "sentence": "えいが を みませんか。",
+        "audio": "mashou_2",
         "tokens": [
           {
             "surface": "えいが",
@@ -85,20 +92,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:mashou:drill_1",
         "prompt": {
-          "en": "ごはん を たべ___。 (let's eat)",
-          "pt-BR": "ごはん を たべ___。 (vamos comer)",
-          "es": "ごはん を たべ___。 (vamos a comer)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "ごはん を たべ＿。 (let's eat)",
         "options": [
           "ましょう",
           "たい",
           "ました"
         ],
-        "correctOption": "ましょう"
+        "answer": "ましょう"
       }
     ]
   }

@@ -37,7 +37,7 @@ class StudyContent {
     _unique(words.map((w) => w.id));
     _unique(lessons.map((l) => l.id));
     _unique(lessons.map((l) => 'order ${l.order}'));
-    _unique(lessons.expand((l) => l.drills).map((d) => d.srsItemId));
+    _unique(lessons.expand((l) => l.exercises).map((e) => e.srsItemId));
     _unique(kanji.map((k) => k.id));
     return StudyContent(
       words: List<WordEntry>.unmodifiable(words),

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:deshita",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 11,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "でした — Passado de です",
       "es": "でした — Pasado de です"
     },
-    "explanations": {
-      "en": "Put です in the past with でした (\"was\"). The polite negative past is じゃありませんでした (\"was not\").",
-      "pt-BR": "Para o passado de です, use でした (\"era, foi\"). O negativo educado no passado é じゃありませんでした (\"não era\").",
-      "es": "Para el pasado de です usa でした (\"era, fue\"). El negativo cortés en pasado es じゃありませんでした (\"no era\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put です in the past with でした (\"was\"). The polite negative past is じゃありませんでした (\"was not\").",
+          "pt-BR": "Para o passado de です, use でした (\"era, foi\"). O negativo educado no passado é じゃありませんでした (\"não era\").",
+          "es": "Para el pasado de です usa でした (\"era, fue\"). El negativo cortés en pasado es じゃありませんでした (\"no era\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "きのう は あめ でした。",
+        "audio": "deshita_1",
         "tokens": [
           {
             "surface": "きのう",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "テスト は かんたん じゃありませんでした。",
+        "audio": "deshita_2",
         "tokens": [
           {
             "surface": "テスト",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:deshita:drill_1",
         "prompt": {
-          "en": "きのう は やすみ ___。",
-          "pt-BR": "きのう は やすみ ___。",
-          "es": "きのう は やすみ ___。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "きのう は やすみ ＿。",
         "options": [
           "でした",
           "です",
           "ます"
         ],
-        "correctOption": "でした"
+        "answer": "でした"
       }
     ]
   }

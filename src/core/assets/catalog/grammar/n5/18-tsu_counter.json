@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:tsu_counter",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 18,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "ひとつ, ふたつ — Contar coisas",
       "es": "ひとつ, ふたつ — Contar cosas"
     },
-    "explanations": {
-      "en": "For everyday objects, count with ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). The number goes right before the verb.",
-      "pt-BR": "Para objetos do dia a dia, conte com ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). O número vem logo antes do verbo.",
-      "es": "Para objetos cotidianos, cuenta con ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). El número va justo antes del verbo."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "For everyday objects, count with ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). The number goes right before the verb.",
+          "pt-BR": "Para objetos do dia a dia, conte com ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). O número vem logo antes do verbo.",
+          "es": "Para objetos cotidianos, cuenta con ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). El número va justo antes del verbo."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "りんご を ふたつ かいました。",
+        "audio": "tsu_counter_1",
         "tokens": [
           {
             "surface": "りんご",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "たまご が ひとつ あります。",
+        "audio": "tsu_counter_2",
         "tokens": [
           {
             "surface": "たまご",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:tsu_counter:drill_1",
         "prompt": {
-          "en": "みかん を ___ ください。 (2)",
-          "pt-BR": "みかん を ___ ください。 (2)",
-          "es": "みかん を ___ ください。 (2)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "みかん を ＿ ください。 (2)",
         "options": [
           "ふたつ",
           "ひとつ",
           "いつつ"
         ],
-        "correctOption": "ふたつ"
+        "answer": "ふたつ"
       }
     ]
   }

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:demonstratives",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 3,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "これ / それ / あれ (Isto, Isso, Aquilo)",
       "es": "これ / それ / あれ (Esto, Eso, Aquello)"
     },
-    "explanations": {
-      "en": "これ is near the speaker, それ is near the listener, and あれ is far from both.",
-      "pt-BR": "これ fica perto de quem fala, それ perto de quem ouve, e あれ longe dos dois.",
-      "es": "これ está cerca de quien habla, それ cerca de quien escucha y あれ lejos de ambos."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "これ is near the speaker, それ is near the listener, and あれ is far from both.",
+          "pt-BR": "これ fica perto de quem fala, それ perto de quem ouve, e あれ longe dos dois.",
+          "es": "これ está cerca de quien habla, それ cerca de quien escucha y あれ lejos de ambos."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "それ は かさ です。",
+        "audio": "demonstratives_1",
         "tokens": [
           {
             "surface": "それ",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "あれ は やま です。",
+        "audio": "demonstratives_2",
         "tokens": [
           {
             "surface": "あれ",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:demonstratives:drill_1",
         "prompt": {
-          "en": "___ は やま です。 (far from both)",
-          "pt-BR": "___ は やま です。 (longe dos dois)",
-          "es": "___ は やま です。 (lejos de ambos)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "＿ は やま です。 (far from both)",
         "options": [
           "これ",
           "それ",
           "あれ"
         ],
-        "correctOption": "あれ"
+        "answer": "あれ"
       }
     ]
   }

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:suki_ga",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 16,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "が すき です — Gostar de algo",
       "es": "が すき です — Gustar algo"
     },
-    "explanations": {
-      "en": "To say you like something, mark it with が: ねこ が すき です (\"I like cats\"). きらい means the opposite.",
-      "pt-BR": "Para dizer do que você gosta, marque a coisa com が: ねこ が すき です (\"eu gosto de gatos\"). きらい é o contrário.",
-      "es": "Para decir lo que te gusta, marca la cosa con が: ねこ が すき です (\"me gustan los gatos\"). きらい es lo contrario."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say you like something, mark it with が: ねこ が すき です (\"I like cats\"). きらい means the opposite.",
+          "pt-BR": "Para dizer do que você gosta, marque a coisa com が: ねこ が すき です (\"eu gosto de gatos\"). きらい é o contrário.",
+          "es": "Para decir lo que te gusta, marca la cosa con が: ねこ が すき です (\"me gustan los gatos\"). きらい es lo contrario."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "わたし は すし が すき です。",
+        "audio": "suki_ga_1",
         "tokens": [
           {
             "surface": "わたし",
@@ -76,6 +82,7 @@
       },
       {
         "sentence": "あに は さかな が きらい です。",
+        "audio": "suki_ga_2",
         "tokens": [
           {
             "surface": "あに",
@@ -133,20 +140,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:suki_ga:drill_1",
         "prompt": {
-          "en": "ねこ ___ すき です。",
-          "pt-BR": "ねこ ___ すき です。",
-          "es": "ねこ ___ すき です。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "ねこ ＿ すき です。",
         "options": [
           "が",
           "を",
           "で"
         ],
-        "correctOption": "が"
+        "answer": "が"
       }
     ]
   }

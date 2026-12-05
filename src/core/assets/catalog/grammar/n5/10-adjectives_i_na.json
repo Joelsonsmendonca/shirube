@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:adjectives_i_na",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 10,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Adjetivos -い e -な (Básico)",
       "es": "Adjetivos -い y -な (Básico)"
     },
-    "explanations": {
-      "en": "-い adjectives connect directly to nouns (あかい はな) and negate with くない; -な adjectives insert な before nouns (しずか な いえ).",
-      "pt-BR": "Adjetivos -い ligam direto ao substantivo (あかい はな) e negam com くない; adjetivos -な usam な antes do substantivo (しずか な いえ).",
-      "es": "Los adjetivos -い se unen directo al sustantivo (あかい はな) y niegan con くない; los -な usan な antes del sustantivo (しずか な いえ)."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "-い adjectives connect directly to nouns (あかい はな) and negate with くない; -な adjectives insert な before nouns (しずか な いえ).",
+          "pt-BR": "Adjetivos -い ligam direto ao substantivo (あかい はな) e negam com くない; adjetivos -な usam な antes do substantivo (しずか な いえ).",
+          "es": "Los adjetivos -い se unen directo al sustantivo (あかい はな) y niegan con くない; los -な usan な antes del sustantivo (しずか な いえ)."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "あかい はな です。",
+        "audio": "adjectives_i_na_1",
         "tokens": [
           {
             "surface": "あかい",
@@ -52,6 +58,7 @@
       },
       {
         "sentence": "しずか な いえ です。",
+        "audio": "adjectives_i_na_2",
         "tokens": [
           {
             "surface": "しずか",
@@ -93,20 +100,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:adjectives_i_na:drill_1",
         "prompt": {
-          "en": "しずか ___ いえ です。 (quiet house)",
-          "pt-BR": "しずか ___ いえ です。 (casa silenciosa)",
-          "es": "しずか ___ いえ です。 (casa tranquila)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "しずか ＿ いえ です。 (quiet house)",
         "options": [
           "な",
           "を",
           "か"
         ],
-        "correctOption": "な"
+        "answer": "な"
       }
     ]
   }

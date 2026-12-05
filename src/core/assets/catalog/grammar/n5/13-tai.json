@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:tai",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 13,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "たい — Querer fazer",
       "es": "たい — Querer hacer"
     },
-    "explanations": {
-      "en": "Replace ます with たい to say what you want to do: たべます becomes たべたい (\"I want to eat\").",
-      "pt-BR": "Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい (\"quero comer\").",
-      "es": "Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい (\"quiero comer\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Replace ます with たい to say what you want to do: たべます becomes たべたい (\"I want to eat\").",
+          "pt-BR": "Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい (\"quero comer\").",
+          "es": "Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい (\"quiero comer\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "にほん に いきたい です。",
+        "audio": "tai_1",
         "tokens": [
           {
             "surface": "にほん",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "みず を のみたい です。",
+        "audio": "tai_2",
         "tokens": [
           {
             "surface": "みず",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:tai:drill_1",
         "prompt": {
-          "en": "すし を たべ___ です。",
-          "pt-BR": "すし を たべ___ です。",
-          "es": "すし を たべ___ です。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "すし を たべ＿ です。",
         "options": [
           "たい",
           "ます",
           "ました"
         ],
-        "correctOption": "たい"
+        "answer": "たい"
       }
     ]
   }

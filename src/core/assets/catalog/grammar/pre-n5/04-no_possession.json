@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:no_possession",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 4,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Partícula の — Posse e Conexão",
       "es": "Partícula の — Posesión y Conexión"
     },
-    "explanations": {
-      "en": "A の B links two nouns so A modifies or owns B (like \"A's B\").",
-      "pt-BR": "A の B conecta dois substantivos: A possui ou qualifica B (como \"B de A\").",
-      "es": "A の B une dos sustantivos: A posee o modifica a B (\"B de A\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "A の B links two nouns so A modifies or owns B (like \"A's B\").",
+          "pt-BR": "A の B conecta dois substantivos: A possui ou qualifica B (como \"B de A\").",
+          "es": "A の B une dos sustantivos: A posee o modifica a B (\"B de A\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "わたし の ほん です。",
+        "audio": "no_possession_1",
         "tokens": [
           {
             "surface": "わたし",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "にほん の さくら です。",
+        "audio": "no_possession_2",
         "tokens": [
           {
             "surface": "にほん",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:no_possession:drill_1",
         "prompt": {
-          "en": "わたし ___ かさ です。 (my umbrella)",
-          "pt-BR": "わたし ___ かさ です。 (meu guarda-chuva)",
-          "es": "わたし ___ かさ です。 (mi paraguas)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "わたし ＿ かさ です。 (my umbrella)",
         "options": [
           "の",
           "を",
           "で"
         ],
-        "correctOption": "の"
+        "answer": "の"
       }
     ]
   }

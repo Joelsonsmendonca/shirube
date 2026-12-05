@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:te_kudasai",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 19,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "て ください — Pedir com educação",
       "es": "て ください — Pedir con cortesía"
     },
-    "explanations": {
-      "en": "A verb in the て form plus ください politely asks someone to do it: みて ください (\"please look\").",
-      "pt-BR": "Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください (\"olhe, por favor\").",
-      "es": "Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください (\"mira, por favor\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "A verb in the て form plus ください politely asks someone to do it: みて ください (\"please look\").",
+          "pt-BR": "Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください (\"olhe, por favor\").",
+          "es": "Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください (\"mira, por favor\")."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "ここ に なまえ を かいて ください。",
+        "audio": "te_kudasai_1",
         "tokens": [
           {
             "surface": "ここ",
@@ -76,6 +82,7 @@
       },
       {
         "sentence": "もう いちど いって ください。",
+        "audio": "te_kudasai_2",
         "tokens": [
           {
             "surface": "もう いちど",
@@ -109,20 +116,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:te_kudasai:drill_1",
         "prompt": {
-          "en": "これ を み___ ください。",
-          "pt-BR": "これ を み___ ください。",
-          "es": "これ を み___ ください。"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "これ を み＿ ください。",
         "options": [
           "て",
           "た",
           "ます"
         ],
-        "correctOption": "て"
+        "answer": "て"
       }
     ]
   }

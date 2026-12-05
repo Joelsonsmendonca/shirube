@@ -199,22 +199,25 @@ class WordEntry {
       );
 }
 
+String _localized(Map<String, String> map, String locale, String fallback) =>
+    LocaleRegistry.resolveLocalizedMap(map, locale, fallbackLocale: fallback);
+
 @immutable
 class GrammarToken {
   const GrammarToken({
     required this.surface,
     required this.gloss,
+    this.reading,
   });
 
   final String surface;
+
+  /// Romaji, so a beginner can sound out a word before knowing its kana.
+  final String? reading;
   final Map<String, String> gloss;
 
   String glossFor(String locale, {String fallbackLocale = 'en'}) =>
-      LocaleRegistry.resolveLocalizedMap(
-        gloss,
-        locale,
-        fallbackLocale: fallbackLocale,
-      );
+      _localized(gloss, locale, fallbackLocale);
 }
 
 @immutable
@@ -223,75 +226,139 @@ class GrammarExample {
     required this.sentence,
     required this.tokens,
     required this.translations,
+    required this.audio,
   });
 
   final String sentence;
   final List<GrammarToken> tokens;
   final Map<String, String> translations;
 
+  /// Names assets/audio/sentence_<audio>.mp3.
+  final String audio;
+
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
-      LocaleRegistry.resolveLocalizedMap(
-        translations,
-        locale,
-        fallbackLocale: fallbackLocale,
-      );
+      _localized(translations, locale, fallbackLocale);
 }
 
 @immutable
-class GrammarDrill {
-  const GrammarDrill({
-    required this.srsItemId,
-    required this.prompt,
-    required this.options,
-    required this.correctOption,
-  });
+class LessonStep {
+  const LessonStep({required this.body, this.pattern});
+
+  final Map<String, String> body;
+
+  /// The sentence shape the screen teaches, such as `A は B です`.
+  final String? pattern;
+
+  String bodyFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(body, locale, fallbackLocale);
+}
+
+@immutable
+sealed class LessonExercise {
+  const LessonExercise({required this.srsItemId, required this.prompt});
 
   final String srsItemId;
   final Map<String, String> prompt;
-  final List<String> options;
-  final String correctOption;
 
   String promptFor(String locale, {String fallbackLocale = 'en'}) =>
-      LocaleRegistry.resolveLocalizedMap(
-        prompt,
-        locale,
-        fallbackLocale: fallbackLocale,
-      );
+      _localized(prompt, locale, fallbackLocale);
 }
+
+/// Pick the right Japanese option: a particle for a gap, the changed form of
+/// a sentence, or the sentence heard when only [audio] is played.
+@immutable
+class ChooseExercise extends LessonExercise {
+  const ChooseExercise({
+    required super.srsItemId,
+    required super.prompt,
+    required this.options,
+    required this.answer,
+    this.sentence,
+    this.audio,
+  });
+
+  final String? sentence;
+  final String? audio;
+  final List<String> options;
+  final String answer;
+
+  bool isCorrect(String option) => option == answer;
+}
+
+/// Read or hear a Japanese sentence and pick what it means.
+@immutable
+class MeaningExercise extends LessonExercise {
+  const MeaningExercise({
+    required super.srsItemId,
+    required super.prompt,
+    required this.sentence,
+    required this.options,
+    required this.answer,
+    this.audio,
+  });
+
+  final String sentence;
+  final String? audio;
+  final List<Map<String, String>> options;
+  final int answer;
+
+  bool isCorrect(int option) => option == answer;
+
+  String optionFor(int index, String locale, {String fallbackLocale = 'en'}) =>
+      _localized(options[index], locale, fallbackLocale);
+}
+
+/// Put the blocks of a sentence in order; [extra] blocks are decoys.
+@immutable
+class BuildExercise extends LessonExercise {
+  const BuildExercise({
+    required super.srsItemId,
+    required super.prompt,
+    required this.blocks,
+    required this.extra,
+  });
+
+  final List<String> blocks;
+  final List<String> extra;
+
+  List<String> get tiles => <String>[...blocks, ...extra];
+
+  bool isCorrect(List<String> answer) =>
+      answer.length == blocks.length &&
+      <int>[for (var i = 0; i < blocks.length; i++) i]
+          .every((i) => answer[i] == blocks[i]);
+}
+
+enum LessonKind { grammar, writing }
 
 @immutable
 class GrammarLesson {
   const GrammarLesson({
     required this.id,
     required this.language,
+    required this.kind,
     required this.level,
     required this.order,
     required this.titles,
-    required this.explanations,
+    required this.steps,
     required this.examples,
-    required this.drills,
+    required this.exercises,
+    this.before,
   });
 
   final String id;
   final String language;
+  final LessonKind kind;
   final String level;
   final int order;
   final Map<String, String> titles;
-  final Map<String, String> explanations;
+  final List<LessonStep> steps;
   final List<GrammarExample> examples;
-  final List<GrammarDrill> drills;
+  final List<LessonExercise> exercises;
+
+  /// For a writing lesson: the batch or lesson it is studied right before.
+  final String? before;
 
   String titleFor(String locale, {String fallbackLocale = 'en'}) =>
-      LocaleRegistry.resolveLocalizedMap(
-        titles,
-        locale,
-        fallbackLocale: fallbackLocale,
-      );
-
-  String explanationFor(String locale, {String fallbackLocale = 'en'}) =>
-      LocaleRegistry.resolveLocalizedMap(
-        explanations,
-        locale,
-        fallbackLocale: fallbackLocale,
-      );
+      _localized(titles, locale, fallbackLocale);
 }

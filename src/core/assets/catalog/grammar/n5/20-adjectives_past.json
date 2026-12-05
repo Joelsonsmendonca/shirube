@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:adjectives_past",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 20,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "かった / でした — Adjetivos no passado",
       "es": "かった / でした — Adjetivos en pasado"
     },
-    "explanations": {
-      "en": "い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.",
-      "pt-BR": "Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.",
-      "es": "Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.",
+          "pt-BR": "Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.",
+          "es": "Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "きのう は さむかった です。",
+        "audio": "adjectives_past_1",
         "tokens": [
           {
             "surface": "きのう",
@@ -60,6 +66,7 @@
       },
       {
         "sentence": "こうえん は しずか でした。",
+        "audio": "adjectives_past_2",
         "tokens": [
           {
             "surface": "こうえん",
@@ -101,20 +108,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:adjectives_past:drill_1",
         "prompt": {
-          "en": "すし は おいし___ です。 (past)",
-          "pt-BR": "すし は おいし___ です。 (passado)",
-          "es": "すし は おいし___ です。 (pasado)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "すし は おいし＿ です。 (past)",
         "options": [
           "かった",
           "い",
           "でした"
         ],
-        "correctOption": "かった"
+        "answer": "かった"
       }
     ]
   }

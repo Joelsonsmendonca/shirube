@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:negation_ka",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 2,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "Negativa e Perguntas (じゃありません / か)",
       "es": "Negación y Preguntas (じゃありません / か)"
     },
-    "explanations": {
-      "en": "Replace です with じゃありません for polite negation, and add か at the end to ask a yes/no question.",
-      "pt-BR": "Troque です por じゃありません para negar educadamente, e coloque か no fim para transformar em pergunta.",
-      "es": "Cambia です por じゃありません para negar con cortesía y añade か al final para preguntar."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Replace です with じゃありません for polite negation, and add か at the end to ask a yes/no question.",
+          "pt-BR": "Troque です por じゃありません para negar educadamente, e coloque か no fim para transformar em pergunta.",
+          "es": "Cambia です por じゃありません para negar con cortesía y añade か al final para preguntar."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "ねこ です か。",
+        "audio": "negation_ka_1",
         "tokens": [
           {
             "surface": "ねこ",
@@ -52,6 +58,7 @@
       },
       {
         "sentence": "いぬ じゃありません。",
+        "audio": "negation_ka_2",
         "tokens": [
           {
             "surface": "いぬ",
@@ -77,20 +84,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:negation_ka:drill_1",
         "prompt": {
-          "en": "がくせい です ___。 (Are you a student?)",
-          "pt-BR": "がくせい です ___。 (Você é estudante?)",
-          "es": "がくせい です ___。 (¿Eres estudiante?)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "がくせい です ＿。 (Are you a student?)",
         "options": [
           "か",
           "の",
           "も"
         ],
-        "correctOption": "か"
+        "answer": "か"
       }
     ]
   }

@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:question_words",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 17,
     "titles": {
@@ -10,14 +11,19 @@
       "pt-BR": "なに / だれ / どこ / いつ — Palavras de pergunta",
       "es": "なに / だれ / どこ / いつ — Palabras de pregunta"
     },
-    "explanations": {
-      "en": "Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).",
-      "pt-BR": "Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).",
-      "es": "Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo)."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).",
+          "pt-BR": "Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).",
+          "es": "Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo)."
+        }
+      }
+    ],
     "examples": [
       {
         "sentence": "トイレ は どこ です か。",
+        "audio": "question_words_1",
         "tokens": [
           {
             "surface": "トイレ",
@@ -68,6 +74,7 @@
       },
       {
         "sentence": "あの ひと は だれ です か。",
+        "audio": "question_words_2",
         "tokens": [
           {
             "surface": "あの",
@@ -125,20 +132,22 @@
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:question_words:drill_1",
         "prompt": {
-          "en": "えき は ___ です か。 (where?)",
-          "pt-BR": "えき は ___ です か。 (onde?)",
-          "es": "えき は ___ です か。 (¿dónde?)"
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
         },
+        "sentence": "えき は ＿ です か。 (where?)",
         "options": [
           "どこ",
           "だれ",
           "いつ"
         ],
-        "correctOption": "どこ"
+        "answer": "どこ"
       }
     ]
   }
