@@ -94,8 +94,12 @@ void main() {
 
   group('StudyContent.parse', () {
     final word = jsonEncode(_wordsDoc([_word()]));
-    String index(List<String> words) => jsonEncode(
-        <String, Object?>{'schemaVersion': 1, 'words': words, 'grammar': []});
+    String index(List<String> words) => jsonEncode(<String, Object?>{
+          'schemaVersion': 1,
+          'words': words,
+          'grammar': [],
+          'kanji': [],
+        });
 
     test('rejects index paths that escape the catalog or repeat', () {
       for (final bad in <String>['../x.json', '/abs.json', 'a.txt', 'A.json']) {

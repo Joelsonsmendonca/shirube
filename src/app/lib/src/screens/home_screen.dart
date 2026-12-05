@@ -27,8 +27,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final activeBatch = c.activeBatch;
     final streak = c.streak;
     final reviewsDue = c.dueReviewCount > 0;
-    final batches =
-        c.catalog.batches.where((b) => b.script == _selectedScript).toList();
+    final script = _selectedScript == 'kanji' && !c.kanjiOpen
+        ? 'hiragana'
+        : _selectedScript;
+    final batches = c.catalog.batches.where((b) => b.script == script).toList();
+    final confusables =
+        c.catalog.confusablePairs.where((g) => g.script == script).toList();
 
     return Align(
       alignment: Alignment.topCenter,
@@ -191,8 +195,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       value: 'katakana',
                       label: Text(c.t('home.katakana')),
                     ),
+                    if (c.kanjiOpen)
+                      ButtonSegment<String>(
+                        value: 'kanji',
+                        label: Text(c.t('home.kanji')),
+                      ),
                   ],
-                  selected: <String>{_selectedScript},
+                  selected: <String>{script},
                   onSelectionChanged: (next) {
                     setState(() => _selectedScript = next.first);
                   },
@@ -278,63 +287,63 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-            const SizedBox(height: 28),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    c.t('home.confusables'),
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
-                    ),
-                  ),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () => _openConfusableDrill(context),
-                  icon: const Icon(Icons.compare_arrows_rounded, size: 16),
-                  label: Text(c.t('confusable.title')),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            ...c.catalog.confusablePairs
-                .where((g) => g.script == _selectedScript)
-                .map((group) {
-              return Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: palette.sheetSurface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: palette.hairline),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      group.symbols.join(' / '),
+            if (confusables.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 28),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      c.t('home.confusables'),
                       style: TextStyle(
-                        fontFamily: 'NotoSerifJP',
-                        fontSize: 22,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: palette.inkPrimary,
                       ),
                     ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        group.tipFor(c.uiLocale),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _openConfusableDrill(context),
+                    icon: const Icon(Icons.compare_arrows_rounded, size: 16),
+                    label: Text(c.t('confusable.title')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              ...confusables.map((group) {
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: palette.sheetSurface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: palette.hairline),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        group.symbols.join(' / '),
                         style: TextStyle(
-                            fontSize: 14, color: palette.inkSecondary),
+                          fontFamily: 'NotoSerifJP',
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: palette.inkPrimary,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          group.tipFor(c.uiLocale),
+                          style: TextStyle(
+                              fontSize: 14, color: palette.inkSecondary),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ],
           ],
         ),
       ),

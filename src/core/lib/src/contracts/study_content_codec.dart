@@ -50,6 +50,71 @@ class StudyContentCodec {
         <String>{});
   }
 
+  static final RegExp _hiragana = RegExp(r'^[\u3041-\u3096]+$');
+  static final RegExp _katakana = RegExp(r'^[\u30A1-\u30FA\u30FC]+$');
+  static final RegExp _kun = RegExp(r'^[\u3041-\u3096]+(\.[\u3041-\u3096]+)?$');
+  static final RegExp _level = RegExp(r'^[a-z0-9_]+$');
+  static const int kanjiBatchSize = 5;
+
+  /// One file holds one level (such as grade1); its kanji are studied in
+  /// file order, five per batch, like the kana.
+  static List<StudyItem> parseKanji(String raw) {
+    final doc = _Obj(_decode(raw), 'root',
+        const <String>{'schemaVersion', 'level', 'kanji'});
+    _checkVersion(doc);
+    final level = doc.string('level');
+    if (!_level.hasMatch(level)) doc.fail('level');
+    final symbols = <String>{};
+    return List<StudyItem>.unmodifiable(<StudyItem>[
+      for (final (i, item) in doc.list('kanji').indexed)
+        _kanji(
+            _Obj(item, 'kanji[$i]', const <String>{
+              'symbol',
+              'reading',
+              'on',
+              'kun',
+              'meanings',
+              'mnemonics',
+            }),
+            level,
+            'ja:kanji:${level}_${(i ~/ kanjiBatchSize + 1).toString().padLeft(2, '0')}',
+            symbols),
+    ]);
+  }
+
+  static StudyItem _kanji(
+      _Obj o, String level, String batchId, Set<String> symbols) {
+    final symbol = o.unique('symbol', symbols);
+    final runes = symbol.runes.toList();
+    if (runes.length != 1 || runes.single < 0x4E00 || runes.single > 0x9FFF) {
+      o.fail('symbol');
+    }
+    final reading = o.string('reading');
+    if (!_hiragana.hasMatch(reading)) o.fail('reading');
+    List<String> readings(String key, RegExp shape) => <String>[
+          for (final (i, r) in o.list(key).indexed)
+            if (r is String && shape.hasMatch(r)) r else o.fail('$key[$i]'),
+        ];
+    final on = readings('on', _katakana);
+    final kun = readings('kun', _kun);
+    if (on.isEmpty && kun.isEmpty) o.fail('on');
+    final hex = runes.single.toRadixString(16);
+    return StudyItem(
+      id: 'ja:kanji:$hex',
+      language: 'ja',
+      script: 'kanji',
+      category: level,
+      symbol: symbol,
+      reading: reading,
+      groupId: batchId,
+      kanjiVgFile: '${hex.padLeft(5, '0')}.svg',
+      meanings: o.localized('meanings'),
+      mnemonics: o.localized('mnemonics'),
+      onReadings: on,
+      kunReadings: kun,
+    );
+  }
+
   static final RegExp _catalogPath =
       RegExp(r'^[a-z0-9_-]+(/[a-z0-9_-]+)*\.json$');
 
@@ -57,7 +122,7 @@ class StudyContentCodec {
   /// segments, so an index can never point outside it.
   static StudyContentIndex parseIndex(String raw) {
     final doc = _Obj(_decode(raw), 'root',
-        const <String>{'schemaVersion', 'words', 'grammar'});
+        const <String>{'schemaVersion', 'words', 'grammar', 'kanji'});
     _checkVersion(doc);
     final seen = <String>{};
     List<String> paths(String key) => List<String>.unmodifiable(<String>[
@@ -67,7 +132,10 @@ class StudyContentCodec {
             else
               doc.fail('$key[$i]'),
         ]);
-    return StudyContentIndex(words: paths('words'), grammar: paths('grammar'));
+    return StudyContentIndex(
+        words: paths('words'),
+        grammar: paths('grammar'),
+        kanji: paths('kanji'));
   }
 
   static Object? _decode(String raw) {
@@ -162,12 +230,17 @@ class StudyContentCodec {
 }
 
 class StudyContentIndex {
-  const StudyContentIndex({required this.words, required this.grammar});
+  const StudyContentIndex({
+    required this.words,
+    required this.grammar,
+    required this.kanji,
+  });
 
   final List<String> words;
   final List<String> grammar;
+  final List<String> kanji;
 
-  List<String> get files => <String>[...words, ...grammar];
+  List<String> get files => <String>[...words, ...grammar, ...kanji];
 }
 
 class _Obj {

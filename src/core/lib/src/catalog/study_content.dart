@@ -6,7 +6,12 @@ import 'models.dart';
 /// (assets/catalog), loaded once at startup. Callers read the files, so the
 /// same code serves the Flutter asset bundle and plain disk reads.
 class StudyContent {
-  const StudyContent({required this.words, required this.lessons});
+  const StudyContent({
+    required this.words,
+    required this.lessons,
+    this.kanji = const <StudyItem>[],
+    this.kanjiBatches = const <StudyBatch>[],
+  });
 
   /// [files] maps each path listed in [indexJson] to its contents. Every
   /// error carries the file it came from, so a broken contribution points at
@@ -24,14 +29,21 @@ class StudyContent {
       for (final path in index.grammar)
         _inFile(path, files, StudyContentCodec.parseGrammarLesson),
     ]..sort((a, b) => a.order.compareTo(b.order));
+    final kanji = <StudyItem>[
+      for (final path in index.kanji)
+        ..._inFile(path, files, StudyContentCodec.parseKanji),
+    ];
 
     _unique(words.map((w) => w.id));
     _unique(lessons.map((l) => l.id));
     _unique(lessons.map((l) => 'order ${l.order}'));
     _unique(lessons.expand((l) => l.drills).map((d) => d.srsItemId));
+    _unique(kanji.map((k) => k.id));
     return StudyContent(
       words: List<WordEntry>.unmodifiable(words),
       lessons: List<GrammarLesson>.unmodifiable(lessons),
+      kanji: List<StudyItem>.unmodifiable(kanji),
+      kanjiBatches: List<StudyBatch>.unmodifiable(_batchesOf(kanji)),
     );
   }
 
@@ -40,6 +52,39 @@ class StudyContent {
 
   final List<WordEntry> words;
   final List<GrammarLesson> lessons;
+  final List<StudyItem> kanji;
+  final List<StudyBatch> kanjiBatches;
+
+  /// Kanji batches go after every kana batch: the next batch to study is the
+  /// first one not completed, so kanji open only once the kana are done.
+  StudyCatalog extendCatalog(StudyCatalog kana) => StudyCatalog(
+        items: <StudyItem>[...kana.items, ...kanji],
+        batches: <StudyBatch>[...kana.batches, ...kanjiBatches],
+        confusablePairs: kana.confusablePairs,
+      );
+
+  static List<StudyBatch> _batchesOf(List<StudyItem> items) {
+    final grouped = <String, List<StudyItem>>{};
+    for (final item in items) {
+      (grouped[item.groupId] ??= <StudyItem>[]).add(item);
+    }
+    return <StudyBatch>[
+      for (final (i, entry) in grouped.entries.indexed)
+        StudyBatch(
+          id: entry.key,
+          language: 'ja',
+          script: 'kanji',
+          category: entry.value.first.category,
+          order: i + 1,
+          itemIds: entry.value.map((k) => k.id).toList(),
+          titles: <String, String>{
+            'en': 'Kanji, set ${i + 1}',
+            'pt-BR': 'Kanji, grupo ${i + 1}',
+            'es': 'Kanji, grupo ${i + 1}',
+          },
+        ),
+    ];
+  }
 
   static T _inFile<T>(
       String path, Map<String, String> files, T Function(String raw) parse) {

@@ -40,5 +40,8 @@
     "grammar/n5/18-tsu_counter.json",
     "grammar/n5/19-te_kudasai.json",
     "grammar/n5/20-adjectives_past.json"
+  ],
+  "kanji": [
+    "kanji/grade1.json"
   ]
 }

@@ -15,7 +15,13 @@ class StudyItem {
     required this.groupId,
     required Map<String, String> mnemonics,
     this.kanjiVgFile,
-  }) : mnemonics = Map<String, String>.unmodifiable(mnemonics);
+    Map<String, String> meanings = const <String, String>{},
+    List<String> onReadings = const <String>[],
+    List<String> kunReadings = const <String>[],
+  })  : mnemonics = Map<String, String>.unmodifiable(mnemonics),
+        meanings = Map<String, String>.unmodifiable(meanings),
+        onReadings = List<String>.unmodifiable(onReadings),
+        kunReadings = List<String>.unmodifiable(kunReadings);
 
   final String id;
   final String language;
@@ -26,6 +32,26 @@ class StudyItem {
   final String groupId;
   final Map<String, String> mnemonics;
   final String? kanjiVgFile;
+
+  /// Kanji only; a kana is its own sound and carries no meaning.
+  final Map<String, String> meanings;
+  final List<String> onReadings;
+
+  /// KANJIDIC notation: the okurigana follows a dot, as in おお.きい.
+  final List<String> kunReadings;
+
+  String? meaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      meanings.isEmpty
+          ? null
+          : LocaleRegistry.resolveLocalizedMap(meanings, locale,
+              fallbackLocale: fallbackLocale);
+
+  static String displayKun(String kun) {
+    final dot = kun.indexOf('.');
+    return dot < 0
+        ? kun
+        : '${kun.substring(0, dot)}(${kun.substring(dot + 1)})';
+  }
 
   String mnemonicFor(String locale, {String fallbackLocale = 'en'}) =>
       LocaleRegistry.resolveLocalizedMap(

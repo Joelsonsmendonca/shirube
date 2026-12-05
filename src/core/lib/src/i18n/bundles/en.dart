@@ -9,6 +9,7 @@ const Map<String, String> enBundle = <String, String>{
   'home.batches_title': 'Kana batches',
   'home.hiragana': 'Hiragana',
   'home.katakana': 'Katakana',
+  'home.kanji': 'Kanji',
   'home.confusables': 'Confusable pairs',
   'home.batch_items_count': '{count} characters',
   'study.start_session': 'Start practice',
@@ -108,6 +109,9 @@ const Map<String, String> enBundle = <String, String>{
   'review.all_caught_up_hint':
       'No overdue cards right now. Practice confusable pairs or start the next batch.',
   'review.prompt_draw': 'Draw from memory: {reading}',
+  'review.prompt_draw_kanji': 'Draw from memory: {meaning} ({reading})',
+  'kanji.on_readings': 'on: {readings}',
+  'kanji.kun_readings': 'kun: {readings}',
   'review.progress': '{done}/{total} due',
   'review.completed': 'Daily FSRS review complete!',
   'confusable.title': 'Confusable pairs drill',

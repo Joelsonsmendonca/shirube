@@ -9,6 +9,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'home.batches_title': 'Lotes de Kana',
   'home.hiragana': 'Hiragana',
   'home.katakana': 'Katakana',
+  'home.kanji': 'Kanji',
   'home.confusables': 'Pares confusos',
   'home.batch_items_count': '{count} caracteres',
   'study.start_session': 'Começar prática',
@@ -111,6 +112,9 @@ const Map<String, String> ptBrBundle = <String, String>{
   'review.all_caught_up_hint':
       'Nenhuma revisão vencida agora. Pratique pares confusos ou avance para o próximo lote.',
   'review.prompt_draw': 'Escreva de memória: {reading}',
+  'review.prompt_draw_kanji': 'Escreva de memória: {meaning} ({reading})',
+  'kanji.on_readings': 'on: {readings}',
+  'kanji.kun_readings': 'kun: {readings}',
   'review.progress': '{done}/{total} pendentes',
   'review.completed': 'Revisão FSRS de hoje concluída!',
   'confusable.title': 'Treino de pares confusos',

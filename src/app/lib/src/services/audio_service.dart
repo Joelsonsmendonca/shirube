@@ -3,6 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 abstract interface class AudioService {
   Future<bool> playKanaReading(String reading);
   Future<bool> playWordId(String wordId);
+  Future<bool> playKanjiId(String kanjiId);
   Future<void> dispose();
 }
 
@@ -12,6 +13,9 @@ class NoopAudioService implements AudioService {
 
   @override
   Future<bool> playWordId(String wordId) async => true;
+
+  @override
+  Future<bool> playKanjiId(String kanjiId) async => true;
 
   @override
   Future<void> dispose() async {}
@@ -31,6 +35,12 @@ class OfflineAudioService implements AudioService {
   Future<bool> playWordId(String wordId) async {
     final slug = wordId.split(':').last.toLowerCase();
     return _playAsset('audio/word_$slug.mp3');
+  }
+
+  @override
+  Future<bool> playKanjiId(String kanjiId) async {
+    final slug = kanjiId.split(':').last.toLowerCase();
+    return _playAsset('audio/kanji_$slug.mp3');
   }
 
   Future<bool> _playAsset(String assetPath) async {

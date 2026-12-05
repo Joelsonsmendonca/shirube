@@ -37,7 +37,7 @@ class AppController extends ChangeNotifier {
         _ankiBridge = ankiBridge ?? AnkiBridgeService(),
         _widgetService = widgetService ?? PlatformWidgetService(),
         _clock = clock ?? DateTime.now,
-        catalog = JapaneseKanaCatalog.build(),
+        catalog = content.extendCatalog(JapaneseKanaCatalog.build()),
         locales = LocaleRegistry.withBuiltInLocales();
 
   final LocalStore _store;
@@ -420,6 +420,13 @@ class AppController extends ChangeNotifier {
 
   Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
   Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
+
+  Future<bool> playItemAudio(StudyItem item) => item.script == 'kanji'
+      ? _audio.playKanjiId(item.id)
+      : _audio.playKanaReading(item.reading);
+
+  bool get kanjiOpen => studyPath.stages
+      .any((s) => s.kind == StudyStageKind.kanji && s.available);
 
   void setStylusOnly(bool value) {
     if (_stylusOnly == value) return;
