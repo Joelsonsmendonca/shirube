@@ -336,6 +336,18 @@ class AppController extends ChangeNotifier {
   Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
   Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
 
+  Future<bool> playSentenceAudio(String audioId) =>
+      _audio.playSentence(audioId);
+
+  /// A miss is logged as Again so the exercise comes back sooner in review;
+  /// the lesson itself asks it again until it is right.
+  Future<void> recordLessonAnswer(LessonExercise exercise,
+          {required bool correct}) =>
+      recordReview(
+        itemId: exercise.srsItemId,
+        rating: correct ? FsrsRating.good : FsrsRating.again,
+      );
+
   Future<bool> playItemAudio(StudyItem item) => item.script == 'kanji'
       ? _audio.playKanjiId(item.id)
       : _audio.playKanaReading(item.reading);

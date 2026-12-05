@@ -4,6 +4,7 @@ export 'src/catalog/grammar_progress.dart';
 export 'src/catalog/kana_catalog.dart';
 export 'src/catalog/kana_coverage.dart';
 export 'src/catalog/learner_progress.dart';
+export 'src/catalog/lesson_session.dart';
 export 'src/catalog/mini_words.dart';
 export 'src/catalog/models.dart';
 export 'src/catalog/study_content.dart';

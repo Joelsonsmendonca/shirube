@@ -255,10 +255,20 @@ class LessonStep {
 
 @immutable
 sealed class LessonExercise {
-  const LessonExercise({required this.srsItemId, required this.prompt});
+  const LessonExercise({
+    required this.srsItemId,
+    required this.prompt,
+    this.why,
+  });
 
   final String srsItemId;
   final Map<String, String> prompt;
+
+  /// Shown with the right answer after a mistake.
+  final Map<String, String>? why;
+
+  String? whyFor(String locale, {String fallbackLocale = 'en'}) =>
+      why == null ? null : _localized(why!, locale, fallbackLocale);
 
   String promptFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(prompt, locale, fallbackLocale);
@@ -273,6 +283,7 @@ class ChooseExercise extends LessonExercise {
     required super.prompt,
     required this.options,
     required this.answer,
+    super.why,
     this.sentence,
     this.audio,
   });
@@ -294,6 +305,7 @@ class MeaningExercise extends LessonExercise {
     required this.sentence,
     required this.options,
     required this.answer,
+    super.why,
     this.audio,
   });
 
@@ -316,6 +328,7 @@ class BuildExercise extends LessonExercise {
     required super.prompt,
     required this.blocks,
     required this.extra,
+    super.why,
   });
 
   final List<String> blocks;

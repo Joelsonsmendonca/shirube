@@ -291,7 +291,8 @@ class StudyContentCodec {
           'sentence',
           'audio',
           'options',
-          'answer'
+          'answer',
+          'why',
         });
         final options = _texts(o, 'options');
         final answer = o.string('answer');
@@ -305,6 +306,7 @@ class StudyContentCodec {
         return ChooseExercise(
           srsItemId: o.unique('srsItemId', ids),
           prompt: o.localized('prompt'),
+          why: o.raw['why'] == null ? null : o.localized('why'),
           sentence: o.raw['sentence'] == null ? null : o.string('sentence'),
           audio: _audio(o, 'audio', optional: true),
           options: List<String>.unmodifiable(options),
@@ -318,7 +320,8 @@ class StudyContentCodec {
           'sentence',
           'audio',
           'options',
-          'answer'
+          'answer',
+          'why',
         });
         final options = <Map<String, String>>[
           for (final (i, option) in o.list('options').indexed)
@@ -331,14 +334,21 @@ class StudyContentCodec {
         return MeaningExercise(
           srsItemId: o.unique('srsItemId', ids),
           prompt: o.localized('prompt'),
+          why: o.raw['why'] == null ? null : o.localized('why'),
           sentence: o.string('sentence'),
           audio: _audio(o, 'audio', optional: true),
           options: List<Map<String, String>>.unmodifiable(options),
           answer: answer,
         );
       case 'build':
-        final o = _Obj(raw, path,
-            const <String>{'type', 'srsItemId', 'prompt', 'blocks', 'extra'});
+        final o = _Obj(raw, path, const <String>{
+          'type',
+          'srsItemId',
+          'prompt',
+          'blocks',
+          'extra',
+          'why'
+        });
         final blocks = _texts(o, 'blocks');
         final extra = _texts(o, 'extra', allowEmpty: true);
         if (blocks.length < 2) o.fail('blocks');
@@ -347,6 +357,7 @@ class StudyContentCodec {
         return BuildExercise(
           srsItemId: o.unique('srsItemId', ids),
           prompt: o.localized('prompt'),
+          why: o.raw['why'] == null ? null : o.localized('why'),
           blocks: List<String>.unmodifiable(blocks),
           extra: List<String>.unmodifiable(extra),
         );

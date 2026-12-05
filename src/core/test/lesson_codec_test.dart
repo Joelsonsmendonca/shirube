@@ -51,6 +51,7 @@ Map<String, Object?> _lesson([Map<String, Object?> extra = const {}]) =>
           'sentence': 'わたし ＿ がくせい です。',
           'options': <String>['は', 'を', 'に'],
           'answer': 'は',
+          'why': _loc('は marks the topic.', 'は marca o assunto.'),
         },
         <String, Object?>{
           'type': 'meaning',
@@ -99,6 +100,8 @@ void main() {
       expect(meaning, isA<MeaningExercise>());
       expect(build, isA<BuildExercise>());
       expect((meaning as MeaningExercise).audio, 'wa_desu_2');
+      expect(choose.whyFor('pt-BR'), 'は marca o assunto.');
+      expect(meaning.whyFor('pt-BR'), isNull);
       expect(lesson.exercises.map((e) => e.srsItemId), <String>[
         'ja:grammar:wa_desu:drill_1',
         'ja:grammar:wa_desu:meaning_1',
