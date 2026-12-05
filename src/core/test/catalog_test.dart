@@ -162,18 +162,20 @@ void main() {
         expect(lesson.titleFor('en'), isNotEmpty);
         expect(lesson.titleFor('pt-BR'), isNotEmpty);
         expect(lesson.titleFor('es'), isNotEmpty);
-        expect(lesson.explanationFor('en'), isNotEmpty);
-        expect(lesson.explanationFor('pt-BR'), isNotEmpty);
-        expect(lesson.explanationFor('es'), isNotEmpty);
+        expect(lesson.steps, isNotEmpty);
+        for (final step in lesson.steps) {
+          expect(step.bodyFor('en'), isNotEmpty);
+          expect(step.bodyFor('pt-BR'), isNotEmpty);
+          expect(step.bodyFor('es'), isNotEmpty);
+        }
         expect(lesson.examples.length, greaterThanOrEqualTo(2));
         for (final example in lesson.examples) {
           expect(example.tokens, isNotEmpty);
           expect(example.translationFor('pt-BR'), isNotEmpty);
         }
-        expect(lesson.drills, isNotEmpty);
-        for (final drill in lesson.drills) {
-          expect(drill.options, contains(drill.correctOption));
-          expect(drill.srsItemId, startsWith('ja:grammar:'));
+        expect(lesson.exercises, isNotEmpty);
+        for (final exercise in lesson.exercises) {
+          expect(exercise.srsItemId, startsWith('${lesson.id}:'));
         }
       }
     });

@@ -11,6 +11,16 @@
         "en": "morning",
         "pt-BR": "manhã",
         "es": "mañana"
+      },
+      "example": {
+        "sentence": "あさ は コーヒー を のみます。",
+        "reading": "asa wa koohii o nomimasu.",
+        "translations": {
+          "en": "In the morning I drink coffee.",
+          "pt-BR": "De manhã eu tomo café.",
+          "es": "Por la mañana tomo café."
+        },
+        "audio": "w_asa"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "noon, daytime",
         "pt-BR": "meio-dia",
         "es": "mediodía"
+      },
+      "example": {
+        "sentence": "ひる に ごはん を たべます。",
+        "reading": "hiru ni gohan o tabemasu.",
+        "translations": {
+          "en": "I eat lunch at noon.",
+          "pt-BR": "Almoço ao meio-dia.",
+          "es": "Como al mediodía."
+        },
+        "audio": "w_hiru"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "night",
         "pt-BR": "noite",
         "es": "noche"
+      },
+      "example": {
+        "sentence": "よる は しずか です。",
+        "reading": "yoru wa shizuka desu.",
+        "translations": {
+          "en": "The night is quiet.",
+          "pt-BR": "A noite é tranquila.",
+          "es": "La noche es tranquila."
+        },
+        "audio": "w_yoru"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "yesterday",
         "pt-BR": "ontem",
         "es": "ayer"
+      },
+      "example": {
+        "sentence": "きのう は さむかった です。",
+        "reading": "kinou wa samukatta desu.",
+        "translations": {
+          "en": "It was cold yesterday.",
+          "pt-BR": "Ontem estava frio.",
+          "es": "Ayer hacía frío."
+        },
+        "audio": "w_kinou"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "today",
         "pt-BR": "hoje",
         "es": "hoy"
+      },
+      "example": {
+        "sentence": "きょう は げつようび です。",
+        "reading": "kyou wa getsuyoubi desu.",
+        "translations": {
+          "en": "Today is Monday.",
+          "pt-BR": "Hoje é segunda-feira.",
+          "es": "Hoy es lunes."
+        },
+        "audio": "w_kyou"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "tomorrow",
         "pt-BR": "amanhã",
         "es": "mañana"
+      },
+      "example": {
+        "sentence": "あした また きます。",
+        "reading": "ashita mata kimasu.",
+        "translations": {
+          "en": "I will come again tomorrow.",
+          "pt-BR": "Amanhã eu venho de novo.",
+          "es": "Mañana vuelvo."
+        },
+        "audio": "w_ashita"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "now",
         "pt-BR": "agora",
         "es": "ahora"
+      },
+      "example": {
+        "sentence": "いま なんじ です か。",
+        "reading": "ima nanji desu ka.",
+        "translations": {
+          "en": "What time is it now?",
+          "pt-BR": "Que horas são agora?",
+          "es": "¿Qué hora es ahora?"
+        },
+        "audio": "w_ima"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "every day",
         "pt-BR": "todo dia",
         "es": "todos los días"
+      },
+      "example": {
+        "sentence": "まいにち にほんご を べんきょう します。",
+        "reading": "mainichi nihongo o benkyou shimasu.",
+        "translations": {
+          "en": "I study Japanese every day.",
+          "pt-BR": "Estudo japonês todo dia.",
+          "es": "Estudio japonés todos los días."
+        },
+        "audio": "w_mainichi"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "spring",
         "pt-BR": "primavera",
         "es": "primavera"
+      },
+      "example": {
+        "sentence": "はる は あたたかい です。",
+        "reading": "haru wa atatakai desu.",
+        "translations": {
+          "en": "Spring is warm.",
+          "pt-BR": "A primavera é amena.",
+          "es": "La primavera es templada."
+        },
+        "audio": "w_haru"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "summer",
         "pt-BR": "verão",
         "es": "verano"
+      },
+      "example": {
+        "sentence": "なつ は あつい です。",
+        "reading": "natsu wa atsui desu.",
+        "translations": {
+          "en": "Summer is hot.",
+          "pt-BR": "O verão é quente.",
+          "es": "El verano es caluroso."
+        },
+        "audio": "w_natsu"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "autumn",
         "pt-BR": "outono",
         "es": "otoño"
+      },
+      "example": {
+        "sentence": "あき は すずしい です。",
+        "reading": "aki wa suzushii desu.",
+        "translations": {
+          "en": "Autumn is cool.",
+          "pt-BR": "O outono é fresco.",
+          "es": "El otoño es fresco."
+        },
+        "audio": "w_aki"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "winter",
         "pt-BR": "inverno",
         "es": "invierno"
+      },
+      "example": {
+        "sentence": "ふゆ は ゆき が ふります。",
+        "reading": "fuyu wa yuki ga furimasu.",
+        "translations": {
+          "en": "It snows in winter.",
+          "pt-BR": "No inverno neva.",
+          "es": "En invierno nieva."
+        },
+        "audio": "w_fuyu"
       }
     }
   ]

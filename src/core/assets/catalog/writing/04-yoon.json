@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:yoon",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 4,
+    "titles": {
+      "en": "Small ゃ ゅ ょ: きゃ",
+      "pt-BR": "ゃ ゅ ょ pequenos: きゃ",
+      "es": "ゃ ゅ ょ pequeñas: きゃ"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "A small ゃ, ゅ or ょ joins the kana before it. The two become one syllable: ki + ya = kya.",
+          "pt-BR": "Um ゃ, ゅ ou ょ pequeno se junta ao kana de antes. Os dois viram uma sílaba só: ki + ya = kya.",
+          "es": "Una ゃ, ゅ o ょ pequeña se une al kana anterior. Los dos forman una sola sílaba: ki + ya = kya."
+        },
+        "pattern": "き ＋ ゃ ＝ きゃ"
+      },
+      {
+        "body": {
+          "en": "The size changes the reading. きや, with a big や, is two syllables: ki-ya; きゃ, with a small ゃ, is one: kya.",
+          "pt-BR": "O tamanho muda a leitura. きや, com や grande, são duas sílabas: ki-ya; きゃ, com ゃ pequeno, é uma só: kya.",
+          "es": "El tamaño cambia la lectura. きや, con や grande, son dos sílabas: ki-ya; きゃ, con ゃ pequeña, es una sola: kya."
+        },
+        "pattern": "きや　きゃ"
+      },
+      {
+        "body": {
+          "en": "Only kana ending in i work this way: き, し, ち, に, ひ, み, り and the ones with ticks. With し and ち the sound becomes sha and cha.",
+          "pt-BR": "Só os kanas que terminam em i entram nessa conta: き, し, ち, に, ひ, み, り e os com risquinhas. Com し e ち o som fica sha e cha.",
+          "es": "Solo los kana que terminan en i funcionan así: き, し, ち, に, ひ, み, り y los que llevan rayitas. Con し y ち el sonido queda sha y cha."
+        },
+        "pattern": "し ＋ ゃ ＝ しゃ"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "おちゃ",
+        "audio": "yoon_1",
+        "tokens": [
+          {
+            "surface": "おちゃ",
+            "reading": "ocha",
+            "gloss": {
+              "en": "green tea",
+              "pt-BR": "chá verde",
+              "es": "té verde"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Green tea: ち and a small ゃ make cha.",
+          "pt-BR": "Chá verde: ち e ゃ pequeno formam cha.",
+          "es": "Té verde: ち y ゃ pequeña forman cha."
+        }
+      },
+      {
+        "sentence": "きょう",
+        "audio": "yoon_2",
+        "tokens": [
+          {
+            "surface": "きょう",
+            "reading": "kyou",
+            "gloss": {
+              "en": "today",
+              "pt-BR": "hoje",
+              "es": "hoy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Today: きょ is a single syllable, kyo.",
+          "pt-BR": "Hoje: きょ é uma sílaba só, kyo.",
+          "es": "Hoy: きょ es una sola sílaba, kyo."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:yoon:q1",
+        "prompt": {
+          "en": "Which one reads kyo?",
+          "pt-BR": "Qual se lê kyo?",
+          "es": "¿Cuál se lee kyo?"
+        },
+        "sentence": "kyo",
+        "options": [
+          "きょ",
+          "きよ",
+          "こ"
+        ],
+        "answer": "きょ",
+        "why": {
+          "en": "The small ょ joins き: ki + yo = kyo. With a big よ it would be ki-yo.",
+          "pt-BR": "O ょ pequeno se junta ao き: ki + yo = kyo. Com よ grande seria ki-yo.",
+          "es": "La ょ pequeña se une a き: ki + yo = kyo. Con よ grande sería ki-yo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:yoon:q2",
+        "prompt": {
+          "en": "Listen and pick.",
+          "pt-BR": "Ouça e escolha.",
+          "es": "Escucha y elige."
+        },
+        "audio": "yoon_kya",
+        "options": [
+          "きや",
+          "きゃ"
+        ],
+        "answer": "きゃ",
+        "why": {
+          "en": "You heard a single syllable, kya, so the ゃ is small.",
+          "pt-BR": "Você ouviu uma sílaba só, kya, então o ゃ é pequeno.",
+          "es": "Escuchaste una sola sílaba, kya, así que la ゃ es pequeña."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:yoon:q3",
+        "prompt": {
+          "en": "How many syllables does きゃ have?",
+          "pt-BR": "Quantas sílabas tem きゃ?",
+          "es": "¿Cuántas sílabas tiene きゃ?"
+        },
+        "sentence": "きゃ",
+        "options": [
+          {
+            "en": "One",
+            "pt-BR": "Uma",
+            "es": "Una"
+          },
+          {
+            "en": "Two",
+            "pt-BR": "Duas",
+            "es": "Dos"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The small ゃ does not count alone: it joins き.",
+          "pt-BR": "O ゃ pequeno não conta sozinho: ele se junta ao き.",
+          "es": "La ゃ pequeña no cuenta sola: se une a き."
+        }
+      }
+    ],
+    "before": "ja:hiragana:yoon_1"
+  }
+}

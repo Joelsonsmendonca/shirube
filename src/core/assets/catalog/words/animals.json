@@ -11,6 +11,16 @@
         "en": "cat",
         "pt-BR": "gato",
         "es": "gato"
+      },
+      "example": {
+        "sentence": "ねこ が います。",
+        "reading": "neko ga imasu.",
+        "translations": {
+          "en": "There is a cat.",
+          "pt-BR": "Tem um gato.",
+          "es": "Hay un gato."
+        },
+        "audio": "w_neko"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "dog",
         "pt-BR": "cachorro",
         "es": "perro"
+      },
+      "example": {
+        "sentence": "いぬ が すき です。",
+        "reading": "inu ga suki desu.",
+        "translations": {
+          "en": "I like dogs.",
+          "pt-BR": "Gosto de cachorros.",
+          "es": "Me gustan los perros."
+        },
+        "audio": "w_inu"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "cow",
         "pt-BR": "vaca",
         "es": "vaca"
+      },
+      "example": {
+        "sentence": "うし は おおきい です。",
+        "reading": "ushi wa ookii desu.",
+        "translations": {
+          "en": "The cow is big.",
+          "pt-BR": "A vaca é grande.",
+          "es": "La vaca es grande."
+        },
+        "audio": "w_ushi"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "octopus",
         "pt-BR": "polvo",
         "es": "pulpo"
+      },
+      "example": {
+        "sentence": "たこ を たべます。",
+        "reading": "tako o tabemasu.",
+        "translations": {
+          "en": "I eat octopus.",
+          "pt-BR": "Eu como polvo.",
+          "es": "Como pulpo."
+        },
+        "audio": "w_tako"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "bird",
         "pt-BR": "pássaro",
         "es": "pájaro"
+      },
+      "example": {
+        "sentence": "そら に とり が います。",
+        "reading": "sora ni tori ga imasu.",
+        "translations": {
+          "en": "There is a bird in the sky.",
+          "pt-BR": "Tem um pássaro no céu.",
+          "es": "Hay un pájaro en el cielo."
+        },
+        "audio": "w_tori"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "horse",
         "pt-BR": "cavalo",
         "es": "caballo"
+      },
+      "example": {
+        "sentence": "うま は はやい です。",
+        "reading": "uma wa hayai desu.",
+        "translations": {
+          "en": "The horse is fast.",
+          "pt-BR": "O cavalo é rápido.",
+          "es": "El caballo es rápido."
+        },
+        "audio": "w_uma"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "monkey",
         "pt-BR": "macaco",
         "es": "mono"
+      },
+      "example": {
+        "sentence": "やま に さる が います。",
+        "reading": "yama ni saru ga imasu.",
+        "translations": {
+          "en": "There are monkeys on the mountain.",
+          "pt-BR": "Tem macacos na montanha.",
+          "es": "Hay monos en la montaña."
+        },
+        "audio": "w_saru"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "bear",
         "pt-BR": "urso",
         "es": "oso"
+      },
+      "example": {
+        "sentence": "もり に くま が います。",
+        "reading": "mori ni kuma ga imasu.",
+        "translations": {
+          "en": "There is a bear in the forest.",
+          "pt-BR": "Tem um urso na floresta.",
+          "es": "Hay un oso en el bosque."
+        },
+        "audio": "w_kuma"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "dolphin",
         "pt-BR": "golfinho",
         "es": "delfín"
+      },
+      "example": {
+        "sentence": "うみ に いるか が います。",
+        "reading": "umi ni iruka ga imasu.",
+        "translations": {
+          "en": "There are dolphins in the sea.",
+          "pt-BR": "Tem golfinhos no mar.",
+          "es": "Hay delfines en el mar."
+        },
+        "audio": "w_iruka"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "rabbit",
         "pt-BR": "coelho",
         "es": "conejo"
+      },
+      "example": {
+        "sentence": "うさぎ は しろい です。",
+        "reading": "usagi wa shiroi desu.",
+        "translations": {
+          "en": "The rabbit is white.",
+          "pt-BR": "O coelho é branco.",
+          "es": "El conejo es blanco."
+        },
+        "audio": "w_usagi"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "turtle",
         "pt-BR": "tartaruga",
         "es": "tortuga"
+      },
+      "example": {
+        "sentence": "かめ は おそい です。",
+        "reading": "kame wa osoi desu.",
+        "translations": {
+          "en": "The turtle is slow.",
+          "pt-BR": "A tartaruga é lenta.",
+          "es": "La tortuga es lenta."
+        },
+        "audio": "w_kame"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "insect",
         "pt-BR": "inseto",
         "es": "insecto"
+      },
+      "example": {
+        "sentence": "ここ に むし が います。",
+        "reading": "koko ni mushi ga imasu.",
+        "translations": {
+          "en": "There is an insect here.",
+          "pt-BR": "Tem um inseto aqui.",
+          "es": "Hay un insecto aquí."
+        },
+        "audio": "w_mushi"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "goldfish",
         "pt-BR": "peixinho dourado",
         "es": "pez dorado"
+      },
+      "example": {
+        "sentence": "きんぎょ は あかい です。",
+        "reading": "kingyo wa akai desu.",
+        "translations": {
+          "en": "The goldfish is red.",
+          "pt-BR": "O peixinho dourado é vermelho.",
+          "es": "El pez dorado es rojo."
+        },
+        "audio": "w_kingyo"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "giraffe",
         "pt-BR": "girafa",
         "es": "jirafa"
+      },
+      "example": {
+        "sentence": "キリン は せ が たかい です。",
+        "reading": "kirin wa se ga takai desu.",
+        "translations": {
+          "en": "The giraffe is tall.",
+          "pt-BR": "A girafa é alta.",
+          "es": "La jirafa es alta."
+        },
+        "audio": "w_kirin"
       }
     },
     {
@@ -179,6 +319,16 @@
         "en": "lion",
         "pt-BR": "leão",
         "es": "león"
+      },
+      "example": {
+        "sentence": "ライオン は つよい です。",
+        "reading": "raion wa tsuyoi desu.",
+        "translations": {
+          "en": "The lion is strong.",
+          "pt-BR": "O leão é forte.",
+          "es": "El león es fuerte."
+        },
+        "audio": "w_raion"
       }
     },
     {
@@ -191,6 +341,16 @@
         "en": "panda",
         "pt-BR": "panda",
         "es": "panda"
+      },
+      "example": {
+        "sentence": "パンダ が すき です。",
+        "reading": "panda ga suki desu.",
+        "translations": {
+          "en": "I like pandas.",
+          "pt-BR": "Gosto de pandas.",
+          "es": "Me gustan los pandas."
+        },
+        "audio": "w_panda"
       }
     }
   ]

@@ -11,6 +11,16 @@
         "en": "to eat",
         "pt-BR": "comer",
         "es": "comer"
+      },
+      "example": {
+        "sentence": "すし を たべます。",
+        "reading": "sushi o tabemasu.",
+        "translations": {
+          "en": "I eat sushi.",
+          "pt-BR": "Eu como sushi.",
+          "es": "Como sushi."
+        },
+        "audio": "w_taberu"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "to drink",
         "pt-BR": "beber",
         "es": "beber"
+      },
+      "example": {
+        "sentence": "おちゃ を のみます。",
+        "reading": "ocha o nomimasu.",
+        "translations": {
+          "en": "I drink green tea.",
+          "pt-BR": "Eu bebo chá verde.",
+          "es": "Bebo té verde."
+        },
+        "audio": "w_nomu"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "to see, to watch",
         "pt-BR": "ver, assistir",
         "es": "ver"
+      },
+      "example": {
+        "sentence": "えいが を みます。",
+        "reading": "eiga o mimasu.",
+        "translations": {
+          "en": "I watch a movie.",
+          "pt-BR": "Eu vejo um filme.",
+          "es": "Veo una película."
+        },
+        "audio": "w_miru"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "to listen, to ask",
         "pt-BR": "ouvir, perguntar",
         "es": "escuchar, preguntar"
+      },
+      "example": {
+        "sentence": "おんがく を ききます。",
+        "reading": "ongaku o kikimasu.",
+        "translations": {
+          "en": "I listen to music.",
+          "pt-BR": "Eu escuto música.",
+          "es": "Escucho música."
+        },
+        "audio": "w_kiku"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "to read",
         "pt-BR": "ler",
         "es": "leer"
+      },
+      "example": {
+        "sentence": "まんが を よみます。",
+        "reading": "manga o yomimasu.",
+        "translations": {
+          "en": "I read manga.",
+          "pt-BR": "Eu leio mangá.",
+          "es": "Leo manga."
+        },
+        "audio": "w_yomu"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "to write",
         "pt-BR": "escrever",
         "es": "escribir"
+      },
+      "example": {
+        "sentence": "てがみ を かきます。",
+        "reading": "tegami o kakimasu.",
+        "translations": {
+          "en": "I write a letter.",
+          "pt-BR": "Eu escrevo uma carta.",
+          "es": "Escribo una carta."
+        },
+        "audio": "w_kaku"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "to speak",
         "pt-BR": "falar",
         "es": "hablar"
+      },
+      "example": {
+        "sentence": "にほんご で はなします。",
+        "reading": "nihongo de hanashimasu.",
+        "translations": {
+          "en": "I speak in Japanese.",
+          "pt-BR": "Eu falo em japonês.",
+          "es": "Hablo en japonés."
+        },
+        "audio": "w_hanasu"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "to go",
         "pt-BR": "ir",
         "es": "ir"
+      },
+      "example": {
+        "sentence": "がっこう に いきます。",
+        "reading": "gakkou ni ikimasu.",
+        "translations": {
+          "en": "I go to school.",
+          "pt-BR": "Vou à escola.",
+          "es": "Voy a la escuela."
+        },
+        "audio": "w_iku"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "to come",
         "pt-BR": "vir",
         "es": "venir"
+      },
+      "example": {
+        "sentence": "ともだち が きます。",
+        "reading": "tomodachi ga kimasu.",
+        "translations": {
+          "en": "A friend is coming.",
+          "pt-BR": "Um amigo vem.",
+          "es": "Viene un amigo."
+        },
+        "audio": "w_kuru"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "to go back home",
         "pt-BR": "voltar para casa",
         "es": "volver a casa"
+      },
+      "example": {
+        "sentence": "うち に かえります。",
+        "reading": "uchi ni kaerimasu.",
+        "translations": {
+          "en": "I go home.",
+          "pt-BR": "Volto para casa.",
+          "es": "Vuelvo a casa."
+        },
+        "audio": "w_kaeru"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "to sleep",
         "pt-BR": "dormir",
         "es": "dormir"
+      },
+      "example": {
+        "sentence": "よる は はやく ねます。",
+        "reading": "yoru wa hayaku nemasu.",
+        "translations": {
+          "en": "I go to bed early.",
+          "pt-BR": "À noite eu durmo cedo.",
+          "es": "Me acuesto temprano."
+        },
+        "audio": "w_neru"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "to wake up",
         "pt-BR": "acordar",
         "es": "despertarse"
+      },
+      "example": {
+        "sentence": "まいあさ はやく おきます。",
+        "reading": "maiasa hayaku okimasu.",
+        "translations": {
+          "en": "I get up early every morning.",
+          "pt-BR": "Acordo cedo toda manhã.",
+          "es": "Me levanto temprano todas las mañanas."
+        },
+        "audio": "w_okiru"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "to meet",
         "pt-BR": "encontrar alguém",
         "es": "encontrarse con"
+      },
+      "example": {
+        "sentence": "ともだち に あいます。",
+        "reading": "tomodachi ni aimasu.",
+        "translations": {
+          "en": "I meet a friend.",
+          "pt-BR": "Encontro um amigo.",
+          "es": "Me encuentro con un amigo."
+        },
+        "audio": "w_au"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "to buy",
         "pt-BR": "comprar",
         "es": "comprar"
+      },
+      "example": {
+        "sentence": "パン を かいます。",
+        "reading": "pan o kaimasu.",
+        "translations": {
+          "en": "I buy bread.",
+          "pt-BR": "Compro pão.",
+          "es": "Compro pan."
+        },
+        "audio": "w_kau"
       }
     },
     {
@@ -179,6 +319,16 @@
         "en": "to walk",
         "pt-BR": "andar",
         "es": "caminar"
+      },
+      "example": {
+        "sentence": "えき まで あるきます。",
+        "reading": "eki made arukimasu.",
+        "translations": {
+          "en": "I walk to the station.",
+          "pt-BR": "Ando até a estação.",
+          "es": "Camino hasta la estación."
+        },
+        "audio": "w_aruku"
       }
     },
     {
@@ -191,6 +341,16 @@
         "en": "to swim",
         "pt-BR": "nadar",
         "es": "nadar"
+      },
+      "example": {
+        "sentence": "うみ で およぎます。",
+        "reading": "umi de oyogimasu.",
+        "translations": {
+          "en": "I swim in the sea.",
+          "pt-BR": "Nado no mar.",
+          "es": "Nado en el mar."
+        },
+        "audio": "w_oyogu"
       }
     },
     {
@@ -203,6 +363,16 @@
         "en": "to wait",
         "pt-BR": "esperar",
         "es": "esperar"
+      },
+      "example": {
+        "sentence": "ここ で まちます。",
+        "reading": "koko de machimasu.",
+        "translations": {
+          "en": "I wait here.",
+          "pt-BR": "Espero aqui.",
+          "es": "Espero aquí."
+        },
+        "audio": "w_matsu"
       }
     }
   ]

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Reproducible offline Kana, mini-word and kanji audio generator (ja-JP-NanamiNeural).
+"""Reproducible offline Kana, mini-word, kanji and lesson sentence audio generator (ja-JP-NanamiNeural).
 
-Words and kanji are read from the study catalog JSON, so a word added there
-only needs this script run again.
+Words, kanji and lesson sentences are read from the study catalog JSON, so
+content added there only needs this script run again.
 
 Usage:
     python3 tool/generate_kana_audio.py [--force]
@@ -72,6 +72,35 @@ def catalog_items() -> list[tuple[str, str]]:
     return items
 
 
+def sentence_text(sentence: str) -> str:
+    # Spaces only help the learner see word boundaries; the voice would pause
+    # on each one. The wide space separates a pair of words, so it stays a
+    # short pause.
+    return sentence.replace(" ", "").replace("\u3000", "、")
+
+
+def lesson_items() -> list[tuple[str, str]]:
+    index = json.loads((CATALOG / "index.json").read_text(encoding="utf-8"))
+    items: dict[str, str] = {}
+    for path in index["grammar"] + index["writing"] + index.get("reading", []):
+        lesson = json.loads((CATALOG / path).read_text(encoding="utf-8"))["lesson"]
+        for example in lesson["examples"]:
+            items[example["audio"]] = sentence_text(example["sentence"])
+        for exercise in lesson["exercises"]:
+            audio = exercise.get("audio")
+            if audio is None or audio in items:
+                continue
+            # A listening question with no example behind it speaks its answer.
+            spoken_text = exercise.get("sentence") if exercise["type"] == "meaning" else exercise["answer"]
+            items[audio] = sentence_text(spoken_text)
+    for path in index["words"]:
+        for word in json.loads((CATALOG / path).read_text(encoding="utf-8"))["words"]:
+            example = word.get("example")
+            if example is not None:
+                items[example["audio"]] = sentence_text(example["sentence"])
+    return [(f"sentence_{audio}", text) for audio, text in items.items()]
+
+
 async def generate_one(out_dir: Path, key: str, text: str, force: bool, sem: asyncio.Semaphore) -> str:
     target = out_dir / f"{key}.mp3"
     if not force and target.exists() and target.stat().st_size > 0:
@@ -87,7 +116,7 @@ async def main() -> None:
     out_dir = Path("assets/audio")
     out_dir.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(6)
-    items = KANA_ITEMS + catalog_items()
+    items = KANA_ITEMS + catalog_items() + lesson_items()
     results = await asyncio.gather(
         *(generate_one(out_dir, k, t, force, sem) for k, t in items)
     )

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:particle_readings",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 5,
+    "titles": {
+      "en": "は, へ and を as particles",
+      "pt-BR": "は, へ e を como partículas",
+      "es": "は, へ y を como partículas"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "When は is a particle, it reads wa, not ha. It marks what the sentence is about.",
+          "pt-BR": "Quando は é partícula, ela se lê wa, não ha. Ela marca o assunto da frase.",
+          "es": "Cuando は es partícula, se lee wa, no ha. Marca el tema de la frase."
+        },
+        "pattern": "は ＝ wa"
+      },
+      {
+        "body": {
+          "en": "As a particle, へ reads e. It marks where someone is going.",
+          "pt-BR": "Como partícula, へ se lê e. Ela marca para onde se vai.",
+          "es": "Como partícula, へ se lee e. Marca hacia dónde se va."
+        },
+        "pattern": "へ ＝ e"
+      },
+      {
+        "body": {
+          "en": "を almost only appears as a particle and reads o. It marks what receives the action.",
+          "pt-BR": "を quase só aparece como partícula e se lê o. Ela marca o que recebe a ação.",
+          "es": "を casi solo aparece como partícula y se lee o. Marca lo que recibe la acción."
+        },
+        "pattern": "を ＝ o"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "わたし は がくせい です。",
+        "audio": "particle_readings_1",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "particle: read wa",
+              "pt-BR": "partícula: lida wa",
+              "es": "partícula: se lee wa"
+            }
+          },
+          {
+            "surface": "がくせい",
+            "reading": "gakusei",
+            "gloss": {
+              "en": "student",
+              "pt-BR": "estudante",
+              "es": "estudiante"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "am, is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am a student.",
+          "pt-BR": "Eu sou estudante.",
+          "es": "Soy estudiante."
+        }
+      },
+      {
+        "sentence": "みず を のみます。",
+        "audio": "particle_readings_2",
+        "tokens": [
+          {
+            "surface": "みず",
+            "reading": "mizu",
+            "gloss": {
+              "en": "water",
+              "pt-BR": "água",
+              "es": "agua"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "particle: read o",
+              "pt-BR": "partícula: lida o",
+              "es": "partícula: se lee o"
+            }
+          },
+          {
+            "surface": "のみます",
+            "reading": "nomimasu",
+            "gloss": {
+              "en": "to drink (polite)",
+              "pt-BR": "beber (educado)",
+              "es": "beber (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I drink water.",
+          "pt-BR": "Bebo água.",
+          "es": "Bebo agua."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:particle_readings:q1",
+        "prompt": {
+          "en": "How is は read in this sentence?",
+          "pt-BR": "Como se lê o は desta frase?",
+          "es": "¿Cómo se lee は en esta frase?"
+        },
+        "sentence": "わたし は がくせい です。",
+        "options": [
+          "wa",
+          "ha",
+          "ba"
+        ],
+        "answer": "wa",
+        "why": {
+          "en": "As a particle, は reads wa.",
+          "pt-BR": "Como partícula, は se lê wa.",
+          "es": "Como partícula, は se lee wa."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:particle_readings:q2",
+        "prompt": {
+          "en": "How is へ read in this sentence?",
+          "pt-BR": "Como se lê o へ desta frase?",
+          "es": "¿Cómo se lee へ en esta frase?"
+        },
+        "sentence": "がっこう へ いきます。",
+        "options": [
+          "he",
+          "e",
+          "be"
+        ],
+        "answer": "e",
+        "why": {
+          "en": "As a particle, へ reads e: I go to school.",
+          "pt-BR": "Como partícula, へ se lê e: vou para a escola.",
+          "es": "Como partícula, へ se lee e: voy a la escuela."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:particle_readings:q3",
+        "prompt": {
+          "en": "How is を read in this sentence?",
+          "pt-BR": "Como se lê o を desta frase?",
+          "es": "¿Cómo se lee を en esta frase?"
+        },
+        "sentence": "みず を のみます。",
+        "options": [
+          "o",
+          "wa",
+          "a"
+        ],
+        "answer": "o",
+        "why": {
+          "en": "を reads o, the same as お.",
+          "pt-BR": "を se lê o, igual a お.",
+          "es": "を se lee o, igual que お."
+        }
+      }
+    ],
+    "before": "ja:grammar:wa_desu"
+  }
+}

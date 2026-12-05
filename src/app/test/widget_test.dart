@@ -75,6 +75,10 @@ void main() {
     await tester.pumpWidget(ShirubeApp(controller: controller));
     await tester.pumpAndSettle();
 
+    // The suggested lesson card sits above the batch, so the button can start
+    // below the fold of the 800x600 test surface.
+    await tester.ensureVisible(find.text('Começar prática'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Começar prática'));
     await tester.pumpAndSettle();
 

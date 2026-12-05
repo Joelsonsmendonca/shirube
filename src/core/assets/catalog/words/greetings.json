@@ -11,6 +11,16 @@
         "en": "yes",
         "pt-BR": "sim",
         "es": "sí"
+      },
+      "example": {
+        "sentence": "はい、そう です。",
+        "reading": "hai, sou desu.",
+        "translations": {
+          "en": "Yes, that's right.",
+          "pt-BR": "Sim, é isso.",
+          "es": "Sí, así es."
+        },
+        "audio": "w_hai"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "no",
         "pt-BR": "não",
         "es": "no"
+      },
+      "example": {
+        "sentence": "いいえ、ちがいます。",
+        "reading": "iie, chigaimasu.",
+        "translations": {
+          "en": "No, that's not it.",
+          "pt-BR": "Não, não é isso.",
+          "es": "No, no es eso."
+        },
+        "audio": "w_iie"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "thank you",
         "pt-BR": "obrigado",
         "es": "gracias"
+      },
+      "example": {
+        "sentence": "ありがとう ございます。",
+        "reading": "arigatou gozaimasu.",
+        "translations": {
+          "en": "Thank you very much.",
+          "pt-BR": "Muito obrigado.",
+          "es": "Muchas gracias."
+        },
+        "audio": "w_arigatou"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "excuse me",
         "pt-BR": "com licença",
         "es": "disculpe"
+      },
+      "example": {
+        "sentence": "すみません、えき は どこ です か。",
+        "reading": "sumimasen, eki wa doko desu ka.",
+        "translations": {
+          "en": "Excuse me, where is the station?",
+          "pt-BR": "Com licença, onde fica a estação?",
+          "es": "Disculpe, ¿dónde está la estación?"
+        },
+        "audio": "w_sumimasen"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "goodbye",
         "pt-BR": "adeus",
         "es": "adiós"
+      },
+      "example": {
+        "sentence": "せんせい、さようなら。",
+        "reading": "sensei, sayounara.",
+        "translations": {
+          "en": "Goodbye, teacher.",
+          "pt-BR": "Tchau, professor.",
+          "es": "Adiós, profesor."
+        },
+        "audio": "w_sayounara"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "good morning",
         "pt-BR": "bom dia",
         "es": "buenos días"
+      },
+      "example": {
+        "sentence": "おはよう ございます。",
+        "reading": "ohayou gozaimasu.",
+        "translations": {
+          "en": "Good morning.",
+          "pt-BR": "Bom dia.",
+          "es": "Buenos días."
+        },
+        "audio": "w_ohayou"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "hello",
         "pt-BR": "olá",
         "es": "hola"
+      },
+      "example": {
+        "sentence": "こんにちは、げんき です か。",
+        "reading": "konnichiwa, genki desu ka.",
+        "translations": {
+          "en": "Hello, how are you?",
+          "pt-BR": "Olá, tudo bem?",
+          "es": "Hola, ¿qué tal?"
+        },
+        "audio": "w_konnichiwa"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "good evening",
         "pt-BR": "boa noite (ao chegar)",
         "es": "buenas noches (al saludar)"
+      },
+      "example": {
+        "sentence": "こんばんは、せんせい。",
+        "reading": "konbanwa, sensei.",
+        "translations": {
+          "en": "Good evening, teacher.",
+          "pt-BR": "Boa noite, professor.",
+          "es": "Buenas noches, profesor."
+        },
+        "audio": "w_konbanwa"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "good night",
         "pt-BR": "boa noite (ao dormir)",
         "es": "buenas noches (al dormir)"
+      },
+      "example": {
+        "sentence": "おやすみ なさい。",
+        "reading": "oyasumi nasai.",
+        "translations": {
+          "en": "Good night.",
+          "pt-BR": "Boa noite, durma bem.",
+          "es": "Buenas noches, que descanses."
+        },
+        "audio": "w_oyasumi"
       }
     }
   ]

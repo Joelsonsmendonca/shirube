@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:reading:a_sunday",
+    "language": "ja",
+    "kind": "reading",
+    "level": "n5",
+    "order": 4,
+    "titles": {
+      "en": "A Sunday",
+      "pt-BR": "Um domingo",
+      "es": "Un domingo"
+    },
+    "steps": [],
+    "examples": [
+      {
+        "sentence": "きのう は にちようび でした。",
+        "audio": "reading_a_sunday_1",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "にちようび",
+            "reading": "nichiyoubi",
+            "gloss": {
+              "en": "Sunday",
+              "pt-BR": "domingo",
+              "es": "domingo"
+            }
+          },
+          {
+            "surface": "でした",
+            "reading": "deshita",
+            "gloss": {
+              "en": "was (polite)",
+              "pt-BR": "era, foi (educado)",
+              "es": "era, fue (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Yesterday was Sunday.",
+          "pt-BR": "Ontem foi domingo.",
+          "es": "Ayer fue domingo."
+        }
+      },
+      {
+        "sentence": "ともだち と うみ へ いきました。",
+        "audio": "reading_a_sunday_2",
+        "tokens": [
+          {
+            "surface": "ともだち",
+            "reading": "tomodachi",
+            "gloss": {
+              "en": "friend",
+              "pt-BR": "amigo",
+              "es": "amigo"
+            }
+          },
+          {
+            "surface": "と",
+            "reading": "to",
+            "gloss": {
+              "en": "and (joins things)",
+              "pt-BR": "e (liga coisas)",
+              "es": "y (une cosas)"
+            }
+          },
+          {
+            "surface": "うみ",
+            "reading": "umi",
+            "gloss": {
+              "en": "sea, beach",
+              "pt-BR": "mar, praia",
+              "es": "mar, playa"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction (read e)",
+              "pt-BR": "marca a direção (lido e)",
+              "es": "marca la dirección (se lee e)"
+            }
+          },
+          {
+            "surface": "いきました",
+            "reading": "ikimashita",
+            "gloss": {
+              "en": "went (polite)",
+              "pt-BR": "fui (educado)",
+              "es": "fui (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I went to the beach with a friend.",
+          "pt-BR": "Fui à praia com um amigo.",
+          "es": "Fui a la playa con un amigo."
+        }
+      },
+      {
+        "sentence": "うみ で およぎました。",
+        "audio": "reading_a_sunday_3",
+        "tokens": [
+          {
+            "surface": "うみ",
+            "reading": "umi",
+            "gloss": {
+              "en": "sea, beach",
+              "pt-BR": "mar, praia",
+              "es": "mar, playa"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks where the action happens",
+              "pt-BR": "marca onde a ação acontece",
+              "es": "marca dónde ocurre la acción"
+            }
+          },
+          {
+            "surface": "およぎました",
+            "reading": "oyogimashita",
+            "gloss": {
+              "en": "swam (polite)",
+              "pt-BR": "nadei (educado)",
+              "es": "nadé (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "We swam in the sea.",
+          "pt-BR": "Nadamos no mar.",
+          "es": "Nadamos en el mar."
+        }
+      },
+      {
+        "sentence": "ひる に すし を たべました。",
+        "audio": "reading_a_sunday_4",
+        "tokens": [
+          {
+            "surface": "ひる",
+            "reading": "hiru",
+            "gloss": {
+              "en": "noon",
+              "pt-BR": "meio-dia",
+              "es": "mediodía"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
+            }
+          },
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべました",
+            "reading": "tabemashita",
+            "gloss": {
+              "en": "ate (polite)",
+              "pt-BR": "comi (educado)",
+              "es": "comí (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "At noon we ate sushi.",
+          "pt-BR": "Ao meio-dia comemos sushi.",
+          "es": "Al mediodía comimos sushi."
+        }
+      },
+      {
+        "sentence": "とても たのしかった です。",
+        "audio": "reading_a_sunday_5",
+        "tokens": [
+          {
+            "surface": "とても",
+            "reading": "totemo",
+            "gloss": {
+              "en": "very",
+              "pt-BR": "muito",
+              "es": "muy"
+            }
+          },
+          {
+            "surface": "たのしかった",
+            "reading": "tanoshikatta",
+            "gloss": {
+              "en": "was fun",
+              "pt-BR": "foi divertido",
+              "es": "fue divertido"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It was a lot of fun.",
+          "pt-BR": "Foi muito divertido.",
+          "es": "Fue muy divertido."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:a_sunday:q1",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "ともだち と ＿ へ いきました。",
+        "options": [
+          "うみ",
+          "やま",
+          "がっこう"
+        ],
+        "answer": "うみ",
+        "why": {
+          "en": "They went to the beach, うみ, and swam there.",
+          "pt-BR": "Eles foram à praia, うみ, e nadaram lá.",
+          "es": "Fueron a la playa, うみ, y nadaron allí."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:a_sunday:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "うみ で およぎました。",
+        "audio": "reading_a_sunday_3",
+        "options": [
+          {
+            "en": "We swam in the sea.",
+            "pt-BR": "Nadamos no mar.",
+            "es": "Nadamos en el mar."
+          },
+          {
+            "en": "Let us swim in the sea.",
+            "pt-BR": "Vamos nadar no mar.",
+            "es": "Vamos a nadar en el mar."
+          },
+          {
+            "en": "I want to swim in the sea.",
+            "pt-BR": "Quero nadar no mar.",
+            "es": "Quiero nadar en el mar."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "ました is the past: it already happened.",
+          "pt-BR": "ました é o passado: já aconteceu.",
+          "es": "ました es el pasado: ya pasó."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:a_sunday:q3",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "ひる に ＿ を たべました。",
+        "options": [
+          "すし",
+          "パン",
+          "ピザ"
+        ],
+        "answer": "すし",
+        "why": {
+          "en": "At noon they ate sushi, すし.",
+          "pt-BR": "Ao meio-dia eles comeram sushi, すし.",
+          "es": "Al mediodía comieron sushi, すし."
+        }
+      }
+    ],
+    "after": "grammar"
+  }
+}

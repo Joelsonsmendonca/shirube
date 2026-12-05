@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:reading:a_nice_day",
+    "language": "ja",
+    "kind": "reading",
+    "level": "n5",
+    "order": 5,
+    "titles": {
+      "en": "A nice day",
+      "pt-BR": "Um dia bonito",
+      "es": "Un día bonito"
+    },
+    "steps": [],
+    "examples": [
+      {
+        "sentence": "きょう は 天気 が いい です。",
+        "audio": "reading_a_nice_day_1",
+        "tokens": [
+          {
+            "surface": "きょう",
+            "reading": "kyou",
+            "gloss": {
+              "en": "today",
+              "pt-BR": "hoje",
+              "es": "hoy"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "天気",
+            "reading": "tenki",
+            "gloss": {
+              "en": "weather",
+              "pt-BR": "tempo (clima)",
+              "es": "tiempo (clima)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "good",
+              "pt-BR": "bom",
+              "es": "bueno"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The weather is nice today.",
+          "pt-BR": "Hoje o tempo está bom.",
+          "es": "Hoy hace buen tiempo."
+        }
+      },
+      {
+        "sentence": "空 は 青い です。",
+        "audio": "reading_a_nice_day_2",
+        "tokens": [
+          {
+            "surface": "空",
+            "reading": "sora",
+            "gloss": {
+              "en": "sky",
+              "pt-BR": "céu",
+              "es": "cielo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "青い",
+            "reading": "aoi",
+            "gloss": {
+              "en": "blue",
+              "pt-BR": "azul",
+              "es": "azul"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The sky is blue.",
+          "pt-BR": "O céu está azul.",
+          "es": "El cielo está azul."
+        }
+      },
+      {
+        "sentence": "山 に 大きい 木 が あります。",
+        "audio": "reading_a_nice_day_3",
+        "tokens": [
+          {
+            "surface": "山",
+            "reading": "yama",
+            "gloss": {
+              "en": "mountain",
+              "pt-BR": "montanha",
+              "es": "montaña"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
+            }
+          },
+          {
+            "surface": "大きい",
+            "reading": "ookii",
+            "gloss": {
+              "en": "big",
+              "pt-BR": "grande",
+              "es": "grande"
+            }
+          },
+          {
+            "surface": "木",
+            "reading": "ki",
+            "gloss": {
+              "en": "tree",
+              "pt-BR": "árvore",
+              "es": "árbol"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "あります",
+            "reading": "arimasu",
+            "gloss": {
+              "en": "to be, exist (things)",
+              "pt-BR": "existir, ter (coisas)",
+              "es": "haber, estar (cosas)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is a big tree on the mountain.",
+          "pt-BR": "Tem uma árvore grande na montanha.",
+          "es": "Hay un árbol grande en la montaña."
+        }
+      },
+      {
+        "sentence": "川 で 子ども が あそびます。",
+        "audio": "reading_a_nice_day_4",
+        "tokens": [
+          {
+            "surface": "川",
+            "reading": "kawa",
+            "gloss": {
+              "en": "river",
+              "pt-BR": "rio",
+              "es": "río"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks where the action happens",
+              "pt-BR": "marca onde a ação acontece",
+              "es": "marca dónde ocurre la acción"
+            }
+          },
+          {
+            "surface": "子ども",
+            "reading": "kodomo",
+            "gloss": {
+              "en": "child, children",
+              "pt-BR": "criança, crianças",
+              "es": "niño, niños"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "あそびます",
+            "reading": "asobimasu",
+            "gloss": {
+              "en": "to play (polite)",
+              "pt-BR": "brincar (educado)",
+              "es": "jugar (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Children play in the river.",
+          "pt-BR": "Crianças brincam no rio.",
+          "es": "Unos niños juegan en el río."
+        }
+      },
+      {
+        "sentence": "白い 犬 も います。",
+        "audio": "reading_a_nice_day_5",
+        "tokens": [
+          {
+            "surface": "白い",
+            "reading": "shiroi",
+            "gloss": {
+              "en": "white",
+              "pt-BR": "branco",
+              "es": "blanco"
+            }
+          },
+          {
+            "surface": "犬",
+            "reading": "inu",
+            "gloss": {
+              "en": "dog",
+              "pt-BR": "cachorro",
+              "es": "perro"
+            }
+          },
+          {
+            "surface": "も",
+            "reading": "mo",
+            "gloss": {
+              "en": "too, also",
+              "pt-BR": "também",
+              "es": "también"
+            }
+          },
+          {
+            "surface": "います",
+            "reading": "imasu",
+            "gloss": {
+              "en": "to be, exist (people and animals)",
+              "pt-BR": "existir, estar (pessoas e animais)",
+              "es": "estar, haber (personas y animales)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is a white dog too.",
+          "pt-BR": "Também tem um cachorro branco.",
+          "es": "También hay un perro blanco."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:a_nice_day:q1",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "空 は ＿ です。",
+        "options": [
+          "青い",
+          "赤い",
+          "白い"
+        ],
+        "answer": "青い",
+        "why": {
+          "en": "青い, aoi, is blue: the sky is blue.",
+          "pt-BR": "青い, aoi, é azul: o céu está azul.",
+          "es": "青い, aoi, es azul: el cielo está azul."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:a_nice_day:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "山 に 大きい 木 が あります。",
+        "audio": "reading_a_nice_day_3",
+        "options": [
+          {
+            "en": "There is a big tree on the mountain.",
+            "pt-BR": "Tem uma árvore grande na montanha.",
+            "es": "Hay un árbol grande en la montaña."
+          },
+          {
+            "en": "There is a small mountain.",
+            "pt-BR": "Tem uma montanha pequena.",
+            "es": "Hay una montaña pequeña."
+          },
+          {
+            "en": "There is a big river.",
+            "pt-BR": "Tem um rio grande.",
+            "es": "Hay un río grande."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "山 is mountain, 大きい is big and 木 is tree.",
+          "pt-BR": "山 é montanha, 大きい é grande e 木 é árvore.",
+          "es": "山 es montaña, 大きい es grande y 木 es árbol."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:a_nice_day:q3",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "川 で ＿ が あそびます。",
+        "options": [
+          "子ども",
+          "先生",
+          "犬"
+        ],
+        "answer": "子ども",
+        "why": {
+          "en": "Children, 子ども, play in the river.",
+          "pt-BR": "As crianças, 子ども, brincam no rio.",
+          "es": "Los niños, 子ども, juegan en el río."
+        }
+      }
+    ],
+    "after": "kanji"
+  }
+}

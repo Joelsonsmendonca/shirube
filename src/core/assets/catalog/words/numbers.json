@@ -11,6 +11,16 @@
         "en": "one",
         "pt-BR": "um",
         "es": "uno"
+      },
+      "example": {
+        "sentence": "いち、に、さん。",
+        "reading": "ichi, ni, san.",
+        "translations": {
+          "en": "One, two, three.",
+          "pt-BR": "Um, dois, três.",
+          "es": "Uno, dos, tres."
+        },
+        "audio": "w_ichi"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "three",
         "pt-BR": "três",
         "es": "tres"
+      },
+      "example": {
+        "sentence": "いま さん じ です。",
+        "reading": "ima san ji desu.",
+        "translations": {
+          "en": "It is three o'clock now.",
+          "pt-BR": "Agora são três horas.",
+          "es": "Ahora son las tres."
+        },
+        "audio": "w_san"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "four",
         "pt-BR": "quatro",
         "es": "cuatro"
+      },
+      "example": {
+        "sentence": "いもうと は よん さい です。",
+        "reading": "imouto wa yon sai desu.",
+        "translations": {
+          "en": "My little sister is four.",
+          "pt-BR": "Minha irmã mais nova tem quatro anos.",
+          "es": "Mi hermana menor tiene cuatro años."
+        },
+        "audio": "w_yon"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "six",
         "pt-BR": "seis",
         "es": "seis"
+      },
+      "example": {
+        "sentence": "ろく じ に おきます。",
+        "reading": "roku ji ni okimasu.",
+        "translations": {
+          "en": "I get up at six.",
+          "pt-BR": "Eu acordo às seis.",
+          "es": "Me levanto a las seis."
+        },
+        "audio": "w_roku"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "seven",
         "pt-BR": "sete",
         "es": "siete"
+      },
+      "example": {
+        "sentence": "おとうと は なな さい です。",
+        "reading": "otouto wa nana sai desu.",
+        "translations": {
+          "en": "My little brother is seven.",
+          "pt-BR": "Meu irmão mais novo tem sete anos.",
+          "es": "Mi hermano menor tiene siete años."
+        },
+        "audio": "w_nana"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "eight",
         "pt-BR": "oito",
         "es": "ocho"
+      },
+      "example": {
+        "sentence": "はち じ に がっこう に いきます。",
+        "reading": "hachi ji ni gakkou ni ikimasu.",
+        "translations": {
+          "en": "I go to school at eight.",
+          "pt-BR": "Vou à escola às oito.",
+          "es": "Voy a la escuela a las ocho."
+        },
+        "audio": "w_hachi"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "nine",
         "pt-BR": "nove",
         "es": "nueve"
+      },
+      "example": {
+        "sentence": "ねこ は きゅう さい です。",
+        "reading": "neko wa kyuu sai desu.",
+        "translations": {
+          "en": "The cat is nine years old.",
+          "pt-BR": "O gato tem nove anos.",
+          "es": "El gato tiene nueve años."
+        },
+        "audio": "w_kyuu"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "ten",
         "pt-BR": "dez",
         "es": "diez"
+      },
+      "example": {
+        "sentence": "じゅう じ に ねます。",
+        "reading": "juu ji ni nemasu.",
+        "translations": {
+          "en": "I go to bed at ten.",
+          "pt-BR": "Eu durmo às dez.",
+          "es": "Me acuesto a las diez."
+        },
+        "audio": "w_juu"
       }
     }
   ]

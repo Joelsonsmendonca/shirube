@@ -1,6 +1,8 @@
 import 'dart:io';
 
-// Reproducible fetcher for the 92 basic Kana SVGs from KanjiVG (CC BY-SA 3.0).
+// Reproducible fetcher for the Kana SVGs from KanjiVG (CC BY-SA 3.0): the 92
+// basic kana, the 50 with dakuten or handakuten, and the six small ya, yu, yo
+// that yoon are drawn with.
 // Run from src/core: dart run tool/fetch_kanjivg_kana.dart
 const List<String> _kanaCharacters = <String>[
   // 46 basic Hiragana
@@ -25,6 +27,20 @@ const List<String> _kanaCharacters = <String>[
   'ヤ', 'ユ', 'ヨ',
   'ラ', 'リ', 'ル', 'レ', 'ロ',
   'ワ', 'ヲ', 'ン',
+  // 25 Hiragana with dakuten or handakuten
+  'が', 'ぎ', 'ぐ', 'げ', 'ご',
+  'ざ', 'じ', 'ず', 'ぜ', 'ぞ',
+  'だ', 'ぢ', 'づ', 'で', 'ど',
+  'ば', 'び', 'ぶ', 'べ', 'ぼ',
+  'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ',
+  // 25 Katakana with dakuten or handakuten
+  'ガ', 'ギ', 'グ', 'ゲ', 'ゴ',
+  'ザ', 'ジ', 'ズ', 'ゼ', 'ゾ',
+  'ダ', 'ヂ', 'ヅ', 'デ', 'ド',
+  'バ', 'ビ', 'ブ', 'ベ', 'ボ',
+  'パ', 'ピ', 'プ', 'ペ', 'ポ',
+  // Small ya, yu, yo for yoon
+  'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ',
 ];
 
 const String _kanjiVgRawBase =

@@ -9,12 +9,14 @@ class LearnerSnapshot {
     required this.reviews,
     required this.uiLocale,
     required this.batchesPerDay,
+    this.writingOnly = false,
   });
 
   final Set<String> completedBatchIds;
   final List<ReviewEvent> reviews;
   final String uiLocale;
   final int batchesPerDay;
+  final bool writingOnly;
 }
 
 /// Reads the app's local database without ever writing to it, so the app can
@@ -92,6 +94,7 @@ class LearnerDb {
           1,
           3,
         ),
+        writingOnly: prefs['reviewWritingOnly'] == 'true',
       );
     } on SqliteException catch (e) {
       throw DomainError('MCP_DB_UNREADABLE', <String, Object?>{

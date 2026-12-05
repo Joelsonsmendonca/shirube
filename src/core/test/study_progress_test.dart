@@ -195,8 +195,10 @@ void main() {
         coverage: coverage,
         knownSymbols: allKana,
         reviews: <ReviewEvent>[
-          _review(first.drills.first.srsItemId, today, FsrsRating.again),
-          _review(first.drills.first.srsItemId, today),
+          for (final e in first.exercises) ...<ReviewEvent>[
+            _review(e.srsItemId, today, FsrsRating.again),
+            _review(e.srsItemId, today),
+          ],
         ],
       );
       expect(done.every((s) => s.unlocked), isTrue);

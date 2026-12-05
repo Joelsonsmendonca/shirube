@@ -29,6 +29,9 @@ class _RecordingAudio implements AudioService {
   Future<bool> playWordId(String wordId) async => true;
 
   @override
+  Future<bool> playSentence(String audioId) async => true;
+
+  @override
   Future<bool> playKanjiId(String kanjiId) async {
     played.add(kanjiId);
     return true;

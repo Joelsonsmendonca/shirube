@@ -11,6 +11,16 @@
         "en": "car",
         "pt-BR": "carro",
         "es": "coche"
+      },
+      "example": {
+        "sentence": "くるま で いきます。",
+        "reading": "kuruma de ikimasu.",
+        "translations": {
+          "en": "I go by car.",
+          "pt-BR": "Vou de carro.",
+          "es": "Voy en coche."
+        },
+        "audio": "w_kuruma"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "train",
         "pt-BR": "trem",
         "es": "tren"
+      },
+      "example": {
+        "sentence": "でんしゃ で がっこう に いきます。",
+        "reading": "densha de gakkou ni ikimasu.",
+        "translations": {
+          "en": "I go to school by train.",
+          "pt-BR": "Vou à escola de trem.",
+          "es": "Voy a la escuela en tren."
+        },
+        "audio": "w_densha"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "bicycle",
         "pt-BR": "bicicleta",
         "es": "bicicleta"
+      },
+      "example": {
+        "sentence": "じてんしゃ に のります。",
+        "reading": "jitensha ni norimasu.",
+        "translations": {
+          "en": "I ride a bicycle.",
+          "pt-BR": "Eu ando de bicicleta.",
+          "es": "Monto en bicicleta."
+        },
+        "audio": "w_jitensha"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "boat",
         "pt-BR": "barco",
         "es": "barco"
+      },
+      "example": {
+        "sentence": "ふね で しま に いきます。",
+        "reading": "fune de shima ni ikimasu.",
+        "translations": {
+          "en": "I go to the island by boat.",
+          "pt-BR": "Vou à ilha de barco.",
+          "es": "Voy a la isla en barco."
+        },
+        "audio": "w_fune"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "bus",
         "pt-BR": "ônibus",
         "es": "autobús"
+      },
+      "example": {
+        "sentence": "バス を まちます。",
+        "reading": "basu o machimasu.",
+        "translations": {
+          "en": "I wait for the bus.",
+          "pt-BR": "Eu espero o ônibus.",
+          "es": "Espero el autobús."
+        },
+        "audio": "w_basu"
       }
     }
   ]

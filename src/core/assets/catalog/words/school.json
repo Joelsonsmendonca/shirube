@@ -11,6 +11,16 @@
         "en": "teacher",
         "pt-BR": "professor",
         "es": "profesor"
+      },
+      "example": {
+        "sentence": "せんせい は やさしい です。",
+        "reading": "sensei wa yasashii desu.",
+        "translations": {
+          "en": "The teacher is kind.",
+          "pt-BR": "O professor é gentil.",
+          "es": "El profesor es amable."
+        },
+        "audio": "w_sensei"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "student",
         "pt-BR": "estudante",
         "es": "estudiante"
+      },
+      "example": {
+        "sentence": "わたし は がくせい です。",
+        "reading": "watashi wa gakusei desu.",
+        "translations": {
+          "en": "I am a student.",
+          "pt-BR": "Eu sou estudante.",
+          "es": "Soy estudiante."
+        },
+        "audio": "w_gakusei"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "class",
         "pt-BR": "turma",
         "es": "clase"
+      },
+      "example": {
+        "sentence": "この クラス は たのしい です。",
+        "reading": "kono kurasu wa tanoshii desu.",
+        "translations": {
+          "en": "This class is fun.",
+          "pt-BR": "Esta turma é divertida.",
+          "es": "Esta clase es divertida."
+        },
+        "audio": "w_kurasu"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "study",
         "pt-BR": "estudo",
         "es": "estudio"
+      },
+      "example": {
+        "sentence": "としょかん で べんきょう します。",
+        "reading": "toshokan de benkyou shimasu.",
+        "translations": {
+          "en": "I study at the library.",
+          "pt-BR": "Estudo na biblioteca.",
+          "es": "Estudio en la biblioteca."
+        },
+        "audio": "w_benkyou"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "English (language)",
         "pt-BR": "inglês",
         "es": "inglés"
+      },
+      "example": {
+        "sentence": "えいご を はなします。",
+        "reading": "eigo o hanashimasu.",
+        "translations": {
+          "en": "I speak English.",
+          "pt-BR": "Eu falo inglês.",
+          "es": "Hablo inglés."
+        },
+        "audio": "w_eigo"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "Japanese (language)",
         "pt-BR": "japonês",
         "es": "japonés"
+      },
+      "example": {
+        "sentence": "にほんご は おもしろい です。",
+        "reading": "nihongo wa omoshiroi desu.",
+        "translations": {
+          "en": "Japanese is interesting.",
+          "pt-BR": "O japonês é interessante.",
+          "es": "El japonés es interesante."
+        },
+        "audio": "w_nihongo"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "book",
         "pt-BR": "livro",
         "es": "libro"
+      },
+      "example": {
+        "sentence": "ほん を よみます。",
+        "reading": "hon o yomimasu.",
+        "translations": {
+          "en": "I read a book.",
+          "pt-BR": "Eu leio um livro.",
+          "es": "Leo un libro."
+        },
+        "audio": "w_hon"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "pencil",
         "pt-BR": "lápis",
         "es": "lápiz"
+      },
+      "example": {
+        "sentence": "えんぴつ で かきます。",
+        "reading": "enpitsu de kakimasu.",
+        "translations": {
+          "en": "I write with a pencil.",
+          "pt-BR": "Escrevo a lápis.",
+          "es": "Escribo con lápiz."
+        },
+        "audio": "w_enpitsu"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "desk",
         "pt-BR": "escrivaninha",
         "es": "escritorio"
+      },
+      "example": {
+        "sentence": "あたらしい つくえ です。",
+        "reading": "atarashii tsukue desu.",
+        "translations": {
+          "en": "It is a new desk.",
+          "pt-BR": "É uma escrivaninha nova.",
+          "es": "Es un escritorio nuevo."
+        },
+        "audio": "w_tsukue"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "chair",
         "pt-BR": "cadeira",
         "es": "silla"
+      },
+      "example": {
+        "sentence": "いす に すわって ください。",
+        "reading": "isu ni suwatte kudasai.",
+        "translations": {
+          "en": "Please sit on the chair.",
+          "pt-BR": "Sente-se na cadeira, por favor.",
+          "es": "Siéntate en la silla, por favor."
+        },
+        "audio": "w_isu"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "note",
         "pt-BR": "anotação",
         "es": "nota"
+      },
+      "example": {
+        "sentence": "メモ を かきます。",
+        "reading": "memo o kakimasu.",
+        "translations": {
+          "en": "I write a note.",
+          "pt-BR": "Eu faço uma anotação.",
+          "es": "Escribo una nota."
+        },
+        "audio": "w_memo"
       }
     }
   ]

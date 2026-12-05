@@ -188,11 +188,24 @@ class AppController extends ChangeNotifier {
         cards: _cards,
         today: todayLocal,
         batchesPerDay: _batchesPerDay,
+        writingOnly: _writingOnly,
       );
 
   StreakSummary get streak => progress.streak;
 
-  int get dueReviewCount => progress.dueItems.length;
+  int get dueReviewCount => progress.reviewPlan.dueCount;
+
+  List<ReviewTask> get reviewTasks => progress.reviewPlan.tasks;
+
+  bool _writingOnly = false;
+  bool get reviewWritingOnly => _writingOnly;
+
+  Future<void> setReviewWritingOnly(bool value) async {
+    _writingOnly = value;
+    await _store.savePref('reviewWritingOnly', value.toString());
+    await _syncReminders();
+    notifyListeners();
+  }
 
   static const int batchSize = LearnerProgress.batchSize;
 
@@ -208,10 +221,28 @@ class AppController extends ChangeNotifier {
 
   Set<String> get readWordIds => progress.readWordIds;
 
-  Future<void> markWordRead(String wordId) =>
-      recordReview(itemId: wordId, rating: FsrsRating.good);
+  /// The next practice question for [word]: listening, reading and building
+  /// take turns, counted by how often the word was practised.
+  WordDrill wordDrill(WordEntry word) => WordDrill.forWord(
+        word,
+        variant: _cards[word.id]?.reps ?? 0,
+        pool: unlockedMiniWords,
+      );
+
+  Future<void> recordWordAnswer(WordEntry word, {required bool correct}) =>
+      recordReview(
+          itemId: word.id,
+          rating: correct ? FsrsRating.good : FsrsRating.again);
 
   List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
+
+  List<WritingLessonStatus> get writingStatuses => progress.writingStatuses;
+
+  GrammarLesson? get suggestedLesson => progress.suggestedLesson;
+
+  List<ReadingStatus> get readingStatuses => progress.readingStatuses;
+
+  GrammarLesson? get suggestedReading => progress.suggestedReading;
 
   DailyGoal get dailyGoal => progress.dailyGoal;
 
@@ -296,6 +327,7 @@ class AppController extends ChangeNotifier {
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
+    _writingOnly = state.writingOnly;
     _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
@@ -321,12 +353,17 @@ class AppController extends ChangeNotifier {
   Future<KanjiVgGlyph?> loadGlyphForItem(StudyItem item) async {
     final file = item.kanjiVgFile;
     if (file == null) return null;
-    final cached = _glyphCache[file];
+    final small = item.kanjiVgSmallFile;
+    final key = small == null ? file : '$file+$small';
+    final cached = _glyphCache[key];
     if (cached != null) return cached;
     try {
-      final svg = await rootBundle.loadString('assets/kanjivg/$file');
-      final glyph = KanjiVgParser.parseSvg(svg);
-      _glyphCache[file] = glyph;
+      Future<KanjiVgGlyph> read(String f) async => KanjiVgParser.parseSvg(
+          await rootBundle.loadString('assets/kanjivg/$f'));
+      final glyph = small == null
+          ? await read(file)
+          : KanjiVgGlyph.sideBySide(await read(file), await read(small));
+      _glyphCache[key] = glyph;
       return glyph;
     } on Object {
       return null;
@@ -335,6 +372,18 @@ class AppController extends ChangeNotifier {
 
   Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
   Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
+
+  Future<bool> playSentenceAudio(String audioId) =>
+      _audio.playSentence(audioId);
+
+  /// A miss is logged as Again so the exercise comes back sooner in review;
+  /// the lesson itself asks it again until it is right.
+  Future<void> recordLessonAnswer(LessonExercise exercise,
+          {required bool correct}) =>
+      recordReview(
+        itemId: exercise.srsItemId,
+        rating: correct ? FsrsRating.good : FsrsRating.again,
+      );
 
   Future<bool> playItemAudio(StudyItem item) => item.script == 'kanji'
       ? _audio.playKanjiId(item.id)

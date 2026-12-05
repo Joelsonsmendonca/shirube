@@ -7,6 +7,7 @@ import 'grammar_progress.dart';
 import 'kana_coverage.dart';
 import 'mini_words.dart';
 import 'models.dart';
+import 'review_plan.dart';
 import 'study_content.dart';
 import 'study_path.dart';
 
@@ -22,6 +23,7 @@ class LearnerProgress {
     required this.cards,
     required this.today,
     required this.batchesPerDay,
+    this.writingOnly = false,
   }) : completedBatchIds = Set<String>.unmodifiable(completedBatchIds);
 
   factory LearnerProgress.fromReviews({
@@ -31,6 +33,7 @@ class LearnerProgress {
     required List<ReviewEvent> reviews,
     required CivilDate today,
     required int batchesPerDay,
+    bool writingOnly = false,
   }) {
     final merged = SyncReducer.mergeLogs(reviews, const <ReviewEvent>[]);
     return LearnerProgress(
@@ -41,6 +44,7 @@ class LearnerProgress {
       cards: SyncReducer.rebuildCards(merged, engine: FsrsEngine()),
       today: today,
       batchesPerDay: batchesPerDay,
+      writingOnly: writingOnly,
     );
   }
 
@@ -54,6 +58,10 @@ class LearnerProgress {
   final Map<String, FsrsCard> cards;
   final CivilDate today;
   final int batchesPerDay;
+
+  /// The learner chose to review by writing only, leaving words and lesson
+  /// answers out of the review session.
+  final bool writingOnly;
 
   late final Map<String, StudyItem> _itemsById = <String, StudyItem>{
     for (final item in catalog.items) item.id: item,
@@ -96,10 +104,21 @@ class LearnerProgress {
     return List<String>.unmodifiable(sorted.take(10).map((c) => c.itemId));
   }();
 
-  late final List<WordEntry> unlockedWords = MiniWordUnlocker.unlockableWords(
-    words: content.words,
-    knownSymbols: knownSymbols,
-  );
+  /// Signs such as っ are no kana card of their own: a word may use them
+  /// once the writing lesson that teaches them is finished, and not before.
+  late final List<WordEntry> unlockedWords = () {
+    final right = GrammarProgress.rightAnswers(reviews);
+    final taught = <String>{};
+    final notYet = <String>{};
+    for (final lesson in content.writingLessons) {
+      (GrammarProgress.isCompleted(lesson, right) ? taught : notYet)
+          .addAll(lesson.teaches);
+    }
+    return List<WordEntry>.unmodifiable(MiniWordUnlocker.unlockableWords(
+      words: content.words,
+      knownSymbols: <String>{...knownSymbols, ...taught},
+    ).where((w) => !notYet.any(w.text.contains)));
+  }();
 
   late final Set<String> readWordIds = () {
     final right = <String>{
@@ -120,10 +139,33 @@ class LearnerProgress {
     reviews: reviews,
   );
 
+  late final ReviewPlan reviewPlan = ReviewPlan.build(
+    learnedItems: learnedItems,
+    cards: cards,
+    reviews: reviews,
+    words: content.words,
+    lessons: <GrammarLesson>[...content.lessons, ...content.writingLessons],
+    today: today,
+    writingOnly: writingOnly,
+  );
+
+  /// A lesson whose last missing answer came today. Doing a finished lesson
+  /// again does not count, so the goal asks for something new.
+  late final bool lessonFinishedToday = () {
+    final all = GrammarProgress.rightAnswers(reviews);
+    final before =
+        GrammarProgress.rightAnswers(reviews.where((r) => r.localDate < today));
+    return <GrammarLesson>[...content.lessons, ...content.writingLessons].any(
+        (l) =>
+            GrammarProgress.isCompleted(l, all) &&
+            !GrammarProgress.isCompleted(l, before));
+  }();
+
   late final DailyGoal dailyGoal = DailyGoal.compute(
     reviews: reviews,
     studyItemIds: _itemsById.keys.toSet(),
-    dueToday: dueItems.length,
+    dueToday: reviewPlan.dueCount,
+    lessonFinishedToday: lessonFinishedToday,
     today: today,
     batchesPerDay: batchesPerDay,
     batchSize: batchSize,
@@ -151,6 +193,72 @@ class LearnerProgress {
     );
   }();
 
+  /// The first batch not yet completed, or null once every batch is done.
+  late final StudyBatch? nextBatch = () {
+    for (final batch in catalog.batches) {
+      if (!completedBatchIds.contains(batch.id)) return batch;
+    }
+    return null;
+  }();
+
+  /// A writing lesson opens once the learner reaches the batch or lesson it
+  /// comes before, and never closes again, so someone already past that
+  /// point finds it open.
+  late final List<WritingLessonStatus> writingStatuses = () {
+    final batchIndex = <String, int>{
+      for (final (i, b) in catalog.batches.indexed) b.id: i,
+    };
+    final reached =
+        nextBatch == null ? catalog.batches.length : batchIndex[nextBatch!.id]!;
+    final grammarOpen = <String, bool>{
+      for (final s in grammarStatuses) s.lesson.id: s.unlocked,
+    };
+    final right = GrammarProgress.rightAnswers(reviews);
+    return List<WritingLessonStatus>.unmodifiable(<WritingLessonStatus>[
+      for (final lesson in content.writingLessons)
+        WritingLessonStatus(
+          lesson: lesson,
+          unlocked: switch (batchIndex[lesson.before]) {
+            final int i => i <= reached,
+            null => grammarOpen[lesson.before] ?? false,
+          },
+          completed: GrammarProgress.isCompleted(lesson, right),
+        ),
+    ]);
+  }();
+
+  /// Shown on the home screen as the next thing to read; it never blocks a
+  /// batch, so skipping it costs nothing.
+  late final GrammarLesson? suggestedLesson = () {
+    for (final s in writingStatuses) {
+      if (s.unlocked && !s.completed) return s.lesson;
+    }
+    return null;
+  }();
+
+  late final List<ReadingStatus> readingStatuses = () {
+    final right = GrammarProgress.rightAnswers(reviews);
+    final done = <StudyStageKind>{
+      for (final s in studyPath.stages)
+        if (s.completed) s.kind,
+    };
+    return List<ReadingStatus>.unmodifiable(<ReadingStatus>[
+      for (final lesson in content.readings)
+        ReadingStatus(
+          lesson: lesson,
+          unlocked: done.contains(lesson.after),
+          completed: GrammarProgress.isCompleted(lesson, right),
+        ),
+    ]);
+  }();
+
+  late final GrammarLesson? suggestedReading = () {
+    for (final s in readingStatuses) {
+      if (s.unlocked && !s.completed) return s.lesson;
+    }
+    return null;
+  }();
+
   bool get kanjiOpen => studyPath.stages
       .any((s) => s.kind == StudyStageKind.kanji && s.available);
 
@@ -158,4 +266,28 @@ class LearnerProgress {
         reviewDates: reviews.map((r) => r.localDate),
         today: today,
       );
+}
+
+class WritingLessonStatus {
+  const WritingLessonStatus({
+    required this.lesson,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final GrammarLesson lesson;
+  final bool unlocked;
+  final bool completed;
+}
+
+class ReadingStatus {
+  const ReadingStatus({
+    required this.lesson,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final GrammarLesson lesson;
+  final bool unlocked;
+  final bool completed;
 }

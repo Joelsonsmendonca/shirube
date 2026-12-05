@@ -1,26 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:suki_ga",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 16,
     "titles": {
-      "en": "が すき です — Liking something",
-      "pt-BR": "が すき です — Gostar de algo",
-      "es": "が すき です — Gustar algo"
+      "en": "が すき です: saying what you like",
+      "pt-BR": "が すき です: dizer do que gosta",
+      "es": "が すき です: decir lo que te gusta"
     },
-    "explanations": {
-      "en": "To say you like something, mark it with が: ねこ が すき です (\"I like cats\"). きらい means the opposite.",
-      "pt-BR": "Para dizer do que você gosta, marque a coisa com が: ねこ が すき です (\"eu gosto de gatos\"). きらい é o contrário.",
-      "es": "Para decir lo que te gusta, marca la cosa con が: ねこ が すき です (\"me gustan los gatos\"). きらい es lo contrario."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say you like something, use X が すき です. ねこ が すき です is I like cats.",
+          "pt-BR": "Para dizer que gosta de algo, use X が すき です. ねこ が すき です é gosto de gatos.",
+          "es": "Para decir que te gusta algo, usa X が すき です. ねこ が すき です es me gustan los gatos."
+        },
+        "pattern": "X が すき です"
+      },
+      {
+        "body": {
+          "en": "きらい is the opposite: to dislike. さかな が きらい です is I do not like fish.",
+          "pt-BR": "きらい é o contrário: não gostar. さかな が きらい です é não gosto de peixe.",
+          "es": "きらい es lo contrario: no gustar. さかな が きらい です es no me gusta el pescado."
+        },
+        "pattern": "きらい"
+      },
+      {
+        "body": {
+          "en": "In English like takes an object; in Japanese, すき works like an adjective and the thing takes が. Do not say ねこ を すき です.",
+          "pt-BR": "Em português gostar pede de; em japonês, すき funciona como um adjetivo e a coisa leva が. Não diga ねこ を すき です.",
+          "es": "En español se dice me gusta; en japonés, すき funciona como un adjetivo y la cosa lleva が. No digas ねこ を すき です."
+        },
+        "pattern": "が, não を"
+      },
+      {
+        "body": {
+          "en": "To say no politely, use すき じゃありません. Many people prefer it to きらい, which sounds strong.",
+          "pt-BR": "Para negar com educação, use すき じゃありません. Muita gente prefere isso a きらい, que soa forte.",
+          "es": "Para negar con educación, usa すき じゃありません. Mucha gente lo prefiere a きらい, que suena fuerte."
+        },
+        "pattern": "すき じゃありません"
+      }
+    ],
     "examples": [
       {
-        "sentence": "わたし は すし が すき です。",
+        "sentence": "わたし は ねこ が すき です。",
+        "audio": "suki_ga_1",
         "tokens": [
           {
             "surface": "わたし",
+            "reading": "watashi",
             "gloss": {
               "en": "I",
               "pt-BR": "eu",
@@ -29,72 +61,63 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
-            "surface": "すし",
+            "surface": "ねこ",
+            "reading": "neko",
             "gloss": {
-              "en": "sushi",
-              "pt-BR": "sushi",
-              "es": "sushi"
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
             }
           },
           {
             "surface": "が",
+            "reading": "ga",
             "gloss": {
-              "en": "subject",
-              "pt-BR": "sujeito",
-              "es": "sujeto"
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
             }
           },
           {
             "surface": "すき",
+            "reading": "suki",
             "gloss": {
-              "en": "liked",
-              "pt-BR": "gosto",
-              "es": "gusta"
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
             }
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
-          "en": "I like sushi.",
-          "pt-BR": "Eu gosto de sushi.",
-          "es": "Me gusta el sushi."
+          "en": "I like cats.",
+          "pt-BR": "Eu gosto de gatos.",
+          "es": "Me gustan los gatos."
         }
       },
       {
-        "sentence": "あに は さかな が きらい です。",
+        "sentence": "さかな が きらい です。",
+        "audio": "suki_ga_2",
         "tokens": [
           {
-            "surface": "あに",
-            "gloss": {
-              "en": "my older brother",
-              "pt-BR": "meu irmão mais velho",
-              "es": "mi hermano mayor"
-            }
-          },
-          {
-            "surface": "は",
-            "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
-            }
-          },
-          {
             "surface": "さかな",
+            "reading": "sakana",
             "gloss": {
               "en": "fish",
               "pt-BR": "peixe",
@@ -103,50 +126,317 @@
           },
           {
             "surface": "が",
+            "reading": "ga",
             "gloss": {
-              "en": "subject",
-              "pt-BR": "sujeito",
-              "es": "sujeto"
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
             }
           },
           {
             "surface": "きらい",
+            "reading": "kirai",
             "gloss": {
-              "en": "disliked",
-              "pt-BR": "não gosta",
-              "es": "no le gusta"
+              "en": "to dislike",
+              "pt-BR": "não gostar",
+              "es": "no gustar"
             }
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
-          "en": "My older brother doesn't like fish.",
-          "pt-BR": "Meu irmão mais velho não gosta de peixe.",
-          "es": "A mi hermano mayor no le gusta el pescado."
+          "en": "I do not like fish.",
+          "pt-BR": "Não gosto de peixe.",
+          "es": "No me gusta el pescado."
+        }
+      },
+      {
+        "sentence": "いぬ が すき です か。",
+        "audio": "suki_ga_3",
+        "tokens": [
+          {
+            "surface": "いぬ",
+            "reading": "inu",
+            "gloss": {
+              "en": "dog",
+              "pt-BR": "cachorro",
+              "es": "perro"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Do you like dogs?",
+          "pt-BR": "Você gosta de cachorros?",
+          "es": "¿Te gustan los perros?"
+        }
+      },
+      {
+        "sentence": "すし が すき じゃありません。",
+        "audio": "suki_ga_4",
+        "tokens": [
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "じゃありません",
+            "reading": "ja arimasen",
+            "gloss": {
+              "en": "is not (polite)",
+              "pt-BR": "não é (educado)",
+              "es": "no es (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I do not like sushi.",
+          "pt-BR": "Não gosto de sushi.",
+          "es": "No me gusta el sushi."
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:suki_ga:drill_1",
         "prompt": {
-          "en": "ねこ ___ すき です。",
-          "pt-BR": "ねこ ___ すき です。",
-          "es": "ねこ ___ すき です。"
+          "en": "Complete: I like cats.",
+          "pt-BR": "Complete: gosto de gatos.",
+          "es": "Completa: me gustan los gatos."
         },
+        "sentence": "ねこ ＿ すき です。",
         "options": [
           "が",
           "を",
           "で"
         ],
-        "correctOption": "が"
+        "answer": "が",
+        "why": {
+          "en": "With すき, the thing you like takes が.",
+          "pt-BR": "Com すき, a coisa de que se gosta leva が.",
+          "es": "Con すき, lo que te gusta lleva が."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:suki_ga:drill_2",
+        "prompt": {
+          "en": "Complete: I do not like fish.",
+          "pt-BR": "Complete: não gosto de peixe.",
+          "es": "Completa: no me gusta el pescado."
+        },
+        "sentence": "さかな が ＿ です。",
+        "options": [
+          "きらい",
+          "すき",
+          "あおい"
+        ],
+        "answer": "きらい",
+        "why": {
+          "en": "きらい is to dislike.",
+          "pt-BR": "きらい é não gostar.",
+          "es": "きらい es no gustar."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:suki_ga:drill_3",
+        "prompt": {
+          "en": "Say you do not like it, politely.",
+          "pt-BR": "Diga que não gosta, com educação.",
+          "es": "Di que no te gusta, con educación."
+        },
+        "sentence": "すし が すき ＿。",
+        "options": [
+          "じゃありません",
+          "です",
+          "でした"
+        ],
+        "answer": "じゃありません",
+        "why": {
+          "en": "すき じゃありません is the gentle I do not like it.",
+          "pt-BR": "すき じゃありません é o não gosto gentil.",
+          "es": "すき じゃありません es el no me gusta amable."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:suki_ga:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "いぬ が すき です か。",
+        "options": [
+          {
+            "en": "Do you like dogs?",
+            "pt-BR": "Você gosta de cachorros?",
+            "es": "¿Te gustan los perros?"
+          },
+          {
+            "en": "I like dogs.",
+            "pt-BR": "Eu gosto de cachorros.",
+            "es": "Me gustan los perros."
+          },
+          {
+            "en": "Does the dog like you?",
+            "pt-BR": "O cachorro gosta de você?",
+            "es": "¿Le gustas al perro?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "か at the end makes the question.",
+          "pt-BR": "か no fim faz a pergunta.",
+          "es": "か al final hace la pregunta."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:suki_ga:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "さかな が きらい です。",
+        "audio": "suki_ga_2",
+        "options": [
+          {
+            "en": "I do not like fish.",
+            "pt-BR": "Não gosto de peixe.",
+            "es": "No me gusta el pescado."
+          },
+          {
+            "en": "I like fish.",
+            "pt-BR": "Gosto de peixe.",
+            "es": "Me gusta el pescado."
+          },
+          {
+            "en": "There is no fish.",
+            "pt-BR": "Não tem peixe.",
+            "es": "No hay pescado."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "きらい is to dislike.",
+          "pt-BR": "きらい é não gostar.",
+          "es": "きらい es no gustar."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:suki_ga:build_1",
+        "prompt": {
+          "en": "Build the sentence: I like cats.",
+          "pt-BR": "Monte a frase: Eu gosto de gatos.",
+          "es": "Arma la frase: Me gustan los gatos."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "ねこ",
+          "が",
+          "すき",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "わたし は, then ねこ が すき です.",
+          "pt-BR": "わたし は, depois ねこ が すき です.",
+          "es": "わたし は, después ねこ が すき です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:suki_ga:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "suki_ga_4",
+        "options": [
+          "すし が すき じゃありません。",
+          "すし が すき です。"
+        ],
+        "answer": "すし が すき じゃありません。",
+        "why": {
+          "en": "You heard ja arimasen: I do not like it.",
+          "pt-BR": "Você ouviu ja arimasen: não gosto.",
+          "es": "Escuchaste ja arimasen: no me gusta."
+        }
       }
     ]
   }

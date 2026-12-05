@@ -11,6 +11,16 @@
         "en": "mountain",
         "pt-BR": "montanha",
         "es": "montaña"
+      },
+      "example": {
+        "sentence": "やま に いきます。",
+        "reading": "yama ni ikimasu.",
+        "translations": {
+          "en": "I go to the mountains.",
+          "pt-BR": "Vou à montanha.",
+          "es": "Voy a la montaña."
+        },
+        "audio": "w_yama"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "pond",
         "pt-BR": "lago",
         "es": "estanque"
+      },
+      "example": {
+        "sentence": "いけ に さかな が います。",
+        "reading": "ike ni sakana ga imasu.",
+        "translations": {
+          "en": "There are fish in the pond.",
+          "pt-BR": "Tem peixes no lago.",
+          "es": "Hay peces en el estanque."
+        },
+        "audio": "w_ike"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "sky",
         "pt-BR": "céu",
         "es": "cielo"
+      },
+      "example": {
+        "sentence": "そら が あおい です。",
+        "reading": "sora ga aoi desu.",
+        "translations": {
+          "en": "The sky is blue.",
+          "pt-BR": "O céu está azul.",
+          "es": "El cielo está azul."
+        },
+        "audio": "w_sora"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "flower",
         "pt-BR": "flor",
         "es": "flor"
+      },
+      "example": {
+        "sentence": "はな が きれい です。",
+        "reading": "hana ga kirei desu.",
+        "translations": {
+          "en": "The flowers are pretty.",
+          "pt-BR": "As flores são bonitas.",
+          "es": "Las flores son bonitas."
+        },
+        "audio": "w_hana"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "star",
         "pt-BR": "estrela",
         "es": "estrella"
+      },
+      "example": {
+        "sentence": "ほし が みえます。",
+        "reading": "hoshi ga miemasu.",
+        "translations": {
+          "en": "I can see the stars.",
+          "pt-BR": "Dá para ver as estrelas.",
+          "es": "Se ven las estrellas."
+        },
+        "audio": "w_hoshi"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "moon",
         "pt-BR": "lua",
         "es": "luna"
+      },
+      "example": {
+        "sentence": "つき が きれい です。",
+        "reading": "tsuki ga kirei desu.",
+        "translations": {
+          "en": "The moon is beautiful.",
+          "pt-BR": "A lua está bonita.",
+          "es": "La luna está bonita."
+        },
+        "audio": "w_tsuki"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "snow",
         "pt-BR": "neve",
         "es": "nieve"
+      },
+      "example": {
+        "sentence": "ゆき が ふります。",
+        "reading": "yuki ga furimasu.",
+        "translations": {
+          "en": "It snows.",
+          "pt-BR": "Neva.",
+          "es": "Nieva."
+        },
+        "audio": "w_yuki"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "cherry blossom",
         "pt-BR": "cerejeira",
         "es": "flor de cerezo"
+      },
+      "example": {
+        "sentence": "はる は さくら が さきます。",
+        "reading": "haru wa sakura ga sakimasu.",
+        "translations": {
+          "en": "In spring the cherry trees bloom.",
+          "pt-BR": "Na primavera, as cerejeiras florescem.",
+          "es": "En primavera florecen los cerezos."
+        },
+        "audio": "w_sakura"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "forest",
         "pt-BR": "floresta",
         "es": "bosque"
+      },
+      "example": {
+        "sentence": "もり は しずか です。",
+        "reading": "mori wa shizuka desu.",
+        "translations": {
+          "en": "The forest is quiet.",
+          "pt-BR": "A floresta é tranquila.",
+          "es": "El bosque es tranquilo."
+        },
+        "audio": "w_mori"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "river",
         "pt-BR": "rio",
         "es": "río"
+      },
+      "example": {
+        "sentence": "かわ で およぎます。",
+        "reading": "kawa de oyogimasu.",
+        "translations": {
+          "en": "I swim in the river.",
+          "pt-BR": "Eu nado no rio.",
+          "es": "Nado en el río."
+        },
+        "audio": "w_kawa"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "sea",
         "pt-BR": "mar",
         "es": "mar"
+      },
+      "example": {
+        "sentence": "なつ は うみ に いきます。",
+        "reading": "natsu wa umi ni ikimasu.",
+        "translations": {
+          "en": "In summer I go to the sea.",
+          "pt-BR": "No verão eu vou para o mar.",
+          "es": "En verano voy al mar."
+        },
+        "audio": "w_umi"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "island",
         "pt-BR": "ilha",
         "es": "isla"
+      },
+      "example": {
+        "sentence": "にほん は しま の くに です。",
+        "reading": "nihon wa shima no kuni desu.",
+        "translations": {
+          "en": "Japan is a country of islands.",
+          "pt-BR": "O Japão é um país de ilhas.",
+          "es": "Japón es un país de islas."
+        },
+        "audio": "w_shima"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "rain",
         "pt-BR": "chuva",
         "es": "lluvia"
+      },
+      "example": {
+        "sentence": "きょう は あめ です。",
+        "reading": "kyou wa ame desu.",
+        "translations": {
+          "en": "It is raining today.",
+          "pt-BR": "Hoje está chovendo.",
+          "es": "Hoy llueve."
+        },
+        "audio": "w_ame"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "wind",
         "pt-BR": "vento",
         "es": "viento"
+      },
+      "example": {
+        "sentence": "かぜ が つよい です。",
+        "reading": "kaze ga tsuyoi desu.",
+        "translations": {
+          "en": "The wind is strong.",
+          "pt-BR": "O vento está forte.",
+          "es": "El viento es fuerte."
+        },
+        "audio": "w_kaze"
       }
     },
     {
@@ -179,6 +319,16 @@
         "en": "cloud",
         "pt-BR": "nuvem",
         "es": "nube"
+      },
+      "example": {
+        "sentence": "しろい くも です。",
+        "reading": "shiroi kumo desu.",
+        "translations": {
+          "en": "It is a white cloud.",
+          "pt-BR": "É uma nuvem branca.",
+          "es": "Es una nube blanca."
+        },
+        "audio": "w_kumo"
       }
     }
   ]

@@ -33,6 +33,69 @@ class _RowDef {
 }
 
 class JapaneseKanaCatalog {
+  static Map<String, String> _derivedTitles(
+      String script, String category, int n) {
+    final name = script == 'hiragana' ? 'Hiragana' : 'Katakana';
+    final small = script == 'hiragana' ? 'ゃ ゅ ょ' : 'ャ ュ ョ';
+    return category == 'yoon'
+        ? <String, String>{
+            'en': '$name with small $small, group $n',
+            'pt-BR': '$name com $small pequenos, grupo $n',
+            'es': '$name con $small pequeñas, grupo $n',
+          }
+        : <String, String>{
+            'en': '$name with ゛ and ゜, group $n',
+            'pt-BR': '$name com ゛ e ゜, grupo $n',
+            'es': '$name con ゛ y ゜, grupo $n',
+          };
+  }
+
+  /// が is か plus two ticks one code point later; ぱ is は plus the circle
+  /// two code points later, in both hiragana and katakana.
+  static Map<String, String> _dakutenRelation(
+      String symbol, String reading, Map<String, String> readingOf) {
+    final circle = reading.startsWith('p');
+    final base = String.fromCharCode(symbol.runes.single - (circle ? 2 : 1));
+    final mark = circle ? '゜' : '゛';
+    final relation = '$base (${readingOf[base]}) + $mark → $symbol ($reading)';
+    final sameAs = switch (reading) {
+      'ji' when base == 'ち' || base == 'チ' => 'じ',
+      'zu' when base == 'つ' || base == 'ツ' => 'ず',
+      _ => null,
+    };
+    return <String, String>{
+      'en': circle
+          ? '$relation: the small circle turns h into p.'
+          : '$relation: the two ticks make the sound voiced.'
+              '${sameAs == null ? '' : ' It sounds just like $sameAs, the usual spelling.'}',
+      'pt-BR': circle
+          ? '$relation: a bolinha transforma o h em p.'
+          : '$relation: as duas risquinhas deixam o som mais forte.'
+              '${sameAs == null ? '' : ' Soa igual a $sameAs, que é a forma mais usada.'}',
+      'es': circle
+          ? '$relation: el circulito convierte la h en p.'
+          : '$relation: las dos rayitas hacen el sonido más fuerte.'
+              '${sameAs == null ? '' : ' Suena igual que $sameAs, la forma más usada.'}',
+    };
+  }
+
+  static const Map<String, String> _smallReading = <String, String>{
+    'ゃ': 'ya', 'ゅ': 'yu', 'ょ': 'yo', //
+    'ャ': 'ya', 'ュ': 'yu', 'ョ': 'yo',
+  };
+
+  static Map<String, String> _yoonRelation(
+      String symbol, String reading, Map<String, String> readingOf) {
+    final [base, small] = symbol.runes.map(String.fromCharCode).toList();
+    final relation = '$base (${readingOf[base]}) + $small '
+        '(${_smallReading[small]}) → $symbol ($reading)';
+    return <String, String>{
+      'en': '$relation: the two become a single syllable.',
+      'pt-BR': '$relation: os dois viram uma sílaba só.',
+      'es': '$relation: los dos forman una sola sílaba.',
+    };
+  }
+
   static String _svgFileFor(String symbol) {
     final hex = symbol.runes.single.toRadixString(16).padLeft(5, '0');
     return '$hex.svg';
@@ -924,6 +987,16 @@ class JapaneseKanaCatalog {
       }
     }
 
+    final readingOf = <String, String>{
+      for (final row in <_RowDef>[..._hiraganaRows, ..._katakanaRows])
+        for (final def in row.chars) def.symbol: def.reading,
+      for (final (symbol, reading) in <(String, String)>[
+        ..._hiraganaDakuten,
+        ..._katakanaDakuten,
+      ])
+        symbol: reading,
+    };
+
     void addDerivedChunks({
       required String script,
       required String category,
@@ -939,6 +1012,7 @@ class JapaneseKanaCatalog {
           final (symbol, reading) = slice[j];
           final id = 'ja:$script:$category:${i + j}_$reading';
           itemIds.add(id);
+          final glyphs = symbol.runes.map(String.fromCharCode).toList();
           items.add(
             StudyItem(
               id: id,
@@ -948,11 +1022,12 @@ class JapaneseKanaCatalog {
               symbol: symbol,
               reading: reading,
               groupId: batchId,
-              mnemonics: <String, String>{
-                'en': '$symbol reads "$reading"',
-                'pt-BR': '$symbol lê-se "$reading"',
-                'es': '$symbol se lee "$reading"',
-              },
+              kanjiVgFile: _svgFileFor(glyphs.first),
+              kanjiVgSmallFile:
+                  glyphs.length > 1 ? _svgFileFor(glyphs.last) : null,
+              mnemonics: category == 'yoon'
+                  ? _yoonRelation(symbol, reading, readingOf)
+                  : _dakutenRelation(symbol, reading, readingOf),
             ),
           );
         }
@@ -964,11 +1039,7 @@ class JapaneseKanaCatalog {
             category: category,
             order: order++,
             itemIds: itemIds,
-            titles: <String, String>{
-              'en': '$script $category #$chunkIndex',
-              'pt-BR': '$script $category #$chunkIndex',
-              'es': '$script $category #$chunkIndex',
-            },
+            titles: _derivedTitles(script, category, chunkIndex),
           ),
         );
       }

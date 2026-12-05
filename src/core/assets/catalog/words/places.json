@@ -11,6 +11,16 @@
         "en": "house",
         "pt-BR": "casa",
         "es": "casa"
+      },
+      "example": {
+        "sentence": "あの いえ は おおきい です。",
+        "reading": "ano ie wa ookii desu.",
+        "translations": {
+          "en": "That house is big.",
+          "pt-BR": "Aquela casa é grande.",
+          "es": "Aquella casa es grande."
+        },
+        "audio": "w_ie"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "station",
         "pt-BR": "estação",
         "es": "estación"
+      },
+      "example": {
+        "sentence": "えき は どこ です か。",
+        "reading": "eki wa doko desu ka.",
+        "translations": {
+          "en": "Where is the station?",
+          "pt-BR": "Onde fica a estação?",
+          "es": "¿Dónde está la estación?"
+        },
+        "audio": "w_eki"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "Japan",
         "pt-BR": "Japão",
         "es": "Japón"
+      },
+      "example": {
+        "sentence": "にほん に いきたい です。",
+        "reading": "nihon ni ikitai desu.",
+        "translations": {
+          "en": "I want to go to Japan.",
+          "pt-BR": "Quero ir ao Japão.",
+          "es": "Quiero ir a Japón."
+        },
+        "audio": "w_nihon"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "home",
         "pt-BR": "casa (lar)",
         "es": "casa (hogar)"
+      },
+      "example": {
+        "sentence": "うち で ごはん を たべます。",
+        "reading": "uchi de gohan o tabemasu.",
+        "translations": {
+          "en": "I eat at home.",
+          "pt-BR": "Eu como em casa.",
+          "es": "Como en casa."
+        },
+        "audio": "w_uchi"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "room",
         "pt-BR": "quarto",
         "es": "habitación"
+      },
+      "example": {
+        "sentence": "わたし の へや は ちいさい です。",
+        "reading": "watashi no heya wa chiisai desu.",
+        "translations": {
+          "en": "My room is small.",
+          "pt-BR": "Meu quarto é pequeno.",
+          "es": "Mi cuarto es pequeño."
+        },
+        "audio": "w_heya"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "window",
         "pt-BR": "janela",
         "es": "ventana"
+      },
+      "example": {
+        "sentence": "まど を あけて ください。",
+        "reading": "mado o akete kudasai.",
+        "translations": {
+          "en": "Please open the window.",
+          "pt-BR": "Abra a janela, por favor.",
+          "es": "Abre la ventana, por favor."
+        },
+        "audio": "w_mado"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "shop",
         "pt-BR": "loja",
         "es": "tienda"
+      },
+      "example": {
+        "sentence": "あの みせ は やすい です。",
+        "reading": "ano mise wa yasui desu.",
+        "translations": {
+          "en": "That shop is cheap.",
+          "pt-BR": "Aquela loja é barata.",
+          "es": "Aquella tienda es barata."
+        },
+        "audio": "w_mise"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "town",
         "pt-BR": "cidade",
         "es": "ciudad"
+      },
+      "example": {
+        "sentence": "この まち は しずか です。",
+        "reading": "kono machi wa shizuka desu.",
+        "translations": {
+          "en": "This town is quiet.",
+          "pt-BR": "Esta cidade é tranquila.",
+          "es": "Esta ciudad es tranquila."
+        },
+        "audio": "w_machi"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "country",
         "pt-BR": "país",
         "es": "país"
+      },
+      "example": {
+        "sentence": "どこ の くに です か。",
+        "reading": "doko no kuni desu ka.",
+        "translations": {
+          "en": "Which country are you from?",
+          "pt-BR": "De que país você é?",
+          "es": "¿De qué país eres?"
+        },
+        "audio": "w_kuni"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "road, way",
         "pt-BR": "caminho, rua",
         "es": "camino, calle"
+      },
+      "example": {
+        "sentence": "この みち を あるきます。",
+        "reading": "kono michi o arukimasu.",
+        "translations": {
+          "en": "I walk along this road.",
+          "pt-BR": "Ando por esta rua.",
+          "es": "Camino por esta calle."
+        },
+        "audio": "w_michi"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "up / above",
         "pt-BR": "cima",
         "es": "arriba"
+      },
+      "example": {
+        "sentence": "つくえ の うえ に ほん が あります。",
+        "reading": "tsukue no ue ni hon ga arimasu.",
+        "translations": {
+          "en": "There is a book on the desk.",
+          "pt-BR": "Tem um livro em cima da escrivaninha.",
+          "es": "Hay un libro encima del escritorio."
+        },
+        "audio": "w_ue"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "hotel",
         "pt-BR": "hotel",
         "es": "hotel"
+      },
+      "example": {
+        "sentence": "ホテル に とまります。",
+        "reading": "hoteru ni tomarimasu.",
+        "translations": {
+          "en": "I stay at a hotel.",
+          "pt-BR": "Eu fico num hotel.",
+          "es": "Me alojo en un hotel."
+        },
+        "audio": "w_hoteru"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "toilet",
         "pt-BR": "banheiro",
         "es": "baño"
+      },
+      "example": {
+        "sentence": "トイレ は どこ です か。",
+        "reading": "toire wa doko desu ka.",
+        "translations": {
+          "en": "Where is the toilet?",
+          "pt-BR": "Onde fica o banheiro?",
+          "es": "¿Dónde está el baño?"
+        },
+        "audio": "w_toire"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "door",
         "pt-BR": "porta",
         "es": "puerta"
+      },
+      "example": {
+        "sentence": "ドア を しめて ください。",
+        "reading": "doa o shimete kudasai.",
+        "translations": {
+          "en": "Please close the door.",
+          "pt-BR": "Feche a porta, por favor.",
+          "es": "Cierra la puerta, por favor."
+        },
+        "audio": "w_doa"
       }
     }
   ]

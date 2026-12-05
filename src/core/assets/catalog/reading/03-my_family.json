@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:reading:my_family",
+    "language": "ja",
+    "kind": "reading",
+    "level": "pre-n5",
+    "order": 3,
+    "titles": {
+      "en": "My family",
+      "pt-BR": "Minha família",
+      "es": "Mi familia"
+    },
+    "steps": [],
+    "examples": [
+      {
+        "sentence": "わたし の かぞく は よにん です。",
+        "audio": "reading_my_family_1",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
+            }
+          },
+          {
+            "surface": "かぞく",
+            "reading": "kazoku",
+            "gloss": {
+              "en": "family",
+              "pt-BR": "família",
+              "es": "familia"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "よにん",
+            "reading": "yonin",
+            "gloss": {
+              "en": "four people",
+              "pt-BR": "quatro pessoas",
+              "es": "cuatro personas"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There are four of us in my family.",
+          "pt-BR": "Minha família tem quatro pessoas.",
+          "es": "En mi familia somos cuatro."
+        }
+      },
+      {
+        "sentence": "ちち は いしゃ です。",
+        "audio": "reading_my_family_2",
+        "tokens": [
+          {
+            "surface": "ちち",
+            "reading": "chichi",
+            "gloss": {
+              "en": "my father",
+              "pt-BR": "meu pai",
+              "es": "mi padre"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "いしゃ",
+            "reading": "isha",
+            "gloss": {
+              "en": "doctor",
+              "pt-BR": "médico",
+              "es": "médico"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My father is a doctor.",
+          "pt-BR": "Meu pai é médico.",
+          "es": "Mi padre es médico."
+        }
+      },
+      {
+        "sentence": "はは は せんせい です。",
+        "audio": "reading_my_family_3",
+        "tokens": [
+          {
+            "surface": "はは",
+            "reading": "haha",
+            "gloss": {
+              "en": "my mother",
+              "pt-BR": "minha mãe",
+              "es": "mi madre"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My mother is a teacher.",
+          "pt-BR": "Minha mãe é professora.",
+          "es": "Mi madre es profesora."
+        }
+      },
+      {
+        "sentence": "いもうと は ねこ が すき です。",
+        "audio": "reading_my_family_4",
+        "tokens": [
+          {
+            "surface": "いもうと",
+            "reading": "imouto",
+            "gloss": {
+              "en": "my little sister",
+              "pt-BR": "minha irmã mais nova",
+              "es": "mi hermana menor"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My little sister likes cats.",
+          "pt-BR": "Minha irmã mais nova gosta de gatos.",
+          "es": "A mi hermana menor le gustan los gatos."
+        }
+      },
+      {
+        "sentence": "いえ に しろい ねこ が います。",
+        "audio": "reading_my_family_5",
+        "tokens": [
+          {
+            "surface": "いえ",
+            "reading": "ie",
+            "gloss": {
+              "en": "house",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
+            }
+          },
+          {
+            "surface": "しろい",
+            "reading": "shiroi",
+            "gloss": {
+              "en": "white",
+              "pt-BR": "branco",
+              "es": "blanco"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "います",
+            "reading": "imasu",
+            "gloss": {
+              "en": "to be, exist (people and animals)",
+              "pt-BR": "existir, estar (pessoas e animais)",
+              "es": "estar, haber (personas y animales)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is a white cat at home.",
+          "pt-BR": "Tem um gato branco em casa.",
+          "es": "Hay un gato blanco en casa."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:my_family:q1",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "ちち は ＿ です。",
+        "options": [
+          "いしゃ",
+          "せんせい",
+          "がくせい"
+        ],
+        "answer": "いしゃ",
+        "why": {
+          "en": "The father is a doctor, いしゃ. The mother is the teacher.",
+          "pt-BR": "O pai é médico, いしゃ. A mãe é que é professora.",
+          "es": "El padre es médico, いしゃ. La madre es la profesora."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:my_family:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "わたし の かぞく は よにん です。",
+        "audio": "reading_my_family_1",
+        "options": [
+          {
+            "en": "There are four of us in my family.",
+            "pt-BR": "Minha família tem quatro pessoas.",
+            "es": "En mi familia somos cuatro."
+          },
+          {
+            "en": "I have four brothers.",
+            "pt-BR": "Tenho quatro irmãos.",
+            "es": "Tengo cuatro hermanos."
+          },
+          {
+            "en": "My family has four cats.",
+            "pt-BR": "Minha família tem quatro gatos.",
+            "es": "Mi familia tiene cuatro gatos."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "よにん means four people.",
+          "pt-BR": "よにん quer dizer quatro pessoas.",
+          "es": "よにん quiere decir cuatro personas."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:my_family:q3",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "いもうと は ＿ が すき です。",
+        "options": [
+          "ねこ",
+          "いぬ",
+          "とり"
+        ],
+        "answer": "ねこ",
+        "why": {
+          "en": "The little sister likes cats, ねこ.",
+          "pt-BR": "A irmã mais nova gosta de gatos, ねこ.",
+          "es": "A la hermana menor le gustan los gatos, ねこ."
+        }
+      }
+    ],
+    "after": "words"
+  }
+}

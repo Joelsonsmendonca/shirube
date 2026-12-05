@@ -1,26 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:mo_to",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 5,
     "titles": {
-      "en": "Particles も (Also) and と (And)",
-      "pt-BR": "Partículas も (Também) e と (E)",
-      "es": "Partículas も (También) y と (Y)"
+      "en": "も and と: too and and",
+      "pt-BR": "も e と: também e e",
+      "es": "も y と: también e y"
     },
-    "explanations": {
-      "en": "も replaces は to mean \"also / too\". と connects complete lists of nouns (\"A and B\").",
-      "pt-BR": "も substitui は com sentido de \"também\". と liga substantivos numa lista (\"A e B\").",
-      "es": "も reemplaza a は con sentido de \"también\". と une sustantivos (\"A y B\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "も means too. It takes the place of は: わたし も がくせい です is I am a student too.",
+          "pt-BR": "も quer dizer também. Ele entra no lugar de は: わたし も がくせい です é eu também sou estudante.",
+          "es": "も quiere decir también. Ocupa el lugar de は: わたし も がくせい です es yo también soy estudiante."
+        },
+        "pattern": "わたし も がくせい です"
+      },
+      {
+        "body": {
+          "en": "Common mistake: using は and も together. Only も stays, never は も.",
+          "pt-BR": "Erro comum: usar は e も juntos. Fica só o も, nunca は も.",
+          "es": "Error común: usar は y も juntos. Solo queda も, nunca は も."
+        },
+        "pattern": "は → も"
+      },
+      {
+        "body": {
+          "en": "と joins things in a list, like and in English. いぬ と ねこ is dog and cat.",
+          "pt-BR": "と liga coisas numa lista, como o e do português. いぬ と ねこ é cachorro e gato.",
+          "es": "と une cosas en una lista, como la y del español. いぬ と ねこ es perro y gato."
+        },
+        "pattern": "A と B"
+      },
+      {
+        "body": {
+          "en": "と only joins nouns, not whole sentences. Japanese uses other words to join sentences.",
+          "pt-BR": "と só liga nomes, não frases inteiras. Para ligar frases, o japonês usa outras palavras.",
+          "es": "と solo une nombres, no frases enteras. Para unir frases, el japonés usa otras palabras."
+        },
+        "pattern": "いぬ と ねこ"
+      }
+    ],
     "examples": [
       {
         "sentence": "わたし も がくせい です。",
+        "audio": "mo_to_1",
         "tokens": [
           {
             "surface": "わたし",
+            "reading": "watashi",
             "gloss": {
               "en": "I",
               "pt-BR": "eu",
@@ -29,14 +61,16 @@
           },
           {
             "surface": "も",
+            "reading": "mo",
             "gloss": {
-              "en": "also",
+              "en": "too, also",
               "pt-BR": "também",
               "es": "también"
             }
           },
           {
             "surface": "がくせい",
+            "reading": "gakusei",
             "gloss": {
               "en": "student",
               "pt-BR": "estudante",
@@ -45,24 +79,27 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "am",
-              "pt-BR": "sou",
-              "es": "soy"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
-          "en": "I am also a student.",
+          "en": "I am a student too.",
           "pt-BR": "Eu também sou estudante.",
           "es": "Yo también soy estudiante."
         }
       },
       {
         "sentence": "いぬ と ねこ です。",
+        "audio": "mo_to_2",
         "tokens": [
           {
             "surface": "いぬ",
+            "reading": "inu",
             "gloss": {
               "en": "dog",
               "pt-BR": "cachorro",
@@ -71,14 +108,16 @@
           },
           {
             "surface": "と",
+            "reading": "to",
             "gloss": {
-              "en": "and",
-              "pt-BR": "e",
-              "es": "y"
+              "en": "and (joins things)",
+              "pt-BR": "e (liga coisas)",
+              "es": "y (une cosas)"
             }
           },
           {
             "surface": "ねこ",
+            "reading": "neko",
             "gloss": {
               "en": "cat",
               "pt-BR": "gato",
@@ -87,10 +126,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "are",
-              "pt-BR": "são",
-              "es": "son"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -99,22 +139,295 @@
           "pt-BR": "São um cachorro e um gato.",
           "es": "Son un perro y un gato."
         }
+      },
+      {
+        "sentence": "これ も わたし の ほん です。",
+        "audio": "mo_to_3",
+        "tokens": [
+          {
+            "surface": "これ",
+            "reading": "kore",
+            "gloss": {
+              "en": "this (near me)",
+              "pt-BR": "isto (perto de mim)",
+              "es": "esto (cerca de mí)"
+            }
+          },
+          {
+            "surface": "も",
+            "reading": "mo",
+            "gloss": {
+              "en": "too, also",
+              "pt-BR": "também",
+              "es": "también"
+            }
+          },
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This is my book too.",
+          "pt-BR": "Este também é o meu livro.",
+          "es": "Este también es mi libro."
+        }
+      },
+      {
+        "sentence": "せんせい と わたし です。",
+        "audio": "mo_to_4",
+        "tokens": [
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "と",
+            "reading": "to",
+            "gloss": {
+              "en": "and (joins things)",
+              "pt-BR": "e (liga coisas)",
+              "es": "y (une cosas)"
+            }
+          },
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is the teacher and me.",
+          "pt-BR": "São o professor e eu.",
+          "es": "Son el profesor y yo."
+        }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:mo_to:drill_1",
         "prompt": {
-          "en": "ねこ ___ いぬ です。 (a cat and a dog)",
-          "pt-BR": "ねこ ___ いぬ です。 (um gato e um cachorro)",
-          "es": "ねこ ___ いぬ です。 (un gato y un perro)"
+          "en": "Complete: a cat and a dog.",
+          "pt-BR": "Complete: um gato e um cachorro.",
+          "es": "Completa: un gato y un perro."
         },
+        "sentence": "ねこ ＿ いぬ です。",
         "options": [
           "と",
           "か",
           "へ"
         ],
-        "correctOption": "と"
+        "answer": "と",
+        "why": {
+          "en": "と joins the two nouns: cat and dog.",
+          "pt-BR": "と liga os dois nomes: gato e cachorro.",
+          "es": "と une los dos nombres: gato y perro."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mo_to:drill_2",
+        "prompt": {
+          "en": "Complete: I am a teacher too.",
+          "pt-BR": "Complete: eu também sou professor.",
+          "es": "Completa: yo también soy profesor."
+        },
+        "sentence": "わたし ＿ せんせい です。",
+        "options": [
+          "も",
+          "と",
+          "の"
+        ],
+        "answer": "も",
+        "why": {
+          "en": "も is too and takes the place of は.",
+          "pt-BR": "も é também e entra no lugar de は.",
+          "es": "も es también y ocupa el lugar de は."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mo_to:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "これ も わたし の ほん です。",
+        "options": [
+          {
+            "en": "This is my book too.",
+            "pt-BR": "Este também é o meu livro.",
+            "es": "Este también es mi libro."
+          },
+          {
+            "en": "This is my book.",
+            "pt-BR": "Este é o meu livro.",
+            "es": "Este es mi libro."
+          },
+          {
+            "en": "This book is mine and yours.",
+            "pt-BR": "Este livro é meu e seu.",
+            "es": "Este libro es mío y tuyo."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "も adds the too.",
+          "pt-BR": "も acrescenta o também.",
+          "es": "も añade el también."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mo_to:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "いぬ と ねこ です。",
+        "audio": "mo_to_2",
+        "options": [
+          {
+            "en": "They are a dog and a cat.",
+            "pt-BR": "São um cachorro e um gato.",
+            "es": "Son un perro y un gato."
+          },
+          {
+            "en": "It is just a dog.",
+            "pt-BR": "É só um cachorro.",
+            "es": "Es solo un perro."
+          },
+          {
+            "en": "The dog is a cat too.",
+            "pt-BR": "O cachorro também é gato.",
+            "es": "El perro también es gato."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "と joins dog and cat in a list.",
+          "pt-BR": "と liga cachorro e gato numa lista.",
+          "es": "と une perro y gato en una lista."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mo_to:build_1",
+        "prompt": {
+          "en": "Build the sentence: I am a student too.",
+          "pt-BR": "Monte a frase: Eu também sou estudante.",
+          "es": "Arma la frase: Yo también soy estudiante."
+        },
+        "blocks": [
+          "わたし",
+          "も",
+          "がくせい",
+          "です"
+        ],
+        "extra": [
+          "は"
+        ],
+        "why": {
+          "en": "も takes the place of は.",
+          "pt-BR": "も entra no lugar de は.",
+          "es": "も ocupa el lugar de は."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mo_to:build_2",
+        "prompt": {
+          "en": "Build the sentence: It is the teacher and me.",
+          "pt-BR": "Monte a frase: São o professor e eu.",
+          "es": "Arma la frase: Son el profesor y yo."
+        },
+        "blocks": [
+          "せんせい",
+          "と",
+          "わたし",
+          "です"
+        ],
+        "extra": [
+          "も"
+        ],
+        "why": {
+          "en": "と goes between the two nouns.",
+          "pt-BR": "と fica entre os dois nomes.",
+          "es": "と va entre los dos nombres."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mo_to:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "mo_to_1",
+        "options": [
+          "わたし も がくせい です。",
+          "わたし は がくせい です。"
+        ],
+        "answer": "わたし も がくせい です。",
+        "why": {
+          "en": "You heard mo: too.",
+          "pt-BR": "Você ouviu mo: também.",
+          "es": "Escuchaste mo: también."
+        }
       }
     ]
   }
