@@ -129,4 +129,38 @@ const Map<String, String> enBundle = <String, String>{
   'update.install_now': 'Install {version}',
   'update.verified_ready': 'Verified SHA-256 cleanly. Launching installer…',
   'error.generic': 'Something went wrong ({code}).',
+  'error.SYNC_PIN_INVALID':
+      'Wrong PIN. Check the 6-digit PIN shown on the other device.',
+  'error.SYNC_PIN_LOCKED':
+      'Too many wrong PIN attempts. Stop and reopen receiving on the other device to get a new PIN.',
+  'error.SYNC_PIN_EXPIRED':
+      'The PIN expired. Reopen receiving on the other device and use the new PIN.',
+  'error.SYNC_TIMEOUT':
+      'The other device took too long to respond. Check that receiving is still open and try again.',
+  'error.SYNC_UNREACHABLE':
+      'Couldn\'t connect to that address. Check that both devices are on the same Wi-Fi network and that receiving is open on the other one.',
+  'error.SYNC_INVALID_ADDRESS':
+      'Enter the address shown on the other device, as IP:port.',
+  'error.SYNC_HTTP_ERROR':
+      'The other device answered with an error. Update Shirube on both devices and try again.',
+  'error.SYNC_UNSUPPORTED_VERSION':
+      'The other device uses a different sync version. Update Shirube on both devices.',
+  'error.SYNC_CORRUPT_JSON':
+      'The received data arrived corrupted and nothing was changed. Try again.',
+  'error.SYNC_INVALID_FIELD':
+      'The received data has an invalid format and nothing was changed. Update Shirube on both devices.',
+  'error.SYNC_UNKNOWN_FIELD':
+      'The received data came from a different Shirube version and nothing was changed. Update Shirube on both devices.',
+  'error.SYNC_FAILED': 'Sync failed on the other device. Try again.',
+  'error.SYNC_HOST_UNSUPPORTED_WEB':
+      'The web version can\'t open receiving. Open receiving in the PC or phone app.',
+  'error.SYNC_BT_UNREACHABLE':
+      'Couldn\'t connect over Bluetooth. Open receiving on the other device, check that it\'s paired and nearby, and try again.',
+  'error.SYNC_BT_UNSUPPORTED':
+      'Bluetooth sync isn\'t available on this device. Use Wi-Fi or a USB cable.',
+  'error.SYNC_BT_FAILED':
+      'The Bluetooth connection dropped mid-sync. Move the devices closer and try again.',
+  'error.SYNC_BT_PERMISSION_DENIED':
+      'Shirube needs the Nearby devices permission to use Bluetooth. Allow it in system settings.',
+  'error.SYNC_BT_DISABLED': 'Bluetooth is off. Turn it on and try again.',
 };

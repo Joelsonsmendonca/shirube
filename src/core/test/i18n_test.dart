@@ -90,4 +90,62 @@ void main() {
       );
     });
   });
+
+  group('LocaleRegistry.errorMessage', () {
+    test('uses the code-specific message when one exists', () {
+      final registry =
+          LocaleRegistry(initialBundles: const <String, Map<String, String>>{
+        'en': <String, String>{
+          'error.generic': 'Something failed ({code}).',
+          'error.SYNC_PIN_INVALID': 'Wrong PIN.',
+        },
+      });
+
+      expect(registry.errorMessage('en', 'SYNC_PIN_INVALID'), 'Wrong PIN.');
+    });
+
+    test('falls back to the generic message carrying the code', () {
+      final registry =
+          LocaleRegistry(initialBundles: const <String, Map<String, String>>{
+        'en': <String, String>{'error.generic': 'Something failed ({code}).'},
+      });
+
+      expect(registry.errorMessage('en', 'KANJIVG_NO_STROKES'),
+          'Something failed (KANJIVG_NO_STROKES).');
+    });
+
+    test(
+        'every sync error a user can hit has its own message in every built-in locale',
+        () {
+      const userFacingSyncCodes = <String>[
+        'SYNC_PIN_INVALID',
+        'SYNC_PIN_LOCKED',
+        'SYNC_PIN_EXPIRED',
+        'SYNC_TIMEOUT',
+        'SYNC_UNREACHABLE',
+        'SYNC_INVALID_ADDRESS',
+        'SYNC_HTTP_ERROR',
+        'SYNC_UNSUPPORTED_VERSION',
+        'SYNC_CORRUPT_JSON',
+        'SYNC_INVALID_FIELD',
+        'SYNC_UNKNOWN_FIELD',
+        'SYNC_FAILED',
+        'SYNC_HOST_UNSUPPORTED_WEB',
+        'SYNC_BT_UNREACHABLE',
+        'SYNC_BT_UNSUPPORTED',
+        'SYNC_BT_FAILED',
+        'SYNC_BT_PERMISSION_DENIED',
+        'SYNC_BT_DISABLED',
+      ];
+      final registry = LocaleRegistry.withBuiltInLocales();
+      for (final locale in <String>['pt-BR', 'en', 'es']) {
+        for (final code in userFacingSyncCodes) {
+          expect(registry.allBundles[locale], contains('error.$code'),
+              reason: '$locale is missing error.$code');
+          expect(registry.errorMessage(locale, code), isNot(contains(code)),
+              reason: '$locale shows the raw $code');
+        }
+      }
+    });
+  });
 }

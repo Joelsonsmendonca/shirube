@@ -76,6 +76,17 @@ class LocaleRegistry {
     });
   }
 
+  /// Codes without a dedicated `error.<CODE>` entry still surface through
+  /// `error.generic`, so a new domain code never crashes the UI with
+  /// I18N_KEY_NOT_FOUND before its message is written.
+  String errorMessage(String locale, String code) {
+    final key = 'error.$code';
+    if (_resolveTemplate(locale, key) != null) {
+      return t(locale, key);
+    }
+    return t(locale, 'error.generic', <String, Object>{'code': code});
+  }
+
   String? _resolveTemplate(String locale, String key) {
     for (final candidate in fallbackChain(locale, fallbackLocale)) {
       final bundle = _bundles[candidate];
