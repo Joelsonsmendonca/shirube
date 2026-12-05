@@ -286,6 +286,9 @@ const Map<String, String> enBundle = <String, String>{
   'goal.reviews': 'Today\'s goal: clear {count} reviews',
   'goal.new': 'Today\'s goal: {done} of {target} new kana',
   'settings.goal_section': 'Daily goal',
+  'settings.writing_only': 'Review by writing only',
+  'settings.writing_only_caption':
+      'Reviews leave out words and lesson exercises.',
   'settings.goal_caption': 'New batches per day (5 kana each)',
   'grammar.locked_missing': 'Still to learn: {kana}',
   'lessons.writing_title': 'How the writing works',
@@ -309,6 +312,10 @@ const Map<String, String> enBundle = <String, String>{
   'lesson.exit': 'Leave lesson',
   'lesson.progress': 'Screen {n} of {total}',
   'grammar.completed': 'Done',
-  'words.read': 'I can read it',
+  'words.practice': 'Practise',
+  'words.draw': 'Write by hand',
+  'words.drill_listen': 'Listen and pick what the word means.',
+  'words.drill_read': 'What does this word mean?',
+  'words.drill_build': 'Build the word: {meaning}',
   'words.read_done': 'You can already read this word',
 };

@@ -163,6 +163,9 @@ void main() {
         _lesson(<String, Object?>{'exercises': <Object?>[]}),
         _lesson(<String, Object?>{'before': 'ja:hiragana:dakuten_1'}),
         _lesson(<String, Object?>{
+          'teaches': <String>['っ']
+        }),
+        _lesson(<String, Object?>{
           'steps': <Object?>[
             <String, Object?>{'body': _loc('One. Two. Three. Four.')}
           ]

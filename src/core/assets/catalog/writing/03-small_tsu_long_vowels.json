@@ -167,6 +167,11 @@
         }
       }
     ],
-    "before": "ja:hiragana:dakuten_1"
+    "before": "ja:hiragana:dakuten_1",
+    "teaches": [
+      "っ",
+      "ッ",
+      "ー"
+    ]
   }
 }

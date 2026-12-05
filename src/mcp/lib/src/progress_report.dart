@@ -17,6 +17,7 @@ class ProgressReport {
          reviews: snapshot.reviews,
          today: today,
          batchesPerDay: snapshot.batchesPerDay,
+         writingOnly: snapshot.writingOnly,
        );
 
   final String locale;
@@ -66,7 +67,7 @@ class ProgressReport {
   Map<String, Object?> reviewsToday() => <String, Object?>{
     'today': _progress.today.toIsoDate(),
     'reviewedToday': _progress.reviewsToday,
-    'dueNow': _progress.dueItems.length,
+    'dueNow': _progress.reviewPlan.dueCount,
     'streakDays': _progress.streak.currentDays,
   };
 

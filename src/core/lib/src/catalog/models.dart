@@ -357,6 +357,7 @@ class GrammarLesson {
     required this.examples,
     required this.exercises,
     this.before,
+    this.teaches = const <String>[],
   });
 
   final String id;
@@ -371,6 +372,10 @@ class GrammarLesson {
 
   /// For a writing lesson: the batch or lesson it is studied right before.
   final String? before;
+
+  /// For a writing lesson: signs, such as っ, that words may only use once
+  /// this lesson is finished.
+  final List<String> teaches;
 
   String titleFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(titles, locale, fallbackLocale);

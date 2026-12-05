@@ -4,6 +4,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/word_drill_view.dart';
 
 class MiniWordsScreen extends StatefulWidget {
   const MiniWordsScreen({super.key, required this.controller});
@@ -14,10 +15,45 @@ class MiniWordsScreen extends StatefulWidget {
   State<MiniWordsScreen> createState() => _MiniWordsScreenState();
 }
 
+enum _Open { practice, draw }
+
 class _MiniWordsScreenState extends State<MiniWordsScreen> {
-  String? _practicingWordId;
+  String? _openWordId;
+  _Open? _open;
   List<List<StrokePoint>> _strokes = <List<StrokePoint>>[];
   bool _isDrawing = false;
+  WordDrill? _drill;
+  bool? _answered;
+  int _drillCount = 0;
+
+  void _toggle(WordEntry word, _Open open) => setState(() {
+        final closing = _openWordId == word.id && _open == open;
+        _openWordId = closing ? null : word.id;
+        _open = closing ? null : open;
+        _strokes = <List<StrokePoint>>[];
+        _answered = null;
+        _drill = open == _Open.practice && !closing
+            ? widget.controller.wordDrill(word)
+            : null;
+        _drillCount++;
+        if (_drill?.kind == WordDrillKind.listen) {
+          widget.controller.playWordAudio(word.id);
+        }
+      });
+
+  Future<void> _answer(WordEntry word, bool correct) async {
+    setState(() => _answered = correct);
+    await widget.controller.recordWordAnswer(word, correct: correct);
+  }
+
+  void _nextDrill(WordEntry word) => setState(() {
+        _answered = null;
+        _drill = widget.controller.wordDrill(word);
+        _drillCount++;
+        if (_drill!.kind == WordDrillKind.listen) {
+          widget.controller.playWordAudio(word.id);
+        }
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +96,7 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
               )
             else
               ...words.map((word) {
-                final expanded = _practicingWordId == word.id;
+                final open = _openWordId == word.id ? _open : null;
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
@@ -116,30 +152,45 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                                 child: Icon(Icons.check_circle_rounded,
                                     color: palette.strokeOverlayMatch),
                               ),
-                            )
-                          else
-                            IconButton(
-                              tooltip: c.t('words.read'),
-                              onPressed: () => c.markWordRead(word.id),
-                              icon: const Icon(
-                                  Icons.check_circle_outline_rounded),
                             ),
                           IconButton(
-                            onPressed: () {
-                              setState(() {
-                                _practicingWordId = expanded ? null : word.id;
-                                _strokes = <List<StrokePoint>>[];
-                              });
-                            },
-                            icon: Icon(
-                              expanded
-                                  ? Icons.close_rounded
-                                  : Icons.edit_rounded,
-                            ),
+                            tooltip: c.t('words.practice'),
+                            onPressed: () => _toggle(word, _Open.practice),
+                            icon: Icon(open == _Open.practice
+                                ? Icons.close_rounded
+                                : Icons.quiz_outlined),
+                          ),
+                          IconButton(
+                            tooltip: c.t('words.draw'),
+                            onPressed: () => _toggle(word, _Open.draw),
+                            icon: Icon(open == _Open.draw
+                                ? Icons.close_rounded
+                                : Icons.edit_rounded),
                           ),
                         ],
                       ),
-                      if (expanded) ...<Widget>[
+                      if (open == _Open.practice && _drill != null) ...<Widget>[
+                        const SizedBox(height: 16),
+                        WordDrillView(
+                          key: ValueKey<int>(_drillCount),
+                          controller: c,
+                          word: word,
+                          drill: _drill!,
+                          answered: _answered,
+                          onAnswer: (right) => _answer(word, right),
+                        ),
+                        if (_answered != null) ...<Widget>[
+                          const SizedBox(height: 16),
+                          WordDrillFeedback(
+                            controller: c,
+                            word: word,
+                            drill: _drill!,
+                            answered: _answered!,
+                            onNext: () => _nextDrill(word),
+                          ),
+                        ],
+                      ],
+                      if (open == _Open.draw) ...<Widget>[
                         const SizedBox(height: 12),
                         Center(
                           child: ConstrainedBox(

@@ -6,6 +6,7 @@ class DailyGoal {
     required this.dueToday,
     required this.newLearnedToday,
     required this.newTarget,
+    this.lessonFinishedToday = false,
   });
 
   /// [today] is the local civil date. An item counts as learned today only when
@@ -15,6 +16,7 @@ class DailyGoal {
     required Iterable<ReviewEvent> reviews,
     required Set<String> studyItemIds,
     required int dueToday,
+    bool lessonFinishedToday = false,
     required CivilDate today,
     required int batchesPerDay,
     required int batchSize,
@@ -35,6 +37,7 @@ class DailyGoal {
       dueToday: dueToday,
       newLearnedToday: learnedToday,
       newTarget: wanted < reachable ? wanted : reachable,
+      lessonFinishedToday: lessonFinishedToday,
     );
   }
 
@@ -42,7 +45,10 @@ class DailyGoal {
   final int newLearnedToday;
   final int newTarget;
 
+  /// One lesson finished today stands in for a new batch.
+  final bool lessonFinishedToday;
+
   bool get reviewsCleared => dueToday == 0;
-  bool get newDone => newLearnedToday >= newTarget;
+  bool get newDone => newLearnedToday >= newTarget || lessonFinishedToday;
   bool get met => reviewsCleared && newDone;
 }

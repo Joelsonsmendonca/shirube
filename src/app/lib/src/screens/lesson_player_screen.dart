@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import '../widgets/exercise_view.dart';
 import 'ai_tutor_dialog.dart';
 
 const String _jp = 'NotoSerifJP';
@@ -26,7 +25,6 @@ class LessonPlayerScreen extends StatefulWidget {
 class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   late final LessonSession _session = LessonSession(widget.lesson);
   GrammarToken? _token;
-  final List<int> _built = <int>[];
 
   AppController get c => widget.controller;
 
@@ -39,8 +37,6 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   void _next() => setState(() {
         _session.next();
         _token = null;
-        _picked = null;
-        _built.clear();
       });
 
   @override
@@ -225,17 +221,6 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
 
   Widget _exercise(
       ShirubePalette palette, LessonExercise exercise, bool retry) {
-    final answered = _session.answered;
-    final sentence = switch (exercise) {
-      ChooseExercise(:final sentence) => sentence,
-      MeaningExercise(:final sentence) => sentence,
-      BuildExercise() => null,
-    };
-    final audio = switch (exercise) {
-      ChooseExercise(:final audio) => audio,
-      MeaningExercise(:final audio) => audio,
-      BuildExercise() => null,
-    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -243,239 +228,42 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
           Text(c.t('lesson.retry'),
               style: TextStyle(fontSize: 13, color: palette.inkSecondary)),
         const SizedBox(height: 12),
-        Text(
-          exercise.promptFor(c.uiLocale),
-          style: TextStyle(fontSize: 17, color: palette.inkSecondary),
+        ExerciseView(
+          key: ValueKey<int>(_session.position),
+          controller: c,
+          exercise: exercise,
+          answered: _session.answered,
+          onAnswer: _answer,
+          seed: _session.position,
         ),
-        const SizedBox(height: 20),
-        if (sentence != null)
-          Text(
-            sentence,
-            style: TextStyle(
-                fontFamily: _jp, fontSize: 28, color: palette.inkPrimary),
-          ),
-        if (audio != null) _listen(palette, audio),
-        const SizedBox(height: 24),
-        switch (exercise) {
-          ChooseExercise() => _choose(palette, exercise, answered),
-          MeaningExercise() => _meaning(palette, exercise, answered),
-          BuildExercise() => _build(palette, exercise, answered),
-        },
       ],
     );
   }
-
-  Widget _option(ShirubePalette palette,
-      {required String label,
-      required bool jp,
-      required bool? picked,
-      required VoidCallback? onTap}) {
-    final color = switch (picked) {
-      true => palette.strokeOverlayMatch,
-      false => palette.hankoSeal,
-      null => palette.hairline,
-    };
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(64, 56),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-        side: BorderSide(color: color, width: picked == null ? 1 : 2),
-        foregroundColor: palette.inkPrimary,
-      ),
-      child: Text(label,
-          style: jp
-              ? const TextStyle(fontFamily: _jp, fontSize: 22)
-              : const TextStyle(fontSize: 16)),
-    );
-  }
-
-  String? _picked;
-
-  Widget _choose(ShirubePalette palette, ChooseExercise e, bool? answered) =>
-      Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: <Widget>[
-          for (final option in e.options)
-            _option(
-              palette,
-              label: option,
-              jp: true,
-              picked: answered == null
-                  ? null
-                  : option == e.answer
-                      ? true
-                      : option == _picked
-                          ? false
-                          : null,
-              onTap: answered != null
-                  ? null
-                  : () {
-                      _picked = option;
-                      _answer(e.isCorrect(option));
-                    },
-            ),
-        ],
-      );
-
-  Widget _meaning(ShirubePalette palette, MeaningExercise e, bool? answered) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          for (var i = 0; i < e.options.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: _option(
-                palette,
-                label: e.optionFor(i, c.uiLocale),
-                jp: false,
-                picked: answered == null
-                    ? null
-                    : i == e.answer
-                        ? true
-                        : '$i' == _picked
-                            ? false
-                            : null,
-                onTap: answered != null
-                    ? null
-                    : () {
-                        _picked = '$i';
-                        _answer(e.isCorrect(i));
-                      },
-              ),
-            ),
-        ],
-      );
-
-  Widget _build(ShirubePalette palette, BuildExercise e, bool? answered) {
-    final tiles = _tilesFor(e);
-    TextStyle jp(Color color) =>
-        TextStyle(fontFamily: _jp, fontSize: 22, color: color);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Container(
-          constraints: const BoxConstraints(minHeight: 64),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: palette.guideLine))),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              for (final i in _built)
-                ActionChip(
-                  label: Text(tiles[i], style: jp(palette.inkPrimary)),
-                  onPressed: answered != null
-                      ? null
-                      : () => setState(() => _built.remove(i)),
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 20),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: <Widget>[
-            for (var i = 0; i < tiles.length; i++)
-              if (!_built.contains(i))
-                ActionChip(
-                  label: Text(tiles[i], style: jp(palette.inkPrimary)),
-                  onPressed: answered != null
-                      ? null
-                      : () => setState(() => _built.add(i)),
-                ),
-          ],
-        ),
-        if (answered == null) ...<Widget>[
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: <Widget>[
-              TextButton(
-                onPressed: _built.isEmpty ? null : () => setState(_built.clear),
-                child: Text(c.t('lesson.clear')),
-              ),
-              const SizedBox(width: 8),
-              FilledButton(
-                onPressed: _built.length != e.blocks.length
-                    ? null
-                    : () => _answer(e
-                        .isCorrect(<String>[for (final i in _built) tiles[i]])),
-                child: Text(c.t('lesson.check')),
-              ),
-            ],
-          ),
-        ],
-      ],
-    );
-  }
-
-  /// Shuffled once per screen and stable across rebuilds, seeded by the
-  /// exercise so a retry shows a different order than the first try.
-  List<String> _tilesFor(BuildExercise e) {
-    final seed = e.srsItemId.hashCode ^ _session.position;
-    return _shuffled[seed] ??=
-        (List<String>.of(e.tiles)..shuffle(math.Random(seed)));
-  }
-
-  final Map<int, List<String>> _shuffled = <int, List<String>>{};
 
   Widget _footer(ShirubePalette palette) {
     final screen = _session.current;
     final answered = _session.answered;
-    final isExercise = screen is ExerciseScreen;
-    final String? answerText = switch (screen) {
-      ExerciseScreen(exercise: final ChooseExercise e) => e.answer,
-      ExerciseScreen(exercise: final MeaningExercise e) =>
-        e.optionFor(e.answer, c.uiLocale),
-      ExerciseScreen(exercise: final BuildExercise e) => e.blocks.join(' '),
-      _ => null,
-    };
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
       decoration: BoxDecoration(
         color: answered == null ? null : palette.sheetSurface,
         border: Border(top: BorderSide(color: palette.hairline)),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          if (answered == true)
-            Text(c.t('lesson.right'),
-                style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    color: palette.strokeOverlayMatch)),
-          if (answered == false && isExercise) ...<Widget>[
-            Text(
-              c.t('lesson.wrong', <String, Object>{'answer': answerText ?? ''}),
-              style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: palette.hankoSeal),
-            ),
-            if (screen.exercise.whyFor(c.uiLocale) case final why?) ...<Widget>[
-              const SizedBox(height: 6),
-              Text(why,
-                  style: TextStyle(
-                      fontSize: 15, height: 1.5, color: palette.inkPrimary)),
-            ],
-          ],
-          if (answered != null) const SizedBox(height: 12),
-          if (!isExercise || answered != null)
-            FilledButton(
-              style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52)),
-              onPressed: _next,
-              child: Text(c.t('lesson.next')),
-            ),
-        ],
-      ),
+      child: switch ((screen, answered)) {
+        (ExerciseScreen(:final exercise), final bool right) => ExerciseFeedback(
+            controller: c,
+            exercise: exercise,
+            answered: right,
+            onNext: _next,
+          ),
+        (ExerciseScreen(), null) => const SizedBox.shrink(),
+        _ => FilledButton(
+            style:
+                FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+            onPressed: _next,
+            child: Text(c.t('lesson.next')),
+          ),
+      },
     );
   }
 

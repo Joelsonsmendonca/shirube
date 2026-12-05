@@ -27,6 +27,7 @@ class PersistedAppState {
     this.lastUpdateCheckOn,
     this.playlistUrl,
     this.batchesPerDay,
+    this.writingOnly = false,
   });
 
   final String uiLocale;
@@ -46,6 +47,7 @@ class PersistedAppState {
   final String? lastUpdateCheckOn;
   final String? playlistUrl;
   final int? batchesPerDay;
+  final bool writingOnly;
 }
 
 abstract interface class LocalStore {
@@ -98,6 +100,7 @@ class MemoryLocalStore implements LocalStore {
       lastUpdateCheckOn: _prefs['lastUpdateCheckOn'],
       playlistUrl: _prefs['playlistUrl'],
       batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
+      writingOnly: _prefs['reviewWritingOnly'] == 'true',
     );
   }
 
@@ -343,6 +346,7 @@ class SqliteLocalStore implements LocalStore {
       lastUpdateCheckOn: prefs['lastUpdateCheckOn'],
       playlistUrl: prefs['playlistUrl'],
       batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
+      writingOnly: prefs['reviewWritingOnly'] == 'true',
     );
   }
 

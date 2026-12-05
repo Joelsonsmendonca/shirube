@@ -51,6 +51,7 @@ class StudyContentCodec {
       'examples',
       'exercises',
       'before',
+      'teaches',
     }));
   }
 
@@ -209,6 +210,11 @@ class StudyContentCodec {
         : before != null) {
       o.fail('before');
     }
+    if (kind != LessonKind.writing && o.raw['teaches'] != null) {
+      o.fail('teaches');
+    }
+    final teaches =
+        o.raw['teaches'] == null ? const <String>[] : _texts(o, 'teaches');
     final steps = <LessonStep>[
       for (final (i, item) in o.list('steps').indexed)
         _step(_Obj(
@@ -236,6 +242,7 @@ class StudyContentCodec {
       ]),
       exercises: List<LessonExercise>.unmodifiable(exercises),
       before: before as String?,
+      teaches: List<String>.unmodifiable(teaches),
     );
   }
 

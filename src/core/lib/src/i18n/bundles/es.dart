@@ -295,6 +295,9 @@ const Map<String, String> esBundle = <String, String>{
   'goal.reviews': 'Meta de hoy: vaciar {count} repasos',
   'goal.new': 'Meta de hoy: {done} de {target} kanas nuevos',
   'settings.goal_section': 'Meta diaria',
+  'settings.writing_only': 'Repasar solo escribiendo',
+  'settings.writing_only_caption':
+      'El repaso deja fuera las palabras y los ejercicios de las clases.',
   'settings.goal_caption': 'Lotes nuevos por día (5 kanas cada uno)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
   'lessons.writing_title': 'Cómo funciona la escritura',
@@ -318,6 +321,10 @@ const Map<String, String> esBundle = <String, String>{
   'lesson.exit': 'Salir de la clase',
   'lesson.progress': 'Pantalla {n} de {total}',
   'grammar.completed': 'Completada',
-  'words.read': 'Ya sé leerla',
+  'words.practice': 'Practicar',
+  'words.draw': 'Escribir a mano',
+  'words.drill_listen': 'Escucha y elige lo que significa la palabra.',
+  'words.drill_read': '¿Qué significa esta palabra?',
+  'words.drill_build': 'Arma la palabra: {meaning}',
   'words.read_done': 'Ya sabes leer esta palabra',
 };

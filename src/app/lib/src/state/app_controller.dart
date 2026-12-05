@@ -188,11 +188,24 @@ class AppController extends ChangeNotifier {
         cards: _cards,
         today: todayLocal,
         batchesPerDay: _batchesPerDay,
+        writingOnly: _writingOnly,
       );
 
   StreakSummary get streak => progress.streak;
 
-  int get dueReviewCount => progress.dueItems.length;
+  int get dueReviewCount => progress.reviewPlan.dueCount;
+
+  List<ReviewTask> get reviewTasks => progress.reviewPlan.tasks;
+
+  bool _writingOnly = false;
+  bool get reviewWritingOnly => _writingOnly;
+
+  Future<void> setReviewWritingOnly(bool value) async {
+    _writingOnly = value;
+    await _store.savePref('reviewWritingOnly', value.toString());
+    await _syncReminders();
+    notifyListeners();
+  }
 
   static const int batchSize = LearnerProgress.batchSize;
 
@@ -208,8 +221,18 @@ class AppController extends ChangeNotifier {
 
   Set<String> get readWordIds => progress.readWordIds;
 
-  Future<void> markWordRead(String wordId) =>
-      recordReview(itemId: wordId, rating: FsrsRating.good);
+  /// The next practice question for [word]: listening, reading and building
+  /// take turns, counted by how often the word was practised.
+  WordDrill wordDrill(WordEntry word) => WordDrill.forWord(
+        word,
+        variant: _cards[word.id]?.reps ?? 0,
+        pool: unlockedMiniWords,
+      );
+
+  Future<void> recordWordAnswer(WordEntry word, {required bool correct}) =>
+      recordReview(
+          itemId: word.id,
+          rating: correct ? FsrsRating.good : FsrsRating.again);
 
   List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
 
@@ -300,6 +323,7 @@ class AppController extends ChangeNotifier {
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
+    _writingOnly = state.writingOnly;
     _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);

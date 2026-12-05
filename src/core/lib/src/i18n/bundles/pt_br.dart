@@ -294,6 +294,9 @@ const Map<String, String> ptBrBundle = <String, String>{
   'goal.reviews': 'Meta de hoje: zerar {count} revisões',
   'goal.new': 'Meta de hoje: {done} de {target} kanas novos',
   'settings.goal_section': 'Meta diária',
+  'settings.writing_only': 'Revisar só escrevendo',
+  'settings.writing_only_caption':
+      'A revisão deixa de lado palavras e exercícios das aulas.',
   'settings.goal_caption': 'Lotes novos por dia (5 kanas cada)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
   'lessons.writing_title': 'Como a escrita funciona',
@@ -317,6 +320,10 @@ const Map<String, String> ptBrBundle = <String, String>{
   'lesson.exit': 'Sair da aula',
   'lesson.progress': 'Tela {n} de {total}',
   'grammar.completed': 'Concluída',
-  'words.read': 'Já sei ler',
+  'words.practice': 'Praticar',
+  'words.draw': 'Escrever à mão',
+  'words.drill_listen': 'Ouça e escolha o que a palavra quer dizer.',
+  'words.drill_read': 'O que esta palavra quer dizer?',
+  'words.drill_build': 'Monte a palavra: {meaning}',
   'words.read_done': 'Você já lê esta palavra',
 };

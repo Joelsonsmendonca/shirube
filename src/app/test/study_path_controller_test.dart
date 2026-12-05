@@ -52,13 +52,13 @@ void main() {
     expect(c.dailyGoal.met, isFalse);
   });
 
-  test('reading a word counts toward the words stage', () async {
+  test('practising a word right counts toward the words stage', () async {
     final c = await launch();
     for (final id in c.activeBatch.itemIds) {
       await c.recordReview(itemId: id, rating: FsrsRating.good);
     }
     final word = c.unlockedMiniWords.first;
-    await c.markWordRead(word.id);
+    await c.recordWordAnswer(word, correct: true);
     expect(c.readWordIds, contains(word.id));
     expect(c.studyPath.stages[2].done, 1);
     expect(c.reviewForecast.dueToday, 0,
