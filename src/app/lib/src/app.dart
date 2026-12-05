@@ -45,15 +45,12 @@ class _ShirubeAppState extends State<ShirubeApp> {
               : LayoutBuilder(
                   builder: (context, constraints) {
                     final useRail = constraints.maxWidth >= 760;
-                    final body = IndexedStack(
-                      index: _tabIndex,
-                      children: <Widget>[
-                        HomeScreen(controller: c),
-                        MiniWordsScreen(controller: c),
-                        GrammarScreen(controller: c),
-                        SettingsScreen(controller: c),
-                      ],
-                    );
+                    final body = switch (_tabIndex) {
+                      0 => HomeScreen(controller: c),
+                      1 => MiniWordsScreen(controller: c),
+                      2 => GrammarScreen(controller: c),
+                      _ => SettingsScreen(controller: c),
+                    };
 
                     if (useRail) {
                       return Scaffold(

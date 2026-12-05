@@ -18,9 +18,9 @@ class NoopAudioService implements AudioService {
 }
 
 class OfflineAudioService implements AudioService {
-  OfflineAudioService() : _player = AudioPlayer();
+  AudioPlayer? _player;
 
-  final AudioPlayer _player;
+  AudioPlayer _getOrCreatePlayer() => _player ??= AudioPlayer();
 
   @override
   Future<bool> playKanaReading(String reading) async {
@@ -35,8 +35,9 @@ class OfflineAudioService implements AudioService {
 
   Future<bool> _playAsset(String assetPath) async {
     try {
-      await _player.stop();
-      await _player.play(AssetSource(assetPath));
+      final player = _getOrCreatePlayer();
+      await player.stop();
+      await player.play(AssetSource(assetPath));
       return true;
     } on Object {
       // Graceful degradation when a device lacks audio output or codec support.
@@ -45,5 +46,8 @@ class OfflineAudioService implements AudioService {
   }
 
   @override
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() async {
+    await _player?.dispose();
+    _player = null;
+  }
 }

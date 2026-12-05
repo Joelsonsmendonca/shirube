@@ -118,9 +118,9 @@ jobs:
         run: |
           CLEAN_VER="${VERSION#v}"
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --split-per-abi
           mkdir -p dist/android
-          cp build/app/outputs/flutter-apk/app-release.apk "dist/android/shirube-${CLEAN_VER}-android.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/android/shirube-${CLEAN_VER}-android-arm64.apk"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -156,7 +156,7 @@ jobs:
               "linux-x64": (f"shirube_{ver}_amd64.deb", 0),
               "windows-x64": (f"Shirube-Setup-{ver}-x64.exe", 10),
               "macos-universal": (f"Shirube-{ver}-macos.dmg", 13),
-              "android-arm64": (f"shirube-{ver}-android.apk", 23),
+              "android-arm64": (f"shirube-{ver}-android-arm64.apk", 23),
           }
 
           assets = {}

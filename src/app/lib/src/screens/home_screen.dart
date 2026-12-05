@@ -43,6 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     'assets/images/shirube_logo.png',
                     width: 44,
                     height: 44,
+                    cacheWidth: 132,
+                    cacheHeight: 132,
                     fit: BoxFit.cover,
                     semanticLabel: 'Shirube',
                   ),
