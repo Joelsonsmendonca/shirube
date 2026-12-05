@@ -1,0 +1,379 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shirube_core/shirube_core.dart';
+
+import '../state/app_controller.dart';
+import '../theme/shirube_theme.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key, required this.controller});
+
+  final AppController controller;
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  late AiProviderKind _aiProvider;
+  late final TextEditingController _endpointCtrl;
+  late final TextEditingController _modelCtrl;
+  final TextEditingController _apiKeyCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final cfg = widget.controller.aiConfig;
+    _aiProvider = cfg.provider;
+    _endpointCtrl = TextEditingController(text: cfg.endpointUrl);
+    _modelCtrl = TextEditingController(text: cfg.model);
+  }
+
+  @override
+  void dispose() {
+    _endpointCtrl.dispose();
+    _modelCtrl.dispose();
+    _apiKeyCtrl.dispose();
+    super.dispose();
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _exportBackup() async {
+    final c = widget.controller;
+    final jsonContent = c.exportBackupJson();
+    final savedUri = await FilePicker.saveFile(
+      dialogTitle: c.t('settings.backup_export'),
+      fileName: 'shirube-backup-${c.todayLocal.toIsoDate()}.json',
+      bytes: Uint8List.fromList(utf8.encode(jsonContent)),
+      mimeType: 'application/json',
+    );
+    if (savedUri == null) return;
+    _showMessage(c.t('backup.export_success'));
+  }
+
+  Future<void> _importBackup() async {
+    final c = widget.controller;
+    final picked = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: const <String>['json'],
+    );
+    if (picked.isEmpty) return;
+    try {
+      final bytes = await picked.first.readAsBytes();
+      final raw = utf8.decode(bytes);
+      await c.importBackupJson(raw);
+      _showMessage(c.t('backup.import_success'));
+    } on DomainError catch (err) {
+      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+    } on FormatException {
+      _showMessage(
+        c.t('error.generic',
+            const <String, Object>{'code': 'BACKUP_CORRUPT_JSON'}),
+      );
+    }
+  }
+
+  Future<void> _checkUpdates() async {
+    final c = widget.controller;
+    final result = await c.checkForUpdates();
+    if (result != null && result.updateAvailable) {
+      _showMessage(
+          c.t('update.available', <String, Object>{'version': 'latest'}));
+    } else {
+      _showMessage(
+        c.t('settings.update_up_to_date',
+            <String, Object>{'version': c.currentVersion}),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final palette = context.palette;
+    final formattedTime =
+        '${c.reminderHour.toString().padLeft(2, '0')}:${c.reminderMinute.toString().padLeft(2, '0')}';
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 36),
+          children: <Widget>[
+            Text(
+              c.t('nav.settings'),
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w600,
+                color: palette.inkPrimary,
+              ),
+            ),
+            const SizedBox(height: 20),
+            _SectionCard(
+              title: c.t('settings.language'),
+              child: SegmentedButton<String>(
+                showSelectedIcon: false,
+                segments: const <ButtonSegment<String>>[
+                  ButtonSegment<String>(
+                      value: 'pt-BR', label: Text('Português')),
+                  ButtonSegment<String>(value: 'en', label: Text('English')),
+                  ButtonSegment<String>(value: 'es', label: Text('Español')),
+                ],
+                selected: <String>{c.uiLocale},
+                onSelectionChanged: (v) => c.setLocale(v.first),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.theme'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.follow_system')),
+                    value: c.followSystemTheme,
+                    onChanged: c.setFollowSystemTheme,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      _themeChip(c, ShirubeThemeId.sumiOled,
+                          c.t('settings.theme_sumi_oled')),
+                      _themeChip(
+                          c, ShirubeThemeId.washi, c.t('settings.theme_washi')),
+                      _themeChip(
+                          c, ShirubeThemeId.dark, c.t('settings.theme_dark')),
+                      _themeChip(
+                          c, ShirubeThemeId.light, c.t('settings.theme_light')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.reminder_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.reminder_enable')),
+                    value: c.reminderEnabled,
+                    onChanged: (enabled) => c.updateReminder(
+                      enabled: enabled,
+                      hour: c.reminderHour,
+                      minute: c.reminderMinute,
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(
+                            hour: c.reminderHour, minute: c.reminderMinute),
+                      );
+                      if (picked != null) {
+                        await c.updateReminder(
+                          enabled: c.reminderEnabled,
+                          hour: picked.hour,
+                          minute: picked.minute,
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.schedule_rounded, size: 18),
+                    label: Text(
+                      c.t('settings.reminder_time',
+                          <String, Object>{'time': formattedTime}),
+                    ),
+                  ),
+                  if (c.reminderPermissionDenied) ...<Widget>[
+                    const SizedBox(height: 8),
+                    Text(
+                      c.t('reminder.permission_denied'),
+                      style: TextStyle(fontSize: 13, color: palette.hankoSeal),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.backup_section'),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: _exportBackup,
+                    icon: const Icon(Icons.download_rounded, size: 18),
+                    label: Text(c.t('settings.backup_export')),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _importBackup,
+                    icon: const Icon(Icons.upload_rounded, size: 18),
+                    label: Text(c.t('settings.backup_import')),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.update_section'),
+              child: OutlinedButton.icon(
+                onPressed: _checkUpdates,
+                icon: const Icon(Icons.system_update_rounded, size: 18),
+                label: Text(c.t('settings.update_check')),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.ai_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DropdownButtonFormField<AiProviderKind>(
+                    initialValue: _aiProvider,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.ai_provider'),
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: <DropdownMenuItem<AiProviderKind>>[
+                      DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.none,
+                        child: Text(c.t('settings.ai_provider_none')),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.gemini,
+                        child: Text('Gemini'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.openaiCompatible,
+                        child: Text('OpenAI-compatible'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.ollama,
+                        child: Text('Ollama (local)'),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() => _aiProvider = value);
+                      }
+                    },
+                  ),
+                  if (_aiProvider != AiProviderKind.none) ...<Widget>[
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _endpointCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_endpoint'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _modelCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_model'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _apiKeyCtrl,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: c.t('settings.ai_api_key'),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                  ],
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      onPressed: () async {
+                        await c.saveAiSettings(
+                          provider: _aiProvider,
+                          endpointUrl: _endpointCtrl.text,
+                          model: _modelCtrl.text,
+                          newApiKey: _apiKeyCtrl.text.isEmpty
+                              ? null
+                              : _apiKeyCtrl.text,
+                        );
+                        _apiKeyCtrl.clear();
+                        _showMessage(c.t('settings.ai_saved'));
+                      },
+                      child: Text(c.t('settings.ai_save')),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _themeChip(AppController c, ShirubeThemeId id, String label) {
+    return ChoiceChip(
+      label: Text(label),
+      selected: c.themeId == id,
+      onSelected: (_) => c.setTheme(id),
+    );
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: palette.inkPrimary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}

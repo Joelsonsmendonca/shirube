@@ -70,6 +70,31 @@ jobs:
       - name: Run unit and parity tests
         run: dart test
 
+  app-checks:
+    name: Flutter app (format, analyze, widget tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+
+      - name: Run widget tests
+        run: flutter test
+
   backend-checks:
     name: Go backend (vet and test)
     runs-on: ubuntu-latest
