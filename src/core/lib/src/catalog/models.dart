@@ -15,6 +15,7 @@ class StudyItem {
     required this.groupId,
     required Map<String, String> mnemonics,
     this.kanjiVgFile,
+    this.kanjiVgSmallFile,
     Map<String, String> meanings = const <String, String>{},
     List<String> onReadings = const <String>[],
     List<String> kunReadings = const <String>[],
@@ -33,6 +34,9 @@ class StudyItem {
   final String groupId;
   final Map<String, String> mnemonics;
   final String? kanjiVgFile;
+
+  /// For a yoon: the small ゃ, ゅ or ょ drawn to the right of [kanjiVgFile].
+  final String? kanjiVgSmallFile;
 
   /// Kanji only; a kana is its own sound and carries no meaning.
   final Map<String, String> meanings;

@@ -96,4 +96,32 @@ class KanjiVgGlyph {
 
   final List<StrokePolyline> strokes;
   final List<String> rawPaths;
+
+  /// How much of the box the big kana of a yoon takes, and the small one.
+  /// KanjiVG draws a small ゃ almost as large as や, so it is shrunk further
+  /// here: the size difference is what tells きゃ from きや.
+  static const double _bigScale = 0.62;
+  static const double _smallScale = 0.46;
+
+  /// A yoon such as きゃ, drawn as [big] on the left and [small] on the right,
+  /// sitting on the same baseline, in the order a learner writes them.
+  static KanjiVgGlyph sideBySide(KanjiVgGlyph big, KanjiVgGlyph small) {
+    const bigSize = coordinateSize * _bigScale;
+    const smallSize = coordinateSize * _smallScale;
+    const top = (coordinateSize - bigSize) / 2;
+    Iterable<StrokePolyline> placed(
+            KanjiVgGlyph g, double scale, double dx, double dy) =>
+        g.strokes.map((s) => StrokePolyline(s.points
+            .map((p) => StrokePoint(dx + p.x * scale, dy + p.y * scale))));
+    return KanjiVgGlyph(
+      strokes: <StrokePolyline>[
+        ...placed(big, _bigScale, 0, top),
+        ...placed(small, _smallScale, coordinateSize - smallSize,
+            top + bigSize - smallSize),
+      ],
+      // The SVG paths are only kept for single glyphs; nothing draws a pair
+      // from them.
+      rawPaths: const <String>[],
+    );
+  }
 }

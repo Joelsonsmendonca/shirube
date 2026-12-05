@@ -349,12 +349,17 @@ class AppController extends ChangeNotifier {
   Future<KanjiVgGlyph?> loadGlyphForItem(StudyItem item) async {
     final file = item.kanjiVgFile;
     if (file == null) return null;
-    final cached = _glyphCache[file];
+    final small = item.kanjiVgSmallFile;
+    final key = small == null ? file : '$file+$small';
+    final cached = _glyphCache[key];
     if (cached != null) return cached;
     try {
-      final svg = await rootBundle.loadString('assets/kanjivg/$file');
-      final glyph = KanjiVgParser.parseSvg(svg);
-      _glyphCache[file] = glyph;
+      Future<KanjiVgGlyph> read(String f) async => KanjiVgParser.parseSvg(
+          await rootBundle.loadString('assets/kanjivg/$f'));
+      final glyph = small == null
+          ? await read(file)
+          : KanjiVgGlyph.sideBySide(await read(file), await read(small));
+      _glyphCache[key] = glyph;
       return glyph;
     } on Object {
       return null;
