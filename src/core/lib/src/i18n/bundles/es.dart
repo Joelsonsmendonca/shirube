@@ -256,6 +256,11 @@ const Map<String, String> esBundle = <String, String>{
       'El tutor IA respondió con un campo inválido. Inténtalo de nuevo.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'El tutor IA respondió con un campo desconocido. Inténtalo de nuevo.',
+  'settings.mcp_section': 'Servidor MCP local',
+  'settings.mcp_hint':
+      'Pega este comando en la configuración de MCP de tu agente (Claude, Codex, Antigravity). Solo lee tu progreso en este ordenador.',
+  'settings.mcp_copy': 'Copiar comando',
+  'settings.mcp_copied': 'Comando copiado',
   'settings.playlist_section': 'Tu lista de YouTube',
   'settings.playlist_hint': 'Pega el enlace de la lista',
   'settings.playlist_save': 'Guardar',

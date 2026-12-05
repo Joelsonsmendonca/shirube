@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -591,6 +592,36 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            if (c.mcpCommand case final command?) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.mcp_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      c.t('settings.mcp_hint'),
+                      style: TextStyle(
+                          fontSize: 13, color: context.palette.inkSecondary),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      command,
+                      style: const TextStyle(fontSize: 12.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _copyMcpCommand(command),
+                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        label: Text(c.t('settings.mcp_copy')),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.theme'),
@@ -867,6 +898,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _copyMcpCommand(String command) async {
+    await Clipboard.setData(ClipboardData(text: command));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.controller.t('settings.mcp_copied'))),
     );
   }
 

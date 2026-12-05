@@ -249,6 +249,11 @@ const Map<String, String> enBundle = <String, String>{
       'The AI tutor replied with an invalid field. Try again.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'The AI tutor replied with an unknown field. Try again.',
+  'settings.mcp_section': 'Local MCP server',
+  'settings.mcp_hint':
+      'Paste this command into your agent\'s MCP settings (Claude, Codex, Antigravity). It only reads your progress on this computer.',
+  'settings.mcp_copy': 'Copy command',
+  'settings.mcp_copied': 'Command copied',
   'settings.playlist_section': 'Your YouTube playlist',
   'settings.playlist_hint': 'Paste the playlist link',
   'settings.playlist_save': 'Save',

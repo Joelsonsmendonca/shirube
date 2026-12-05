@@ -256,6 +256,11 @@ const Map<String, String> ptBrBundle = <String, String>{
       'O tutor IA respondeu com um campo inválido. Tente de novo.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'O tutor IA respondeu com um campo desconhecido. Tente de novo.',
+  'settings.mcp_section': 'Servidor MCP local',
+  'settings.mcp_hint':
+      'Cole este comando nas configurações de MCP do seu agente (Claude, Codex, Antigravity). Ele só lê o seu progresso neste computador.',
+  'settings.mcp_copy': 'Copiar comando',
+  'settings.mcp_copied': 'Comando copiado',
   'settings.playlist_section': 'Sua playlist do YouTube',
   'settings.playlist_hint': 'Cole o link da playlist',
   'settings.playlist_save': 'Salvar',

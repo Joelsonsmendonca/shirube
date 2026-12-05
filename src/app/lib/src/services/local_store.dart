@@ -49,6 +49,9 @@ class PersistedAppState {
 }
 
 abstract interface class LocalStore {
+  /// Null when nothing is stored on disk (web, tests).
+  String? get databasePath;
+
   Future<PersistedAppState> loadState();
   Future<void> appendReview(ReviewEvent event);
   Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
@@ -64,6 +67,9 @@ abstract interface class LocalStore {
 }
 
 class MemoryLocalStore implements LocalStore {
+  @override
+  String? get databasePath => null;
+
   final Map<String, String> _prefs = <String, String>{};
   final Map<String, ReviewEvent> _reviews = <String, ReviewEvent>{};
   Set<String> _unlocked = <String>{'ja:hiragana:row_a'};
@@ -164,9 +170,12 @@ class MemoryLocalStore implements LocalStore {
 }
 
 class SqliteLocalStore implements LocalStore {
-  SqliteLocalStore._(this._db);
+  SqliteLocalStore._(this._db, this.databasePath);
 
   final Database _db;
+
+  @override
+  final String databasePath;
 
   static Future<LocalStore> open({String? overridePath}) async {
     if (kIsWeb) {
@@ -253,7 +262,7 @@ class SqliteLocalStore implements LocalStore {
         },
       ),
     );
-    return SqliteLocalStore._(db);
+    return SqliteLocalStore._(db, dbPath);
   }
 
   @override

@@ -10,6 +10,7 @@ import '../services/audio_service.dart';
 import '../services/external_link_service.dart';
 import '../services/local_store.dart';
 import '../services/local_sync_service.dart';
+import '../services/mcp_command.dart';
 import '../services/notification_service.dart';
 import '../services/platform_widget_service.dart';
 import '../theme/shirube_theme.dart';
@@ -27,7 +28,9 @@ class AppController extends ChangeNotifier {
     PlatformWidgetService? widgetService,
     ExternalLinkService? links,
     DateTime Function()? clock,
+    String? Function(String? databasePath)? resolveMcpCommand,
   })  : _store = store,
+        _resolveMcpCommand = resolveMcpCommand ?? _installedMcpCommand,
         _links = links ?? ExternalLinkService(),
         _audio = audio,
         _reminders = reminders,
@@ -117,6 +120,20 @@ class AppController extends ChangeNotifier {
   String get currentVersion => _updater.currentVersion;
   LocalSyncHostInfo? get syncHostInfo => _syncHostInfo;
   int get totalReviewsCount => _reviews.length;
+
+  final String? Function(String? databasePath) _resolveMcpCommand;
+  String? _mcpCommand;
+
+  /// Desktop installs only; null on phones, the web and source builds.
+  String? get mcpCommand => _mcpCommand;
+
+  static String? _installedMcpCommand(String? databasePath) => kIsWeb
+      ? null
+      : McpCommand.build(
+          os: Platform.operatingSystem,
+          executable: Platform.resolvedExecutable,
+          dbPath: databasePath,
+        );
 
   CivilDate get todayLocal => CivilDate.fromLocalDateTime(_clock());
 
@@ -279,6 +296,7 @@ class AppController extends ChangeNotifier {
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
+    _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
