@@ -47,7 +47,9 @@ jobs:
 
   windows:
     name: Build Windows (.exe installer)
-    runs-on: windows-latest
+    # Visual Studio 18 on windows-latest removed the /await coroutine switch that
+    # flutter_local_notifications_windows 1.x still compiles with (error STL1011).
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
@@ -60,10 +62,17 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ inputs.version || github.ref_name }}
+        # pwsh does not stop on a failing native command, so a broken C++ build used to
+        # continue and ship an installer holding only shirube_app.exe.
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $ErrorActionPreference = 'Stop'
           $cleanVer = $env:VERSION.TrimStart('v')
           flutter pub get
           flutter build windows --release
+          foreach ($required in @('build\windows\x64\runner\Release\flutter_windows.dll', 'build\windows\x64\runner\Release\data\app.so')) {
+            if (-not (Test-Path $required)) { throw "Missing $required after flutter build windows" }
+          }
           iscc /DMyAppVersion="$cleanVer" packaging\windows\shirube.iss
 
       - uses: actions/upload-artifact@v4
