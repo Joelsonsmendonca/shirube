@@ -35,6 +35,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
   double? _downloadProgress;
+  late final TextEditingController _playlistCtrl;
+
+  Future<void> _savePlaylist() async {
+    final c = widget.controller;
+    try {
+      await c.setPlaylist(_playlistCtrl.text);
+      _playlistCtrl.text = c.playlistUrl ?? '';
+      _showMessage(c.t('settings.playlist_saved'));
+    } on DomainError catch (err) {
+      _showMessage(c.errorText(err.code));
+    }
+  }
+
+  Future<void> _removePlaylist() async {
+    await widget.controller.clearPlaylist();
+    _playlistCtrl.clear();
+  }
+
   bool _useBluetoothSync = false;
   List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
   String? _selectedBtAddress;
@@ -43,6 +61,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _availableUpdate = widget.controller.launchDetectedUpdate;
+    _playlistCtrl =
+        TextEditingController(text: widget.controller.playlistUrl ?? '');
     final cfg = widget.controller.aiConfig;
     _aiProvider = cfg.provider;
     _endpointCtrl = TextEditingController(text: cfg.endpointUrl);
@@ -56,6 +76,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _apiKeyCtrl.dispose();
     _syncAddrCtrl.dispose();
     _syncPinCtrl.dispose();
+    _playlistCtrl.dispose();
     super.dispose();
   }
 
@@ -511,6 +532,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
                 selected: <String>{c.uiLocale},
                 onSelectionChanged: (v) => c.setLocale(v.first),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.playlist_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  TextField(
+                    controller: _playlistCtrl,
+                    keyboardType: TextInputType.url,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.playlist_hint'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 10,
+                    children: <Widget>[
+                      if (c.playlistUrl != null)
+                        TextButton(
+                          onPressed: _removePlaylist,
+                          child: Text(c.t('settings.playlist_remove')),
+                        ),
+                      FilledButton(
+                        onPressed: _savePlaylist,
+                        child: Text(c.t('settings.playlist_save')),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 14),

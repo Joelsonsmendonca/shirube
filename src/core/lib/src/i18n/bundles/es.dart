@@ -251,4 +251,17 @@ const Map<String, String> esBundle = <String, String>{
       'El tutor IA respondió con un campo inválido. Inténtalo de nuevo.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'El tutor IA respondió con un campo desconocido. Inténtalo de nuevo.',
+  'settings.playlist_section': 'Tu lista de YouTube',
+  'settings.playlist_hint': 'Pega el enlace de la lista',
+  'settings.playlist_save': 'Guardar',
+  'settings.playlist_remove': 'Quitar',
+  'settings.playlist_saved':
+      'Lista guardada. Aparece en la pantalla de inicio.',
+  'home.listen_title': 'Escuchar japonés',
+  'home.listen_subtitle': 'Abrir tu lista en YouTube',
+  'error.PLAYLIST_INVALID_URL':
+      'Este enlace no es de YouTube. En la lista, toca Compartir y copia el enlace.',
+  'error.PLAYLIST_MISSING_LIST':
+      'Este enlace es de un video, no de una lista. Abre la lista y copia su enlace.',
+  'error.LINK_OPEN_FAILED': 'No se pudo abrir el enlace en este dispositivo.',
 };

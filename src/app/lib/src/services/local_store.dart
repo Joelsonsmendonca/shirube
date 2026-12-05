@@ -25,6 +25,7 @@ class PersistedAppState {
     required this.aiModel,
     this.exportedAnkiIds = const <String>{},
     this.lastUpdateCheckOn,
+    this.playlistUrl,
   });
 
   final String uiLocale;
@@ -42,6 +43,7 @@ class PersistedAppState {
   final String aiModel;
   final Set<String> exportedAnkiIds;
   final String? lastUpdateCheckOn;
+  final String? playlistUrl;
 }
 
 abstract interface class LocalStore {
@@ -86,6 +88,7 @@ class MemoryLocalStore implements LocalStore {
       aiModel: _prefs['aiModel'] ?? '',
       exportedAnkiIds: Set<String>.from(_exportedAnkiIds),
       lastUpdateCheckOn: _prefs['lastUpdateCheckOn'],
+      playlistUrl: _prefs['playlistUrl'],
     );
   }
 
@@ -326,6 +329,7 @@ class SqliteLocalStore implements LocalStore {
       aiModel: prefs['aiModel'] ?? '',
       exportedAnkiIds: exportedAnkiIds,
       lastUpdateCheckOn: prefs['lastUpdateCheckOn'],
+      playlistUrl: prefs['playlistUrl'],
     );
   }
 

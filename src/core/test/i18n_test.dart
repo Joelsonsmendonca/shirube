@@ -156,6 +156,9 @@ void main() {
         'AI_RESPONSE_INVALID_JSON',
         'AI_RESPONSE_INVALID_FIELD',
         'AI_RESPONSE_UNKNOWN_FIELD',
+        'PLAYLIST_INVALID_URL',
+        'PLAYLIST_MISSING_LIST',
+        'LINK_OPEN_FAILED',
       ];
       final registry = LocaleRegistry.withBuiltInLocales();
       for (final locale in <String>['pt-BR', 'en', 'es']) {

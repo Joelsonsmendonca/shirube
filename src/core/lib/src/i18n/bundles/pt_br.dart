@@ -251,4 +251,16 @@ const Map<String, String> ptBrBundle = <String, String>{
       'O tutor IA respondeu com um campo inválido. Tente de novo.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'O tutor IA respondeu com um campo desconhecido. Tente de novo.',
+  'settings.playlist_section': 'Sua playlist do YouTube',
+  'settings.playlist_hint': 'Cole o link da playlist',
+  'settings.playlist_save': 'Salvar',
+  'settings.playlist_remove': 'Remover',
+  'settings.playlist_saved': 'Playlist salva. Ela aparece na tela inicial.',
+  'home.listen_title': 'Ouvir japonês',
+  'home.listen_subtitle': 'Abrir sua playlist no YouTube',
+  'error.PLAYLIST_INVALID_URL':
+      'Esse link não é do YouTube. Na playlist, toque em Compartilhar e copie o link.',
+  'error.PLAYLIST_MISSING_LIST':
+      'Esse link é de um vídeo, não de uma playlist. Abra a playlist e copie o link dela.',
+  'error.LINK_OPEN_FAILED': 'Não foi possível abrir o link neste aparelho.',
 };

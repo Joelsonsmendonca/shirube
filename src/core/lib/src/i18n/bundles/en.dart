@@ -244,4 +244,16 @@ const Map<String, String> enBundle = <String, String>{
       'The AI tutor replied with an invalid field. Try again.',
   'error.AI_RESPONSE_UNKNOWN_FIELD':
       'The AI tutor replied with an unknown field. Try again.',
+  'settings.playlist_section': 'Your YouTube playlist',
+  'settings.playlist_hint': 'Paste the playlist link',
+  'settings.playlist_save': 'Save',
+  'settings.playlist_remove': 'Remove',
+  'settings.playlist_saved': 'Playlist saved. It shows on the home screen.',
+  'home.listen_title': 'Listen to Japanese',
+  'home.listen_subtitle': 'Open your YouTube playlist',
+  'error.PLAYLIST_INVALID_URL':
+      'This is not a YouTube link. In the playlist, tap Share and copy the link.',
+  'error.PLAYLIST_MISSING_LIST':
+      'This link is for a video, not a playlist. Open the playlist and copy its link.',
+  'error.LINK_OPEN_FAILED': 'Could not open the link on this device.',
 };

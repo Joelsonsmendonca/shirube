@@ -161,6 +161,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+            if (c.playlistUrl != null) ...<Widget>[
+              const SizedBox(height: 14),
+              _ListenCard(controller: c),
+            ],
             const SizedBox(height: 28),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -459,6 +463,72 @@ class _ReviewCard extends StatelessWidget {
                   child: Text(c.t('home.review_now')),
                 ),
               ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ListenCard extends StatelessWidget {
+  const _ListenCard({required this.controller});
+
+  final AppController controller;
+
+  Future<void> _open(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await controller.openPlaylist();
+    } on DomainError catch (err) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(controller.errorText(err.code))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _open(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.headphones_rounded,
+                  size: 22, color: palette.inkSecondary),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      c.t('home.listen_title'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      c.t('home.listen_subtitle'),
+                      style:
+                          TextStyle(fontSize: 14, color: palette.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.open_in_new_rounded,
+                  size: 18, color: palette.inkSecondary),
             ],
           ),
         ),

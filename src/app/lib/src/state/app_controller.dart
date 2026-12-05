@@ -7,6 +7,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/anki_bridge_service.dart';
 import '../services/audio_service.dart';
+import '../services/external_link_service.dart';
 import '../services/local_store.dart';
 import '../services/local_sync_service.dart';
 import '../services/notification_service.dart';
@@ -23,8 +24,10 @@ class AppController extends ChangeNotifier {
     LocalSyncService? localSync,
     AnkiBridgeService? ankiBridge,
     PlatformWidgetService? widgetService,
+    ExternalLinkService? links,
     DateTime Function()? clock,
   })  : _store = store,
+        _links = links ?? ExternalLinkService(),
         _audio = audio,
         _reminders = reminders,
         _vault = vault,
@@ -60,6 +63,30 @@ class AppController extends ChangeNotifier {
   bool _reminderEnabled = false;
   int _reminderHour = 20;
   CivilDate? _lastUpdateCheckOn;
+  final ExternalLinkService _links;
+  YouTubePlaylistLink? _playlist;
+
+  String? get playlistUrl => _playlist?.url;
+
+  Future<void> setPlaylist(String raw) async {
+    final link = YouTubePlaylistLink.parse(raw);
+    await _store.savePref('playlistUrl', link.url);
+    _playlist = link;
+    notifyListeners();
+  }
+
+  Future<void> clearPlaylist() async {
+    await _store.savePref('playlistUrl', '');
+    _playlist = null;
+    notifyListeners();
+  }
+
+  Future<void> openPlaylist() async {
+    final url = playlistUrl;
+    if (url == null) return;
+    await _links.open(url);
+  }
+
   int _reminderMinute = 0;
   bool _reminderPermissionDenied = false;
 
@@ -277,6 +304,7 @@ class AppController extends ChangeNotifier {
     _customMnemonics = state.customMnemonics;
     _exportedAnkiIds = state.exportedAnkiIds;
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
+    _playlist = _parseStoredPlaylist(state.playlistUrl);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
@@ -654,6 +682,17 @@ class AppController extends ChangeNotifier {
 
   /// A corrupt stored date only means "never checked": the worst outcome is
   /// one extra update check, never a crash at startup.
+  /// Only canonical links are ever saved, so a value that no longer parses
+  /// was edited outside the app: treat it as no playlist rather than crash.
+  static YouTubePlaylistLink? _parseStoredPlaylist(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return YouTubePlaylistLink.parse(raw);
+    } on DomainError {
+      return null;
+    }
+  }
+
   static CivilDate? _parseStoredDate(String? iso) {
     if (iso == null) return null;
     try {

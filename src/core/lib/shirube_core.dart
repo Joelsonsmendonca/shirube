@@ -10,6 +10,7 @@ export 'src/contracts/backup_contract.dart';
 export 'src/contracts/local_sync_contract.dart';
 export 'src/contracts/release_notes_contract.dart';
 export 'src/contracts/sha256.dart';
+export 'src/contracts/youtube_playlist.dart';
 export 'src/errors/domain_error.dart';
 export 'src/i18n/bundles/en.dart';
 export 'src/i18n/bundles/es.dart';
