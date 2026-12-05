@@ -17,11 +17,11 @@ RATE = "-10%"
 
 # 46 basic Kana readings (shared by Hiragana and Katakana) + 26 MVP mini-words
 AUDIO_ITEMS: list[tuple[str, str]] = [
-    ("kana_a", "あ"), ("kana_i", "い"), ("kana_u", "う"), ("kana_e", "え"), ("kana_o", "お"),
+    ("kana_a", "あ"), ("kana_i", "い、"), ("kana_u", "う"), ("kana_e", "え"), ("kana_o", "お"),
     ("kana_ka", "か"), ("kana_ki", "き"), ("kana_ku", "く"), ("kana_ke", "け"), ("kana_ko", "こ"),
     ("kana_sa", "さ"), ("kana_shi", "し"), ("kana_su", "す"), ("kana_se", "せ"), ("kana_so", "そ"),
     ("kana_ta", "た"), ("kana_chi", "ち"), ("kana_tsu", "つ"), ("kana_te", "て"), ("kana_to", "と"),
-    ("kana_na", "な"), ("kana_ni", "に"), ("kana_nu", "ぬ"), ("kana_ne", "ね"), ("kana_no", "の"),
+    ("kana_na", "な"), ("kana_ni", "に"), ("kana_nu", "ぬ、"), ("kana_ne", "ね"), ("kana_no", "の"),
     ("kana_ha", "は"), ("kana_hi", "ひ"), ("kana_fu", "ふ"), ("kana_he", "へ"), ("kana_ho", "ほ"),
     ("kana_ma", "ま"), ("kana_mi", "み"), ("kana_mu", "む"), ("kana_me", "め"), ("kana_mo", "も"),
     ("kana_ya", "や"), ("kana_yu", "ゆ"), ("kana_yo", "よ"),
