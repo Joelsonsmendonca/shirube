@@ -79,11 +79,20 @@ This file is the canonical source of truth for project conventions and rules. Lo
 11. **Tests prove, never decorate.** Never delete, skip (`it.skip`/`test.skip`), or weaken assertions to make CI green. Intentional behavior changes update tests and state the reason in the commit.
 12. **Strict diff scope & gate integrity.** Implement only what was requested — no opportunistic refactors, dead code, TODOs, or speculative abstractions. New dependencies require owner approval. Never use `--no-verify`, never suppress lint rules without an inline reason, and never weaken `.github/workflows/`, `.pre-commit-config.yaml`, or `.secrets.baseline`. Agents never merge to `main`.
 
-## Workflow & Multi-Agent Discipline
+## Learning-First UI & Visual Design (`frontend-design`)
+
+- **Always load and follow the `frontend-design` skill** before creating or reshaping any screen in `src/frontend/mobile` or `src/frontend/web`. Avoid generic, templated SaaS/quiz defaults; aim for an intentional, calm, tactile Japanese calligraphy & ink-on-dark-paper aesthetic tuned for OLED screens (Galaxy S25 Ultra) and ultrawide desktops.
+- **Every UI decision must maximize learning and retention:**
+  - **One cognitive task per screen:** remove decorative clutter during recall so working memory stays focused on the character, sound, and stroke motion.
+  - **Visual continuity across the 3 steps:** anchor the mnemonic shape, KanjiVG stroke guides, and freehand canvas in the same spatial frame so visual association transfers directly into motor memory.
+  - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good`).
+  - **Built for daily 40-minute cadence:** make starting the next batch or due FSRS review a single thumb/stylus tap, keep controls ergonomically reachable for S Pen use without accidental palm hits, and keep typography crisp and legible across `pt-BR`, `en`, and `es`.
+
+## Workflow & Discipline
 
 - **Owner decisions first (`aprovar-decisoes`):** scope, edge cases, new dependencies, API endpoints, and architectural changes are approved via a structured decision doc before coding. Only approved items enter scope.
-- **Sliced delivery (`codar-em-fatias`):** high-risk slices follow the 3-step contract — spec + edge cases + failing tests staged (`git add`) → implementation without modifying staged tests → adversarial review + mutation testing (temporarily break invariants and verify tests catch them) → commit.
-- **Branch policy:** all work lands on `dev` (directly for small slices or via feature branches merged into `dev`). `main` ONLY receives PRs from `dev`. Direct commits to `main` are blocked by pre-commit hook and CI. **Agents never merge into `main`.**
+- **Direct, fast delivery (no multi-agent `codar-em-fatias` ceremony):** implement directly and pragmatically in clean commits while preserving TDD on high-risk logic, edge-case coverage, and strict pre-commit/CI gates.
+- **Branch policy:** all work lands on `dev` (directly or via feature branches merged into `dev`). `main` ONLY receives PRs from `dev`. Direct commits to `main` are blocked by pre-commit hook and CI. **Agents never merge into `main`.**
 - **Pre-commit & CI:** run `pre-commit install` locally. Hooks enforce `no-commit-to-branch` (`main`), `detect-secrets` against `.secrets.baseline`, blocking `.env`/token files, and blocking Portuguese secret variable names (`senha`, `chave`, `segredo`). GitHub Actions repeats all checks (`tsc`, lint, unit/integration tests, i18n parity, secrets scan, and Android APK release builds).
 
 <!-- ai-memory:start -->
