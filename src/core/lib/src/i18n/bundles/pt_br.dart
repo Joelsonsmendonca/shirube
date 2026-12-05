@@ -130,6 +130,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'anki.tsv_saved': 'Arquivo .tsv do Anki exportado com sucesso.',
   'anki.nothing_new': 'Todos os itens aprendidos já foram enviados ao Anki.',
   'update.downloading': 'Baixando e validando SHA-256…',
+  'update.download_progress': 'Baixando: {percent}%',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abrindo instalador…',
   'error.generic': 'Ocorreu um erro ({code}).',

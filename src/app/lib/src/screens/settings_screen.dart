@@ -34,6 +34,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _ankiBusy = false;
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
+  double? _downloadProgress;
   bool _useBluetoothSync = false;
   List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
   String? _selectedBtAddress;
@@ -217,15 +218,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final c = widget.controller;
     final asset = _availableUpdate?.evaluation.asset;
     if (asset == null) return;
-    setState(() => _updateBusy = true);
+    setState(() {
+      _updateBusy = true;
+      _downloadProgress = 0;
+    });
     _showMessage(c.t('update.downloading'));
     try {
-      await c.downloadAndInstallUpdate(asset);
+      await c.downloadAndInstallUpdate(
+        asset,
+        onProgress: (received, total) {
+          if (mounted) {
+            setState(() => _downloadProgress = (received / total).clamp(0, 1));
+          }
+        },
+      );
       _showMessage(c.t('update.verified_ready'));
     } on DomainError catch (err) {
       _showMessage(c.errorText(err.code));
     } finally {
-      if (mounted) setState(() => _updateBusy = false);
+      if (mounted) {
+        setState(() {
+          _updateBusy = false;
+          _downloadProgress = null;
+        });
+      }
     }
   }
 
@@ -578,26 +594,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.update_section'),
-              child: Wrap(
-                spacing: 10,
-                runSpacing: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: _updateBusy ? null : _checkUpdates,
-                    icon: const Icon(Icons.system_update_rounded, size: 18),
-                    label: Text(c.t('settings.update_check')),
-                  ),
-                  if (_availableUpdate != null &&
-                      _availableUpdate!.updateAvailable)
-                    FilledButton.icon(
-                      onPressed: _updateBusy ? null : _installVerifiedUpdate,
-                      icon: const Icon(Icons.verified_user_rounded, size: 18),
-                      label: Text(
-                        c.t('update.install_now', <String, Object>{
-                          'version': _availableUpdate!.latestVersion,
-                        }),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      OutlinedButton.icon(
+                        onPressed: _updateBusy ? null : _checkUpdates,
+                        icon: const Icon(Icons.system_update_rounded, size: 18),
+                        label: Text(c.t('settings.update_check')),
                       ),
+                      if (_availableUpdate != null &&
+                          _availableUpdate!.updateAvailable)
+                        FilledButton.icon(
+                          onPressed:
+                              _updateBusy ? null : _installVerifiedUpdate,
+                          icon:
+                              const Icon(Icons.verified_user_rounded, size: 18),
+                          label: Text(
+                            c.t('update.install_now', <String, Object>{
+                              'version': _availableUpdate!.latestVersion,
+                            }),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (_downloadProgress != null) ...<Widget>[
+                    const SizedBox(height: 14),
+                    LinearProgressIndicator(value: _downloadProgress),
+                    const SizedBox(height: 6),
+                    Text(
+                      c.t('update.download_progress', <String, Object>{
+                        'percent': (_downloadProgress! * 100).floor(),
+                      }),
+                      style:
+                          TextStyle(fontSize: 12, color: palette.inkSecondary),
                     ),
+                  ],
                 ],
               ),
             ),

@@ -506,8 +506,12 @@ class AppController extends ChangeNotifier {
   Future<UpdateCheckResult> checkForUpdateDetails() =>
       _updater.checkWithManifest();
 
-  Future<bool> downloadAndInstallUpdate(ReleaseAsset asset) async {
-    final verifiedPath = await _updater.downloadAndVerify(asset);
+  Future<bool> downloadAndInstallUpdate(
+    ReleaseAsset asset, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    final verifiedPath =
+        await _updater.downloadAndVerify(asset, onProgress: onProgress);
     return _updater.launchVerifiedInstaller(verifiedPath);
   }
 

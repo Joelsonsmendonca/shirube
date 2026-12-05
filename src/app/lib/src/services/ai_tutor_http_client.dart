@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -249,6 +250,7 @@ class ServerlessUpdateService {
     this.manifestUrl =
         'https://github.com/Joelsonsmendonca/shirube/releases/latest/download/latest.json',
     this.currentVersion = appVersion,
+    this.downloadIdleTimeout = const Duration(seconds: 15),
     http.Client? httpClient,
   }) : _client = httpClient ?? http.Client();
 
@@ -257,6 +259,10 @@ class ServerlessUpdateService {
 
   final String manifestUrl;
   final String currentVersion;
+
+  /// Measured between chunks, not over the whole download: a fixed total limit
+  /// cut off large installers on slow but working connections.
+  final Duration downloadIdleTimeout;
   final http.Client _client;
 
   Future<AutoUpdateEvaluation?> checkQuietly() async {
@@ -301,46 +307,59 @@ class ServerlessUpdateService {
     );
   }
 
-  /// Downloads the release asset into temp storage and enforces SHA-256 verification before install.
-  Future<String> downloadAndVerify(ReleaseAsset asset) async {
-    if (kIsWeb) {
-      throw const DomainError('UPDATE_WEB_UNSUPPORTED');
-    }
-    final tempRoot = await getTemporaryDirectory();
-    final updatesDir = Directory(p.join(tempRoot.path, 'shirube_updates'));
-    await updatesDir.create(recursive: true);
-
-    final fileName = Uri.parse(asset.url).pathSegments.isNotEmpty
-        ? Uri.parse(asset.url).pathSegments.last
-        : 'shirube-update.bin';
-    final targetFile = File(p.join(updatesDir.path, fileName));
-
+  Future<Uint8List> downloadVerifiedBytes(
+    ReleaseAsset asset, {
+    void Function(int received, int total)? onProgress,
+  }) async {
     try {
       final resp = await _client
-          .get(Uri.parse(asset.url))
-          .timeout(const Duration(seconds: 45));
+          .send(http.Request('GET', Uri.parse(asset.url)))
+          .timeout(downloadIdleTimeout);
       if (resp.statusCode != 200) {
-        throw const DomainError('UPDATE_DOWNLOAD_FAILED');
+        throw DomainError('UPDATE_DOWNLOAD_FAILED',
+            <String, Object?>{'status': resp.statusCode});
       }
-      final bytes = resp.bodyBytes;
+      final buffer = BytesBuilder(copy: false);
+      await for (final chunk in resp.stream.timeout(downloadIdleTimeout)) {
+        buffer.add(chunk);
+        onProgress?.call(buffer.length, asset.sizeBytes);
+      }
+      final bytes = buffer.takeBytes();
       if (!AutoUpdateEvaluator.verifyDownloadedBytes(
         bytes: bytes,
         expectedAsset: asset,
       )) {
-        if (await targetFile.exists()) {
-          await targetFile.delete();
-        }
         throw const DomainError('UPDATE_HASH_MISMATCH');
       }
-      await targetFile.writeAsBytes(bytes, flush: true);
-      return targetFile.path;
-    } on DomainError {
-      rethrow;
+      return bytes;
     } on TimeoutException {
       throw const DomainError('UPDATE_DOWNLOAD_TIMEOUT');
     } on SocketException {
       throw const DomainError('UPDATE_OFFLINE');
+    } on http.ClientException {
+      throw const DomainError('UPDATE_OFFLINE');
     }
+  }
+
+  /// Nothing is written until the SHA-256 matches, so an interrupted or
+  /// tampered download never leaves an installer on disk.
+  Future<String> downloadAndVerify(
+    ReleaseAsset asset, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    if (kIsWeb) {
+      throw const DomainError('UPDATE_WEB_UNSUPPORTED');
+    }
+    final bytes = await downloadVerifiedBytes(asset, onProgress: onProgress);
+    final tempRoot = await getTemporaryDirectory();
+    final updatesDir = Directory(p.join(tempRoot.path, 'shirube_updates'));
+    await updatesDir.create(recursive: true);
+    final fileName = Uri.parse(asset.url).pathSegments.isNotEmpty
+        ? Uri.parse(asset.url).pathSegments.last
+        : 'shirube-update.bin';
+    final targetFile = File(p.join(updatesDir.path, fileName));
+    await targetFile.writeAsBytes(bytes, flush: true);
+    return targetFile.path;
   }
 
   Future<bool> launchVerifiedInstaller(String verifiedFilePath) async {
