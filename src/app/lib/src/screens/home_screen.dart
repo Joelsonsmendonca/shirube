@@ -114,7 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
               onOpenReview: () => _openReview(context),
               onOpenBatch: () => _openBatch(context, activeBatch),
             ),
-            if (c.suggestedLesson case final lesson?) ...<Widget>[
+            if (c.suggestedLesson ?? c.suggestedReading
+                case final lesson?) ...<Widget>[
               const SizedBox(height: 14),
               _LessonCard(
                 controller: c,
@@ -720,7 +721,9 @@ class _LessonCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      c.t('home.lesson_subtitle'),
+                      c.t(lesson.kind == LessonKind.reading
+                          ? 'home.reading_subtitle'
+                          : 'home.lesson_subtitle'),
                       style:
                           TextStyle(fontSize: 14, color: palette.inkSecondary),
                     ),

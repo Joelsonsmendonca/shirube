@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
 import '../i18n/locale_registry.dart';
+import 'study_path.dart';
 
 /// Language- and script-agnostic study item (character, syllable, or kanji).
 @immutable
@@ -367,7 +368,7 @@ class BuildExercise extends LessonExercise {
           .every((i) => answer[i] == blocks[i]);
 }
 
-enum LessonKind { grammar, writing }
+enum LessonKind { grammar, writing, reading }
 
 @immutable
 class GrammarLesson {
@@ -383,6 +384,7 @@ class GrammarLesson {
     required this.exercises,
     this.before,
     this.teaches = const <String>[],
+    this.after,
   });
 
   final String id;
@@ -401,6 +403,10 @@ class GrammarLesson {
   /// For a writing lesson: signs, such as っ, that words may only use once
   /// this lesson is finished.
   final List<String> teaches;
+
+  /// For a reading: the stage of the path it closes, opening once that stage
+  /// is finished.
+  final StudyStageKind? after;
 
   String titleFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(titles, locale, fallbackLocale);

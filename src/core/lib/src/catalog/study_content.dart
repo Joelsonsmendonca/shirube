@@ -10,6 +10,7 @@ class StudyContent {
     required this.words,
     required this.lessons,
     this.writingLessons = const <GrammarLesson>[],
+    this.readings = const <GrammarLesson>[],
     this.kanji = const <StudyItem>[],
     this.kanjiBatches = const <StudyBatch>[],
   });
@@ -28,23 +29,26 @@ class StudyContent {
     ];
     final lessons = _lessons(index.grammar, files, LessonKind.grammar);
     final writing = _lessons(index.writing, files, LessonKind.writing);
+    final readings = _lessons(index.reading, files, LessonKind.reading);
     final kanji = <StudyItem>[
       for (final path in index.kanji)
         ..._inFile(path, files, StudyContentCodec.parseKanji),
     ];
 
     _unique(words.map((w) => w.id));
-    _unique(<GrammarLesson>[...lessons, ...writing].map((l) => l.id));
+    final all = <GrammarLesson>[...lessons, ...writing, ...readings];
+    _unique(all.map((l) => l.id));
     _unique(lessons.map((l) => 'order ${l.order}'));
     _unique(writing.map((l) => 'writing order ${l.order}'));
-    _unique(<GrammarLesson>[...lessons, ...writing]
-        .expand((l) => l.exercises)
-        .map((e) => e.srsItemId));
+    _unique(readings.map((l) => 'reading after ${l.after!.name}'));
+    _unique(all.expand((l) => l.exercises).map((e) => e.srsItemId));
     _unique(kanji.map((k) => k.id));
     return StudyContent(
       words: List<WordEntry>.unmodifiable(words),
       lessons: List<GrammarLesson>.unmodifiable(lessons),
       writingLessons: List<GrammarLesson>.unmodifiable(writing),
+      readings: List<GrammarLesson>.unmodifiable(
+          readings..sort((a, b) => a.after!.index.compareTo(b.after!.index))),
       kanji: List<StudyItem>.unmodifiable(kanji),
       kanjiBatches: List<StudyBatch>.unmodifiable(_batchesOf(kanji)),
     );
@@ -59,6 +63,10 @@ class StudyContent {
   /// How the script works (the three scripts, dakuten, yoon...), each placed
   /// right before the batch or lesson that needs it.
   final List<GrammarLesson> writingLessons;
+
+  /// A short text at the end of each stage of the path, read for its own
+  /// sake: it stays out of the daily goal and the review.
+  final List<GrammarLesson> readings;
   final List<StudyItem> kanji;
   final List<StudyBatch> kanjiBatches;
 

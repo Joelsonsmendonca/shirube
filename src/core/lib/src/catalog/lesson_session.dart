@@ -16,6 +16,14 @@ class ExampleScreen extends LessonScreen {
   final GrammarExample example;
 }
 
+/// A reading's whole text at once, so it reads as one story rather than
+/// separate sentences.
+class ReadingScreen extends LessonScreen {
+  const ReadingScreen(this.examples);
+
+  final List<GrammarExample> examples;
+}
+
 class ExerciseScreen extends LessonScreen {
   const ExerciseScreen(this.exercise, {this.retry = false});
 
@@ -31,7 +39,10 @@ class LessonSession {
   LessonSession(this.lesson)
       : _queue = <LessonScreen>[
           for (final step in lesson.steps) StepScreen(step),
-          for (final example in lesson.examples) ExampleScreen(example),
+          if (lesson.kind == LessonKind.reading)
+            ReadingScreen(lesson.examples)
+          else
+            for (final example in lesson.examples) ExampleScreen(example),
           for (final exercise in lesson.exercises) ExerciseScreen(exercise),
         ];
 

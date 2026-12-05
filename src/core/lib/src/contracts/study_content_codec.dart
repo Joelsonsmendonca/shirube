@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../catalog/models.dart';
+import '../catalog/study_path.dart';
 import '../errors/domain_error.dart';
 
 /// Reads the study content shipped as JSON: an index plus one file per word
@@ -53,6 +54,7 @@ class StudyContentCodec {
       'exercises',
       'before',
       'teaches',
+      'after',
     }));
   }
 
@@ -142,6 +144,7 @@ class StudyContentCodec {
       'words',
       'grammar',
       'writing',
+      'reading',
       'kanji'
     });
     _checkVersion(doc);
@@ -157,6 +160,9 @@ class StudyContentCodec {
         words: paths('words'),
         grammar: paths('grammar'),
         writing: paths('writing'),
+        // Optional, so an index written before readings existed still loads.
+        reading:
+            doc.raw['reading'] == null ? const <String>[] : paths('reading'),
         kanji: paths('kanji'));
   }
 
@@ -214,6 +220,7 @@ class StudyContentCodec {
     final kind = switch (o.raw['kind']) {
       'grammar' => LessonKind.grammar,
       'writing' => LessonKind.writing,
+      'reading' => LessonKind.reading,
       _ => o.fail('kind'),
     };
     final before = o.raw['before'];
@@ -227,12 +234,20 @@ class StudyContentCodec {
     }
     final teaches =
         o.raw['teaches'] == null ? const <String>[] : _texts(o, 'teaches');
+    final after = switch ((kind, o.raw['after'])) {
+      (LessonKind.reading, final String name) =>
+        StudyStageKind.values.where((s) => s.name == name).firstOrNull ??
+            o.fail('after'),
+      (LessonKind.reading, _) => o.fail('after'),
+      (_, null) => null,
+      _ => o.fail('after'),
+    };
     final steps = <LessonStep>[
       for (final (i, item) in o.list('steps').indexed)
         _step(_Obj(
             item, '${o.path}.steps[$i]', const <String>{'body', 'pattern'})),
     ];
-    if (steps.isEmpty) o.fail('steps');
+    if (steps.isEmpty && kind != LessonKind.reading) o.fail('steps');
     final exerciseIds = <String>{};
     final exercises = <LessonExercise>[
       for (final (i, item) in o.list('exercises').indexed)
@@ -255,6 +270,7 @@ class StudyContentCodec {
       exercises: List<LessonExercise>.unmodifiable(exercises),
       before: before as String?,
       teaches: List<String>.unmodifiable(teaches),
+      after: after,
     );
   }
 
@@ -398,16 +414,18 @@ class StudyContentIndex {
     required this.words,
     required this.grammar,
     required this.writing,
+    this.reading = const <String>[],
     required this.kanji,
   });
 
   final List<String> words;
   final List<String> grammar;
   final List<String> writing;
+  final List<String> reading;
   final List<String> kanji;
 
   List<String> get files =>
-      <String>[...words, ...grammar, ...writing, ...kanji];
+      <String>[...words, ...grammar, ...writing, ...reading, ...kanji];
 }
 
 class _Obj {

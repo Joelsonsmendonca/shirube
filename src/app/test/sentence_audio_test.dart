@@ -12,6 +12,7 @@ void main() {
       for (final lesson in <GrammarLesson>[
         ...content.lessons,
         ...content.writingLessons,
+        ...content.readings,
       ]) ...<String>[
         for (final e in lesson.examples) e.audio,
         for (final e in lesson.exercises)

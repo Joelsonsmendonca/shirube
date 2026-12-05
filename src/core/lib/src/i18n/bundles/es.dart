@@ -267,6 +267,8 @@ const Map<String, String> esBundle = <String, String>{
   'settings.playlist_remove': 'Quitar',
   'settings.playlist_saved':
       'Lista guardada. Aparece en la pantalla de inicio.',
+  'home.reading_subtitle':
+      'Terminaste una etapa: lee un texto corto con lo que aprendiste.',
   'home.lesson_subtitle': 'Una clase corta antes de seguir: unos 3 minutos.',
   'home.listen_title': 'Escuchar japonés',
   'home.listen_subtitle': 'Abrir tu lista en YouTube',
@@ -302,6 +304,8 @@ const Map<String, String> esBundle = <String, String>{
   'grammar.locked_missing': 'Falta aprender: {kana}',
   'lessons.writing_title': 'Cómo funciona la escritura',
   'lessons.grammar_title': 'Gramática',
+  'lessons.reading_title': 'Lecturas',
+  'lessons.reading_locked': 'Se abre cuando termines la etapa {stage}.',
   'lessons.writing_locked': 'Se abre cuando llegues a esta parte de la ruta.',
   'lesson.start': 'Empezar clase',
   'lesson.again': 'Repasar clase',
@@ -311,6 +315,9 @@ const Map<String, String> esBundle = <String, String>{
   'lesson.wrong': 'Respuesta correcta: {answer}',
   'lesson.retry': 'Otra vez, con calma',
   'lesson.listen': 'Escuchar',
+  'lesson.reading_hint': 'Lee el texto con calma.',
+  'lesson.show_translation': 'Mostrar traducción',
+  'lesson.hide_translation': 'Ocultar traducción',
   'lesson.tap_word': 'Toca una palabra para ver cómo se lee y qué significa.',
   'lesson.word_reading': '{surface} ({reading}): {meaning}',
   'lesson.word_meaning': '{surface}: {meaning}',

@@ -236,6 +236,29 @@ class LearnerProgress {
     return null;
   }();
 
+  late final List<ReadingStatus> readingStatuses = () {
+    final right = GrammarProgress.rightAnswers(reviews);
+    final done = <StudyStageKind>{
+      for (final s in studyPath.stages)
+        if (s.completed) s.kind,
+    };
+    return List<ReadingStatus>.unmodifiable(<ReadingStatus>[
+      for (final lesson in content.readings)
+        ReadingStatus(
+          lesson: lesson,
+          unlocked: done.contains(lesson.after),
+          completed: GrammarProgress.isCompleted(lesson, right),
+        ),
+    ]);
+  }();
+
+  late final GrammarLesson? suggestedReading = () {
+    for (final s in readingStatuses) {
+      if (s.unlocked && !s.completed) return s.lesson;
+    }
+    return null;
+  }();
+
   bool get kanjiOpen => studyPath.stages
       .any((s) => s.kind == StudyStageKind.kanji && s.available);
 
@@ -247,6 +270,18 @@ class LearnerProgress {
 
 class WritingLessonStatus {
   const WritingLessonStatus({
+    required this.lesson,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final GrammarLesson lesson;
+  final bool unlocked;
+  final bool completed;
+}
+
+class ReadingStatus {
+  const ReadingStatus({
     required this.lesson,
     required this.unlocked,
     required this.completed,

@@ -82,7 +82,7 @@ def sentence_text(sentence: str) -> str:
 def lesson_items() -> list[tuple[str, str]]:
     index = json.loads((CATALOG / "index.json").read_text(encoding="utf-8"))
     items: dict[str, str] = {}
-    for path in index["grammar"] + index["writing"]:
+    for path in index["grammar"] + index["writing"] + index.get("reading", []):
         lesson = json.loads((CATALOG / path).read_text(encoding="utf-8"))["lesson"]
         for example in lesson["examples"]:
             items[example["audio"]] = sentence_text(example["sentence"])

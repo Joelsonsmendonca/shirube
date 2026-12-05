@@ -67,6 +67,19 @@ class _GrammarScreenState extends State<GrammarScreen> {
                   'kana': s.missingKana.join(' '),
                 }),
               ),
+            const SizedBox(height: 18),
+            Text(c.t('lessons.reading_title'), style: heading(17)),
+            const SizedBox(height: 10),
+            for (final s in c.readingStatuses)
+              _tile(
+                palette,
+                lesson: s.lesson,
+                unlocked: s.unlocked,
+                completed: s.completed,
+                lockedText: c.t('lessons.reading_locked', <String, Object>{
+                  'stage': c.t('path.${s.lesson.after!.name}'),
+                }),
+              ),
           ],
         ),
       ),

@@ -25,6 +25,7 @@ class LessonPlayerScreen extends StatefulWidget {
 class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   late final LessonSession _session = LessonSession(widget.lesson);
   GrammarToken? _token;
+  bool _translated = false;
 
   AppController get c => widget.controller;
 
@@ -37,6 +38,7 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   void _next() => setState(() {
         _session.next();
         _token = null;
+        _translated = false;
       });
 
   @override
@@ -61,6 +63,8 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
                             StepScreen(:final step) => _step(palette, step),
                             ExampleScreen(:final example) =>
                               _example(palette, example),
+                            ReadingScreen(:final examples) =>
+                              _reading(palette, examples),
                             ExerciseScreen(:final exercise, :final retry) =>
                               _exercise(palette, exercise, retry),
                           },
@@ -149,75 +153,126 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
         ),
       );
 
-  Widget _example(ShirubePalette palette, GrammarExample example) {
-    final token = _token;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const SizedBox(height: 24),
-        Wrap(
-          spacing: 4,
-          runSpacing: 8,
-          children: <Widget>[
-            for (final t in example.tokens)
-              InkWell(
-                borderRadius: BorderRadius.circular(6),
-                onTap: () => setState(() => _token = t),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    color: identical(t, token)
-                        ? palette.elevatedSurface
-                        : Colors.transparent,
-                    border:
-                        Border(bottom: BorderSide(color: palette.guideLine)),
-                  ),
-                  child: Text(
-                    t.surface,
-                    style: TextStyle(
-                        fontFamily: _jp,
-                        fontSize: 30,
-                        color: palette.inkPrimary),
-                  ),
+  Widget _tokens(ShirubePalette palette, List<GrammarToken> tokens,
+          {required double size}) =>
+      Wrap(
+        spacing: 4,
+        runSpacing: 8,
+        children: <Widget>[
+          for (final t in tokens)
+            InkWell(
+              borderRadius: BorderRadius.circular(6),
+              onTap: () => setState(() => _token = t),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  color: identical(t, _token)
+                      ? palette.elevatedSurface
+                      : Colors.transparent,
+                  border: Border(bottom: BorderSide(color: palette.guideLine)),
+                ),
+                child: Text(
+                  t.surface,
+                  style: TextStyle(
+                      fontFamily: _jp,
+                      fontSize: size,
+                      color: palette.inkPrimary),
                 ),
               ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        // A fixed line under the sentence, so the sentence never moves when
-        // a word is tapped.
-        SizedBox(
-          height: 52,
-          child: Text(
-            token == null
-                ? c.t('lesson.tap_word')
-                : token.reading == null
-                    ? c.t('lesson.word_meaning', <String, Object>{
-                        'surface': token.surface,
-                        'meaning': token.glossFor(c.uiLocale),
-                      })
-                    : c.t('lesson.word_reading', <String, Object>{
-                        'surface': token.surface,
-                        'reading': token.reading!,
-                        'meaning': token.glossFor(c.uiLocale),
-                      }),
-            style: TextStyle(
-              fontSize: token == null ? 14 : 17,
-              color: token == null ? palette.inkSecondary : palette.inkPrimary,
             ),
-          ),
+        ],
+      );
+
+  // A fixed-height line, so nothing around it moves when a word is tapped.
+  Widget _tokenLine(ShirubePalette palette) {
+    final token = _token;
+    return SizedBox(
+      height: 52,
+      child: Text(
+        token == null
+            ? c.t('lesson.tap_word')
+            : token.reading == null
+                ? c.t('lesson.word_meaning', <String, Object>{
+                    'surface': token.surface,
+                    'meaning': token.glossFor(c.uiLocale),
+                  })
+                : c.t('lesson.word_reading', <String, Object>{
+                    'surface': token.surface,
+                    'reading': token.reading!,
+                    'meaning': token.glossFor(c.uiLocale),
+                  }),
+        style: TextStyle(
+          fontSize: token == null ? 14 : 17,
+          color: token == null ? palette.inkSecondary : palette.inkPrimary,
         ),
-        Text(
-          example.translationFor(c.uiLocale),
-          style: TextStyle(fontSize: 17, color: palette.inkSecondary),
-        ),
-        const SizedBox(height: 8),
-        _listen(palette, example.audio),
-      ],
+      ),
     );
   }
+
+  Widget _example(ShirubePalette palette, GrammarExample example) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const SizedBox(height: 24),
+          _tokens(palette, example.tokens, size: 30),
+          const SizedBox(height: 16),
+          _tokenLine(palette),
+          Text(
+            example.translationFor(c.uiLocale),
+            style: TextStyle(fontSize: 17, color: palette.inkSecondary),
+          ),
+          const SizedBox(height: 8),
+          _listen(palette, example.audio),
+        ],
+      );
+
+  /// The translation stays hidden until asked for, so the learner reads the
+  /// Japanese first; the tapped word shows in the footer, always in reach
+  /// however far the text is scrolled.
+  Widget _reading(ShirubePalette palette, List<GrammarExample> examples) =>
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(c.t('lesson.reading_hint'),
+              style: TextStyle(fontSize: 17, color: palette.inkSecondary)),
+          const SizedBox(height: 20),
+          for (final e in examples)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 18),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        _tokens(palette, e.tokens, size: 24),
+                        if (_translated) ...<Widget>[
+                          const SizedBox(height: 6),
+                          Text(e.translationFor(c.uiLocale),
+                              style: TextStyle(
+                                  fontSize: 15, color: palette.inkSecondary)),
+                        ],
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: c.t('lesson.listen'),
+                    onPressed: () => c.playSentenceAudio(e.audio),
+                    icon: Icon(Icons.volume_up_rounded,
+                        color: palette.inkSecondary),
+                  ),
+                ],
+              ),
+            ),
+          TextButton(
+            onPressed: () => setState(() => _translated = !_translated),
+            child: Text(c.t(_translated
+                ? 'lesson.hide_translation'
+                : 'lesson.show_translation')),
+          ),
+        ],
+      );
 
   Widget _exercise(
       ShirubePalette palette, LessonExercise exercise, bool retry) {
@@ -257,6 +312,19 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
             onNext: _next,
           ),
         (ExerciseScreen(), null) => const SizedBox.shrink(),
+        (ReadingScreen(), _) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              _tokenLine(palette),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52)),
+                onPressed: _next,
+                child: Text(c.t('lesson.next')),
+              ),
+            ],
+          ),
         _ => FilledButton(
             style:
                 FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),

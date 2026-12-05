@@ -7,7 +7,11 @@ const _locales = <String>['pt-BR', 'en', 'es'];
 
 void main() {
   final content = loadTestContent();
-  final all = <GrammarLesson>[...content.lessons, ...content.writingLessons];
+  final all = <GrammarLesson>[
+    ...content.lessons,
+    ...content.writingLessons,
+    ...content.readings,
+  ];
 
   test('grammar lessons are 3 to 5 screens and 6 to 8 exercises', () {
     expect(content.lessons, hasLength(20));
@@ -78,5 +82,68 @@ void main() {
     for (final s in statuses) {
       expect(s.missingKana, isEmpty, reason: s.lesson.id);
     }
+  });
+
+  group('stage readings', () {
+    test('one closes each stage of the path', () {
+      expect(content.readings.map((r) => r.after), StudyStageKind.values);
+    });
+
+    test('are 3 to 5 sentences with 3 questions about them', () {
+      for (final r in content.readings) {
+        expect(r.examples.length, inInclusiveRange(3, 5), reason: r.id);
+        expect(r.exercises, hasLength(3), reason: r.id);
+        for (final e in r.exercises) {
+          expect(e.srsItemId, startsWith('${r.id}:'));
+        }
+      }
+    });
+
+    // Each text uses only the writing its stage has taught by then: no
+    // katakana after hiragana alone, no kanji before the kanji stage, and no
+    // っ or ー before the words stage, since their writing lesson may still
+    // be ahead.
+    test('use only the writing their stage has taught', () {
+      final kana = JapaneseKanaCatalog.build();
+      final hiragana = <String>{
+        for (final i in kana.items)
+          if (i.script == 'hiragana') ...i.symbol.split('')
+      };
+      final katakana = <String>{
+        for (final i in kana.items)
+          if (i.script == 'katakana') ...i.symbol.split('')
+      };
+      final kanji = content.kanji.map((k) => k.symbol).toSet();
+      final ignored = RegExp(r'[\s。、？！＿]');
+      for (final r in content.readings) {
+        final allowed = <String>{
+          ...hiragana,
+          if (r.after != StudyStageKind.hiragana) ...katakana,
+          if (r.after!.index >= StudyStageKind.words.index) ...<String>{
+            'っ',
+            'ッ',
+            'ー'
+          },
+          if (r.after == StudyStageKind.kanji) ...kanji,
+        };
+        final texts = <String>[
+          for (final e in r.examples) e.sentence,
+          for (final e in r.exercises)
+            ...switch (e) {
+              ChooseExercise(:final sentence, :final options) => <String>[
+                  if (sentence != null) sentence,
+                  ...options
+                ],
+              MeaningExercise(:final sentence) => <String>[sentence],
+              BuildExercise(:final blocks) => blocks,
+            },
+        ];
+        for (final text in texts) {
+          for (final ch in text.replaceAll(ignored, '').split('')) {
+            expect(allowed, contains(ch), reason: '${r.id}: $text');
+          }
+        }
+      }
+    });
   });
 }
