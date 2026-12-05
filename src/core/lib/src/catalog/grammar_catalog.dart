@@ -879,5 +879,968 @@ class JapaneseBeginnerGrammar {
         ),
       ],
     ),
+    GrammarLesson(
+      id: 'ja:grammar:deshita',
+      language: 'ja',
+      level: 'N5',
+      order: 11,
+      titles: <String, String>{
+        'en': 'でした — Past of です',
+        'pt-BR': 'でした — Passado de です',
+        'es': 'でした — Pasado de です'
+      },
+      explanations: <String, String>{
+        'en':
+            'Put です in the past with でした ("was"). The polite negative past is じゃありませんでした ("was not").',
+        'pt-BR':
+            'Para o passado de です, use でした ("era, foi"). O negativo educado no passado é じゃありませんでした ("não era").',
+        'es':
+            'Para el pasado de です usa でした ("era, fue"). El negativo cortés en pasado es じゃありませんでした ("no era").'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'きのう は あめ でした。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'きのう', gloss: <String, String>{
+              'en': 'yesterday',
+              'pt-BR': 'ontem',
+              'es': 'ayer'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'あめ', gloss: <String, String>{
+              'en': 'rain',
+              'pt-BR': 'chuva',
+              'es': 'lluvia'
+            }),
+            GrammarToken(surface: 'でした', gloss: <String, String>{
+              'en': 'was',
+              'pt-BR': 'foi',
+              'es': 'fue'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Yesterday was rainy.',
+            'pt-BR': 'Ontem foi um dia de chuva.',
+            'es': 'Ayer fue un día de lluvia.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'テスト は かんたん じゃありませんでした。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'テスト', gloss: <String, String>{
+              'en': 'test',
+              'pt-BR': 'prova',
+              'es': 'examen'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'かんたん', gloss: <String, String>{
+              'en': 'easy',
+              'pt-BR': 'fácil',
+              'es': 'fácil'
+            }),
+            GrammarToken(surface: 'じゃありませんでした', gloss: <String, String>{
+              'en': 'was not',
+              'pt-BR': 'não foi',
+              'es': 'no fue'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'The test was not easy.',
+            'pt-BR': 'A prova não foi fácil.',
+            'es': 'El examen no fue fácil.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:deshita:drill_1',
+          prompt: <String, String>{
+            'en': 'きのう は やすみ ___。',
+            'pt-BR': 'きのう は やすみ ___。',
+            'es': 'きのう は やすみ ___。'
+          },
+          options: <String>['でした', 'です', 'ます'],
+          correctOption: 'でした',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:mashita',
+      language: 'ja',
+      level: 'N5',
+      order: 12,
+      titles: <String, String>{
+        'en': 'ました — Past of verbs',
+        'pt-BR': 'ました — Passado dos verbos',
+        'es': 'ました — Pasado de los verbos'
+      },
+      explanations: <String, String>{
+        'en':
+            'Change ます to ました for the past ("did"), and to ませんでした for the negative past ("did not").',
+        'pt-BR':
+            'Troque ます por ました para o passado ("fiz") e por ませんでした para o negativo no passado ("não fiz").',
+        'es':
+            'Cambia ます por ました para el pasado ("hice") y por ませんでした para el negativo en pasado ("no hice").'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'きのう すし を たべました。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'きのう', gloss: <String, String>{
+              'en': 'yesterday',
+              'pt-BR': 'ontem',
+              'es': 'ayer'
+            }),
+            GrammarToken(surface: 'すし', gloss: <String, String>{
+              'en': 'sushi',
+              'pt-BR': 'sushi',
+              'es': 'sushi'
+            }),
+            GrammarToken(surface: 'を', gloss: <String, String>{
+              'en': 'object',
+              'pt-BR': 'objeto',
+              'es': 'objeto'
+            }),
+            GrammarToken(surface: 'たべました', gloss: <String, String>{
+              'en': 'ate',
+              'pt-BR': 'comi',
+              'es': 'comí'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I ate sushi yesterday.',
+            'pt-BR': 'Ontem eu comi sushi.',
+            'es': 'Ayer comí sushi.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'けさ なにも たべませんでした。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'けさ', gloss: <String, String>{
+              'en': 'this morning',
+              'pt-BR': 'hoje de manhã',
+              'es': 'esta mañana'
+            }),
+            GrammarToken(surface: 'なにも', gloss: <String, String>{
+              'en': 'nothing',
+              'pt-BR': 'nada',
+              'es': 'nada'
+            }),
+            GrammarToken(surface: 'たべませんでした', gloss: <String, String>{
+              'en': 'did not eat',
+              'pt-BR': 'não comi',
+              'es': 'no comí'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I did not eat anything this morning.',
+            'pt-BR': 'Hoje de manhã eu não comi nada.',
+            'es': 'Esta mañana no comí nada.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:mashita:drill_1',
+          prompt: <String, String>{
+            'en': 'きのう ほん を よみ___。',
+            'pt-BR': 'きのう ほん を よみ___。',
+            'es': 'きのう ほん を よみ___。'
+          },
+          options: <String>['ました', 'ます', 'ません'],
+          correctOption: 'ました',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:tai',
+      language: 'ja',
+      level: 'N5',
+      order: 13,
+      titles: <String, String>{
+        'en': 'たい — Wanting to do',
+        'pt-BR': 'たい — Querer fazer',
+        'es': 'たい — Querer hacer'
+      },
+      explanations: <String, String>{
+        'en':
+            'Replace ます with たい to say what you want to do: たべます becomes たべたい ("I want to eat").',
+        'pt-BR':
+            'Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい ("quero comer").',
+        'es':
+            'Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい ("quiero comer").'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'にほん に いきたい です。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'にほん', gloss: <String, String>{
+              'en': 'Japan',
+              'pt-BR': 'Japão',
+              'es': 'Japón'
+            }),
+            GrammarToken(surface: 'に', gloss: <String, String>{
+              'en': 'to',
+              'pt-BR': 'para',
+              'es': 'a'
+            }),
+            GrammarToken(surface: 'いきたい', gloss: <String, String>{
+              'en': 'want to go',
+              'pt-BR': 'quero ir',
+              'es': 'quiero ir'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I want to go to Japan.',
+            'pt-BR': 'Eu quero ir ao Japão.',
+            'es': 'Quiero ir a Japón.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'みず を のみたい です。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'みず', gloss: <String, String>{
+              'en': 'water',
+              'pt-BR': 'água',
+              'es': 'agua'
+            }),
+            GrammarToken(surface: 'を', gloss: <String, String>{
+              'en': 'object',
+              'pt-BR': 'objeto',
+              'es': 'objeto'
+            }),
+            GrammarToken(surface: 'のみたい', gloss: <String, String>{
+              'en': 'want to drink',
+              'pt-BR': 'quero beber',
+              'es': 'quiero beber'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I want to drink water.',
+            'pt-BR': 'Quero beber água.',
+            'es': 'Quiero beber agua.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:tai:drill_1',
+          prompt: <String, String>{
+            'en': 'すし を たべ___ です。',
+            'pt-BR': 'すし を たべ___ です。',
+            'es': 'すし を たべ___ です。'
+          },
+          options: <String>['たい', 'ます', 'ました'],
+          correctOption: 'たい',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:mashou',
+      language: 'ja',
+      level: 'N5',
+      order: 14,
+      titles: <String, String>{
+        'en': 'ましょう / ませんか — Inviting',
+        'pt-BR': 'ましょう / ませんか — Convidar',
+        'es': 'ましょう / ませんか — Invitar'
+      },
+      explanations: <String, String>{
+        'en':
+            'ましょう means "let\'s ..." and ませんか politely invites: "won\'t you ...?"',
+        'pt-BR':
+            'ましょう quer dizer "vamos ..." e ませんか faz um convite educado: "que tal ...?"',
+        'es':
+            'ましょう significa "vamos a ..." y ませんか invita con cortesía: "¿por qué no ...?"'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'こうえん に いきましょう。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'こうえん', gloss: <String, String>{
+              'en': 'park',
+              'pt-BR': 'parque',
+              'es': 'parque'
+            }),
+            GrammarToken(surface: 'に', gloss: <String, String>{
+              'en': 'to',
+              'pt-BR': 'para',
+              'es': 'a'
+            }),
+            GrammarToken(surface: 'いきましょう', gloss: <String, String>{
+              'en': 'let\'s go',
+              'pt-BR': 'vamos',
+              'es': 'vamos'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Let\'s go to the park.',
+            'pt-BR': 'Vamos ao parque.',
+            'es': 'Vamos al parque.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'えいが を みませんか。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'えいが', gloss: <String, String>{
+              'en': 'movie',
+              'pt-BR': 'filme',
+              'es': 'película'
+            }),
+            GrammarToken(surface: 'を', gloss: <String, String>{
+              'en': 'object',
+              'pt-BR': 'objeto',
+              'es': 'objeto'
+            }),
+            GrammarToken(surface: 'みませんか', gloss: <String, String>{
+              'en': 'won\'t you watch?',
+              'pt-BR': 'que tal assistir?',
+              'es': '¿por qué no vemos?'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Would you like to watch a movie?',
+            'pt-BR': 'Que tal assistir a um filme?',
+            'es': '¿Vemos una película?'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:mashou:drill_1',
+          prompt: <String, String>{
+            'en': 'ごはん を たべ___。 (let\'s eat)',
+            'pt-BR': 'ごはん を たべ___。 (vamos comer)',
+            'es': 'ごはん を たべ___。 (vamos a comer)'
+          },
+          options: <String>['ましょう', 'たい', 'ました'],
+          correctOption: 'ましょう',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:kara_made',
+      language: 'ja',
+      level: 'N5',
+      order: 15,
+      titles: <String, String>{
+        'en': 'から / まで — From ... to ...',
+        'pt-BR': 'から / まで — De ... até ...',
+        'es': 'から / まで — Desde ... hasta ...'
+      },
+      explanations: <String, String>{
+        'en':
+            'から marks where or when something starts, まで where or when it ends.',
+        'pt-BR':
+            'から marca onde ou quando algo começa, e まで onde ou quando termina.',
+        'es':
+            'から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina.'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'うち から えき まで あるきます。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'うち', gloss: <String, String>{
+              'en': 'home',
+              'pt-BR': 'casa',
+              'es': 'casa'
+            }),
+            GrammarToken(surface: 'から', gloss: <String, String>{
+              'en': 'from',
+              'pt-BR': 'de',
+              'es': 'desde'
+            }),
+            GrammarToken(surface: 'えき', gloss: <String, String>{
+              'en': 'station',
+              'pt-BR': 'estação',
+              'es': 'estación'
+            }),
+            GrammarToken(surface: 'まで', gloss: <String, String>{
+              'en': 'to, until',
+              'pt-BR': 'até',
+              'es': 'hasta'
+            }),
+            GrammarToken(surface: 'あるきます', gloss: <String, String>{
+              'en': 'walk',
+              'pt-BR': 'ando',
+              'es': 'camino'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I walk from home to the station.',
+            'pt-BR': 'Eu ando de casa até a estação.',
+            'es': 'Camino de casa a la estación.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'げつようび から きんようび まで はたらきます。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'げつようび', gloss: <String, String>{
+              'en': 'Monday',
+              'pt-BR': 'segunda-feira',
+              'es': 'lunes'
+            }),
+            GrammarToken(surface: 'から', gloss: <String, String>{
+              'en': 'from',
+              'pt-BR': 'de',
+              'es': 'desde'
+            }),
+            GrammarToken(surface: 'きんようび', gloss: <String, String>{
+              'en': 'Friday',
+              'pt-BR': 'sexta-feira',
+              'es': 'viernes'
+            }),
+            GrammarToken(surface: 'まで', gloss: <String, String>{
+              'en': 'to, until',
+              'pt-BR': 'até',
+              'es': 'hasta'
+            }),
+            GrammarToken(surface: 'はたらきます', gloss: <String, String>{
+              'en': 'work',
+              'pt-BR': 'trabalho',
+              'es': 'trabajo'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I work from Monday to Friday.',
+            'pt-BR': 'Eu trabalho de segunda a sexta.',
+            'es': 'Trabajo de lunes a viernes.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:kara_made:drill_1',
+          prompt: <String, String>{
+            'en': 'くじ ___ ごじ まで べんきょう します。',
+            'pt-BR': 'くじ ___ ごじ まで べんきょう します。',
+            'es': 'くじ ___ ごじ まで べんきょう します。'
+          },
+          options: <String>['から', 'まで', 'を'],
+          correctOption: 'から',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:suki_ga',
+      language: 'ja',
+      level: 'N5',
+      order: 16,
+      titles: <String, String>{
+        'en': 'が すき です — Liking something',
+        'pt-BR': 'が すき です — Gostar de algo',
+        'es': 'が すき です — Gustar algo'
+      },
+      explanations: <String, String>{
+        'en':
+            'To say you like something, mark it with が: ねこ が すき です ("I like cats"). きらい means the opposite.',
+        'pt-BR':
+            'Para dizer do que você gosta, marque a coisa com が: ねこ が すき です ("eu gosto de gatos"). きらい é o contrário.',
+        'es':
+            'Para decir lo que te gusta, marca la cosa con が: ねこ が すき です ("me gustan los gatos"). きらい es lo contrario.'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'わたし は すし が すき です。',
+          tokens: <GrammarToken>[
+            GrammarToken(
+                surface: 'わたし',
+                gloss: <String, String>{'en': 'I', 'pt-BR': 'eu', 'es': 'yo'}),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'すし', gloss: <String, String>{
+              'en': 'sushi',
+              'pt-BR': 'sushi',
+              'es': 'sushi'
+            }),
+            GrammarToken(surface: 'が', gloss: <String, String>{
+              'en': 'subject',
+              'pt-BR': 'sujeito',
+              'es': 'sujeto'
+            }),
+            GrammarToken(surface: 'すき', gloss: <String, String>{
+              'en': 'liked',
+              'pt-BR': 'gosto',
+              'es': 'gusta'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I like sushi.',
+            'pt-BR': 'Eu gosto de sushi.',
+            'es': 'Me gusta el sushi.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'あに は さかな が きらい です。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'あに', gloss: <String, String>{
+              'en': 'my older brother',
+              'pt-BR': 'meu irmão mais velho',
+              'es': 'mi hermano mayor'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'さかな', gloss: <String, String>{
+              'en': 'fish',
+              'pt-BR': 'peixe',
+              'es': 'pescado'
+            }),
+            GrammarToken(surface: 'が', gloss: <String, String>{
+              'en': 'subject',
+              'pt-BR': 'sujeito',
+              'es': 'sujeto'
+            }),
+            GrammarToken(surface: 'きらい', gloss: <String, String>{
+              'en': 'disliked',
+              'pt-BR': 'não gosta',
+              'es': 'no le gusta'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'My older brother doesn\'t like fish.',
+            'pt-BR': 'Meu irmão mais velho não gosta de peixe.',
+            'es': 'A mi hermano mayor no le gusta el pescado.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:suki_ga:drill_1',
+          prompt: <String, String>{
+            'en': 'ねこ ___ すき です。',
+            'pt-BR': 'ねこ ___ すき です。',
+            'es': 'ねこ ___ すき です。'
+          },
+          options: <String>['が', 'を', 'で'],
+          correctOption: 'が',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:question_words',
+      language: 'ja',
+      level: 'N5',
+      order: 17,
+      titles: <String, String>{
+        'en': 'なに / だれ / どこ / いつ — Question words',
+        'pt-BR': 'なに / だれ / どこ / いつ — Palavras de pergunta',
+        'es': 'なに / だれ / どこ / いつ — Palabras de pregunta'
+      },
+      explanations: <String, String>{
+        'en':
+            'Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).',
+        'pt-BR':
+            'Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).',
+        'es':
+            'Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo).'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'トイレ は どこ です か。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'トイレ', gloss: <String, String>{
+              'en': 'toilet',
+              'pt-BR': 'banheiro',
+              'es': 'baño'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'どこ', gloss: <String, String>{
+              'en': 'where',
+              'pt-BR': 'onde',
+              'es': 'dónde'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+            GrammarToken(surface: 'か', gloss: <String, String>{
+              'en': 'question',
+              'pt-BR': 'pergunta',
+              'es': 'pregunta'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Where is the toilet?',
+            'pt-BR': 'Onde fica o banheiro?',
+            'es': '¿Dónde está el baño?'
+          },
+        ),
+        GrammarExample(
+          sentence: 'あの ひと は だれ です か。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'あの', gloss: <String, String>{
+              'en': 'that',
+              'pt-BR': 'aquela',
+              'es': 'esa'
+            }),
+            GrammarToken(surface: 'ひと', gloss: <String, String>{
+              'en': 'person',
+              'pt-BR': 'pessoa',
+              'es': 'persona'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'だれ', gloss: <String, String>{
+              'en': 'who',
+              'pt-BR': 'quem',
+              'es': 'quién'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+            GrammarToken(surface: 'か', gloss: <String, String>{
+              'en': 'question',
+              'pt-BR': 'pergunta',
+              'es': 'pregunta'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Who is that person?',
+            'pt-BR': 'Quem é aquela pessoa?',
+            'es': '¿Quién es esa persona?'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:question_words:drill_1',
+          prompt: <String, String>{
+            'en': 'えき は ___ です か。 (where?)',
+            'pt-BR': 'えき は ___ です か。 (onde?)',
+            'es': 'えき は ___ です か。 (¿dónde?)'
+          },
+          options: <String>['どこ', 'だれ', 'いつ'],
+          correctOption: 'どこ',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:tsu_counter',
+      language: 'ja',
+      level: 'N5',
+      order: 18,
+      titles: <String, String>{
+        'en': 'ひとつ, ふたつ — Counting things',
+        'pt-BR': 'ひとつ, ふたつ — Contar coisas',
+        'es': 'ひとつ, ふたつ — Contar cosas'
+      },
+      explanations: <String, String>{
+        'en':
+            'For everyday objects, count with ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). The number goes right before the verb.',
+        'pt-BR':
+            'Para objetos do dia a dia, conte com ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). O número vem logo antes do verbo.',
+        'es':
+            'Para objetos cotidianos, cuenta con ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). El número va justo antes del verbo.'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'りんご を ふたつ かいました。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'りんご', gloss: <String, String>{
+              'en': 'apple',
+              'pt-BR': 'maçã',
+              'es': 'manzana'
+            }),
+            GrammarToken(surface: 'を', gloss: <String, String>{
+              'en': 'object',
+              'pt-BR': 'objeto',
+              'es': 'objeto'
+            }),
+            GrammarToken(surface: 'ふたつ', gloss: <String, String>{
+              'en': 'two (things)',
+              'pt-BR': 'duas (coisas)',
+              'es': 'dos (cosas)'
+            }),
+            GrammarToken(surface: 'かいました', gloss: <String, String>{
+              'en': 'bought',
+              'pt-BR': 'comprei',
+              'es': 'compré'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'I bought two apples.',
+            'pt-BR': 'Comprei duas maçãs.',
+            'es': 'Compré dos manzanas.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'たまご が ひとつ あります。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'たまご', gloss: <String, String>{
+              'en': 'egg',
+              'pt-BR': 'ovo',
+              'es': 'huevo'
+            }),
+            GrammarToken(surface: 'が', gloss: <String, String>{
+              'en': 'subject',
+              'pt-BR': 'sujeito',
+              'es': 'sujeto'
+            }),
+            GrammarToken(surface: 'ひとつ', gloss: <String, String>{
+              'en': 'one (thing)',
+              'pt-BR': 'um (coisa)',
+              'es': 'uno (cosa)'
+            }),
+            GrammarToken(surface: 'あります', gloss: <String, String>{
+              'en': 'there is',
+              'pt-BR': 'tem',
+              'es': 'hay'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'There is one egg.',
+            'pt-BR': 'Tem um ovo.',
+            'es': 'Hay un huevo.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:tsu_counter:drill_1',
+          prompt: <String, String>{
+            'en': 'みかん を ___ ください。 (2)',
+            'pt-BR': 'みかん を ___ ください。 (2)',
+            'es': 'みかん を ___ ください。 (2)'
+          },
+          options: <String>['ふたつ', 'ひとつ', 'いつつ'],
+          correctOption: 'ふたつ',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:te_kudasai',
+      language: 'ja',
+      level: 'N5',
+      order: 19,
+      titles: <String, String>{
+        'en': 'て ください — Asking politely',
+        'pt-BR': 'て ください — Pedir com educação',
+        'es': 'て ください — Pedir con cortesía'
+      },
+      explanations: <String, String>{
+        'en':
+            'A verb in the て form plus ください politely asks someone to do it: みて ください ("please look").',
+        'pt-BR':
+            'Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください ("olhe, por favor").',
+        'es':
+            'Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください ("mira, por favor").'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'ここ に なまえ を かいて ください。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'ここ', gloss: <String, String>{
+              'en': 'here',
+              'pt-BR': 'aqui',
+              'es': 'aquí'
+            }),
+            GrammarToken(surface: 'に', gloss: <String, String>{
+              'en': 'to',
+              'pt-BR': 'para',
+              'es': 'a'
+            }),
+            GrammarToken(surface: 'なまえ', gloss: <String, String>{
+              'en': 'name',
+              'pt-BR': 'nome',
+              'es': 'nombre'
+            }),
+            GrammarToken(surface: 'を', gloss: <String, String>{
+              'en': 'object',
+              'pt-BR': 'objeto',
+              'es': 'objeto'
+            }),
+            GrammarToken(surface: 'かいて', gloss: <String, String>{
+              'en': 'write (て form)',
+              'pt-BR': 'escreva (forma て)',
+              'es': 'escribe (forma て)'
+            }),
+            GrammarToken(surface: 'ください', gloss: <String, String>{
+              'en': 'please',
+              'pt-BR': 'por favor',
+              'es': 'por favor'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Please write your name here.',
+            'pt-BR': 'Escreva seu nome aqui, por favor.',
+            'es': 'Escribe tu nombre aquí, por favor.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'もう いちど いって ください。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'もう いちど', gloss: <String, String>{
+              'en': 'once more',
+              'pt-BR': 'mais uma vez',
+              'es': 'una vez más'
+            }),
+            GrammarToken(surface: 'いって', gloss: <String, String>{
+              'en': 'say (て form)',
+              'pt-BR': 'diga (forma て)',
+              'es': 'di (forma て)'
+            }),
+            GrammarToken(surface: 'ください', gloss: <String, String>{
+              'en': 'please',
+              'pt-BR': 'por favor',
+              'es': 'por favor'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'Please say it once more.',
+            'pt-BR': 'Diga mais uma vez, por favor.',
+            'es': 'Dilo una vez más, por favor.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:te_kudasai:drill_1',
+          prompt: <String, String>{
+            'en': 'これ を み___ ください。',
+            'pt-BR': 'これ を み___ ください。',
+            'es': 'これ を み___ ください。'
+          },
+          options: <String>['て', 'た', 'ます'],
+          correctOption: 'て',
+        ),
+      ],
+    ),
+    GrammarLesson(
+      id: 'ja:grammar:adjectives_past',
+      language: 'ja',
+      level: 'N5',
+      order: 20,
+      titles: <String, String>{
+        'en': 'かった / でした — Adjectives in the past',
+        'pt-BR': 'かった / でした — Adjetivos no passado',
+        'es': 'かった / でした — Adjetivos en pasado'
+      },
+      explanations: <String, String>{
+        'en':
+            'い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.',
+        'pt-BR':
+            'Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.',
+        'es':
+            'Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした.'
+      },
+      examples: <GrammarExample>[
+        GrammarExample(
+          sentence: 'きのう は さむかった です。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'きのう', gloss: <String, String>{
+              'en': 'yesterday',
+              'pt-BR': 'ontem',
+              'es': 'ayer'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'さむかった', gloss: <String, String>{
+              'en': 'was cold',
+              'pt-BR': 'estava frio',
+              'es': 'hizo frío'
+            }),
+            GrammarToken(surface: 'です', gloss: <String, String>{
+              'en': 'is (polite)',
+              'pt-BR': 'é (educado)',
+              'es': 'es (cortés)'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'It was cold yesterday.',
+            'pt-BR': 'Ontem estava frio.',
+            'es': 'Ayer hizo frío.'
+          },
+        ),
+        GrammarExample(
+          sentence: 'こうえん は しずか でした。',
+          tokens: <GrammarToken>[
+            GrammarToken(surface: 'こうえん', gloss: <String, String>{
+              'en': 'park',
+              'pt-BR': 'parque',
+              'es': 'parque'
+            }),
+            GrammarToken(surface: 'は', gloss: <String, String>{
+              'en': 'topic',
+              'pt-BR': 'tópico',
+              'es': 'tema'
+            }),
+            GrammarToken(surface: 'しずか', gloss: <String, String>{
+              'en': 'quiet',
+              'pt-BR': 'tranquilo',
+              'es': 'tranquilo'
+            }),
+            GrammarToken(surface: 'でした', gloss: <String, String>{
+              'en': 'was',
+              'pt-BR': 'estava',
+              'es': 'estaba'
+            }),
+          ],
+          translations: <String, String>{
+            'en': 'The park was quiet.',
+            'pt-BR': 'O parque estava tranquilo.',
+            'es': 'El parque estaba tranquilo.'
+          },
+        ),
+      ],
+      drills: <GrammarDrill>[
+        GrammarDrill(
+          srsItemId: 'ja:grammar:adjectives_past:drill_1',
+          prompt: <String, String>{
+            'en': 'すし は おいし___ です。 (past)',
+            'pt-BR': 'すし は おいし___ です。 (passado)',
+            'es': 'すし は おいし___ です。 (pasado)'
+          },
+          options: <String>['かった', 'い', 'でした'],
+          correctOption: 'かった',
+        ),
+      ],
+    ),
   ];
 }

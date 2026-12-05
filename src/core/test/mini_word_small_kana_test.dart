@@ -4,10 +4,8 @@ import 'package:test/test.dart';
 void main() {
   test('a word with a small kana unlocks once its combined syllable is known',
       () {
-    expect(MiniWordUnlocker.isWordUnlocked('きょう', <String>{'き', 'う'}),
-        isFalse);
-    expect(
-        MiniWordUnlocker.isWordUnlocked('きょう', <String>{'き', 'きょ', 'う'}),
+    expect(MiniWordUnlocker.isWordUnlocked('きょう', <String>{'き', 'う'}), isFalse);
+    expect(MiniWordUnlocker.isWordUnlocked('きょう', <String>{'き', 'きょ', 'う'}),
         isTrue);
   });
 
