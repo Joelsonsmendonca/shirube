@@ -132,4 +132,40 @@ const Map<String, String> esBundle = <String, String>{
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
   'error.generic': 'Ocurrió un error ({code}).',
+  'error.SYNC_PIN_INVALID':
+      'PIN incorrecto. Revisa el PIN de 6 dígitos que muestra el otro dispositivo.',
+  'error.SYNC_PIN_LOCKED':
+      'Demasiados intentos con un PIN incorrecto. Cierra y vuelve a abrir la recepción en el otro dispositivo para obtener un PIN nuevo.',
+  'error.SYNC_PIN_EXPIRED':
+      'El PIN caducó. Vuelve a abrir la recepción en el otro dispositivo y usa el PIN nuevo.',
+  'error.SYNC_TIMEOUT':
+      'El otro dispositivo tardó demasiado en responder. Comprueba que la recepción siga abierta e inténtalo de nuevo.',
+  'error.SYNC_UNREACHABLE':
+      'No se pudo conectar a esa dirección. Comprueba que ambos dispositivos estén en la misma red Wi-Fi y que la recepción esté abierta en el otro.',
+  'error.SYNC_INVALID_ADDRESS':
+      'Escribe la dirección que muestra el otro dispositivo, con el formato IP:puerto.',
+  'error.SYNC_HTTP_ERROR':
+      'El otro dispositivo respondió con un error. Actualiza Shirube en ambos dispositivos e inténtalo de nuevo.',
+  'error.SYNC_UNSUPPORTED_VERSION':
+      'El otro dispositivo usa otra versión de la sincronización. Actualiza Shirube en ambos dispositivos.',
+  'error.SYNC_CORRUPT_JSON':
+      'Los datos recibidos llegaron dañados y no se cambió nada. Inténtalo de nuevo.',
+  'error.SYNC_INVALID_FIELD':
+      'Los datos recibidos tienen un formato no válido y no se cambió nada. Actualiza Shirube en ambos dispositivos.',
+  'error.SYNC_UNKNOWN_FIELD':
+      'Los datos recibidos vienen de otra versión de Shirube y no se cambió nada. Actualiza Shirube en ambos dispositivos.',
+  'error.SYNC_FAILED':
+      'La sincronización falló en el otro dispositivo. Inténtalo de nuevo.',
+  'error.SYNC_HOST_UNSUPPORTED_WEB':
+      'La versión web no puede abrir la recepción. Ábrela en la app del PC o del móvil.',
+  'error.SYNC_BT_UNREACHABLE':
+      'No se pudo conectar por Bluetooth. Abre la recepción en el otro dispositivo, comprueba que esté emparejado y cerca, e inténtalo de nuevo.',
+  'error.SYNC_BT_UNSUPPORTED':
+      'La sincronización por Bluetooth no está disponible en este dispositivo. Usa Wi-Fi o cable USB.',
+  'error.SYNC_BT_FAILED':
+      'La conexión Bluetooth se cortó a mitad de la sincronización. Acerca los dispositivos e inténtalo de nuevo.',
+  'error.SYNC_BT_PERMISSION_DENIED':
+      'Shirube necesita el permiso de dispositivos cercanos para usar Bluetooth. Actívalo en los ajustes del sistema.',
+  'error.SYNC_BT_DISABLED':
+      'El Bluetooth está apagado. Actívalo e inténtalo de nuevo.',
 };

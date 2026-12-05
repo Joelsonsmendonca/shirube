@@ -89,7 +89,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await c.importBackupJson(raw);
       _showMessage(c.t('backup.import_success'));
     } on DomainError catch (err) {
-      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+      _showMessage(c.errorText(err.code));
     } on FormatException {
       _showMessage(
         c.t('error.generic',
@@ -107,7 +107,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       await c.startLocalSyncHost();
     } on DomainError catch (err) {
-      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+      _showMessage(c.errorText(err.code));
     }
   }
 
@@ -145,7 +145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _showMessage(
           c.t('sync.success', <String, Object>{'reviews': totalReviews}));
     } on DomainError catch (err) {
-      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+      _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _syncBusy = false);
     }
@@ -225,7 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (err.code == 'UPDATE_HASH_MISMATCH') {
         _showMessage(c.t('update.checksum_failed'));
       } else {
-        _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+        _showMessage(c.errorText(err.code));
       }
     } finally {
       if (mounted) setState(() => _updateBusy = false);
@@ -365,15 +365,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Expanded(
                           child: DropdownButtonFormField<String>(
                             initialValue: _selectedBtAddress,
+                            isExpanded: true,
                             decoration: InputDecoration(
                               labelText: c.t('sync.bt_paired_device'),
                               border: const OutlineInputBorder(),
                             ),
+                            selectedItemBuilder: (_) => _pairedDevices
+                                .map(
+                                  (d) => Text(
+                                    d.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
+                                .toList(),
                             items: _pairedDevices
                                 .map(
                                   (d) => DropdownMenuItem<String>(
                                     value: d.address,
-                                    child: Text('${d.name} (${d.address})'),
+                                    child: Text(
+                                      '${d.name} (${d.address})',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
                                   ),
                                 )
                                 .toList(),

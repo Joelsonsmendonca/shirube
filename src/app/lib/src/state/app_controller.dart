@@ -92,6 +92,8 @@ class AppController extends ChangeNotifier {
           [Map<String, Object> params = const <String, Object>{}]) =>
       locales.t(_uiLocale, key, params);
 
+  String errorText(String code) => locales.errorMessage(_uiLocale, code);
+
   /// Returns user's personal custom mnemonic if present for this item/locale, else built-in.
   String mnemonicForItem(StudyItem item) {
     final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
