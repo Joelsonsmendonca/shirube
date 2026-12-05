@@ -1,6 +1,13 @@
-# Dependencies
-node_modules/
-.pnpm-store/
+# Dart & Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/generated_plugin_registrant.dart
+
+# Go
+src/backend/bin/
 
 # Environment & secrets (never commit real secrets)
 .env
@@ -12,18 +19,16 @@ node_modules/
 *.keystore
 *.jks
 
-# Build outputs
+# Release binaries & installers
 dist/
-build/
-.expo/
-.vite/
-src-tauri/target/
 *.apk
 *.aab
 *.ipa
 *.dmg
 *.AppImage
 *.deb
+*.exe
+*.msix
 
 # Local databases & runtime files
 *.db
@@ -31,7 +36,6 @@ src-tauri/target/
 *.sqlite3
 *.log
 coverage/
-.turbo/
 
 # OS & editor files
 .DS_Store

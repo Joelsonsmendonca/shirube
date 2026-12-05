@@ -8,16 +8,16 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 - **Source:** [KanjiVG](https://kanjivg.tagaini.net/) ([GitHub](https://github.com/KanjiVG/kanjivg))
 - **Author:** Ulrich Apel and contributors
 - **License:** [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/)
-- **Usage:** Stroke order, stroke direction, and SVG vector paths for Hiragana, Katakana, and Kanji.
+- **Usage:** Stroke order, stroke direction, and SVG vector paths (`0..109` viewBox) for Hiragana, Katakana, and Kanji. Embedded Kana stroke SVGs in `src/core/assets/kanjivg/` are derived from KanjiVG and remain subject to CC BY-SA 3.0.
 
 ### JMdict & KANJIDIC2
 - **Source:** [Electronic Dictionary Research and Development Group (EDRDG)](https://www.edrdg.org/)
 - **License:** [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
 - **Usage:** Offline Japanese vocabulary dictionary, readings, meanings, and Kanji metadata.
 
-## Open-Source Libraries & Ecosystems
+## Algorithms, Frameworks & Open-Source Ecosystems
 
-- **[ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs):** TypeScript implementation of the Free Spaced Repetition Scheduler (FSRS) algorithm.
-- **[perfect-freehand](https://github.com/steveruizok/perfect-freehand):** Pressure-sensitive freehand stroke rendering on Web & Desktop Canvas.
-- **[@shopify/react-native-skia](https://github.com/Shopify/react-native-skia):** Native GPU canvas rendering for S Pen and Apple Pencil on Android and iOS.
-- **[AnkiDroid API](https://github.com/ankidroid/Anki-Android):** Official Android ContentProvider API for offline Anki integration.
+- **[FSRS (Free Spaced Repetition Scheduler)](https://github.com/open-spaced-repetition/fsrs4anki):** Open-source spaced repetition algorithm (DSR model, FSRS-5) created by Jarrett Ye and the Open Spaced Repetition community.
+- **[Flutter & Dart](https://flutter.dev/):** Cross-platform native GPU UI framework and language powering Android, iOS, Linux, Windows, macOS, and Web.
+- **[AnkiDroid API](https://github.com/ankidroid/Anki-Android):** Official Android ContentProvider API (`AddContentApi`) for offline Anki integration.
+- **[Go](https://go.dev/), [chi](https://github.com/go-chi/chi), [Huma](https://huma.rocks/), [sqlc](https://sqlc.dev/), [pgx](https://github.com/jackc/pgx):** Open-source backend ecosystem powering Shirube's optional self-hostable sync server.

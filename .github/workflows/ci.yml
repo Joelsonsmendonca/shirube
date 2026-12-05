@@ -42,28 +42,53 @@ jobs:
             echo "::error::Blocked secret file tracked in git."
             exit 1
           fi
-          if git grep -n -E -i '\b(senha|chave|segredo)[[:alnum:]_]*["'\'']?[[:space:]]*[:=][[:space:]]*["'\''][^"'\'']{8,}["'\'']' -- ':!.pre-commit-config.yaml' ':!.github/workflows/ci.yml' ':!pnpm-lock.yaml' ':!package-lock.json'; then
+          if git grep -n -E -i '\b(senha|chave|segredo)[[:alnum:]_]*["'\'']?[[:space:]]*[:=][[:space:]]*["'\''][^"'\'']{8,}["'\'']' -- ':!.pre-commit-config.yaml' ':!.github/workflows/ci.yml' ':!pubspec.lock'; then
             echo "::error::Potential Portuguese secret literal found."
             exit 1
           fi
 
-  checks:
-    name: Typecheck, lint, and tests
+  core-checks:
+    name: Pure Dart core (format, analyze, test)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/core
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
+      - uses: dart-lang/setup-dart@v1
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile || pnpm install
+        run: dart pub get
 
-      - name: Run workspace checks
-        run: pnpm check
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis
+        run: dart analyze --fatal-infos
+
+      - name: Run unit and parity tests
+        run: dart test
+
+  backend-checks:
+    name: Go backend (vet and test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache-dependency-path: src/backend/go.sum
+
+      - name: Run Go checks when module exists
+        run: |
+          if [ -f go.mod ]; then
+            go vet ./...
+            go test -race ./...
+          else
+            echo "Go backend module not initialized yet."
+          fi

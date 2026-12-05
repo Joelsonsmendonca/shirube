@@ -1,21 +1,21 @@
 # Shirube — Agent Instructions
 
-Open-source (GPL-3.0), local-first Japanese learning application for **Android** (S Pen), **iOS** (Apple Pencil), **Web**, and **Desktop PC** (Linux/Windows/macOS). Built as a companion to **Anki** (not a replacement): visual mnemonics, 3-step stylus writing practice powered by KanjiVG + FSRS, offline daily reminders, native AnkiDroid/AnkiConnect export, optional multi-device sync, and BYOK AI modules (grammar lab & graded reader).
+Open-source (GPL-3.0), local-first Japanese learning application built as a single native **Flutter (Dart)** client for **Android** (S Pen), **iOS** (Apple Pencil), **Linux**, **Windows**, **macOS**, and **Web**, with a pure **Dart** domain core (`src/core`) and an optional **Go** self-hostable sync server (`src/backend`). Built as a companion to **Anki** (not a replacement): visual mnemonics, 3-step stylus writing practice powered by KanjiVG + FSRS-5, dynamic real mini-words, zero-beginner offline grammar, offline daily reminders, native AnkiDroid/AnkiConnect export, serverless GitHub Releases auto-update, optional multi-device sync, and opt-in BYOK AI Tutor / local MCP integration.
 
 This file is the canonical source of truth for project conventions and rules. Long procedures live in Agent Skills; architecture decisions live in `docs/decisions/`.
 
 ## Language
 
 - **Repository (100% English):** all folders, files, identifiers, database tables and columns, API routes, JSON fields, error codes, comments, tests, commit messages, `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, and `docs/` are written in English.
-- **App UI (`pt-BR`, `en`, `es`):** every user-facing screen is localized in Brazilian Portuguese, English, and Spanish from day one.
+- **App UI (Open BCP-47 Registry; built-in `pt-BR`, `en`, `es`):** every user-facing screen is localized via a dynamic BCP-47 locale registry (`ko-KR` -> `ko` -> `en` fallback) shipping with Brazilian Portuguese, English, and Spanish from day one.
   - Zero hardcoded user-facing strings in UI components: every string comes from `t('namespace.key', params)`.
-  - Never build sentences with string concatenation (`+` or template literals): word order differs across languages; use named placeholders.
-  - A blocking test enforces 100% key and placeholder parity across `pt-BR`, `en`, and `es`.
+  - Never build sentences with string concatenation (`+` or string interpolation): word order differs across languages; use named placeholders (`{name}`).
+  - A blocking test enforces 100% key and placeholder parity across all built-in locales (`pt-BR`, `en`, `es`).
   - Services and API routes never return prose messages: they return structured `code` (`UPPER_SNAKE_CASE`) + `params`, and the client translates.
 
 ## Architecture & Monorepo Layout
 
-100% TypeScript monorepo using pnpm workspaces under `src/`:
+Flutter/Dart unified client + pure Dart domain + optional Go backend under `src/`:
 
 ```text
 .
@@ -25,75 +25,75 @@ This file is the canonical source of truth for project conventions and rules. Lo
 │   ├── architecture.md
 │   └── decisions/              # ADRs recording approved owner decisions
 ├── src/
-│   ├── shared/                 # Pure TypeScript domain (ZERO React/Expo/Fastify/Postgres deps)
-│   │   ├── catalog/            # Kana (basic, dakuten, yoon, confusable pairs), KanjiVG parser, mnemonics
-│   │   ├── srs/                # FSRS engine (ts-fsrs) + append-only review log reducer
-│   │   ├── stroke/             # Normalized 0..109 KanjiVG stroke geometry & gentle tracing checks
-│   │   ├── notifications/      # Pure local-timezone daily reminder scheduling logic
-│   │   ├── sync/               # Offline-first push/pull sync engine & StorageAdapter interface
-│   │   ├── contracts/          # Strict Zod schemas for API requests/responses, backups & datasets
-│   │   └── i18n/               # Translation bundles (pt-BR, en, es) + parity checker
-│   ├── backend/                # API-First REST/JSON server (Fastify + Postgres + Drizzle + Docker)
-│   │   ├── config/             # Environment validation (no literal secret defaults)
-│   │   ├── db/                 # Schema, Drizzle client, forward-only migrations
-│   │   └── modules/            # auth, sync, datasets, mnemonics, anki, health
-│   └── frontend/
-│       ├── mobile/             # Native Android & iOS app (Expo + React Native Skia + expo-sqlite + expo-notifications + AnkiDroid native module)
-│       └── web/                # Web PWA + PC Desktop app (Vite + React + Tailwind + Canvas/perfect-freehand + Tauri)
+│   ├── core/                   # Pure Dart domain (shirube_core — ZERO Flutter/UI/DB driver deps)
+│   │   ├── assets/kanjivg/     # Embedded real KanjiVG SVGs for 92 Kana (CC BY-SA 3.0)
+│   │   └── lib/src/
+│   │       ├── catalog/        # Language/script-agnostic catalog (92 Kana, Dakuten, Yoon, Confusable Pairs, Dynamic Mini-Words, Offline Zero-Beginner Grammar)
+│   │       ├── srs/            # Pure Dart FSRS-5 engine + local civil-date streaks + append-only review log reducer
+│   │       ├── stroke/         # KanjiVG 0..109 SVG parser & gentle stroke validator (~18% guided, non-punitive freehand)
+│   │       ├── notifications/  # Pure local-timezone smart daily reminder scheduling logic
+│   │       ├── sync/           # Offline-first push/pull sync engine & storage contracts
+│   │       ├── contracts/      # Strict schema validation for backups, datasets, API & SHA-256 auto-updates
+│   │       ├── ai/             # Optional BYOK AI Tutor client interface & zero-PII prompt context builder
+│   │       └── i18n/           # Open BCP-47 registry + built-in pt-BR/en/es bundles + parity checker
+│   ├── app/                    # Unified native Flutter client (Android S Pen, iOS Apple Pencil, Linux, Windows, macOS, Web)
+│   └── backend/                # Optional API-First Go server (chi + Huma + sqlc + pgx/v5 + goose + PostgreSQL + Docker)
 ├── .pre-commit-config.yaml  .secrets.baseline
 └── .github/workflows/ci.yml
 ```
 
 ### Strict Dependency Boundaries
 
-- `src/shared` MUST remain pure TypeScript with zero imports from `src/backend`, `src/frontend/*`, React, Expo, Fastify, or database drivers.
-- `src/frontend/*` MUST NEVER import from `src/backend`; UI components are thin presentation shells consuming `src/shared` services and `src/backend` REST/JSON endpoints.
-- Business logic, FSRS scheduling, validation, sync merging, and reminder calculations live exclusively in `src/shared` and `src/backend` services — never inside UI components or route handlers.
+- `src/core` MUST remain pure Dart with zero imports from `package:flutter/*`, platform plugins, or `src/backend`.
+- `src/app` MUST NEVER couple to `src/backend` internals; UI components are thin presentation shells consuming `src/core` services and optional `src/backend` REST/JSON endpoints defined by OpenAPI 3.1.
+- Business logic, FSRS-5 scheduling, stroke validation, dynamic mini-word filtering, sync merging, and reminder calculations live exclusively in `src/core` and `src/backend` services — never inside Flutter widgets or HTTP handlers.
 
 ## Product & Data Invariants
 
-- **100% Offline Local-First:** the core app (Kana studio, KanjiVG tracing, embedded offline audio, FSRS reviews, local SQLite storage, daily local notifications, AnkiDroid export, JSON/SQLite backup) MUST work in airplane mode with zero account required.
-- **Optional Accounts & Multi-Device Sync (`src/backend`):**
-  - Auth follows strict token hygiene: 15-minute JWT access token (in memory on web, never `localStorage`), opaque rotated refresh token stored as a hash in Postgres (`SecureStore` on mobile, `HttpOnly` cookie on web), Argon2id password hashes, and configurable `ALLOW_PUBLIC_REGISTRATION` for private self-hosting.
-  - Every user-owned table has a mandatory `user_id`. Queries ALWAYS scope by the authenticated `user_id` from the token, never from the request body/params. Cross-user access returns `404`/`403` and is covered by cross-user security tests.
+- **100% Offline Local-First:** the core app (Kana studio, KanjiVG tracing, dynamic mini-words, zero-beginner offline grammar, embedded offline audio, FSRS-5 reviews, local SQLite storage, daily local notifications, AnkiDroid export, JSON/SQLite backup) MUST work in airplane mode with zero account or server required.
+- **Language-Agnostic Core:** UI/mnemonic localization uses an open BCP-47 registry (`String` locales + fallback); study items carry `language` and `script` tags so `srs`, `stroke`, `sync`, and `catalog` contain zero Japanese-only hardcoding.
+- **Optional Accounts & Multi-Device Sync (`src/backend` in Go):**
+  - Auth follows strict token hygiene: 15-minute JWT access token (in memory on web, never `localStorage`), opaque rotated refresh token stored as a hash in Postgres (`SecureStore` on mobile/desktop, `HttpOnly` cookie on web), Argon2id password hashes, and configurable `ALLOW_PUBLIC_REGISTRATION` for private self-hosting.
+  - Every user-owned table has a mandatory `user_id`. Queries in `sqlc` ALWAYS scope by the authenticated `user_id` from the token, never from the request body/params. Cross-user access returns `404`/`403` and is covered by cross-user security tests.
   - FSRS review history is **append-only** with client-generated UUID `review_id` (pushing twice is idempotent; no review is ever silently overwritten). Sync `pull` cursors use a monotonic server sequence (`server_seq`), never client wall-clock time.
   - First sign-in from an offline guest device MUST explicitly prompt the user to **merge local progress** or **replace with cloud data** — never overwrite local progress silently.
-- **S Pen & Stylus UX:** automatically enable stylus-only drawing (`PointerType.STYLUS`) with palm rejection when a stylus is detected, while always providing a quick Finger/Stylus toggle. Stroke coordinates are normalized to the canonical KanjiVG `0..109` coordinate space so mobile (Skia) and web/desktop (HTML5 Canvas) behave identically.
-- **Daily Local Notifications:** scheduled 100% offline in the device's local timezone via `expo-notifications`. Completing a daily study session automatically cancels today's remaining reminder and reschedules for the next eligible day. Denied OS permissions degrade gracefully without crashing.
-- **BYOK AI (Modules 2–3):** user API keys (Gemini / OpenAI / custom endpoint) are stored ONLY in OS secure storage (`expo-secure-store` / OS keychain), never in SQLite, backups, or logs.
+- **S Pen & Stylus UX:** automatically enable stylus-only drawing (`PointerDeviceKind.stylus`) with palm rejection when a stylus is detected, while always providing a quick Finger/Stylus toggle. Stroke coordinates are normalized to the canonical KanjiVG `0..109` coordinate space using one Flutter `CustomPainter` across Android, iOS, Linux, Windows, macOS, and Web.
+- **Serverless Auto-Update:** Android & Desktop check GitHub Releases with a 5-second timeout (failing silently offline), verify SHA-256 hashes before launching installers, and sign Android APKs with one persistent release keystore in CI secrets so local SQLite progress is preserved. Optional Shorebird Dart OTA may be layered later.
+- **Daily Local Notifications:** scheduled 100% offline in the device's local timezone. Completing a daily study session automatically cancels today's remaining reminder and reschedules for the next eligible day. Denied OS permissions degrade gracefully without crashing.
+- **Opt-In AI & Local MCP:** BYOK AI Tutor keys (Gemini / OpenAI-compatible / Ollama) are stored ONLY in OS secure storage (`SecureStore` / Keychain), never in SQLite, backups, or logs. Unconfigured AI stays completely hidden. The planned local `shirube-mcp` (`stdio`) server reads local SQLite read-only by default and never transmits PII.
 
 ## Hard Rules
 
 **Inviolable.** If obeying a rule blocks the task, stop and explain to the owner which rule and why. Never bypass, suppress without reason, or defer "for later". Re-read your diff against this list before handing off.
 
-1. **TDD on high-risk logic.** Write failing tests first (and verify they fail for the right reason) for FSRS scheduling, local-timezone streak/notification math, KanjiVG stroke parsing/validation, offline sync merging, backup/restore, SQLite/Postgres migrations, auth/user isolation, and Anki export bridges. UI and wiring have test-along coverage. Refactors require characterization tests first. Every bug fix requires a regression test that fails without the fix.
-2. **Pessimistic by default.** Every implementation plan and PR description MUST include an `## Edge cases` section listing failure modes and explicit handling (airplane mode, midnight/timezone rollovers, denied notification permissions, missing AnkiDroid, corrupt backup imports, simultaneous offline edits across PC & phone, forged/malformed API inputs, invalid/timed-out AI responses).
-3. **Local timezone for human days.** "Today", daily streaks, FSRS day rollovers, and local notification triggers ALWAYS use the user's local timezone — never raw UTC dates. Server sync cursors use monotonic `server_seq`.
+1. **TDD on high-risk logic.** Write failing tests first (and verify they fail for the right reason) for FSRS-5 scheduling, local-timezone streak/notification math, KanjiVG stroke parsing/validation, dynamic mini-word filtering, offline sync merging, backup/restore, SQLite/Postgres migrations, auth/user isolation, and Anki export bridges. UI and wiring have test-along coverage. Refactors require characterization tests first. Every bug fix requires a regression test that fails without the fix.
+2. **Pessimistic by default.** Every implementation plan and PR description MUST include an `## Edge cases` section listing failure modes and explicit handling (airplane mode, 5s auto-update timeout, corrupt/truncated installer SHA-256 mismatch, midnight/timezone/DST rollovers, denied notification permissions, missing AnkiDroid, corrupt/future-version backup imports, simultaneous offline edits across PC & phone, accidental palm/single-point strokes, forged/malformed API inputs, invalid/timed-out AI responses).
+3. **Local timezone for human days.** "Today", daily streaks, FSRS day rollovers, and local notification triggers ALWAYS use the user's local civil date (`YYYY-MM-DD`) — never raw UTC dates. Clock rollbacks must never wipe streaks or duplicate reminders. Server sync cursors use monotonic `server_seq`.
 4. **Never swallow errors.** Empty `catch` blocks or catch clauses that silently return fake success are forbidden. Domain errors are explicit error classes/codes declared in services; routes and UI translate them.
-5. **Strict schema validation at every boundary.** Every API endpoint (params, query, body, and response), imported backup file, dataset manifest, and AI structured output MUST be validated with strict **Zod** schemas that reject unknown input fields. Never trust client input.
-6. **External calls have timeouts and idempotency.** Any HTTP call (sync API, AnkiConnect, Gemini/Ollama) MUST have an explicit timeout, run outside database transactions, and be idempotent (check a persisted marker before creating duplicate Anki notes or side effects).
-7. **Forward-only, zero-data-loss migrations.** Never edit a migration that has already been released. SQLite (on-device user data) and Postgres migrations MUST be safe for existing data and backward-compatible with rolling deploys (add nullable/default first, drop in a later release).
-8. **Secrets and PII hygiene.** Secrets come exclusively from environment variables or OS secure storage (`SecureStore`), never literal defaults. Missing required server secrets fail fast on boot. Never log or include passwords, tokens, BYOK keys, emails, or personal data in logs, error messages, or backups — identify records by ID.
-9. **Comments explain *why*, never *what* or *how*.** Code and clear names show what and how. Comments exist only for non-obvious invariants, edge cases, external quirks, or rejected alternatives. No redundant JSDoc or block captions.
+5. **Strict schema validation at every boundary.** Every Go API endpoint (`Huma` / OpenAPI 3.1), imported backup file, dataset manifest, auto-update release payload, and AI structured output MUST be validated with strict schemas that reject unknown input fields. Never trust external input.
+6. **External calls have timeouts and idempotency.** Any HTTP call (auto-update check, sync API, AnkiConnect, Gemini/Ollama) MUST have an explicit timeout, run outside database transactions, and be idempotent (check a persisted marker before creating duplicate Anki notes or side effects).
+7. **Forward-only, zero-data-loss migrations.** Never edit a migration that has already been released. SQLite (on-device user data) and Postgres (`goose`) migrations MUST be safe for existing data and backward-compatible with rolling deploys (add nullable/default first, drop in a later release).
+8. **Secrets and PII hygiene.** Secrets come exclusively from environment variables or OS secure storage (`SecureStore`), never literal defaults. Missing required server secrets fail fast on boot. Never log or include passwords, tokens, BYOK keys, emails, or personal data in logs, error messages, AI prompts, or backups — identify records by ID.
+9. **Comments explain *why*, never *what* or *how*.** Code and clear names show what and how. Comments exist only for non-obvious invariants, edge cases, external quirks, or rejected alternatives. No redundant doc comments or block captions.
 10. **Single responsibility.** Every file, module, and function has one reason to change. When a service grows into separate concerns, split by cohesive use case rather than creating empty pass-through layers.
-11. **Tests prove, never decorate.** Never delete, skip (`it.skip`/`test.skip`), or weaken assertions to make CI green. Intentional behavior changes update tests and state the reason in the commit.
+11. **Tests prove, never decorate.** Never delete, skip (`skip:`), or weaken assertions to make CI green. Intentional behavior changes update tests and state the reason in the commit.
 12. **Strict diff scope & gate integrity.** Implement only what was requested — no opportunistic refactors, dead code, TODOs, or speculative abstractions. New dependencies require owner approval. Never use `--no-verify`, never suppress lint rules without an inline reason, and never weaken `.github/workflows/`, `.pre-commit-config.yaml`, or `.secrets.baseline`. Agents never merge to `main`.
 
 ## Learning-First UI & Visual Design (`frontend-design`)
 
-- **Always load and follow the `frontend-design` skill** before creating or reshaping any screen in `src/frontend/mobile` or `src/frontend/web`. Avoid generic, templated SaaS/quiz defaults; aim for an intentional, calm, tactile Japanese calligraphy & ink-on-dark-paper aesthetic tuned for OLED screens (Galaxy S25 Ultra) and ultrawide desktops.
+- **Always load and follow the `frontend-design` skill** before creating or reshaping any screen in `src/app`. Avoid generic, templated SaaS/quiz defaults; aim for an intentional, calm, tactile Japanese calligraphy & ink-on-dark-paper aesthetic tuned for OLED screens (Galaxy S25 Ultra) and ultrawide desktops.
 - **Every UI decision must maximize learning and retention:**
   - **One cognitive task per screen:** remove decorative clutter during recall so working memory stays focused on the character, sound, and stroke motion.
   - **Visual continuity across the 3 steps:** anchor the mnemonic shape, KanjiVG stroke guides, and freehand canvas in the same spatial frame so visual association transfers directly into motor memory.
   - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good`).
-  - **Built for daily 40-minute cadence:** make starting the next batch or due FSRS review a single thumb/stylus tap, keep controls ergonomically reachable for S Pen use without accidental palm hits, and keep typography crisp and legible across `pt-BR`, `en`, and `es`.
+  - **Built for daily 40-minute cadence:** make starting the next batch or due FSRS review a single thumb/stylus tap, keep controls ergonomically reachable for S Pen use without accidental palm hits, and keep typography crisp and legible across `pt-BR`, `en`, `es`, and future community locales.
 
 ## Workflow & Discipline
 
 - **Owner decisions first (`aprovar-decisoes`):** scope, edge cases, new dependencies, API endpoints, and architectural changes are approved via a structured decision doc before coding. Only approved items enter scope.
 - **Direct, fast delivery (no multi-agent `codar-em-fatias` ceremony):** implement directly and pragmatically in clean commits while preserving TDD on high-risk logic, edge-case coverage, and strict pre-commit/CI gates.
 - **Branch policy:** all work lands on `dev` (directly or via feature branches merged into `dev`). `main` ONLY receives PRs from `dev`. Direct commits to `main` are blocked by pre-commit hook and CI. **Agents never merge into `main`.**
-- **Pre-commit & CI:** run `pre-commit install` locally. Hooks enforce `no-commit-to-branch` (`main`), `detect-secrets` against `.secrets.baseline`, blocking `.env`/token files, and blocking Portuguese secret variable names (`senha`, `chave`, `segredo`). GitHub Actions repeats all checks (`tsc`, lint, unit/integration tests, i18n parity, secrets scan, and Android APK release builds).
+- **Pre-commit & CI:** run `pre-commit install` locally. Hooks enforce `no-commit-to-branch` (`main`), `detect-secrets` against `.secrets.baseline`, blocking `.env`/token files, and blocking Portuguese secret variable names (`senha`, `chave`, `segredo`). GitHub Actions repeats all checks (`dart format`, `dart analyze --fatal-infos`, `dart test`, `go vet`, `go test`, secrets scan, and multi-platform release builds).
 
 <!-- ai-memory:start -->
 ## Long-term memory (ai-memory)
