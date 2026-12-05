@@ -131,6 +131,7 @@ const Map<String, String> esBundle = <String, String>{
       'Todos los elementos aprendidos ya fueron enviados a Anki.',
   'update.downloading': 'Descargando y verificando SHA-256…',
   'update.download_progress': 'Descargando: {percent}%',
+  'update.view': 'Ver',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
   'error.generic': 'Ocurrió un error ({code}).',

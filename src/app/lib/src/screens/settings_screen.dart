@@ -42,6 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    _availableUpdate = widget.controller.launchDetectedUpdate;
     final cfg = widget.controller.aiConfig;
     _aiProvider = cfg.provider;
     _endpointCtrl = TextEditingController(text: cfg.endpointUrl);

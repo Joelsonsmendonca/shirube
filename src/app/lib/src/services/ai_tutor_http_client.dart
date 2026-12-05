@@ -265,10 +265,9 @@ class ServerlessUpdateService {
   final Duration downloadIdleTimeout;
   final http.Client _client;
 
-  Future<AutoUpdateEvaluation?> checkQuietly() async {
+  Future<UpdateCheckResult?> checkQuietly() async {
     try {
-      final detailed = await checkWithManifest();
-      return detailed.evaluation;
+      return await checkWithManifest();
     } on DomainError {
       // The automatic check must never interrupt study offline; the manual
       // button calls checkWithManifest and shows the error instead.

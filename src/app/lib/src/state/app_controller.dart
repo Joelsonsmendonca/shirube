@@ -57,6 +57,7 @@ class AppController extends ChangeNotifier {
 
   bool _reminderEnabled = false;
   int _reminderHour = 20;
+  CivilDate? _lastUpdateCheckOn;
   int _reminderMinute = 0;
   bool _reminderPermissionDenied = false;
 
@@ -273,6 +274,7 @@ class AppController extends ChangeNotifier {
     );
     _customMnemonics = state.customMnemonics;
     _exportedAnkiIds = state.exportedAnkiIds;
+    _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
@@ -501,7 +503,26 @@ class AppController extends ChangeNotifier {
     await initialize();
   }
 
-  Future<AutoUpdateEvaluation?> checkForUpdates() => _updater.checkQuietly();
+  UpdateCheckResult? _launchDetectedUpdate;
+  UpdateCheckResult? get launchDetectedUpdate => _launchDetectedUpdate;
+
+  Future<void> checkForUpdatesOnLaunch() async {
+    if (kIsWeb) return;
+    final today = todayLocal;
+    if (!AutoUpdateCheckSchedule.isDue(
+        lastCheckedOn: _lastUpdateCheckOn, today: today)) {
+      return;
+    }
+    final result = await _updater.checkQuietly();
+    // Offline launches record nothing, so the next launch tries again today.
+    if (result == null) return;
+    _lastUpdateCheckOn = today;
+    await _store.savePref('lastUpdateCheckOn', today.toIsoDate());
+    if (result.updateAvailable) {
+      _launchDetectedUpdate = result;
+      notifyListeners();
+    }
+  }
 
   Future<UpdateCheckResult> checkForUpdateDetails() =>
       _updater.checkWithManifest();
@@ -617,5 +638,16 @@ class AppController extends ChangeNotifier {
     _localSync.stopHost();
     _audio.dispose();
     super.dispose();
+  }
+
+  /// A corrupt stored date only means "never checked": the worst outcome is
+  /// one extra update check, never a crash at startup.
+  static CivilDate? _parseStoredDate(String? iso) {
+    if (iso == null) return null;
+    try {
+      return CivilDate.parse(iso);
+    } on DomainError {
+      return null;
+    }
   }
 }

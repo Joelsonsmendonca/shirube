@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'src/app.dart';
@@ -18,4 +20,5 @@ Future<void> main() async {
   );
   await controller.initialize();
   runApp(ShirubeApp(controller: controller));
+  unawaited(controller.checkForUpdatesOnLaunch());
 }

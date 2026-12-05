@@ -128,6 +128,7 @@ const Map<String, String> enBundle = <String, String>{
   'anki.nothing_new': 'All learned items are already exported to Anki.',
   'update.downloading': 'Downloading and verifying SHA-256…',
   'update.download_progress': 'Downloading: {percent}%',
+  'update.view': 'View',
   'update.install_now': 'Install {version}',
   'update.verified_ready': 'Verified SHA-256 cleanly. Launching installer…',
   'error.generic': 'Something went wrong ({code}).',
