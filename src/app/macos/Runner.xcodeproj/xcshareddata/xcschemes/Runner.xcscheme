@@ -63,7 +63,7 @@
                BuildableName = "RunnerTests.xctest"
                BlueprintName = "RunnerTests"
                ReferencedContainer = "container:Runner.xcodeproj"
-               BlueprintIdentifier = "331C80D4294CF70F00263BE5"> <!-- pragma: allowlist secret -- Xcode blueprint ID -->
+               BlueprintIdentifier = "331C80D4294CF70F00263BE5"> <!-- pragma: allowlist secret (Xcode blueprint ID) -->
             </BuildableReference>
          </TestableReference>
       </Testables>
