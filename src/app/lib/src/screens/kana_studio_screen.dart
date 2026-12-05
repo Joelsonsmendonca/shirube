@@ -311,21 +311,24 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                         ),
                                       ),
                                       const SizedBox(width: 8),
-                                      IconButton(
-                                        visualDensity: VisualDensity.compact,
-                                        tooltip: c.t('mnemonic.visual_cue'),
-                                        onPressed: () => setState(
-                                          () => _visualCueVisible =
-                                              !_visualCueVisible,
+                                      if (MnemonicVisualOverlay
+                                          .hasCustomIllustration(
+                                              _currentItem.symbol))
+                                        IconButton(
+                                          visualDensity: VisualDensity.compact,
+                                          tooltip: c.t('mnemonic.visual_cue'),
+                                          onPressed: () => setState(
+                                            () => _visualCueVisible =
+                                                !_visualCueVisible,
+                                          ),
+                                          icon: Icon(
+                                            _visualCueVisible
+                                                ? Icons.visibility_rounded
+                                                : Icons.visibility_off_outlined,
+                                            size: 18,
+                                            color: palette.inkSecondary,
+                                          ),
                                         ),
-                                        icon: Icon(
-                                          _visualCueVisible
-                                              ? Icons.visibility_rounded
-                                              : Icons.visibility_off_outlined,
-                                          size: 18,
-                                          color: palette.inkSecondary,
-                                        ),
-                                      ),
                                       IconButton(
                                         visualDensity: VisualDensity.compact,
                                         tooltip: c.t('mnemonic.edit_title'),

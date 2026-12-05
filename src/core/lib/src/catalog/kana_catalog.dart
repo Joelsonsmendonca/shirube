@@ -44,9 +44,9 @@ class JapaneseKanaCatalog {
       _BasicKanaDef(
         'あ',
         'a',
-        'A cross and a round loop forming a lowercase "a" inside an Apple.',
-        'Olhe o laço arredondado embaixo: ele desenha uma letra "a" dentro de uma maçã (A).',
-        'El lazo curvo abajo dibuja una "a" escondida dentro de una manzana (A).',
+        'Look at the sweeping bottom loop: it hides a cursive lowercase "a" under a cross.',
+        'Olhe o laço arredondado embaixo: ele desenha uma letra "a" cursiva escondida sob uma cruz.',
+        'Mira el lazo inferior: dibuja una letra "a" cursiva escondida bajo una cruz.',
       ),
       _BasicKanaDef(
         'い',

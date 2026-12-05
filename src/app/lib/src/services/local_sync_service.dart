@@ -46,6 +46,7 @@ class LocalSyncService {
   HttpServer? _httpServer;
   Process? _linuxBtHostProc;
   Timer? _idleTimer;
+  int? _usbReversePort;
 
   bool get isHosting => _httpServer != null || _linuxBtHostProc != null;
 
@@ -62,7 +63,14 @@ class LocalSyncService {
     final guard =
         PinGuard.create(ttl: const Duration(minutes: 5), maxAttempts: 5);
 
-    final server = await HttpServer.bind(InternetAddress.anyIPv4, port);
+    HttpServer server;
+    try {
+      server = await HttpServer.bind(InternetAddress.anyIPv4, port);
+    } on SocketException {
+      // Fallback to an OS-assigned free port if the preferred port is held
+      // (for example by an active adb reverse tunnel on Android).
+      server = await HttpServer.bind(InternetAddress.anyIPv4, 0);
+    }
     _httpServer = server;
 
     server.listen((request) async {
@@ -97,6 +105,7 @@ class LocalSyncService {
     final usbTunnelActive = (!Platform.isAndroid && !Platform.isIOS)
         ? await _trySetupAdbReverse(server.port)
         : false;
+    _usbReversePort = usbTunnelActive ? server.port : null;
 
     final ips = await _discoverLanIpv4Addresses();
     return LocalSyncHostInfo(
@@ -122,6 +131,12 @@ class LocalSyncService {
     _linuxBtHostProc = null;
     if (proc != null) {
       proc.kill();
+    }
+
+    final revPort = _usbReversePort;
+    _usbReversePort = null;
+    if (revPort != null && !kIsWeb && !Platform.isAndroid && !Platform.isIOS) {
+      await _tryRemoveAdbReverse(revPort);
     }
 
     if (!kIsWeb && Platform.isAndroid) {
@@ -322,9 +337,11 @@ try:
         @dbus.service.method("org.bluez.Profile1", in_signature="oha{sv}", out_signature="")
         def NewConnection(self, path, fd, properties):
             raw_fd = fd.take()
+            os.set_blocking(raw_fd, True)
             def worker():
                 sock = socket.fromfd(raw_fd, socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
                 os.close(raw_fd)
+                sock.setblocking(True)
                 try:
                     result["text"] = exchange_on_sock(sock)
                 except Exception as exc:
@@ -547,9 +564,11 @@ try:
         @dbus.service.method("org.bluez.Profile1", in_signature="oha{sv}", out_signature="")
         def NewConnection(self, path, fd, properties):
             raw_fd = fd.take()
+            os.set_blocking(raw_fd, True)
             def worker():
                 sock = socket.fromfd(raw_fd, socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
                 os.close(raw_fd)
+                sock.setblocking(True)
                 handle_client_sock(sock)
             threading.Thread(target=worker, daemon=True).start()
 
@@ -560,7 +579,13 @@ try:
     obj_path = f"/org/shirube/bt_host_{os.getpid()}"
     profile = ServerProfile(bus, obj_path)
     mgr = dbus.Interface(bus.get_object("org.bluez", "/org/bluez"), "org.bluez.ProfileManager1")
-    mgr.RegisterProfile(obj_path, uuid, {"Name": "ShirubeSync", "Role": "server"})
+    mgr.RegisterProfile(obj_path, uuid, {
+        "Name": "ShirubeSync",
+        "Role": "server",
+        "Channel": dbus.UInt16(bt_channel),
+        "RequireAuthentication": dbus.Boolean(False),
+        "RequireAuthorization": dbus.Boolean(False),
+    })
 
     def stop_handler(*_args):
         try:
@@ -697,6 +722,27 @@ while True:
       res.statusCode = HttpStatus.badRequest;
       res.write(jsonEncode(<String, Object?>{'code': err.code}));
       await res.close();
+    }
+  }
+
+  Future<void> _tryRemoveAdbReverse(int port) async {
+    final home = Platform.environment['HOME'] ?? '';
+    final candidates = <String>[
+      'adb',
+      if (home.isNotEmpty) '$home/.local/share/android-sdk/platform-tools/adb',
+      if (home.isNotEmpty) '$home/Android/Sdk/platform-tools/adb',
+    ];
+    for (final bin in candidates) {
+      if (bin != 'adb' && !File(bin).existsSync()) continue;
+      try {
+        await Process.run(
+          bin,
+          <String>['reverse', '--remove', 'tcp:$port'],
+        ).timeout(const Duration(seconds: 2));
+        return;
+      } on Object {
+        // Best-effort cleanup.
+      }
     }
   }
 

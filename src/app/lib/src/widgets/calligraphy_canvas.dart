@@ -181,12 +181,12 @@ class _CalligraphyPainter extends CustomPainter {
       for (var i = 0; i < referenceStrokes.length; i++) {
         final isActive = activeGuideStrokeIndex == i;
         final guideColor = showOverlayComparison
-            ? palette.strokeOverlayMatch.withValues(alpha: 0.7)
+            ? palette.strokeOverlayMatch.withValues(alpha: 0.78)
             : showGhostHint
-                ? palette.strokeGuide.withValues(alpha: 0.45)
+                ? palette.strokeGuide.withValues(alpha: 0.65)
                 : isActive
-                    ? palette.accentIndigo.withValues(alpha: 0.55)
-                    : palette.strokeGuide.withValues(alpha: 0.35);
+                    ? palette.accentIndigo.withValues(alpha: 0.82)
+                    : palette.strokeGuide.withValues(alpha: 0.58);
 
         _paintPolyline(
           canvas,
