@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 void main() {
   test('every mini word has offline audio, three translations and taught kana',
@@ -9,7 +10,7 @@ void main() {
     final catalog = JapaneseKanaCatalog.build();
     final allKana = catalog.items.map((i) => i.symbol).toSet();
     final ids = <String>{};
-    for (final word in JapaneseMiniWords.entries) {
+    for (final word in testContent().words) {
       expect(ids.add(word.id), isTrue, reason: 'duplicate ${word.id}');
       final slug = word.id.split(':').last;
       expect(File('assets/audio/word_$slug.mp3').existsSync(), isTrue,

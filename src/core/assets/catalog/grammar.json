@@ -1,0 +1,2389 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "ja:grammar:wa_desu",
+      "language": "ja",
+      "level": "pre-N5",
+      "order": 1,
+      "titles": {
+        "en": "A は B です — Basic Identity",
+        "pt-BR": "A は B です — Frase básica",
+        "es": "A は B です — Identidad básica"
+      },
+      "explanations": {
+        "en": "Use は (pronounced \"wa\") to set the topic and です to state politely what it is.",
+        "pt-BR": "Use は (lido \"wa\") para marcar o tema e です para afirmar educadamente o que ele é.",
+        "es": "Usa は (se lee \"wa\") para marcar el tema y です para afirmar con cortesía qué es."
+      },
+      "examples": [
+        {
+          "sentence": "わたし は がくせい です。",
+          "tokens": [
+            {
+              "surface": "わたし",
+              "gloss": {
+                "en": "I",
+                "pt-BR": "eu",
+                "es": "yo"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "がくせい",
+              "gloss": {
+                "en": "student",
+                "pt-BR": "estudante",
+                "es": "estudiante"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "am/is",
+                "pt-BR": "sou/é",
+                "es": "soy/es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I am a student.",
+            "pt-BR": "Eu sou estudante.",
+            "es": "Soy estudiante."
+          }
+        },
+        {
+          "sentence": "これ は ねこ です。",
+          "tokens": [
+            {
+              "surface": "これ",
+              "gloss": {
+                "en": "this",
+                "pt-BR": "isto",
+                "es": "esto"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "ねこ",
+              "gloss": {
+                "en": "cat",
+                "pt-BR": "gato",
+                "es": "gato"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "This is a cat.",
+            "pt-BR": "Isto é um gato.",
+            "es": "Esto es un gato."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:wa_desu:drill_1",
+          "prompt": {
+            "en": "わたし ___ がくせい です。",
+            "pt-BR": "わたし ___ がくせい です。",
+            "es": "わたし ___ がくせい です。"
+          },
+          "options": [
+            "は",
+            "を",
+            "に"
+          ],
+          "correctOption": "は"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:negation_ka",
+      "language": "ja",
+      "level": "pre-N5",
+      "order": 2,
+      "titles": {
+        "en": "Negation & Questions (じゃありません / か)",
+        "pt-BR": "Negativa e Perguntas (じゃありません / か)",
+        "es": "Negación y Preguntas (じゃありません / か)"
+      },
+      "explanations": {
+        "en": "Replace です with じゃありません for polite negation, and add か at the end to ask a yes/no question.",
+        "pt-BR": "Troque です por じゃありません para negar educadamente, e coloque か no fim para transformar em pergunta.",
+        "es": "Cambia です por じゃありません para negar con cortesía y añade か al final para preguntar."
+      },
+      "examples": [
+        {
+          "sentence": "ねこ です か。",
+          "tokens": [
+            {
+              "surface": "ねこ",
+              "gloss": {
+                "en": "cat",
+                "pt-BR": "gato",
+                "es": "gato"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            },
+            {
+              "surface": "か",
+              "gloss": {
+                "en": "?",
+                "pt-BR": "?",
+                "es": "?"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Is it a cat?",
+            "pt-BR": "É um gato?",
+            "es": "¿Es un gato?"
+          }
+        },
+        {
+          "sentence": "いぬ じゃありません。",
+          "tokens": [
+            {
+              "surface": "いぬ",
+              "gloss": {
+                "en": "dog",
+                "pt-BR": "cachorro",
+                "es": "perro"
+              }
+            },
+            {
+              "surface": "じゃありません",
+              "gloss": {
+                "en": "is not",
+                "pt-BR": "não é",
+                "es": "no es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It is not a dog.",
+            "pt-BR": "Não é um cachorro.",
+            "es": "No es un perro."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:negation_ka:drill_1",
+          "prompt": {
+            "en": "がくせい です ___。 (Are you a student?)",
+            "pt-BR": "がくせい です ___。 (Você é estudante?)",
+            "es": "がくせい です ___。 (¿Eres estudiante?)"
+          },
+          "options": [
+            "か",
+            "の",
+            "も"
+          ],
+          "correctOption": "か"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:demonstratives",
+      "language": "ja",
+      "level": "pre-N5",
+      "order": 3,
+      "titles": {
+        "en": "これ / それ / あれ (This, That, That over there)",
+        "pt-BR": "これ / それ / あれ (Isto, Isso, Aquilo)",
+        "es": "これ / それ / あれ (Esto, Eso, Aquello)"
+      },
+      "explanations": {
+        "en": "これ is near the speaker, それ is near the listener, and あれ is far from both.",
+        "pt-BR": "これ fica perto de quem fala, それ perto de quem ouve, e あれ longe dos dois.",
+        "es": "これ está cerca de quien habla, それ cerca de quien escucha y あれ lejos de ambos."
+      },
+      "examples": [
+        {
+          "sentence": "それ は かさ です。",
+          "tokens": [
+            {
+              "surface": "それ",
+              "gloss": {
+                "en": "that",
+                "pt-BR": "isso",
+                "es": "eso"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "かさ",
+              "gloss": {
+                "en": "umbrella",
+                "pt-BR": "guarda-chuva",
+                "es": "paraguas"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "That is an umbrella.",
+            "pt-BR": "Isso é um guarda-chuva.",
+            "es": "Eso es un paraguas."
+          }
+        },
+        {
+          "sentence": "あれ は やま です。",
+          "tokens": [
+            {
+              "surface": "あれ",
+              "gloss": {
+                "en": "that over there",
+                "pt-BR": "aquilo",
+                "es": "aquello"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "やま",
+              "gloss": {
+                "en": "mountain",
+                "pt-BR": "montanha",
+                "es": "montaña"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "That over there is a mountain.",
+            "pt-BR": "Aquilo lá é uma montanha.",
+            "es": "Aquello de allá es una montaña."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:demonstratives:drill_1",
+          "prompt": {
+            "en": "___ は やま です。 (far from both)",
+            "pt-BR": "___ は やま です。 (longe dos dois)",
+            "es": "___ は やま です。 (lejos de ambos)"
+          },
+          "options": [
+            "これ",
+            "それ",
+            "あれ"
+          ],
+          "correctOption": "あれ"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:no_possession",
+      "language": "ja",
+      "level": "pre-N5",
+      "order": 4,
+      "titles": {
+        "en": "Particle の — Possession & Connection",
+        "pt-BR": "Partícula の — Posse e Conexão",
+        "es": "Partícula の — Posesión y Conexión"
+      },
+      "explanations": {
+        "en": "A の B links two nouns so A modifies or owns B (like \"A's B\").",
+        "pt-BR": "A の B conecta dois substantivos: A possui ou qualifica B (como \"B de A\").",
+        "es": "A の B une dos sustantivos: A posee o modifica a B (\"B de A\")."
+      },
+      "examples": [
+        {
+          "sentence": "わたし の ほん です。",
+          "tokens": [
+            {
+              "surface": "わたし",
+              "gloss": {
+                "en": "I",
+                "pt-BR": "eu",
+                "es": "yo"
+              }
+            },
+            {
+              "surface": "の",
+              "gloss": {
+                "en": "'s / of",
+                "pt-BR": "de",
+                "es": "de"
+              }
+            },
+            {
+              "surface": "ほん",
+              "gloss": {
+                "en": "book",
+                "pt-BR": "livro",
+                "es": "libro"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It is my book.",
+            "pt-BR": "É o meu livro.",
+            "es": "Es mi libro."
+          }
+        },
+        {
+          "sentence": "にほん の さくら です。",
+          "tokens": [
+            {
+              "surface": "にほん",
+              "gloss": {
+                "en": "Japan",
+                "pt-BR": "Japão",
+                "es": "Japón"
+              }
+            },
+            {
+              "surface": "の",
+              "gloss": {
+                "en": "of",
+                "pt-BR": "do",
+                "es": "de"
+              }
+            },
+            {
+              "surface": "さくら",
+              "gloss": {
+                "en": "cherry blossom",
+                "pt-BR": "cerejeira",
+                "es": "flor de cerezo"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It is Japanese cherry blossom.",
+            "pt-BR": "É cerejeira do Japão.",
+            "es": "Es flor de cerezo de Japón."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:no_possession:drill_1",
+          "prompt": {
+            "en": "わたし ___ かさ です。 (my umbrella)",
+            "pt-BR": "わたし ___ かさ です。 (meu guarda-chuva)",
+            "es": "わたし ___ かさ です。 (mi paraguas)"
+          },
+          "options": [
+            "の",
+            "を",
+            "で"
+          ],
+          "correctOption": "の"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:mo_to",
+      "language": "ja",
+      "level": "pre-N5",
+      "order": 5,
+      "titles": {
+        "en": "Particles も (Also) and と (And)",
+        "pt-BR": "Partículas も (Também) e と (E)",
+        "es": "Partículas も (También) y と (Y)"
+      },
+      "explanations": {
+        "en": "も replaces は to mean \"also / too\". と connects complete lists of nouns (\"A and B\").",
+        "pt-BR": "も substitui は com sentido de \"também\". と liga substantivos numa lista (\"A e B\").",
+        "es": "も reemplaza a は con sentido de \"también\". と une sustantivos (\"A y B\")."
+      },
+      "examples": [
+        {
+          "sentence": "わたし も がくせい です。",
+          "tokens": [
+            {
+              "surface": "わたし",
+              "gloss": {
+                "en": "I",
+                "pt-BR": "eu",
+                "es": "yo"
+              }
+            },
+            {
+              "surface": "も",
+              "gloss": {
+                "en": "also",
+                "pt-BR": "também",
+                "es": "también"
+              }
+            },
+            {
+              "surface": "がくせい",
+              "gloss": {
+                "en": "student",
+                "pt-BR": "estudante",
+                "es": "estudiante"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "am",
+                "pt-BR": "sou",
+                "es": "soy"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I am also a student.",
+            "pt-BR": "Eu também sou estudante.",
+            "es": "Yo también soy estudiante."
+          }
+        },
+        {
+          "sentence": "いぬ と ねこ です。",
+          "tokens": [
+            {
+              "surface": "いぬ",
+              "gloss": {
+                "en": "dog",
+                "pt-BR": "cachorro",
+                "es": "perro"
+              }
+            },
+            {
+              "surface": "と",
+              "gloss": {
+                "en": "and",
+                "pt-BR": "e",
+                "es": "y"
+              }
+            },
+            {
+              "surface": "ねこ",
+              "gloss": {
+                "en": "cat",
+                "pt-BR": "gato",
+                "es": "gato"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "are",
+                "pt-BR": "são",
+                "es": "son"
+              }
+            }
+          ],
+          "translations": {
+            "en": "They are a dog and a cat.",
+            "pt-BR": "São um cachorro e um gato.",
+            "es": "Son un perro y un gato."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:mo_to:drill_1",
+          "prompt": {
+            "en": "ねこ ___ いぬ です。 (a cat and a dog)",
+            "pt-BR": "ねこ ___ いぬ です。 (um gato e um cachorro)",
+            "es": "ねこ ___ いぬ です。 (un gato y un perro)"
+          },
+          "options": [
+            "と",
+            "か",
+            "へ"
+          ],
+          "correctOption": "と"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:wa_vs_ga",
+      "language": "ja",
+      "level": "N5",
+      "order": 6,
+      "titles": {
+        "en": "Topic は vs. Subject が",
+        "pt-BR": "Tópico は vs. Sujeito が",
+        "es": "Tema は vs. Sujeto が"
+      },
+      "explanations": {
+        "en": "は sets the stage (\"as for X\"); が spotlights the exact subject or new information (and pairs with すき, \"like\").",
+        "pt-BR": "は abre o assunto (\"quanto a X\"); が destaca o sujeito exato ou informação nova (e acompanha すき, \"gostar\").",
+        "es": "は introduce el tema (\"en cuanto a X\"); が enfoca el sujeto exacto o información nueva (y acompaña a すき, \"gustar\")."
+      },
+      "examples": [
+        {
+          "sentence": "わたし は すし が すき です。",
+          "tokens": [
+            {
+              "surface": "わたし",
+              "gloss": {
+                "en": "I",
+                "pt-BR": "eu",
+                "es": "yo"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "すし",
+              "gloss": {
+                "en": "sushi",
+                "pt-BR": "sushi",
+                "es": "sushi"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "すき",
+              "gloss": {
+                "en": "liked",
+                "pt-BR": "querido/gostar",
+                "es": "gustar"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I like sushi.",
+            "pt-BR": "Eu gosto de sushi.",
+            "es": "Me gusta el sushi."
+          }
+        },
+        {
+          "sentence": "そら が あおい です。",
+          "tokens": [
+            {
+              "surface": "そら",
+              "gloss": {
+                "en": "sky",
+                "pt-BR": "céu",
+                "es": "cielo"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "あおい",
+              "gloss": {
+                "en": "blue",
+                "pt-BR": "azul",
+                "es": "azul"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "está/é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "The sky is blue.",
+            "pt-BR": "O céu está azul.",
+            "es": "El cielo es azul."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:wa_vs_ga:drill_1",
+          "prompt": {
+            "en": "わたし は ねこ ___ すき です。",
+            "pt-BR": "わたし は ねこ ___ すき です。",
+            "es": "わたし は ねこ ___ すき です。"
+          },
+          "options": [
+            "が",
+            "を",
+            "へ"
+          ],
+          "correctOption": "が"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:wo_verbs",
+      "language": "ja",
+      "level": "N5",
+      "order": 7,
+      "titles": {
+        "en": "Direct Object を + Essential Verbs",
+        "pt-BR": "Objeto Direto を + Verbos Essenciais",
+        "es": "Objeto Directo を + Verbos Esenciales"
+      },
+      "explanations": {
+        "en": "Japanese places the verb at the end. Mark the object receiving the action with を (pronounced \"o\").",
+        "pt-BR": "Em japonês o verbo vai no final. Marque o objeto que recebe a ação com を (lido \"o\").",
+        "es": "En japonés el verbo va al final. Marca el objeto de la acción con を (se lee \"o\")."
+      },
+      "examples": [
+        {
+          "sentence": "すし を たべます。",
+          "tokens": [
+            {
+              "surface": "すし",
+              "gloss": {
+                "en": "sushi",
+                "pt-BR": "sushi",
+                "es": "sushi"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "たべます",
+              "gloss": {
+                "en": "eat",
+                "pt-BR": "como",
+                "es": "como"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I eat sushi.",
+            "pt-BR": "Eu como sushi.",
+            "es": "Como sushi."
+          }
+        },
+        {
+          "sentence": "みず を のみます。",
+          "tokens": [
+            {
+              "surface": "みず",
+              "gloss": {
+                "en": "water",
+                "pt-BR": "água",
+                "es": "agua"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "のみます",
+              "gloss": {
+                "en": "drink",
+                "pt-BR": "bebo",
+                "es": "bebo"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I drink water.",
+            "pt-BR": "Eu bebo água.",
+            "es": "Bebo agua."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:wo_verbs:drill_1",
+          "prompt": {
+            "en": "すし ___ たべます。",
+            "pt-BR": "すし ___ たべます。",
+            "es": "すし ___ たべます。"
+          },
+          "options": [
+            "を",
+            "の",
+            "か"
+          ],
+          "correctOption": "を"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:ni_de_e",
+      "language": "ja",
+      "level": "N5",
+      "order": 8,
+      "titles": {
+        "en": "Place & Movement: に, で, and へ",
+        "pt-BR": "Lugar e Movimento: に, で e へ",
+        "es": "Lugar y Movimiento: に, で y へ"
+      },
+      "explanations": {
+        "en": "Use で where an action happens, に for destination/specific time, and へ (pronounced \"e\") for direction.",
+        "pt-BR": "Use で onde uma ação acontece, に para destino/horário exato, e へ (lido \"e\") para direção.",
+        "es": "Usa で donde ocurre una acción, に para destino u hora exacta, y へ (se lee \"e\") para dirección."
+      },
+      "examples": [
+        {
+          "sentence": "えき へ いきます。",
+          "tokens": [
+            {
+              "surface": "えき",
+              "gloss": {
+                "en": "station",
+                "pt-BR": "estação",
+                "es": "estación"
+              }
+            },
+            {
+              "surface": "へ",
+              "gloss": {
+                "en": "toward",
+                "pt-BR": "para",
+                "es": "hacia"
+              }
+            },
+            {
+              "surface": "いきます",
+              "gloss": {
+                "en": "go",
+                "pt-BR": "vou",
+                "es": "voy"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I go toward the station.",
+            "pt-BR": "Eu vou para a estação.",
+            "es": "Voy hacia la estación."
+          }
+        },
+        {
+          "sentence": "いえ で たべます。",
+          "tokens": [
+            {
+              "surface": "いえ",
+              "gloss": {
+                "en": "house",
+                "pt-BR": "casa",
+                "es": "casa"
+              }
+            },
+            {
+              "surface": "で",
+              "gloss": {
+                "en": "at (action)",
+                "pt-BR": "em (ação)",
+                "es": "en (acción)"
+              }
+            },
+            {
+              "surface": "たべます",
+              "gloss": {
+                "en": "eat",
+                "pt-BR": "como",
+                "es": "como"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I eat at home.",
+            "pt-BR": "Eu como em casa.",
+            "es": "Como en casa."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:ni_de_e:drill_1",
+          "prompt": {
+            "en": "いえ ___ すし を たべます。 (at home)",
+            "pt-BR": "いえ ___ すし を たべます。 (em casa)",
+            "es": "いえ ___ すし を たべます。 (en casa)"
+          },
+          "options": [
+            "で",
+            "を",
+            "か"
+          ],
+          "correctOption": "で"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:imasu_arimasu",
+      "language": "ja",
+      "level": "N5",
+      "order": 9,
+      "titles": {
+        "en": "Existence: います (Living) vs. あります (Things)",
+        "pt-BR": "Existência: います (Seres vivos) vs. あります (Objetos)",
+        "es": "Existencia: います (Seres vivos) vs. あります (Objetos)"
+      },
+      "explanations": {
+        "en": "Use います for people and animals, and あります for objects and plants. Mark the location with に.",
+        "pt-BR": "Use います para pessoas e animais, e あります para objetos e plantas. O lugar leva に.",
+        "es": "Usa います para personas y animales, y あります para objetos y plantas. El lugar lleva に."
+      },
+      "examples": [
+        {
+          "sentence": "いえ に ねこ が います。",
+          "tokens": [
+            {
+              "surface": "いえ",
+              "gloss": {
+                "en": "house",
+                "pt-BR": "casa",
+                "es": "casa"
+              }
+            },
+            {
+              "surface": "に",
+              "gloss": {
+                "en": "in/at",
+                "pt-BR": "em",
+                "es": "en"
+              }
+            },
+            {
+              "surface": "ねこ",
+              "gloss": {
+                "en": "cat",
+                "pt-BR": "gato",
+                "es": "gato"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "います",
+              "gloss": {
+                "en": "exists (living)",
+                "pt-BR": "há/está (vivo)",
+                "es": "hay/está (vivo)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "There is a cat at home.",
+            "pt-BR": "Há um gato em casa.",
+            "es": "Hay un gato en casa."
+          }
+        },
+        {
+          "sentence": "いえ に ほん が あります。",
+          "tokens": [
+            {
+              "surface": "いえ",
+              "gloss": {
+                "en": "house",
+                "pt-BR": "casa",
+                "es": "casa"
+              }
+            },
+            {
+              "surface": "に",
+              "gloss": {
+                "en": "in/at",
+                "pt-BR": "em",
+                "es": "en"
+              }
+            },
+            {
+              "surface": "ほん",
+              "gloss": {
+                "en": "book",
+                "pt-BR": "livro",
+                "es": "libro"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "あります",
+              "gloss": {
+                "en": "exists (object)",
+                "pt-BR": "há/existe (coisa)",
+                "es": "hay (objeto)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "There is a book at home.",
+            "pt-BR": "Há um livro em casa.",
+            "es": "Hay un libro en casa."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:imasu_arimasu:drill_1",
+          "prompt": {
+            "en": "いえ に いぬ が ___。 (a dog is at home)",
+            "pt-BR": "いえ に いぬ が ___。 (há um cachorro em casa)",
+            "es": "いえ に いぬ が ___。 (hay un perro en casa)"
+          },
+          "options": [
+            "います",
+            "あります",
+            "です"
+          ],
+          "correctOption": "います"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:adjectives_i_na",
+      "language": "ja",
+      "level": "N5",
+      "order": 10,
+      "titles": {
+        "en": "-い and -な Adjectives Basics",
+        "pt-BR": "Adjetivos -い e -な (Básico)",
+        "es": "Adjetivos -い y -な (Básico)"
+      },
+      "explanations": {
+        "en": "-い adjectives connect directly to nouns (あかい はな) and negate with くない; -な adjectives insert な before nouns (しずか な いえ).",
+        "pt-BR": "Adjetivos -い ligam direto ao substantivo (あかい はな) e negam com くない; adjetivos -な usam な antes do substantivo (しずか な いえ).",
+        "es": "Los adjetivos -い se unen directo al sustantivo (あかい はな) y niegan con くない; los -な usan な antes del sustantivo (しずか な いえ)."
+      },
+      "examples": [
+        {
+          "sentence": "あかい はな です。",
+          "tokens": [
+            {
+              "surface": "あかい",
+              "gloss": {
+                "en": "red (-i)",
+                "pt-BR": "vermelha (-i)",
+                "es": "roja (-i)"
+              }
+            },
+            {
+              "surface": "はな",
+              "gloss": {
+                "en": "flower",
+                "pt-BR": "flor",
+                "es": "flor"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It is a red flower.",
+            "pt-BR": "É uma flor vermelha.",
+            "es": "Es una flor roja."
+          }
+        },
+        {
+          "sentence": "しずか な いえ です。",
+          "tokens": [
+            {
+              "surface": "しずか",
+              "gloss": {
+                "en": "quiet (-na)",
+                "pt-BR": "silenciosa (-na)",
+                "es": "tranquila (-na)"
+              }
+            },
+            {
+              "surface": "な",
+              "gloss": {
+                "en": "connector",
+                "pt-BR": "conector",
+                "es": "conector"
+              }
+            },
+            {
+              "surface": "いえ",
+              "gloss": {
+                "en": "house",
+                "pt-BR": "casa",
+                "es": "casa"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is",
+                "pt-BR": "é",
+                "es": "es"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It is a quiet house.",
+            "pt-BR": "É uma casa silenciosa.",
+            "es": "Es una casa tranquila."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:adjectives_i_na:drill_1",
+          "prompt": {
+            "en": "しずか ___ いえ です。 (quiet house)",
+            "pt-BR": "しずか ___ いえ です。 (casa silenciosa)",
+            "es": "しずか ___ いえ です。 (casa tranquila)"
+          },
+          "options": [
+            "な",
+            "を",
+            "か"
+          ],
+          "correctOption": "な"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:deshita",
+      "language": "ja",
+      "level": "N5",
+      "order": 11,
+      "titles": {
+        "en": "でした — Past of です",
+        "pt-BR": "でした — Passado de です",
+        "es": "でした — Pasado de です"
+      },
+      "explanations": {
+        "en": "Put です in the past with でした (\"was\"). The polite negative past is じゃありませんでした (\"was not\").",
+        "pt-BR": "Para o passado de です, use でした (\"era, foi\"). O negativo educado no passado é じゃありませんでした (\"não era\").",
+        "es": "Para el pasado de です usa でした (\"era, fue\"). El negativo cortés en pasado es じゃありませんでした (\"no era\")."
+      },
+      "examples": [
+        {
+          "sentence": "きのう は あめ でした。",
+          "tokens": [
+            {
+              "surface": "きのう",
+              "gloss": {
+                "en": "yesterday",
+                "pt-BR": "ontem",
+                "es": "ayer"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "あめ",
+              "gloss": {
+                "en": "rain",
+                "pt-BR": "chuva",
+                "es": "lluvia"
+              }
+            },
+            {
+              "surface": "でした",
+              "gloss": {
+                "en": "was",
+                "pt-BR": "foi",
+                "es": "fue"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Yesterday was rainy.",
+            "pt-BR": "Ontem foi um dia de chuva.",
+            "es": "Ayer fue un día de lluvia."
+          }
+        },
+        {
+          "sentence": "テスト は かんたん じゃありませんでした。",
+          "tokens": [
+            {
+              "surface": "テスト",
+              "gloss": {
+                "en": "test",
+                "pt-BR": "prova",
+                "es": "examen"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "かんたん",
+              "gloss": {
+                "en": "easy",
+                "pt-BR": "fácil",
+                "es": "fácil"
+              }
+            },
+            {
+              "surface": "じゃありませんでした",
+              "gloss": {
+                "en": "was not",
+                "pt-BR": "não foi",
+                "es": "no fue"
+              }
+            }
+          ],
+          "translations": {
+            "en": "The test was not easy.",
+            "pt-BR": "A prova não foi fácil.",
+            "es": "El examen no fue fácil."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:deshita:drill_1",
+          "prompt": {
+            "en": "きのう は やすみ ___。",
+            "pt-BR": "きのう は やすみ ___。",
+            "es": "きのう は やすみ ___。"
+          },
+          "options": [
+            "でした",
+            "です",
+            "ます"
+          ],
+          "correctOption": "でした"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:mashita",
+      "language": "ja",
+      "level": "N5",
+      "order": 12,
+      "titles": {
+        "en": "ました — Past of verbs",
+        "pt-BR": "ました — Passado dos verbos",
+        "es": "ました — Pasado de los verbos"
+      },
+      "explanations": {
+        "en": "Change ます to ました for the past (\"did\"), and to ませんでした for the negative past (\"did not\").",
+        "pt-BR": "Troque ます por ました para o passado (\"fiz\") e por ませんでした para o negativo no passado (\"não fiz\").",
+        "es": "Cambia ます por ました para el pasado (\"hice\") y por ませんでした para el negativo en pasado (\"no hice\")."
+      },
+      "examples": [
+        {
+          "sentence": "きのう すし を たべました。",
+          "tokens": [
+            {
+              "surface": "きのう",
+              "gloss": {
+                "en": "yesterday",
+                "pt-BR": "ontem",
+                "es": "ayer"
+              }
+            },
+            {
+              "surface": "すし",
+              "gloss": {
+                "en": "sushi",
+                "pt-BR": "sushi",
+                "es": "sushi"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "たべました",
+              "gloss": {
+                "en": "ate",
+                "pt-BR": "comi",
+                "es": "comí"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I ate sushi yesterday.",
+            "pt-BR": "Ontem eu comi sushi.",
+            "es": "Ayer comí sushi."
+          }
+        },
+        {
+          "sentence": "けさ なにも たべませんでした。",
+          "tokens": [
+            {
+              "surface": "けさ",
+              "gloss": {
+                "en": "this morning",
+                "pt-BR": "hoje de manhã",
+                "es": "esta mañana"
+              }
+            },
+            {
+              "surface": "なにも",
+              "gloss": {
+                "en": "nothing",
+                "pt-BR": "nada",
+                "es": "nada"
+              }
+            },
+            {
+              "surface": "たべませんでした",
+              "gloss": {
+                "en": "did not eat",
+                "pt-BR": "não comi",
+                "es": "no comí"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I did not eat anything this morning.",
+            "pt-BR": "Hoje de manhã eu não comi nada.",
+            "es": "Esta mañana no comí nada."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:mashita:drill_1",
+          "prompt": {
+            "en": "きのう ほん を よみ___。",
+            "pt-BR": "きのう ほん を よみ___。",
+            "es": "きのう ほん を よみ___。"
+          },
+          "options": [
+            "ました",
+            "ます",
+            "ません"
+          ],
+          "correctOption": "ました"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:tai",
+      "language": "ja",
+      "level": "N5",
+      "order": 13,
+      "titles": {
+        "en": "たい — Wanting to do",
+        "pt-BR": "たい — Querer fazer",
+        "es": "たい — Querer hacer"
+      },
+      "explanations": {
+        "en": "Replace ます with たい to say what you want to do: たべます becomes たべたい (\"I want to eat\").",
+        "pt-BR": "Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい (\"quero comer\").",
+        "es": "Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい (\"quiero comer\")."
+      },
+      "examples": [
+        {
+          "sentence": "にほん に いきたい です。",
+          "tokens": [
+            {
+              "surface": "にほん",
+              "gloss": {
+                "en": "Japan",
+                "pt-BR": "Japão",
+                "es": "Japón"
+              }
+            },
+            {
+              "surface": "に",
+              "gloss": {
+                "en": "to",
+                "pt-BR": "para",
+                "es": "a"
+              }
+            },
+            {
+              "surface": "いきたい",
+              "gloss": {
+                "en": "want to go",
+                "pt-BR": "quero ir",
+                "es": "quiero ir"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I want to go to Japan.",
+            "pt-BR": "Eu quero ir ao Japão.",
+            "es": "Quiero ir a Japón."
+          }
+        },
+        {
+          "sentence": "みず を のみたい です。",
+          "tokens": [
+            {
+              "surface": "みず",
+              "gloss": {
+                "en": "water",
+                "pt-BR": "água",
+                "es": "agua"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "のみたい",
+              "gloss": {
+                "en": "want to drink",
+                "pt-BR": "quero beber",
+                "es": "quiero beber"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I want to drink water.",
+            "pt-BR": "Quero beber água.",
+            "es": "Quiero beber agua."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:tai:drill_1",
+          "prompt": {
+            "en": "すし を たべ___ です。",
+            "pt-BR": "すし を たべ___ です。",
+            "es": "すし を たべ___ です。"
+          },
+          "options": [
+            "たい",
+            "ます",
+            "ました"
+          ],
+          "correctOption": "たい"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:mashou",
+      "language": "ja",
+      "level": "N5",
+      "order": 14,
+      "titles": {
+        "en": "ましょう / ませんか — Inviting",
+        "pt-BR": "ましょう / ませんか — Convidar",
+        "es": "ましょう / ませんか — Invitar"
+      },
+      "explanations": {
+        "en": "ましょう means \"let's ...\" and ませんか politely invites: \"won't you ...?\"",
+        "pt-BR": "ましょう quer dizer \"vamos ...\" e ませんか faz um convite educado: \"que tal ...?\"",
+        "es": "ましょう significa \"vamos a ...\" y ませんか invita con cortesía: \"¿por qué no ...?\""
+      },
+      "examples": [
+        {
+          "sentence": "こうえん に いきましょう。",
+          "tokens": [
+            {
+              "surface": "こうえん",
+              "gloss": {
+                "en": "park",
+                "pt-BR": "parque",
+                "es": "parque"
+              }
+            },
+            {
+              "surface": "に",
+              "gloss": {
+                "en": "to",
+                "pt-BR": "para",
+                "es": "a"
+              }
+            },
+            {
+              "surface": "いきましょう",
+              "gloss": {
+                "en": "let's go",
+                "pt-BR": "vamos",
+                "es": "vamos"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Let's go to the park.",
+            "pt-BR": "Vamos ao parque.",
+            "es": "Vamos al parque."
+          }
+        },
+        {
+          "sentence": "えいが を みませんか。",
+          "tokens": [
+            {
+              "surface": "えいが",
+              "gloss": {
+                "en": "movie",
+                "pt-BR": "filme",
+                "es": "película"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "みませんか",
+              "gloss": {
+                "en": "won't you watch?",
+                "pt-BR": "que tal assistir?",
+                "es": "¿por qué no vemos?"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Would you like to watch a movie?",
+            "pt-BR": "Que tal assistir a um filme?",
+            "es": "¿Vemos una película?"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:mashou:drill_1",
+          "prompt": {
+            "en": "ごはん を たべ___。 (let's eat)",
+            "pt-BR": "ごはん を たべ___。 (vamos comer)",
+            "es": "ごはん を たべ___。 (vamos a comer)"
+          },
+          "options": [
+            "ましょう",
+            "たい",
+            "ました"
+          ],
+          "correctOption": "ましょう"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:kara_made",
+      "language": "ja",
+      "level": "N5",
+      "order": 15,
+      "titles": {
+        "en": "から / まで — From ... to ...",
+        "pt-BR": "から / まで — De ... até ...",
+        "es": "から / まで — Desde ... hasta ..."
+      },
+      "explanations": {
+        "en": "から marks where or when something starts, まで where or when it ends.",
+        "pt-BR": "から marca onde ou quando algo começa, e まで onde ou quando termina.",
+        "es": "から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina."
+      },
+      "examples": [
+        {
+          "sentence": "うち から えき まで あるきます。",
+          "tokens": [
+            {
+              "surface": "うち",
+              "gloss": {
+                "en": "home",
+                "pt-BR": "casa",
+                "es": "casa"
+              }
+            },
+            {
+              "surface": "から",
+              "gloss": {
+                "en": "from",
+                "pt-BR": "de",
+                "es": "desde"
+              }
+            },
+            {
+              "surface": "えき",
+              "gloss": {
+                "en": "station",
+                "pt-BR": "estação",
+                "es": "estación"
+              }
+            },
+            {
+              "surface": "まで",
+              "gloss": {
+                "en": "to, until",
+                "pt-BR": "até",
+                "es": "hasta"
+              }
+            },
+            {
+              "surface": "あるきます",
+              "gloss": {
+                "en": "walk",
+                "pt-BR": "ando",
+                "es": "camino"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I walk from home to the station.",
+            "pt-BR": "Eu ando de casa até a estação.",
+            "es": "Camino de casa a la estación."
+          }
+        },
+        {
+          "sentence": "げつようび から きんようび まで はたらきます。",
+          "tokens": [
+            {
+              "surface": "げつようび",
+              "gloss": {
+                "en": "Monday",
+                "pt-BR": "segunda-feira",
+                "es": "lunes"
+              }
+            },
+            {
+              "surface": "から",
+              "gloss": {
+                "en": "from",
+                "pt-BR": "de",
+                "es": "desde"
+              }
+            },
+            {
+              "surface": "きんようび",
+              "gloss": {
+                "en": "Friday",
+                "pt-BR": "sexta-feira",
+                "es": "viernes"
+              }
+            },
+            {
+              "surface": "まで",
+              "gloss": {
+                "en": "to, until",
+                "pt-BR": "até",
+                "es": "hasta"
+              }
+            },
+            {
+              "surface": "はたらきます",
+              "gloss": {
+                "en": "work",
+                "pt-BR": "trabalho",
+                "es": "trabajo"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I work from Monday to Friday.",
+            "pt-BR": "Eu trabalho de segunda a sexta.",
+            "es": "Trabajo de lunes a viernes."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:kara_made:drill_1",
+          "prompt": {
+            "en": "くじ ___ ごじ まで べんきょう します。",
+            "pt-BR": "くじ ___ ごじ まで べんきょう します。",
+            "es": "くじ ___ ごじ まで べんきょう します。"
+          },
+          "options": [
+            "から",
+            "まで",
+            "を"
+          ],
+          "correctOption": "から"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:suki_ga",
+      "language": "ja",
+      "level": "N5",
+      "order": 16,
+      "titles": {
+        "en": "が すき です — Liking something",
+        "pt-BR": "が すき です — Gostar de algo",
+        "es": "が すき です — Gustar algo"
+      },
+      "explanations": {
+        "en": "To say you like something, mark it with が: ねこ が すき です (\"I like cats\"). きらい means the opposite.",
+        "pt-BR": "Para dizer do que você gosta, marque a coisa com が: ねこ が すき です (\"eu gosto de gatos\"). きらい é o contrário.",
+        "es": "Para decir lo que te gusta, marca la cosa con が: ねこ が すき です (\"me gustan los gatos\"). きらい es lo contrario."
+      },
+      "examples": [
+        {
+          "sentence": "わたし は すし が すき です。",
+          "tokens": [
+            {
+              "surface": "わたし",
+              "gloss": {
+                "en": "I",
+                "pt-BR": "eu",
+                "es": "yo"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "すし",
+              "gloss": {
+                "en": "sushi",
+                "pt-BR": "sushi",
+                "es": "sushi"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "すき",
+              "gloss": {
+                "en": "liked",
+                "pt-BR": "gosto",
+                "es": "gusta"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I like sushi.",
+            "pt-BR": "Eu gosto de sushi.",
+            "es": "Me gusta el sushi."
+          }
+        },
+        {
+          "sentence": "あに は さかな が きらい です。",
+          "tokens": [
+            {
+              "surface": "あに",
+              "gloss": {
+                "en": "my older brother",
+                "pt-BR": "meu irmão mais velho",
+                "es": "mi hermano mayor"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "さかな",
+              "gloss": {
+                "en": "fish",
+                "pt-BR": "peixe",
+                "es": "pescado"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "きらい",
+              "gloss": {
+                "en": "disliked",
+                "pt-BR": "não gosta",
+                "es": "no le gusta"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "My older brother doesn't like fish.",
+            "pt-BR": "Meu irmão mais velho não gosta de peixe.",
+            "es": "A mi hermano mayor no le gusta el pescado."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:suki_ga:drill_1",
+          "prompt": {
+            "en": "ねこ ___ すき です。",
+            "pt-BR": "ねこ ___ すき です。",
+            "es": "ねこ ___ すき です。"
+          },
+          "options": [
+            "が",
+            "を",
+            "で"
+          ],
+          "correctOption": "が"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:question_words",
+      "language": "ja",
+      "level": "N5",
+      "order": 17,
+      "titles": {
+        "en": "なに / だれ / どこ / いつ — Question words",
+        "pt-BR": "なに / だれ / どこ / いつ — Palavras de pergunta",
+        "es": "なに / だれ / どこ / いつ — Palabras de pregunta"
+      },
+      "explanations": {
+        "en": "Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).",
+        "pt-BR": "Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).",
+        "es": "Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo)."
+      },
+      "examples": [
+        {
+          "sentence": "トイレ は どこ です か。",
+          "tokens": [
+            {
+              "surface": "トイレ",
+              "gloss": {
+                "en": "toilet",
+                "pt-BR": "banheiro",
+                "es": "baño"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "どこ",
+              "gloss": {
+                "en": "where",
+                "pt-BR": "onde",
+                "es": "dónde"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            },
+            {
+              "surface": "か",
+              "gloss": {
+                "en": "question",
+                "pt-BR": "pergunta",
+                "es": "pregunta"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Where is the toilet?",
+            "pt-BR": "Onde fica o banheiro?",
+            "es": "¿Dónde está el baño?"
+          }
+        },
+        {
+          "sentence": "あの ひと は だれ です か。",
+          "tokens": [
+            {
+              "surface": "あの",
+              "gloss": {
+                "en": "that",
+                "pt-BR": "aquela",
+                "es": "esa"
+              }
+            },
+            {
+              "surface": "ひと",
+              "gloss": {
+                "en": "person",
+                "pt-BR": "pessoa",
+                "es": "persona"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "だれ",
+              "gloss": {
+                "en": "who",
+                "pt-BR": "quem",
+                "es": "quién"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            },
+            {
+              "surface": "か",
+              "gloss": {
+                "en": "question",
+                "pt-BR": "pergunta",
+                "es": "pregunta"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Who is that person?",
+            "pt-BR": "Quem é aquela pessoa?",
+            "es": "¿Quién es esa persona?"
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:question_words:drill_1",
+          "prompt": {
+            "en": "えき は ___ です か。 (where?)",
+            "pt-BR": "えき は ___ です か。 (onde?)",
+            "es": "えき は ___ です か。 (¿dónde?)"
+          },
+          "options": [
+            "どこ",
+            "だれ",
+            "いつ"
+          ],
+          "correctOption": "どこ"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:tsu_counter",
+      "language": "ja",
+      "level": "N5",
+      "order": 18,
+      "titles": {
+        "en": "ひとつ, ふたつ — Counting things",
+        "pt-BR": "ひとつ, ふたつ — Contar coisas",
+        "es": "ひとつ, ふたつ — Contar cosas"
+      },
+      "explanations": {
+        "en": "For everyday objects, count with ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). The number goes right before the verb.",
+        "pt-BR": "Para objetos do dia a dia, conte com ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). O número vem logo antes do verbo.",
+        "es": "Para objetos cotidianos, cuenta con ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). El número va justo antes del verbo."
+      },
+      "examples": [
+        {
+          "sentence": "りんご を ふたつ かいました。",
+          "tokens": [
+            {
+              "surface": "りんご",
+              "gloss": {
+                "en": "apple",
+                "pt-BR": "maçã",
+                "es": "manzana"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "ふたつ",
+              "gloss": {
+                "en": "two (things)",
+                "pt-BR": "duas (coisas)",
+                "es": "dos (cosas)"
+              }
+            },
+            {
+              "surface": "かいました",
+              "gloss": {
+                "en": "bought",
+                "pt-BR": "comprei",
+                "es": "compré"
+              }
+            }
+          ],
+          "translations": {
+            "en": "I bought two apples.",
+            "pt-BR": "Comprei duas maçãs.",
+            "es": "Compré dos manzanas."
+          }
+        },
+        {
+          "sentence": "たまご が ひとつ あります。",
+          "tokens": [
+            {
+              "surface": "たまご",
+              "gloss": {
+                "en": "egg",
+                "pt-BR": "ovo",
+                "es": "huevo"
+              }
+            },
+            {
+              "surface": "が",
+              "gloss": {
+                "en": "subject",
+                "pt-BR": "sujeito",
+                "es": "sujeto"
+              }
+            },
+            {
+              "surface": "ひとつ",
+              "gloss": {
+                "en": "one (thing)",
+                "pt-BR": "um (coisa)",
+                "es": "uno (cosa)"
+              }
+            },
+            {
+              "surface": "あります",
+              "gloss": {
+                "en": "there is",
+                "pt-BR": "tem",
+                "es": "hay"
+              }
+            }
+          ],
+          "translations": {
+            "en": "There is one egg.",
+            "pt-BR": "Tem um ovo.",
+            "es": "Hay un huevo."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:tsu_counter:drill_1",
+          "prompt": {
+            "en": "みかん を ___ ください。 (2)",
+            "pt-BR": "みかん を ___ ください。 (2)",
+            "es": "みかん を ___ ください。 (2)"
+          },
+          "options": [
+            "ふたつ",
+            "ひとつ",
+            "いつつ"
+          ],
+          "correctOption": "ふたつ"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:te_kudasai",
+      "language": "ja",
+      "level": "N5",
+      "order": 19,
+      "titles": {
+        "en": "て ください — Asking politely",
+        "pt-BR": "て ください — Pedir com educação",
+        "es": "て ください — Pedir con cortesía"
+      },
+      "explanations": {
+        "en": "A verb in the て form plus ください politely asks someone to do it: みて ください (\"please look\").",
+        "pt-BR": "Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください (\"olhe, por favor\").",
+        "es": "Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください (\"mira, por favor\")."
+      },
+      "examples": [
+        {
+          "sentence": "ここ に なまえ を かいて ください。",
+          "tokens": [
+            {
+              "surface": "ここ",
+              "gloss": {
+                "en": "here",
+                "pt-BR": "aqui",
+                "es": "aquí"
+              }
+            },
+            {
+              "surface": "に",
+              "gloss": {
+                "en": "to",
+                "pt-BR": "para",
+                "es": "a"
+              }
+            },
+            {
+              "surface": "なまえ",
+              "gloss": {
+                "en": "name",
+                "pt-BR": "nome",
+                "es": "nombre"
+              }
+            },
+            {
+              "surface": "を",
+              "gloss": {
+                "en": "object",
+                "pt-BR": "objeto",
+                "es": "objeto"
+              }
+            },
+            {
+              "surface": "かいて",
+              "gloss": {
+                "en": "write (て form)",
+                "pt-BR": "escreva (forma て)",
+                "es": "escribe (forma て)"
+              }
+            },
+            {
+              "surface": "ください",
+              "gloss": {
+                "en": "please",
+                "pt-BR": "por favor",
+                "es": "por favor"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Please write your name here.",
+            "pt-BR": "Escreva seu nome aqui, por favor.",
+            "es": "Escribe tu nombre aquí, por favor."
+          }
+        },
+        {
+          "sentence": "もう いちど いって ください。",
+          "tokens": [
+            {
+              "surface": "もう いちど",
+              "gloss": {
+                "en": "once more",
+                "pt-BR": "mais uma vez",
+                "es": "una vez más"
+              }
+            },
+            {
+              "surface": "いって",
+              "gloss": {
+                "en": "say (て form)",
+                "pt-BR": "diga (forma て)",
+                "es": "di (forma て)"
+              }
+            },
+            {
+              "surface": "ください",
+              "gloss": {
+                "en": "please",
+                "pt-BR": "por favor",
+                "es": "por favor"
+              }
+            }
+          ],
+          "translations": {
+            "en": "Please say it once more.",
+            "pt-BR": "Diga mais uma vez, por favor.",
+            "es": "Dilo una vez más, por favor."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:te_kudasai:drill_1",
+          "prompt": {
+            "en": "これ を み___ ください。",
+            "pt-BR": "これ を み___ ください。",
+            "es": "これ を み___ ください。"
+          },
+          "options": [
+            "て",
+            "た",
+            "ます"
+          ],
+          "correctOption": "て"
+        }
+      ]
+    },
+    {
+      "id": "ja:grammar:adjectives_past",
+      "language": "ja",
+      "level": "N5",
+      "order": 20,
+      "titles": {
+        "en": "かった / でした — Adjectives in the past",
+        "pt-BR": "かった / でした — Adjetivos no passado",
+        "es": "かった / でした — Adjetivos en pasado"
+      },
+      "explanations": {
+        "en": "い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.",
+        "pt-BR": "Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.",
+        "es": "Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした."
+      },
+      "examples": [
+        {
+          "sentence": "きのう は さむかった です。",
+          "tokens": [
+            {
+              "surface": "きのう",
+              "gloss": {
+                "en": "yesterday",
+                "pt-BR": "ontem",
+                "es": "ayer"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "さむかった",
+              "gloss": {
+                "en": "was cold",
+                "pt-BR": "estava frio",
+                "es": "hizo frío"
+              }
+            },
+            {
+              "surface": "です",
+              "gloss": {
+                "en": "is (polite)",
+                "pt-BR": "é (educado)",
+                "es": "es (cortés)"
+              }
+            }
+          ],
+          "translations": {
+            "en": "It was cold yesterday.",
+            "pt-BR": "Ontem estava frio.",
+            "es": "Ayer hizo frío."
+          }
+        },
+        {
+          "sentence": "こうえん は しずか でした。",
+          "tokens": [
+            {
+              "surface": "こうえん",
+              "gloss": {
+                "en": "park",
+                "pt-BR": "parque",
+                "es": "parque"
+              }
+            },
+            {
+              "surface": "は",
+              "gloss": {
+                "en": "topic",
+                "pt-BR": "tópico",
+                "es": "tema"
+              }
+            },
+            {
+              "surface": "しずか",
+              "gloss": {
+                "en": "quiet",
+                "pt-BR": "tranquilo",
+                "es": "tranquilo"
+              }
+            },
+            {
+              "surface": "でした",
+              "gloss": {
+                "en": "was",
+                "pt-BR": "estava",
+                "es": "estaba"
+              }
+            }
+          ],
+          "translations": {
+            "en": "The park was quiet.",
+            "pt-BR": "O parque estava tranquilo.",
+            "es": "El parque estaba tranquilo."
+          }
+        }
+      ],
+      "drills": [
+        {
+          "srsItemId": "ja:grammar:adjectives_past:drill_1",
+          "prompt": {
+            "en": "すし は おいし___ です。 (past)",
+            "pt-BR": "すし は おいし___ です。 (passado)",
+            "es": "すし は おいし___ です。 (pasado)"
+          },
+          "options": [
+            "かった",
+            "い",
+            "でした"
+          ],
+          "correctOption": "かった"
+        }
+      ]
+    }
+  ]
+}

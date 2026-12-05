@@ -1,6 +1,8 @@
 import 'package:shirube_core/shirube_core.dart';
 import 'package:test/test.dart';
 
+import 'support/content.dart';
+
 ReviewEvent _review(String itemId, CivilDate day,
         [FsrsRating rating = FsrsRating.good]) =>
     ReviewEvent.create(
@@ -173,7 +175,7 @@ void main() {
 
   group('GrammarProgress', () {
     test('locks lessons until their kana are known and tracks completion', () {
-      final lessons = JapaneseBeginnerGrammar.lessons;
+      final lessons = loadTestContent().lessons;
       final coverage =
           KanaCoverage(JapaneseKanaCatalog.build().items.map((i) => i.symbol));
       final none = GrammarProgress.compute(

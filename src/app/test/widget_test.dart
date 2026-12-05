@@ -10,9 +10,11 @@ import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
 import 'package:shirube_app/src/widgets/calligraphy_canvas.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 Future<AppController> _createTestController() async {
   final controller = AppController(
+    content: testContent(),
     store: MemoryLocalStore(),
     audio: NoopAudioService(),
     reminders: NoopReminderService(),

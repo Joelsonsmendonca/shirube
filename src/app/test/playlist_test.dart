@@ -9,6 +9,7 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 class _FakeLinks extends ExternalLinkService {
   final opened = <String>[];
@@ -28,6 +29,7 @@ void main() {
 
   Future<AppController> launch() async {
     final c = AppController(
+      content: testContent(),
       store: store,
       audio: NoopAudioService(),
       reminders: NoopReminderService(),

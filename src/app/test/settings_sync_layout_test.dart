@@ -8,6 +8,7 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/local_sync_service.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
+import 'support/test_content.dart';
 
 class _FakePairedSync extends LocalSyncService {
   @override
@@ -29,6 +30,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final controller = AppController(
+      content: testContent(),
       store: MemoryLocalStore(),
       audio: NoopAudioService(),
       reminders: NoopReminderService(),

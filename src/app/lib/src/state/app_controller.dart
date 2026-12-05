@@ -20,6 +20,7 @@ class AppController extends ChangeNotifier {
     required AudioService audio,
     required ReminderService reminders,
     required SecureVault vault,
+    required this.content,
     ServerlessUpdateService? updater,
     LocalSyncService? localSync,
     AnkiBridgeService? ankiBridge,
@@ -63,6 +64,7 @@ class AppController extends ChangeNotifier {
   bool _reminderEnabled = false;
   int _reminderHour = 20;
   CivilDate? _lastUpdateCheckOn;
+  final StudyContent content;
   final ExternalLinkService _links;
   YouTubePlaylistLink? _playlist;
 
@@ -187,7 +189,7 @@ class AppController extends ChangeNotifier {
   Set<String> get readWordIds {
     final right = _answeredRightIds;
     return <String>{
-      for (final w in JapaneseMiniWords.entries)
+      for (final w in content.words)
         if (right.contains(w.id)) w.id,
     };
   }
@@ -199,7 +201,7 @@ class AppController extends ChangeNotifier {
       KanaCoverage(catalog.items.map((i) => i.symbol));
 
   List<GrammarLessonStatus> get grammarStatuses => GrammarProgress.compute(
-        lessons: JapaneseBeginnerGrammar.lessons,
+        lessons: content.lessons,
         coverage: _kanaCoverage,
         knownSymbols: knownSymbols,
         reviews: _reviews,
@@ -226,7 +228,7 @@ class AppController extends ChangeNotifier {
       return (done, total);
     }
 
-    final wordsTotal = JapaneseMiniWords.entries.length;
+    final wordsTotal = content.words.length;
     final grammar = grammarStatuses;
     return StudyPath.compute(
       hiragana: scriptProgress('hiragana'),
@@ -332,7 +334,7 @@ class AppController extends ChangeNotifier {
   }
 
   List<WordEntry> get unlockedMiniWords => MiniWordUnlocker.unlockableWords(
-        words: JapaneseMiniWords.entries,
+        words: content.words,
         knownSymbols: knownSymbols,
       );
 

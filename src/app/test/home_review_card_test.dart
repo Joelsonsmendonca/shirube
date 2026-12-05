@@ -6,12 +6,14 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 void main() {
   testWidgets('home review card moves from not started to caught up to due',
       (tester) async {
     var now = DateTime(2026, 12, 5, 10, 0);
     final controller = AppController(
+      content: testContent(),
       store: MemoryLocalStore(),
       audio: NoopAudioService(),
       reminders: NoopReminderService(),

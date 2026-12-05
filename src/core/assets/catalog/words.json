@@ -1,0 +1,2345 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:ai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あい",
+      "reading": "ai",
+      "translations": {
+        "en": "love",
+        "pt-BR": "amor",
+        "es": "amor"
+      }
+    },
+    {
+      "id": "ja:word:ue",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うえ",
+      "reading": "ue",
+      "translations": {
+        "en": "up / above",
+        "pt-BR": "cima",
+        "es": "arriba"
+      }
+    },
+    {
+      "id": "ja:word:ao",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あお",
+      "reading": "ao",
+      "translations": {
+        "en": "blue",
+        "pt-BR": "azul",
+        "es": "azul"
+      }
+    },
+    {
+      "id": "ja:word:ie",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いえ",
+      "reading": "ie",
+      "translations": {
+        "en": "house",
+        "pt-BR": "casa",
+        "es": "casa"
+      }
+    },
+    {
+      "id": "ja:word:aka",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あか",
+      "reading": "aka",
+      "translations": {
+        "en": "red",
+        "pt-BR": "vermelho",
+        "es": "rojo"
+      }
+    },
+    {
+      "id": "ja:word:ike",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いけ",
+      "reading": "ike",
+      "translations": {
+        "en": "pond",
+        "pt-BR": "lago",
+        "es": "estanque"
+      }
+    },
+    {
+      "id": "ja:word:eki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えき",
+      "reading": "eki",
+      "translations": {
+        "en": "station",
+        "pt-BR": "estação",
+        "es": "estación"
+      }
+    },
+    {
+      "id": "ja:word:kao",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かお",
+      "reading": "kao",
+      "translations": {
+        "en": "face",
+        "pt-BR": "rosto",
+        "es": "cara"
+      }
+    },
+    {
+      "id": "ja:word:sushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すし",
+      "reading": "sushi",
+      "translations": {
+        "en": "sushi",
+        "pt-BR": "sushi",
+        "es": "sushi"
+      }
+    },
+    {
+      "id": "ja:word:ushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うし",
+      "reading": "ushi",
+      "translations": {
+        "en": "cow",
+        "pt-BR": "vaca",
+        "es": "vaca"
+      }
+    },
+    {
+      "id": "ja:word:asa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あさ",
+      "reading": "asa",
+      "translations": {
+        "en": "morning",
+        "pt-BR": "manhã",
+        "es": "mañana"
+      }
+    },
+    {
+      "id": "ja:word:kasa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かさ",
+      "reading": "kasa",
+      "translations": {
+        "en": "umbrella",
+        "pt-BR": "guarda-chuva",
+        "es": "paraguas"
+      }
+    },
+    {
+      "id": "ja:word:tako",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たこ",
+      "reading": "tako",
+      "translations": {
+        "en": "octopus",
+        "pt-BR": "polvo",
+        "es": "pulpo"
+      }
+    },
+    {
+      "id": "ja:word:tsuki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "つき",
+      "reading": "tsuki",
+      "translations": {
+        "en": "moon",
+        "pt-BR": "lua",
+        "es": "luna"
+      }
+    },
+    {
+      "id": "ja:word:neko",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ねこ",
+      "reading": "neko",
+      "translations": {
+        "en": "cat",
+        "pt-BR": "gato",
+        "es": "gato"
+      }
+    },
+    {
+      "id": "ja:word:inu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いぬ",
+      "reading": "inu",
+      "translations": {
+        "en": "dog",
+        "pt-BR": "cachorro",
+        "es": "perro"
+      }
+    },
+    {
+      "id": "ja:word:hana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はな",
+      "reading": "hana",
+      "translations": {
+        "en": "flower",
+        "pt-BR": "flor",
+        "es": "flor"
+      }
+    },
+    {
+      "id": "ja:word:hoshi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ほし",
+      "reading": "hoshi",
+      "translations": {
+        "en": "star",
+        "pt-BR": "estrela",
+        "es": "estrella"
+      }
+    },
+    {
+      "id": "ja:word:yama",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やま",
+      "reading": "yama",
+      "translations": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      }
+    },
+    {
+      "id": "ja:word:yuki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ゆき",
+      "reading": "yuki",
+      "translations": {
+        "en": "snow",
+        "pt-BR": "neve",
+        "es": "nieve"
+      }
+    },
+    {
+      "id": "ja:word:sora",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "そら",
+      "reading": "sora",
+      "translations": {
+        "en": "sky",
+        "pt-BR": "céu",
+        "es": "cielo"
+      }
+    },
+    {
+      "id": "ja:word:sakura",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さくら",
+      "reading": "sakura",
+      "translations": {
+        "en": "cherry blossom",
+        "pt-BR": "cerejeira",
+        "es": "flor de cerezo"
+      }
+    },
+    {
+      "id": "ja:word:nihon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にほん",
+      "reading": "nihon",
+      "translations": {
+        "en": "Japan",
+        "pt-BR": "Japão",
+        "es": "Japón"
+      }
+    },
+    {
+      "id": "ja:word:aisu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "アイス",
+      "reading": "aisu",
+      "translations": {
+        "en": "ice cream",
+        "pt-BR": "sorvete",
+        "es": "helado"
+      }
+    },
+    {
+      "id": "ja:word:kamera",
+      "language": "ja",
+      "script": "katakana",
+      "text": "カメラ",
+      "reading": "kamera",
+      "translations": {
+        "en": "camera",
+        "pt-BR": "câmera",
+        "es": "cámara"
+      }
+    },
+    {
+      "id": "ja:word:anime",
+      "language": "ja",
+      "script": "katakana",
+      "text": "アニメ",
+      "reading": "anime",
+      "translations": {
+        "en": "anime",
+        "pt-BR": "anime",
+        "es": "anime"
+      }
+    },
+    {
+      "id": "ja:word:hai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はい",
+      "reading": "hai",
+      "translations": {
+        "en": "yes",
+        "pt-BR": "sim",
+        "es": "sí"
+      }
+    },
+    {
+      "id": "ja:word:iie",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いいえ",
+      "reading": "iie",
+      "translations": {
+        "en": "no",
+        "pt-BR": "não",
+        "es": "no"
+      }
+    },
+    {
+      "id": "ja:word:arigatou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ありがとう",
+      "reading": "arigatou",
+      "translations": {
+        "en": "thank you",
+        "pt-BR": "obrigado",
+        "es": "gracias"
+      }
+    },
+    {
+      "id": "ja:word:sumimasen",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すみません",
+      "reading": "sumimasen",
+      "translations": {
+        "en": "excuse me",
+        "pt-BR": "com licença",
+        "es": "disculpe"
+      }
+    },
+    {
+      "id": "ja:word:sayounara",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さようなら",
+      "reading": "sayounara",
+      "translations": {
+        "en": "goodbye",
+        "pt-BR": "adeus",
+        "es": "adiós"
+      }
+    },
+    {
+      "id": "ja:word:ohayou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おはよう",
+      "reading": "ohayou",
+      "translations": {
+        "en": "good morning",
+        "pt-BR": "bom dia",
+        "es": "buenos días"
+      }
+    },
+    {
+      "id": "ja:word:konnichiwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こんにちは",
+      "reading": "konnichiwa",
+      "translations": {
+        "en": "hello",
+        "pt-BR": "olá",
+        "es": "hola"
+      }
+    },
+    {
+      "id": "ja:word:konbanwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こんばんは",
+      "reading": "konbanwa",
+      "translations": {
+        "en": "good evening",
+        "pt-BR": "boa noite (ao chegar)",
+        "es": "buenas noches (al saludar)"
+      }
+    },
+    {
+      "id": "ja:word:oyasumi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おやすみ",
+      "reading": "oyasumi",
+      "translations": {
+        "en": "good night",
+        "pt-BR": "boa noite (ao dormir)",
+        "es": "buenas noches (al dormir)"
+      }
+    },
+    {
+      "id": "ja:word:ichi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いち",
+      "reading": "ichi",
+      "translations": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      }
+    },
+    {
+      "id": "ja:word:san",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さん",
+      "reading": "san",
+      "translations": {
+        "en": "three",
+        "pt-BR": "três",
+        "es": "tres"
+      }
+    },
+    {
+      "id": "ja:word:yon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "よん",
+      "reading": "yon",
+      "translations": {
+        "en": "four",
+        "pt-BR": "quatro",
+        "es": "cuatro"
+      }
+    },
+    {
+      "id": "ja:word:roku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ろく",
+      "reading": "roku",
+      "translations": {
+        "en": "six",
+        "pt-BR": "seis",
+        "es": "seis"
+      }
+    },
+    {
+      "id": "ja:word:nana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "なな",
+      "reading": "nana",
+      "translations": {
+        "en": "seven",
+        "pt-BR": "sete",
+        "es": "siete"
+      }
+    },
+    {
+      "id": "ja:word:hachi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はち",
+      "reading": "hachi",
+      "translations": {
+        "en": "eight",
+        "pt-BR": "oito",
+        "es": "ocho"
+      }
+    },
+    {
+      "id": "ja:word:kyuu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きゅう",
+      "reading": "kyuu",
+      "translations": {
+        "en": "nine",
+        "pt-BR": "nove",
+        "es": "nueve"
+      }
+    },
+    {
+      "id": "ja:word:juu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "じゅう",
+      "reading": "juu",
+      "translations": {
+        "en": "ten",
+        "pt-BR": "dez",
+        "es": "diez"
+      }
+    },
+    {
+      "id": "ja:word:watashi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "わたし",
+      "reading": "watashi",
+      "translations": {
+        "en": "I, me",
+        "pt-BR": "eu",
+        "es": "yo"
+      }
+    },
+    {
+      "id": "ja:word:anata",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あなた",
+      "reading": "anata",
+      "translations": {
+        "en": "you",
+        "pt-BR": "você",
+        "es": "tú"
+      }
+    },
+    {
+      "id": "ja:word:namae",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "なまえ",
+      "reading": "namae",
+      "translations": {
+        "en": "name",
+        "pt-BR": "nome",
+        "es": "nombre"
+      }
+    },
+    {
+      "id": "ja:word:tomodachi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ともだち",
+      "reading": "tomodachi",
+      "translations": {
+        "en": "friend",
+        "pt-BR": "amigo",
+        "es": "amigo"
+      }
+    },
+    {
+      "id": "ja:word:kazoku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かぞく",
+      "reading": "kazoku",
+      "translations": {
+        "en": "family",
+        "pt-BR": "família",
+        "es": "familia"
+      }
+    },
+    {
+      "id": "ja:word:chichi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ちち",
+      "reading": "chichi",
+      "translations": {
+        "en": "(my) father",
+        "pt-BR": "(meu) pai",
+        "es": "(mi) padre"
+      }
+    },
+    {
+      "id": "ja:word:haha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はは",
+      "reading": "haha",
+      "translations": {
+        "en": "(my) mother",
+        "pt-BR": "(minha) mãe",
+        "es": "(mi) madre"
+      }
+    },
+    {
+      "id": "ja:word:ani",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あに",
+      "reading": "ani",
+      "translations": {
+        "en": "(my) older brother",
+        "pt-BR": "(meu) irmão mais velho",
+        "es": "(mi) hermano mayor"
+      }
+    },
+    {
+      "id": "ja:word:ane",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あね",
+      "reading": "ane",
+      "translations": {
+        "en": "(my) older sister",
+        "pt-BR": "(minha) irmã mais velha",
+        "es": "(mi) hermana mayor"
+      }
+    },
+    {
+      "id": "ja:word:otouto",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おとうと",
+      "reading": "otouto",
+      "translations": {
+        "en": "younger brother",
+        "pt-BR": "irmão mais novo",
+        "es": "hermano menor"
+      }
+    },
+    {
+      "id": "ja:word:imouto",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いもうと",
+      "reading": "imouto",
+      "translations": {
+        "en": "younger sister",
+        "pt-BR": "irmã mais nova",
+        "es": "hermana menor"
+      }
+    },
+    {
+      "id": "ja:word:kodomo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こども",
+      "reading": "kodomo",
+      "translations": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      }
+    },
+    {
+      "id": "ja:word:otoko",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おとこ",
+      "reading": "otoko",
+      "translations": {
+        "en": "man",
+        "pt-BR": "homem",
+        "es": "hombre"
+      }
+    },
+    {
+      "id": "ja:word:onna",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おんな",
+      "reading": "onna",
+      "translations": {
+        "en": "woman",
+        "pt-BR": "mulher",
+        "es": "mujer"
+      }
+    },
+    {
+      "id": "ja:word:sensei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "せんせい",
+      "reading": "sensei",
+      "translations": {
+        "en": "teacher",
+        "pt-BR": "professor",
+        "es": "profesor"
+      }
+    },
+    {
+      "id": "ja:word:gakusei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "がくせい",
+      "reading": "gakusei",
+      "translations": {
+        "en": "student",
+        "pt-BR": "estudante",
+        "es": "estudiante"
+      }
+    },
+    {
+      "id": "ja:word:isha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いしゃ",
+      "reading": "isha",
+      "translations": {
+        "en": "doctor",
+        "pt-BR": "médico",
+        "es": "médico"
+      }
+    },
+    {
+      "id": "ja:word:atama",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あたま",
+      "reading": "atama",
+      "translations": {
+        "en": "head",
+        "pt-BR": "cabeça",
+        "es": "cabeza"
+      }
+    },
+    {
+      "id": "ja:word:kuchi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くち",
+      "reading": "kuchi",
+      "translations": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      }
+    },
+    {
+      "id": "ja:word:mimi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みみ",
+      "reading": "mimi",
+      "translations": {
+        "en": "ear",
+        "pt-BR": "orelha",
+        "es": "oreja"
+      }
+    },
+    {
+      "id": "ja:word:ashi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あし",
+      "reading": "ashi",
+      "translations": {
+        "en": "leg, foot",
+        "pt-BR": "perna, pé",
+        "es": "pierna, pie"
+      }
+    },
+    {
+      "id": "ja:word:mizu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みず",
+      "reading": "mizu",
+      "translations": {
+        "en": "water",
+        "pt-BR": "água",
+        "es": "agua"
+      }
+    },
+    {
+      "id": "ja:word:ocha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おちゃ",
+      "reading": "ocha",
+      "translations": {
+        "en": "green tea",
+        "pt-BR": "chá verde",
+        "es": "té verde"
+      }
+    },
+    {
+      "id": "ja:word:gohan",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ごはん",
+      "reading": "gohan",
+      "translations": {
+        "en": "rice, meal",
+        "pt-BR": "arroz, refeição",
+        "es": "arroz, comida"
+      }
+    },
+    {
+      "id": "ja:word:sakana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さかな",
+      "reading": "sakana",
+      "translations": {
+        "en": "fish",
+        "pt-BR": "peixe",
+        "es": "pescado"
+      }
+    },
+    {
+      "id": "ja:word:niku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にく",
+      "reading": "niku",
+      "translations": {
+        "en": "meat",
+        "pt-BR": "carne",
+        "es": "carne"
+      }
+    },
+    {
+      "id": "ja:word:tamago",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たまご",
+      "reading": "tamago",
+      "translations": {
+        "en": "egg",
+        "pt-BR": "ovo",
+        "es": "huevo"
+      }
+    },
+    {
+      "id": "ja:word:yasai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やさい",
+      "reading": "yasai",
+      "translations": {
+        "en": "vegetables",
+        "pt-BR": "verduras e legumes",
+        "es": "verduras"
+      }
+    },
+    {
+      "id": "ja:word:kudamono",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くだもの",
+      "reading": "kudamono",
+      "translations": {
+        "en": "fruit",
+        "pt-BR": "fruta",
+        "es": "fruta"
+      }
+    },
+    {
+      "id": "ja:word:ringo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "りんご",
+      "reading": "ringo",
+      "translations": {
+        "en": "apple",
+        "pt-BR": "maçã",
+        "es": "manzana"
+      }
+    },
+    {
+      "id": "ja:word:mikan",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みかん",
+      "reading": "mikan",
+      "translations": {
+        "en": "tangerine",
+        "pt-BR": "tangerina",
+        "es": "mandarina"
+      }
+    },
+    {
+      "id": "ja:word:ichigo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いちご",
+      "reading": "ichigo",
+      "translations": {
+        "en": "strawberry",
+        "pt-BR": "morango",
+        "es": "fresa"
+      }
+    },
+    {
+      "id": "ja:word:suika",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すいか",
+      "reading": "suika",
+      "translations": {
+        "en": "watermelon",
+        "pt-BR": "melancia",
+        "es": "sandía"
+      }
+    },
+    {
+      "id": "ja:word:gyuunyuu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ぎゅうにゅう",
+      "reading": "gyuunyuu",
+      "translations": {
+        "en": "milk",
+        "pt-BR": "leite",
+        "es": "leche"
+      }
+    },
+    {
+      "id": "ja:word:tori",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "とり",
+      "reading": "tori",
+      "translations": {
+        "en": "bird",
+        "pt-BR": "pássaro",
+        "es": "pájaro"
+      }
+    },
+    {
+      "id": "ja:word:uma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うま",
+      "reading": "uma",
+      "translations": {
+        "en": "horse",
+        "pt-BR": "cavalo",
+        "es": "caballo"
+      }
+    },
+    {
+      "id": "ja:word:saru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さる",
+      "reading": "saru",
+      "translations": {
+        "en": "monkey",
+        "pt-BR": "macaco",
+        "es": "mono"
+      }
+    },
+    {
+      "id": "ja:word:kuma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くま",
+      "reading": "kuma",
+      "translations": {
+        "en": "bear",
+        "pt-BR": "urso",
+        "es": "oso"
+      }
+    },
+    {
+      "id": "ja:word:iruka",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いるか",
+      "reading": "iruka",
+      "translations": {
+        "en": "dolphin",
+        "pt-BR": "golfinho",
+        "es": "delfín"
+      }
+    },
+    {
+      "id": "ja:word:usagi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うさぎ",
+      "reading": "usagi",
+      "translations": {
+        "en": "rabbit",
+        "pt-BR": "coelho",
+        "es": "conejo"
+      }
+    },
+    {
+      "id": "ja:word:kame",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かめ",
+      "reading": "kame",
+      "translations": {
+        "en": "turtle",
+        "pt-BR": "tartaruga",
+        "es": "tortuga"
+      }
+    },
+    {
+      "id": "ja:word:mushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "むし",
+      "reading": "mushi",
+      "translations": {
+        "en": "insect",
+        "pt-BR": "inseto",
+        "es": "insecto"
+      }
+    },
+    {
+      "id": "ja:word:kingyo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きんぎょ",
+      "reading": "kingyo",
+      "translations": {
+        "en": "goldfish",
+        "pt-BR": "peixinho dourado",
+        "es": "pez dorado"
+      }
+    },
+    {
+      "id": "ja:word:mori",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "もり",
+      "reading": "mori",
+      "translations": {
+        "en": "forest",
+        "pt-BR": "floresta",
+        "es": "bosque"
+      }
+    },
+    {
+      "id": "ja:word:kawa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かわ",
+      "reading": "kawa",
+      "translations": {
+        "en": "river",
+        "pt-BR": "rio",
+        "es": "río"
+      }
+    },
+    {
+      "id": "ja:word:umi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うみ",
+      "reading": "umi",
+      "translations": {
+        "en": "sea",
+        "pt-BR": "mar",
+        "es": "mar"
+      }
+    },
+    {
+      "id": "ja:word:shima",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しま",
+      "reading": "shima",
+      "translations": {
+        "en": "island",
+        "pt-BR": "ilha",
+        "es": "isla"
+      }
+    },
+    {
+      "id": "ja:word:ame",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あめ",
+      "reading": "ame",
+      "translations": {
+        "en": "rain",
+        "pt-BR": "chuva",
+        "es": "lluvia"
+      }
+    },
+    {
+      "id": "ja:word:kaze",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かぜ",
+      "reading": "kaze",
+      "translations": {
+        "en": "wind",
+        "pt-BR": "vento",
+        "es": "viento"
+      }
+    },
+    {
+      "id": "ja:word:kumo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くも",
+      "reading": "kumo",
+      "translations": {
+        "en": "cloud",
+        "pt-BR": "nuvem",
+        "es": "nube"
+      }
+    },
+    {
+      "id": "ja:word:haru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はる",
+      "reading": "haru",
+      "translations": {
+        "en": "spring",
+        "pt-BR": "primavera",
+        "es": "primavera"
+      }
+    },
+    {
+      "id": "ja:word:natsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "なつ",
+      "reading": "natsu",
+      "translations": {
+        "en": "summer",
+        "pt-BR": "verão",
+        "es": "verano"
+      }
+    },
+    {
+      "id": "ja:word:aki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あき",
+      "reading": "aki",
+      "translations": {
+        "en": "autumn",
+        "pt-BR": "outono",
+        "es": "otoño"
+      }
+    },
+    {
+      "id": "ja:word:fuyu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ふゆ",
+      "reading": "fuyu",
+      "translations": {
+        "en": "winter",
+        "pt-BR": "inverno",
+        "es": "invierno"
+      }
+    },
+    {
+      "id": "ja:word:hiru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ひる",
+      "reading": "hiru",
+      "translations": {
+        "en": "noon, daytime",
+        "pt-BR": "meio-dia",
+        "es": "mediodía"
+      }
+    },
+    {
+      "id": "ja:word:yoru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "よる",
+      "reading": "yoru",
+      "translations": {
+        "en": "night",
+        "pt-BR": "noite",
+        "es": "noche"
+      }
+    },
+    {
+      "id": "ja:word:kinou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きのう",
+      "reading": "kinou",
+      "translations": {
+        "en": "yesterday",
+        "pt-BR": "ontem",
+        "es": "ayer"
+      }
+    },
+    {
+      "id": "ja:word:kyou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きょう",
+      "reading": "kyou",
+      "translations": {
+        "en": "today",
+        "pt-BR": "hoje",
+        "es": "hoy"
+      }
+    },
+    {
+      "id": "ja:word:ashita",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あした",
+      "reading": "ashita",
+      "translations": {
+        "en": "tomorrow",
+        "pt-BR": "amanhã",
+        "es": "mañana"
+      }
+    },
+    {
+      "id": "ja:word:ima",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いま",
+      "reading": "ima",
+      "translations": {
+        "en": "now",
+        "pt-BR": "agora",
+        "es": "ahora"
+      }
+    },
+    {
+      "id": "ja:word:mainichi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まいにち",
+      "reading": "mainichi",
+      "translations": {
+        "en": "every day",
+        "pt-BR": "todo dia",
+        "es": "todos los días"
+      }
+    },
+    {
+      "id": "ja:word:mise",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みせ",
+      "reading": "mise",
+      "translations": {
+        "en": "shop",
+        "pt-BR": "loja",
+        "es": "tienda"
+      }
+    },
+    {
+      "id": "ja:word:heya",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "へや",
+      "reading": "heya",
+      "translations": {
+        "en": "room",
+        "pt-BR": "quarto",
+        "es": "habitación"
+      }
+    },
+    {
+      "id": "ja:word:mado",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まど",
+      "reading": "mado",
+      "translations": {
+        "en": "window",
+        "pt-BR": "janela",
+        "es": "ventana"
+      }
+    },
+    {
+      "id": "ja:word:uchi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うち",
+      "reading": "uchi",
+      "translations": {
+        "en": "home",
+        "pt-BR": "casa (lar)",
+        "es": "casa (hogar)"
+      }
+    },
+    {
+      "id": "ja:word:kuruma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くるま",
+      "reading": "kuruma",
+      "translations": {
+        "en": "car",
+        "pt-BR": "carro",
+        "es": "coche"
+      }
+    },
+    {
+      "id": "ja:word:densha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "でんしゃ",
+      "reading": "densha",
+      "translations": {
+        "en": "train",
+        "pt-BR": "trem",
+        "es": "tren"
+      }
+    },
+    {
+      "id": "ja:word:jitensha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "じてんしゃ",
+      "reading": "jitensha",
+      "translations": {
+        "en": "bicycle",
+        "pt-BR": "bicicleta",
+        "es": "bicicleta"
+      }
+    },
+    {
+      "id": "ja:word:fune",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ふね",
+      "reading": "fune",
+      "translations": {
+        "en": "boat",
+        "pt-BR": "barco",
+        "es": "barco"
+      }
+    },
+    {
+      "id": "ja:word:michi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みち",
+      "reading": "michi",
+      "translations": {
+        "en": "road, way",
+        "pt-BR": "caminho, rua",
+        "es": "camino, calle"
+      }
+    },
+    {
+      "id": "ja:word:machi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まち",
+      "reading": "machi",
+      "translations": {
+        "en": "town",
+        "pt-BR": "cidade",
+        "es": "ciudad"
+      }
+    },
+    {
+      "id": "ja:word:kuni",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くに",
+      "reading": "kuni",
+      "translations": {
+        "en": "country",
+        "pt-BR": "país",
+        "es": "país"
+      }
+    },
+    {
+      "id": "ja:word:eigo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えいご",
+      "reading": "eigo",
+      "translations": {
+        "en": "English (language)",
+        "pt-BR": "inglês",
+        "es": "inglés"
+      }
+    },
+    {
+      "id": "ja:word:nihongo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にほんご",
+      "reading": "nihongo",
+      "translations": {
+        "en": "Japanese (language)",
+        "pt-BR": "japonês",
+        "es": "japonés"
+      }
+    },
+    {
+      "id": "ja:word:hon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ほん",
+      "reading": "hon",
+      "translations": {
+        "en": "book",
+        "pt-BR": "livro",
+        "es": "libro"
+      }
+    },
+    {
+      "id": "ja:word:enpitsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えんぴつ",
+      "reading": "enpitsu",
+      "translations": {
+        "en": "pencil",
+        "pt-BR": "lápis",
+        "es": "lápiz"
+      }
+    },
+    {
+      "id": "ja:word:tsukue",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "つくえ",
+      "reading": "tsukue",
+      "translations": {
+        "en": "desk",
+        "pt-BR": "escrivaninha",
+        "es": "escritorio"
+      }
+    },
+    {
+      "id": "ja:word:isu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いす",
+      "reading": "isu",
+      "translations": {
+        "en": "chair",
+        "pt-BR": "cadeira",
+        "es": "silla"
+      }
+    },
+    {
+      "id": "ja:word:tokei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "とけい",
+      "reading": "tokei",
+      "translations": {
+        "en": "clock, watch",
+        "pt-BR": "relógio",
+        "es": "reloj"
+      }
+    },
+    {
+      "id": "ja:word:denwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "でんわ",
+      "reading": "denwa",
+      "translations": {
+        "en": "telephone",
+        "pt-BR": "telefone",
+        "es": "teléfono"
+      }
+    },
+    {
+      "id": "ja:word:shashin",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しゃしん",
+      "reading": "shashin",
+      "translations": {
+        "en": "photo",
+        "pt-BR": "foto",
+        "es": "foto"
+      }
+    },
+    {
+      "id": "ja:word:kaban",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かばん",
+      "reading": "kaban",
+      "translations": {
+        "en": "bag",
+        "pt-BR": "bolsa",
+        "es": "bolso"
+      }
+    },
+    {
+      "id": "ja:word:kutsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くつ",
+      "reading": "kutsu",
+      "translations": {
+        "en": "shoes",
+        "pt-BR": "sapatos",
+        "es": "zapatos"
+      }
+    },
+    {
+      "id": "ja:word:okane",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おかね",
+      "reading": "okane",
+      "translations": {
+        "en": "money",
+        "pt-BR": "dinheiro",
+        "es": "dinero"
+      }
+    },
+    {
+      "id": "ja:word:iro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いろ",
+      "reading": "iro",
+      "translations": {
+        "en": "color",
+        "pt-BR": "cor",
+        "es": "color"
+      }
+    },
+    {
+      "id": "ja:word:shiro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しろ",
+      "reading": "shiro",
+      "translations": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      }
+    },
+    {
+      "id": "ja:word:kuro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くろ",
+      "reading": "kuro",
+      "translations": {
+        "en": "black",
+        "pt-BR": "preto",
+        "es": "negro"
+      }
+    },
+    {
+      "id": "ja:word:kiiro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きいろ",
+      "reading": "kiiro",
+      "translations": {
+        "en": "yellow",
+        "pt-BR": "amarelo",
+        "es": "amarillo"
+      }
+    },
+    {
+      "id": "ja:word:ookii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おおきい",
+      "reading": "ookii",
+      "translations": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      }
+    },
+    {
+      "id": "ja:word:chiisai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ちいさい",
+      "reading": "chiisai",
+      "translations": {
+        "en": "small",
+        "pt-BR": "pequeno",
+        "es": "pequeño"
+      }
+    },
+    {
+      "id": "ja:word:atsui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あつい",
+      "reading": "atsui",
+      "translations": {
+        "en": "hot",
+        "pt-BR": "quente",
+        "es": "caliente"
+      }
+    },
+    {
+      "id": "ja:word:samui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さむい",
+      "reading": "samui",
+      "translations": {
+        "en": "cold (weather)",
+        "pt-BR": "frio (tempo)",
+        "es": "frío (clima)"
+      }
+    },
+    {
+      "id": "ja:word:takai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たかい",
+      "reading": "takai",
+      "translations": {
+        "en": "expensive, tall",
+        "pt-BR": "caro, alto",
+        "es": "caro, alto"
+      }
+    },
+    {
+      "id": "ja:word:yasui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やすい",
+      "reading": "yasui",
+      "translations": {
+        "en": "cheap",
+        "pt-BR": "barato",
+        "es": "barato"
+      }
+    },
+    {
+      "id": "ja:word:oishii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おいしい",
+      "reading": "oishii",
+      "translations": {
+        "en": "delicious",
+        "pt-BR": "gostoso",
+        "es": "delicioso"
+      }
+    },
+    {
+      "id": "ja:word:ii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いい",
+      "reading": "ii",
+      "translations": {
+        "en": "good",
+        "pt-BR": "bom",
+        "es": "bueno"
+      }
+    },
+    {
+      "id": "ja:word:atarashii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あたらしい",
+      "reading": "atarashii",
+      "translations": {
+        "en": "new",
+        "pt-BR": "novo",
+        "es": "nuevo"
+      }
+    },
+    {
+      "id": "ja:word:furui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ふるい",
+      "reading": "furui",
+      "translations": {
+        "en": "old (things)",
+        "pt-BR": "velho (coisas)",
+        "es": "viejo (cosas)"
+      }
+    },
+    {
+      "id": "ja:word:suki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すき",
+      "reading": "suki",
+      "translations": {
+        "en": "liked, favorite",
+        "pt-BR": "de que se gosta",
+        "es": "que gusta"
+      }
+    },
+    {
+      "id": "ja:word:kirai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きらい",
+      "reading": "kirai",
+      "translations": {
+        "en": "disliked",
+        "pt-BR": "de que não se gosta",
+        "es": "que no gusta"
+      }
+    },
+    {
+      "id": "ja:word:genki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "げんき",
+      "reading": "genki",
+      "translations": {
+        "en": "well, energetic",
+        "pt-BR": "bem, animado",
+        "es": "bien, con energía"
+      }
+    },
+    {
+      "id": "ja:word:benkyou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "べんきょう",
+      "reading": "benkyou",
+      "translations": {
+        "en": "study",
+        "pt-BR": "estudo",
+        "es": "estudio"
+      }
+    },
+    {
+      "id": "ja:word:taberu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たべる",
+      "reading": "taberu",
+      "translations": {
+        "en": "to eat",
+        "pt-BR": "comer",
+        "es": "comer"
+      }
+    },
+    {
+      "id": "ja:word:nomu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "のむ",
+      "reading": "nomu",
+      "translations": {
+        "en": "to drink",
+        "pt-BR": "beber",
+        "es": "beber"
+      }
+    },
+    {
+      "id": "ja:word:miru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みる",
+      "reading": "miru",
+      "translations": {
+        "en": "to see, to watch",
+        "pt-BR": "ver, assistir",
+        "es": "ver"
+      }
+    },
+    {
+      "id": "ja:word:kiku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きく",
+      "reading": "kiku",
+      "translations": {
+        "en": "to listen, to ask",
+        "pt-BR": "ouvir, perguntar",
+        "es": "escuchar, preguntar"
+      }
+    },
+    {
+      "id": "ja:word:yomu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "よむ",
+      "reading": "yomu",
+      "translations": {
+        "en": "to read",
+        "pt-BR": "ler",
+        "es": "leer"
+      }
+    },
+    {
+      "id": "ja:word:kaku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かく",
+      "reading": "kaku",
+      "translations": {
+        "en": "to write",
+        "pt-BR": "escrever",
+        "es": "escribir"
+      }
+    },
+    {
+      "id": "ja:word:hanasu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はなす",
+      "reading": "hanasu",
+      "translations": {
+        "en": "to speak",
+        "pt-BR": "falar",
+        "es": "hablar"
+      }
+    },
+    {
+      "id": "ja:word:iku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いく",
+      "reading": "iku",
+      "translations": {
+        "en": "to go",
+        "pt-BR": "ir",
+        "es": "ir"
+      }
+    },
+    {
+      "id": "ja:word:kuru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くる",
+      "reading": "kuru",
+      "translations": {
+        "en": "to come",
+        "pt-BR": "vir",
+        "es": "venir"
+      }
+    },
+    {
+      "id": "ja:word:kaeru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かえる",
+      "reading": "kaeru",
+      "translations": {
+        "en": "to go back home",
+        "pt-BR": "voltar para casa",
+        "es": "volver a casa"
+      }
+    },
+    {
+      "id": "ja:word:neru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ねる",
+      "reading": "neru",
+      "translations": {
+        "en": "to sleep",
+        "pt-BR": "dormir",
+        "es": "dormir"
+      }
+    },
+    {
+      "id": "ja:word:okiru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おきる",
+      "reading": "okiru",
+      "translations": {
+        "en": "to wake up",
+        "pt-BR": "acordar",
+        "es": "despertarse"
+      }
+    },
+    {
+      "id": "ja:word:au",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あう",
+      "reading": "au",
+      "translations": {
+        "en": "to meet",
+        "pt-BR": "encontrar alguém",
+        "es": "encontrarse con"
+      }
+    },
+    {
+      "id": "ja:word:kau",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かう",
+      "reading": "kau",
+      "translations": {
+        "en": "to buy",
+        "pt-BR": "comprar",
+        "es": "comprar"
+      }
+    },
+    {
+      "id": "ja:word:aruku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あるく",
+      "reading": "aruku",
+      "translations": {
+        "en": "to walk",
+        "pt-BR": "andar",
+        "es": "caminar"
+      }
+    },
+    {
+      "id": "ja:word:oyogu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "およぐ",
+      "reading": "oyogu",
+      "translations": {
+        "en": "to swim",
+        "pt-BR": "nadar",
+        "es": "nadar"
+      }
+    },
+    {
+      "id": "ja:word:matsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まつ",
+      "reading": "matsu",
+      "translations": {
+        "en": "to wait",
+        "pt-BR": "esperar",
+        "es": "esperar"
+      }
+    },
+    {
+      "id": "ja:word:pen",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ペン",
+      "reading": "pen",
+      "translations": {
+        "en": "pen",
+        "pt-BR": "caneta",
+        "es": "bolígrafo"
+      }
+    },
+    {
+      "id": "ja:word:pan",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パン",
+      "reading": "pan",
+      "translations": {
+        "en": "bread",
+        "pt-BR": "pão",
+        "es": "pan"
+      }
+    },
+    {
+      "id": "ja:word:terebi",
+      "language": "ja",
+      "script": "katakana",
+      "text": "テレビ",
+      "reading": "terebi",
+      "translations": {
+        "en": "TV",
+        "pt-BR": "televisão",
+        "es": "televisión"
+      }
+    },
+    {
+      "id": "ja:word:hoteru",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ホテル",
+      "reading": "hoteru",
+      "translations": {
+        "en": "hotel",
+        "pt-BR": "hotel",
+        "es": "hotel"
+      }
+    },
+    {
+      "id": "ja:word:tomato",
+      "language": "ja",
+      "script": "katakana",
+      "text": "トマト",
+      "reading": "tomato",
+      "translations": {
+        "en": "tomato",
+        "pt-BR": "tomate",
+        "es": "tomate"
+      }
+    },
+    {
+      "id": "ja:word:banana",
+      "language": "ja",
+      "script": "katakana",
+      "text": "バナナ",
+      "reading": "banana",
+      "translations": {
+        "en": "banana",
+        "pt-BR": "banana",
+        "es": "plátano"
+      }
+    },
+    {
+      "id": "ja:word:meron",
+      "language": "ja",
+      "script": "katakana",
+      "text": "メロン",
+      "reading": "meron",
+      "translations": {
+        "en": "melon",
+        "pt-BR": "melão",
+        "es": "melón"
+      }
+    },
+    {
+      "id": "ja:word:piano",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ピアノ",
+      "reading": "piano",
+      "translations": {
+        "en": "piano",
+        "pt-BR": "piano",
+        "es": "piano"
+      }
+    },
+    {
+      "id": "ja:word:rajio",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ラジオ",
+      "reading": "rajio",
+      "translations": {
+        "en": "radio",
+        "pt-BR": "rádio",
+        "es": "radio"
+      }
+    },
+    {
+      "id": "ja:word:nekutai",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ネクタイ",
+      "reading": "nekutai",
+      "translations": {
+        "en": "necktie",
+        "pt-BR": "gravata",
+        "es": "corbata"
+      }
+    },
+    {
+      "id": "ja:word:zubon",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ズボン",
+      "reading": "zubon",
+      "translations": {
+        "en": "trousers",
+        "pt-BR": "calça",
+        "es": "pantalón"
+      }
+    },
+    {
+      "id": "ja:word:botan",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ボタン",
+      "reading": "botan",
+      "translations": {
+        "en": "button",
+        "pt-BR": "botão",
+        "es": "botón"
+      }
+    },
+    {
+      "id": "ja:word:shatsu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "シャツ",
+      "reading": "shatsu",
+      "translations": {
+        "en": "shirt",
+        "pt-BR": "camisa",
+        "es": "camisa"
+      }
+    },
+    {
+      "id": "ja:word:toire",
+      "language": "ja",
+      "script": "katakana",
+      "text": "トイレ",
+      "reading": "toire",
+      "translations": {
+        "en": "toilet",
+        "pt-BR": "banheiro",
+        "es": "baño"
+      }
+    },
+    {
+      "id": "ja:word:tenisu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "テニス",
+      "reading": "tenisu",
+      "translations": {
+        "en": "tennis",
+        "pt-BR": "tênis",
+        "es": "tenis"
+      }
+    },
+    {
+      "id": "ja:word:doa",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ドア",
+      "reading": "doa",
+      "translations": {
+        "en": "door",
+        "pt-BR": "porta",
+        "es": "puerta"
+      }
+    },
+    {
+      "id": "ja:word:sarada",
+      "language": "ja",
+      "script": "katakana",
+      "text": "サラダ",
+      "reading": "sarada",
+      "translations": {
+        "en": "salad",
+        "pt-BR": "salada",
+        "es": "ensalada"
+      }
+    },
+    {
+      "id": "ja:word:miruku",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ミルク",
+      "reading": "miruku",
+      "translations": {
+        "en": "milk",
+        "pt-BR": "leite",
+        "es": "leche"
+      }
+    },
+    {
+      "id": "ja:word:naifu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ナイフ",
+      "reading": "naifu",
+      "translations": {
+        "en": "knife",
+        "pt-BR": "faca",
+        "es": "cuchillo"
+      }
+    },
+    {
+      "id": "ja:word:masuku",
+      "language": "ja",
+      "script": "katakana",
+      "text": "マスク",
+      "reading": "masuku",
+      "translations": {
+        "en": "face mask",
+        "pt-BR": "máscara",
+        "es": "mascarilla"
+      }
+    },
+    {
+      "id": "ja:word:basu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "バス",
+      "reading": "basu",
+      "translations": {
+        "en": "bus",
+        "pt-BR": "ônibus",
+        "es": "autobús"
+      }
+    },
+    {
+      "id": "ja:word:remon",
+      "language": "ja",
+      "script": "katakana",
+      "text": "レモン",
+      "reading": "remon",
+      "translations": {
+        "en": "lemon",
+        "pt-BR": "limão",
+        "es": "limón"
+      }
+    },
+    {
+      "id": "ja:word:pasuta",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パスタ",
+      "reading": "pasuta",
+      "translations": {
+        "en": "pasta",
+        "pt-BR": "macarrão",
+        "es": "pasta"
+      }
+    },
+    {
+      "id": "ja:word:piza",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ピザ",
+      "reading": "piza",
+      "translations": {
+        "en": "pizza",
+        "pt-BR": "pizza",
+        "es": "pizza"
+      }
+    },
+    {
+      "id": "ja:word:orenji",
+      "language": "ja",
+      "script": "katakana",
+      "text": "オレンジ",
+      "reading": "orenji",
+      "translations": {
+        "en": "orange",
+        "pt-BR": "laranja",
+        "es": "naranja"
+      }
+    },
+    {
+      "id": "ja:word:gorufu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ゴルフ",
+      "reading": "gorufu",
+      "translations": {
+        "en": "golf",
+        "pt-BR": "golfe",
+        "es": "golf"
+      }
+    },
+    {
+      "id": "ja:word:sumaho",
+      "language": "ja",
+      "script": "katakana",
+      "text": "スマホ",
+      "reading": "sumaho",
+      "translations": {
+        "en": "smartphone",
+        "pt-BR": "celular",
+        "es": "móvil"
+      }
+    },
+    {
+      "id": "ja:word:memo",
+      "language": "ja",
+      "script": "katakana",
+      "text": "メモ",
+      "reading": "memo",
+      "translations": {
+        "en": "note",
+        "pt-BR": "anotação",
+        "es": "nota"
+      }
+    },
+    {
+      "id": "ja:word:wain",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ワイン",
+      "reading": "wain",
+      "translations": {
+        "en": "wine",
+        "pt-BR": "vinho",
+        "es": "vino"
+      }
+    },
+    {
+      "id": "ja:word:kurasu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "クラス",
+      "reading": "kurasu",
+      "translations": {
+        "en": "class",
+        "pt-BR": "turma",
+        "es": "clase"
+      }
+    },
+    {
+      "id": "ja:word:kirin",
+      "language": "ja",
+      "script": "katakana",
+      "text": "キリン",
+      "reading": "kirin",
+      "translations": {
+        "en": "giraffe",
+        "pt-BR": "girafa",
+        "es": "jirafa"
+      }
+    },
+    {
+      "id": "ja:word:raion",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ライオン",
+      "reading": "raion",
+      "translations": {
+        "en": "lion",
+        "pt-BR": "leão",
+        "es": "león"
+      }
+    },
+    {
+      "id": "ja:word:panda",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パンダ",
+      "reading": "panda",
+      "translations": {
+        "en": "panda",
+        "pt-BR": "panda",
+        "es": "panda"
+      }
+    }
+  ]
+}

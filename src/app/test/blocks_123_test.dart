@@ -13,6 +13,7 @@ import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 Future<AppController> _makeController({
   DateTime? now,
@@ -20,6 +21,7 @@ Future<AppController> _makeController({
   ServerlessUpdateService? updater,
 }) async {
   final c = AppController(
+    content: testContent(),
     store: MemoryLocalStore(),
     audio: NoopAudioService(),
     reminders: NoopReminderService(),
@@ -59,6 +61,7 @@ void main() {
       (tester) async {
     var clock = DateTime(2026, 12, 1, 10, 0);
     final c = AppController(
+      content: testContent(),
       store: MemoryLocalStore(),
       audio: NoopAudioService(),
       reminders: NoopReminderService(),

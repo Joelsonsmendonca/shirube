@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:shirube_core/shirube_core.dart';
 import 'package:test/test.dart';
 
+import 'support/content.dart';
+
 void main() {
   group('Language- and script-agnostic Kana catalog', () {
     final catalog = JapaneseKanaCatalog.build();
@@ -64,7 +66,7 @@ void main() {
   });
 
   group('Dynamic MiniWordUnlocker (language-agnostic)', () {
-    final words = JapaneseMiniWords.entries;
+    final words = loadTestContent().words;
 
     test('unlocks real words right after the first vowel batch あいうえお', () {
       final unlocked = MiniWordUnlocker.unlockableWords(
@@ -142,7 +144,7 @@ void main() {
   });
 
   group('Zero-beginner offline grammar catalog (Pre-N5 / Early N5)', () {
-    final lessons = JapaneseBeginnerGrammar.lessons;
+    final lessons = loadTestContent().lessons;
 
     test(
         'provides 20 structured offline lessons in order with trilingual support and FSRS drills',
