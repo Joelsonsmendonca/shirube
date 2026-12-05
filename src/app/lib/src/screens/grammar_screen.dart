@@ -285,10 +285,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
                             });
                           } on DomainError catch (err) {
                             setDialogState(() {
-                              errorMessage = err.code == 'AI_TIMEOUT'
-                                  ? c.t('ai.timeout')
-                                  : c.t('error.generic',
-                                      <String, Object>{'code': err.code});
+                              errorMessage = c.errorText(err.code);
                               loading = false;
                             });
                           }

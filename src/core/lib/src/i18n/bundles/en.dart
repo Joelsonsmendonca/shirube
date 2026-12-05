@@ -76,12 +76,9 @@ const Map<String, String> enBundle = <String, String>{
   'backup.export_success': 'Backup exported successfully.',
   'backup.import_success': 'Backup restored cleanly.',
   'update.available': 'Version {version} is available to install.',
-  'update.checksum_failed':
-      'Update file verification failed. Download discarded.',
   'ai.ask_tutor': 'Ask AI Tutor',
   'ai.question_hint': 'Ask about this lesson or particle',
   'ai.send': 'Ask',
-  'ai.timeout': 'The AI tutor took too long to respond. Try again later.',
   'mnemonic.edit_title': 'Personal mnemonic',
   'mnemonic.edit_hint': 'Write your own visual cue to remember this character',
   'mnemonic.save': 'Save cue',
@@ -129,8 +126,6 @@ const Map<String, String> enBundle = <String, String>{
       'Exported {added} new notes to Anki ({skipped} already present).',
   'anki.tsv_saved': 'Anki TSV file exported successfully.',
   'anki.nothing_new': 'All learned items are already exported to Anki.',
-  'anki.unavailable_fallback':
-      'Anki is not reachable ({code}). You can export a .tsv file instead.',
   'update.downloading': 'Downloading and verifying SHA-256…',
   'update.install_now': 'Install {version}',
   'update.verified_ready': 'Verified SHA-256 cleanly. Launching installer…',
@@ -169,4 +164,76 @@ const Map<String, String> enBundle = <String, String>{
   'error.SYNC_BT_PERMISSION_DENIED':
       'Shirube needs the Nearby devices permission to use Bluetooth. Allow it in system settings.',
   'error.SYNC_BT_DISABLED': 'Bluetooth is off. Turn it on and try again.',
+  'error.BACKUP_CORRUPT_JSON':
+      'The backup file is corrupt or is not a Shirube backup. Your progress was not changed.',
+  'error.BACKUP_INVALID_FIELD':
+      'The backup has an invalid field. Your progress was not changed.',
+  'error.BACKUP_UNKNOWN_FIELD':
+      'The backup has an unknown field. Your progress was not changed.',
+  'error.BACKUP_UNSUPPORTED_VERSION':
+      'This backup comes from a newer Shirube version. Update the app and try again.',
+  'error.UPDATE_CHECK_FAILED':
+      'Could not check for updates right now. Try again later.',
+  'error.UPDATE_OFFLINE':
+      'No internet to check for updates. Try again when you are online.',
+  'error.UPDATE_DOWNLOAD_TIMEOUT':
+      'The download stopped responding. Check your internet and try again.',
+  'error.UPDATE_DOWNLOAD_FAILED':
+      'Could not download the update. Try again later.',
+  'error.UPDATE_HASH_MISMATCH':
+      'The downloaded file does not match the published one (SHA-256) and was discarded. Nothing was installed.',
+  'error.UPDATE_MANIFEST_INVALID_JSON':
+      'The new version information was unreadable. Try again later.',
+  'error.UPDATE_MANIFEST_INVALID_FIELD':
+      'The new version information has an invalid field. Try again later.',
+  'error.UPDATE_MANIFEST_UNKNOWN_FIELD':
+      'The new version information has an unknown field. Download the new version from the GitHub page.',
+  'error.UPDATE_INVALID_VERSION':
+      'The new version number is invalid. Try again later.',
+  'error.UPDATE_PLATFORM_ASSET_MISSING':
+      'The new version has no installer for this system yet.',
+  'error.UPDATE_OS_UNSUPPORTED':
+      'The new version needs a newer operating system than this device has.',
+  'error.UPDATE_FILE_MISSING':
+      'The downloaded installer disappeared before opening. Try updating again.',
+  'error.UPDATE_INSTALL_FAILED':
+      'Could not open the installer. Allow Shirube to install apps in the device settings and try again.',
+  'error.UPDATE_WEB_UNSUPPORTED':
+      'On the web, Shirube updates itself when you reload the page.',
+  'error.ANKI_CONNECT_UNREACHABLE':
+      'Anki did not respond. Open Anki on your computer with the AnkiConnect add-on and try again.',
+  'error.ANKI_CONNECT_INVALID_RESPONSE':
+      'AnkiConnect sent an unexpected reply. Update the add-on and try again.',
+  'error.ANKI_CONNECT_ERROR':
+      'Anki refused the export. Check that Anki is open with no dialog windows.',
+  'error.ANKI_PLATFORM_UNSUPPORTED':
+      'Sending straight to Anki does not work on this system. Export the .tsv file instead.',
+  'error.ANKI_DROID_NOT_INSTALLED':
+      'AnkiDroid is not installed. Install it from the store or export the .tsv file.',
+  'error.ANKI_DROID_PERMISSION_DENIED':
+      'Shirube has no permission to use AnkiDroid. Tap export again and accept the request.',
+  'error.ANKI_DROID_UNAVAILABLE':
+      'AnkiDroid did not respond. Open AnkiDroid once and try again.',
+  'error.ANKI_DROID_FAILED': 'AnkiDroid did not accept the cards. Try again.',
+  'error.ANKI_DROID_EXPORT_FAILED':
+      'AnkiDroid did not accept the cards. Try again.',
+  'error.ANKI_DROID_DECK_ERROR':
+      'Could not create the Shirube deck in AnkiDroid. Open AnkiDroid and try again.',
+  'error.ANKI_DROID_MODEL_ERROR':
+      'Could not create the Shirube note type in AnkiDroid. Open AnkiDroid and try again.',
+  'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
+  'error.AI_OFFLINE':
+      'No internet to reach the AI tutor. Try again when you are online.',
+  'error.AI_API_KEY_MISSING':
+      'The AI tutor API key is missing. Add it in Settings.',
+  'error.AI_EMPTY_QUESTION': 'Write a question before sending.',
+  'error.AI_TUTOR_DISABLED': 'The AI tutor is off. Turn it on in Settings.',
+  'error.AI_HTTP_ERROR':
+      'The AI service refused the request. Check the key and model in Settings.',
+  'error.AI_RESPONSE_INVALID_JSON':
+      'The AI tutor replied in an unreadable format. Try again.',
+  'error.AI_RESPONSE_INVALID_FIELD':
+      'The AI tutor replied with an invalid field. Try again.',
+  'error.AI_RESPONSE_UNKNOWN_FIELD':
+      'The AI tutor replied with an unknown field. Try again.',
 };

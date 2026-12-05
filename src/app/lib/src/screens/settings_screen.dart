@@ -91,10 +91,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } on DomainError catch (err) {
       _showMessage(c.errorText(err.code));
     } on FormatException {
-      _showMessage(
-        c.t('error.generic',
-            const <String, Object>{'code': 'BACKUP_CORRUPT_JSON'}),
-      );
+      _showMessage(c.errorText('BACKUP_CORRUPT_JSON'));
     }
   }
 
@@ -167,9 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         }),
       );
     } on DomainError catch (err) {
-      _showMessage(
-        c.t('anki.unavailable_fallback', <String, Object>{'code': err.code}),
-      );
+      _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _ankiBusy = false);
     }
@@ -194,12 +189,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       final result = await c.checkForUpdateDetails();
       if (!mounted) return;
-      if (result != null && result.updateAvailable) {
+      final incompatibility = result.evaluation.incompatibilityCode;
+      if (result.updateAvailable) {
         setState(() => _availableUpdate = result);
         _showMessage(
           c.t('update.available',
               <String, Object>{'version': result.latestVersion}),
         );
+      } else if (incompatibility != null) {
+        setState(() => _availableUpdate = null);
+        _showMessage(c.errorText(incompatibility));
       } else {
         setState(() => _availableUpdate = null);
         _showMessage(
@@ -207,6 +206,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               <String, Object>{'version': c.currentVersion}),
         );
       }
+    } on DomainError catch (err) {
+      if (mounted) _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _updateBusy = false);
     }
@@ -222,11 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       await c.downloadAndInstallUpdate(asset);
       _showMessage(c.t('update.verified_ready'));
     } on DomainError catch (err) {
-      if (err.code == 'UPDATE_HASH_MISMATCH') {
-        _showMessage(c.t('update.checksum_failed'));
-      } else {
-        _showMessage(c.errorText(err.code));
-      }
+      _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _updateBusy = false);
     }

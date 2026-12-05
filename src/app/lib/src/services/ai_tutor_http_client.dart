@@ -260,34 +260,45 @@ class ServerlessUpdateService {
   final http.Client _client;
 
   Future<AutoUpdateEvaluation?> checkQuietly() async {
-    final detailed = await checkWithManifest();
-    return detailed?.evaluation;
-  }
-
-  Future<UpdateCheckResult?> checkWithManifest() async {
     try {
-      final resp = await _client
-          .get(Uri.parse(manifestUrl))
-          .timeout(AutoUpdateManifest.defaultCheckTimeout);
-      if (resp.statusCode != 200) {
-        return null;
-      }
-      final manifest = AutoUpdateManifest.parseJson(resp.body);
-      final eval = AutoUpdateEvaluator.evaluate(
-        currentVersion: currentVersion,
-        manifest: manifest,
-        platformKey: _currentPlatformKey(),
-        osVersion: 35,
-      );
-      return UpdateCheckResult(
-        evaluation: eval,
-        latestVersion: manifest.version,
-        notesUrl: manifest.notesUrl,
-      );
-    } on Object {
-      // Airplane mode or unreachable GitHub never blocks offline usage.
+      final detailed = await checkWithManifest();
+      return detailed.evaluation;
+    } on DomainError {
+      // The automatic check must never interrupt study offline; the manual
+      // button calls checkWithManifest and shows the error instead.
       return null;
     }
+  }
+
+  Future<UpdateCheckResult> checkWithManifest() async {
+    final http.Response resp;
+    try {
+      resp = await _client
+          .get(Uri.parse(manifestUrl))
+          .timeout(AutoUpdateManifest.defaultCheckTimeout);
+    } on SocketException {
+      throw const DomainError('UPDATE_OFFLINE');
+    } on http.ClientException {
+      throw const DomainError('UPDATE_OFFLINE');
+    } on TimeoutException {
+      throw const DomainError('UPDATE_CHECK_FAILED');
+    }
+    if (resp.statusCode != 200) {
+      throw DomainError(
+          'UPDATE_CHECK_FAILED', <String, Object?>{'status': resp.statusCode});
+    }
+    final manifest = AutoUpdateManifest.parseJson(resp.body);
+    final eval = AutoUpdateEvaluator.evaluate(
+      currentVersion: currentVersion,
+      manifest: manifest,
+      platformKey: _currentPlatformKey(),
+      osVersion: 35,
+    );
+    return UpdateCheckResult(
+      evaluation: eval,
+      latestVersion: manifest.version,
+      notesUrl: manifest.notesUrl,
+    );
   }
 
   /// Downloads the release asset into temp storage and enforces SHA-256 verification before install.

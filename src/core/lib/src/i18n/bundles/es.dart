@@ -76,12 +76,9 @@ const Map<String, String> esBundle = <String, String>{
   'backup.export_success': 'Copia de seguridad exportada con éxito.',
   'backup.import_success': 'Copia de seguridad restaurada correctamente.',
   'update.available': 'La versión {version} está disponible para instalar.',
-  'update.checksum_failed':
-      'Falló la verificación del archivo. Descarga descartada.',
   'ai.ask_tutor': 'Preguntar al Tutor IA',
   'ai.question_hint': 'Pregunta sobre esta lección o partícula',
   'ai.send': 'Preguntar',
-  'ai.timeout': 'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'mnemonic.edit_title': 'Mnemotecnia personal',
   'mnemonic.edit_hint':
       'Escribe tu propia pista visual para recordar este carácter',
@@ -132,8 +129,6 @@ const Map<String, String> esBundle = <String, String>{
   'anki.tsv_saved': 'Archivo .tsv de Anki exportado correctamente.',
   'anki.nothing_new':
       'Todos los elementos aprendidos ya fueron enviados a Anki.',
-  'anki.unavailable_fallback':
-      'No se encontró Anki ({code}). Puedes exportar un archivo .tsv como alternativa.',
   'update.downloading': 'Descargando y verificando SHA-256…',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
@@ -174,4 +169,78 @@ const Map<String, String> esBundle = <String, String>{
       'Shirube necesita el permiso de dispositivos cercanos para usar Bluetooth. Actívalo en los ajustes del sistema.',
   'error.SYNC_BT_DISABLED':
       'El Bluetooth está apagado. Actívalo e inténtalo de nuevo.',
+  'error.BACKUP_CORRUPT_JSON':
+      'El archivo de copia está dañado o no es una copia de Shirube. Tu progreso no cambió.',
+  'error.BACKUP_INVALID_FIELD':
+      'La copia tiene un campo inválido. Tu progreso no cambió.',
+  'error.BACKUP_UNKNOWN_FIELD':
+      'La copia tiene un campo desconocido. Tu progreso no cambió.',
+  'error.BACKUP_UNSUPPORTED_VERSION':
+      'Esta copia viene de una versión más nueva de Shirube. Actualiza la app e inténtalo de nuevo.',
+  'error.UPDATE_CHECK_FAILED':
+      'No se pudo buscar actualizaciones ahora. Inténtalo de nuevo más tarde.',
+  'error.UPDATE_OFFLINE':
+      'Sin internet para buscar actualizaciones. Inténtalo de nuevo cuando estés conectado.',
+  'error.UPDATE_DOWNLOAD_TIMEOUT':
+      'La descarga dejó de responder. Revisa tu internet e inténtalo de nuevo.',
+  'error.UPDATE_DOWNLOAD_FAILED':
+      'No se pudo descargar la actualización. Inténtalo de nuevo más tarde.',
+  'error.UPDATE_HASH_MISMATCH':
+      'El archivo descargado no coincide con el publicado (SHA-256) y se descartó. No se instaló nada.',
+  'error.UPDATE_MANIFEST_INVALID_JSON':
+      'La información de la nueva versión llegó ilegible. Inténtalo de nuevo más tarde.',
+  'error.UPDATE_MANIFEST_INVALID_FIELD':
+      'La información de la nueva versión tiene un campo inválido. Inténtalo de nuevo más tarde.',
+  'error.UPDATE_MANIFEST_UNKNOWN_FIELD':
+      'La información de la nueva versión tiene un campo desconocido. Descarga la nueva versión desde la página de GitHub.',
+  'error.UPDATE_INVALID_VERSION':
+      'El número de la nueva versión no es válido. Inténtalo de nuevo más tarde.',
+  'error.UPDATE_PLATFORM_ASSET_MISSING':
+      'La nueva versión todavía no tiene instalador para este sistema.',
+  'error.UPDATE_OS_UNSUPPORTED':
+      'La nueva versión necesita un sistema operativo más nuevo que el de este dispositivo.',
+  'error.UPDATE_FILE_MISSING':
+      'El instalador descargado desapareció antes de abrirse. Intenta actualizar de nuevo.',
+  'error.UPDATE_INSTALL_FAILED':
+      'No se pudo abrir el instalador. Permite que Shirube instale apps en los ajustes del dispositivo e inténtalo de nuevo.',
+  'error.UPDATE_WEB_UNSUPPORTED':
+      'En la web, Shirube se actualiza solo al recargar la página.',
+  'error.ANKI_CONNECT_UNREACHABLE':
+      'Anki no respondió. Abre Anki en tu computadora con el complemento AnkiConnect e inténtalo de nuevo.',
+  'error.ANKI_CONNECT_INVALID_RESPONSE':
+      'AnkiConnect respondió algo inesperado. Actualiza el complemento e inténtalo de nuevo.',
+  'error.ANKI_CONNECT_ERROR':
+      'Anki rechazó el envío. Revisa que Anki esté abierto y sin ventanas de diálogo.',
+  'error.ANKI_PLATFORM_UNSUPPORTED':
+      'El envío directo a Anki no funciona en este sistema. Exporta el archivo .tsv.',
+  'error.ANKI_DROID_NOT_INSTALLED':
+      'AnkiDroid no está instalado. Instálalo desde la tienda o exporta el archivo .tsv.',
+  'error.ANKI_DROID_PERMISSION_DENIED':
+      'Shirube no tiene permiso para usar AnkiDroid. Toca enviar de nuevo y acepta la solicitud.',
+  'error.ANKI_DROID_UNAVAILABLE':
+      'AnkiDroid no respondió. Abre AnkiDroid una vez e inténtalo de nuevo.',
+  'error.ANKI_DROID_FAILED':
+      'AnkiDroid no aceptó las tarjetas. Inténtalo de nuevo.',
+  'error.ANKI_DROID_EXPORT_FAILED':
+      'AnkiDroid no aceptó las tarjetas. Inténtalo de nuevo.',
+  'error.ANKI_DROID_DECK_ERROR':
+      'No se pudo crear el mazo Shirube en AnkiDroid. Abre AnkiDroid e inténtalo de nuevo.',
+  'error.ANKI_DROID_MODEL_ERROR':
+      'No se pudo crear el tipo de nota Shirube en AnkiDroid. Abre AnkiDroid e inténtalo de nuevo.',
+  'error.AI_TIMEOUT':
+      'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
+  'error.AI_OFFLINE':
+      'Sin internet para hablar con el tutor IA. Inténtalo de nuevo cuando estés conectado.',
+  'error.AI_API_KEY_MISSING':
+      'Falta la clave de API del tutor IA. Agrégala en Ajustes.',
+  'error.AI_EMPTY_QUESTION': 'Escribe una pregunta antes de enviar.',
+  'error.AI_TUTOR_DISABLED': 'El tutor IA está apagado. Actívalo en Ajustes.',
+  'error.AI_HTTP_ERROR':
+      'El servicio de IA rechazó la solicitud. Revisa la clave y el modelo en Ajustes.',
+  'error.AI_RESPONSE_INVALID_JSON':
+      'El tutor IA respondió en un formato ilegible. Inténtalo de nuevo.',
+  'error.AI_RESPONSE_INVALID_FIELD':
+      'El tutor IA respondió con un campo inválido. Inténtalo de nuevo.',
+  'error.AI_RESPONSE_UNKNOWN_FIELD':
+      'El tutor IA respondió con un campo desconocido. Inténtalo de nuevo.',
 };

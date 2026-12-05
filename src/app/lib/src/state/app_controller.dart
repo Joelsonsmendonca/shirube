@@ -503,7 +503,7 @@ class AppController extends ChangeNotifier {
 
   Future<AutoUpdateEvaluation?> checkForUpdates() => _updater.checkQuietly();
 
-  Future<UpdateCheckResult?> checkForUpdateDetails() =>
+  Future<UpdateCheckResult> checkForUpdateDetails() =>
       _updater.checkWithManifest();
 
   Future<bool> downloadAndInstallUpdate(ReleaseAsset asset) async {
