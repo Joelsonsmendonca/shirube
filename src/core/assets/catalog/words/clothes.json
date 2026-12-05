@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:kutsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くつ",
+      "reading": "kutsu",
+      "translations": {
+        "en": "shoes",
+        "pt-BR": "sapatos",
+        "es": "zapatos"
+      }
+    },
+    {
+      "id": "ja:word:shatsu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "シャツ",
+      "reading": "shatsu",
+      "translations": {
+        "en": "shirt",
+        "pt-BR": "camisa",
+        "es": "camisa"
+      }
+    },
+    {
+      "id": "ja:word:zubon",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ズボン",
+      "reading": "zubon",
+      "translations": {
+        "en": "trousers",
+        "pt-BR": "calça",
+        "es": "pantalón"
+      }
+    },
+    {
+      "id": "ja:word:nekutai",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ネクタイ",
+      "reading": "nekutai",
+      "translations": {
+        "en": "necktie",
+        "pt-BR": "gravata",
+        "es": "corbata"
+      }
+    },
+    {
+      "id": "ja:word:botan",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ボタン",
+      "reading": "botan",
+      "translations": {
+        "en": "button",
+        "pt-BR": "botão",
+        "es": "botón"
+      }
+    }
+  ]
+}

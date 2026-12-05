@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:ni_de_e",
+    "language": "ja",
+    "level": "N5",
+    "order": 8,
+    "titles": {
+      "en": "Place & Movement: に, で, and へ",
+      "pt-BR": "Lugar e Movimento: に, で e へ",
+      "es": "Lugar y Movimiento: に, で y へ"
+    },
+    "explanations": {
+      "en": "Use で where an action happens, に for destination/specific time, and へ (pronounced \"e\") for direction.",
+      "pt-BR": "Use で onde uma ação acontece, に para destino/horário exato, e へ (lido \"e\") para direção.",
+      "es": "Usa で donde ocurre una acción, に para destino u hora exacta, y へ (se lee \"e\") para dirección."
+    },
+    "examples": [
+      {
+        "sentence": "えき へ いきます。",
+        "tokens": [
+          {
+            "surface": "えき",
+            "gloss": {
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
+            }
+          },
+          {
+            "surface": "へ",
+            "gloss": {
+              "en": "toward",
+              "pt-BR": "para",
+              "es": "hacia"
+            }
+          },
+          {
+            "surface": "いきます",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "vou",
+              "es": "voy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I go toward the station.",
+          "pt-BR": "Eu vou para a estação.",
+          "es": "Voy hacia la estación."
+        }
+      },
+      {
+        "sentence": "いえ で たべます。",
+        "tokens": [
+          {
+            "surface": "いえ",
+            "gloss": {
+              "en": "house",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "で",
+            "gloss": {
+              "en": "at (action)",
+              "pt-BR": "em (ação)",
+              "es": "en (acción)"
+            }
+          },
+          {
+            "surface": "たべます",
+            "gloss": {
+              "en": "eat",
+              "pt-BR": "como",
+              "es": "como"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I eat at home.",
+          "pt-BR": "Eu como em casa.",
+          "es": "Como en casa."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:ni_de_e:drill_1",
+        "prompt": {
+          "en": "いえ ___ すし を たべます。 (at home)",
+          "pt-BR": "いえ ___ すし を たべます。 (em casa)",
+          "es": "いえ ___ すし を たべます。 (en casa)"
+        },
+        "options": [
+          "で",
+          "を",
+          "か"
+        ],
+        "correctOption": "で"
+      }
+    ]
+  }
+}

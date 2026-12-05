@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -35,6 +36,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
   double? _downloadProgress;
+  late final TextEditingController _playlistCtrl;
+
+  Future<void> _savePlaylist() async {
+    final c = widget.controller;
+    try {
+      await c.setPlaylist(_playlistCtrl.text);
+      _playlistCtrl.text = c.playlistUrl ?? '';
+      _showMessage(c.t('settings.playlist_saved'));
+    } on DomainError catch (err) {
+      _showMessage(c.errorText(err.code));
+    }
+  }
+
+  Future<void> _removePlaylist() async {
+    await widget.controller.clearPlaylist();
+    _playlistCtrl.clear();
+  }
+
   bool _useBluetoothSync = false;
   List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
   String? _selectedBtAddress;
@@ -43,6 +62,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _availableUpdate = widget.controller.launchDetectedUpdate;
+    _playlistCtrl =
+        TextEditingController(text: widget.controller.playlistUrl ?? '');
     final cfg = widget.controller.aiConfig;
     _aiProvider = cfg.provider;
     _endpointCtrl = TextEditingController(text: cfg.endpointUrl);
@@ -56,6 +77,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _apiKeyCtrl.dispose();
     _syncAddrCtrl.dispose();
     _syncPinCtrl.dispose();
+    _playlistCtrl.dispose();
     super.dispose();
   }
 
@@ -515,6 +537,93 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 14),
             _SectionCard(
+              title: c.t('settings.goal_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    c.t('settings.goal_caption'),
+                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 10),
+                  SegmentedButton<int>(
+                    showSelectedIcon: false,
+                    segments: const <ButtonSegment<int>>[
+                      ButtonSegment<int>(value: 1, label: Text('1')),
+                      ButtonSegment<int>(value: 2, label: Text('2')),
+                      ButtonSegment<int>(value: 3, label: Text('3')),
+                    ],
+                    selected: <int>{c.batchesPerDay},
+                    onSelectionChanged: (v) => c.setBatchesPerDay(v.first),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.playlist_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  TextField(
+                    controller: _playlistCtrl,
+                    keyboardType: TextInputType.url,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.playlist_hint'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 10,
+                    children: <Widget>[
+                      if (c.playlistUrl != null)
+                        TextButton(
+                          onPressed: _removePlaylist,
+                          child: Text(c.t('settings.playlist_remove')),
+                        ),
+                      FilledButton(
+                        onPressed: _savePlaylist,
+                        child: Text(c.t('settings.playlist_save')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            if (c.mcpCommand case final command?) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.mcp_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      c.t('settings.mcp_hint'),
+                      style: TextStyle(
+                          fontSize: 13, color: context.palette.inkSecondary),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      command,
+                      style: const TextStyle(fontSize: 12.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _copyMcpCommand(command),
+                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        label: Text(c.t('settings.mcp_copy')),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            _SectionCard(
               title: c.t('settings.theme'),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -789,6 +898,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _copyMcpCommand(String command) async {
+    await Clipboard.setData(ClipboardData(text: command));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(widget.controller.t('settings.mcp_copied'))),
     );
   }
 

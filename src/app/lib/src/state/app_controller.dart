@@ -7,8 +7,10 @@ import 'package:shirube_core/shirube_core.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/anki_bridge_service.dart';
 import '../services/audio_service.dart';
+import '../services/external_link_service.dart';
 import '../services/local_store.dart';
 import '../services/local_sync_service.dart';
+import '../services/mcp_command.dart';
 import '../services/notification_service.dart';
 import '../services/platform_widget_service.dart';
 import '../theme/shirube_theme.dart';
@@ -19,12 +21,17 @@ class AppController extends ChangeNotifier {
     required AudioService audio,
     required ReminderService reminders,
     required SecureVault vault,
+    required this.content,
     ServerlessUpdateService? updater,
     LocalSyncService? localSync,
     AnkiBridgeService? ankiBridge,
     PlatformWidgetService? widgetService,
+    ExternalLinkService? links,
     DateTime Function()? clock,
+    String? Function(String? databasePath)? resolveMcpCommand,
   })  : _store = store,
+        _resolveMcpCommand = resolveMcpCommand ?? _installedMcpCommand,
+        _links = links ?? ExternalLinkService(),
         _audio = audio,
         _reminders = reminders,
         _vault = vault,
@@ -33,7 +40,7 @@ class AppController extends ChangeNotifier {
         _ankiBridge = ankiBridge ?? AnkiBridgeService(),
         _widgetService = widgetService ?? PlatformWidgetService(),
         _clock = clock ?? DateTime.now,
-        catalog = JapaneseKanaCatalog.build(),
+        catalog = content.extendCatalog(JapaneseKanaCatalog.build()),
         locales = LocaleRegistry.withBuiltInLocales();
 
   final LocalStore _store;
@@ -60,6 +67,31 @@ class AppController extends ChangeNotifier {
   bool _reminderEnabled = false;
   int _reminderHour = 20;
   CivilDate? _lastUpdateCheckOn;
+  final StudyContent content;
+  final ExternalLinkService _links;
+  YouTubePlaylistLink? _playlist;
+
+  String? get playlistUrl => _playlist?.url;
+
+  Future<void> setPlaylist(String raw) async {
+    final link = YouTubePlaylistLink.parse(raw);
+    await _store.savePref('playlistUrl', link.url);
+    _playlist = link;
+    notifyListeners();
+  }
+
+  Future<void> clearPlaylist() async {
+    await _store.savePref('playlistUrl', '');
+    _playlist = null;
+    notifyListeners();
+  }
+
+  Future<void> openPlaylist() async {
+    final url = playlistUrl;
+    if (url == null) return;
+    await _links.open(url);
+  }
+
   int _reminderMinute = 0;
   bool _reminderPermissionDenied = false;
 
@@ -88,6 +120,20 @@ class AppController extends ChangeNotifier {
   String get currentVersion => _updater.currentVersion;
   LocalSyncHostInfo? get syncHostInfo => _syncHostInfo;
   int get totalReviewsCount => _reviews.length;
+
+  final String? Function(String? databasePath) _resolveMcpCommand;
+  String? _mcpCommand;
+
+  /// Desktop installs only; null on phones, the web and source builds.
+  String? get mcpCommand => _mcpCommand;
+
+  static String? _installedMcpCommand(String? databasePath) => kIsWeb
+      ? null
+      : McpCommand.build(
+          os: Platform.operatingSystem,
+          executable: Platform.resolvedExecutable,
+          dbPath: databasePath,
+        );
 
   CivilDate get todayLocal => CivilDate.fromLocalDateTime(_clock());
 
@@ -132,12 +178,44 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  StreakSummary get streak => StreakCalculator.compute(
-        reviewDates: _reviews.map((r) => r.localDate),
+  /// Rebuilt on each read: the review log, completed batches and the local
+  /// day can all change between two frames.
+  LearnerProgress get progress => LearnerProgress(
+        catalog: catalog,
+        content: content,
+        completedBatchIds: _batchProgress.completedBatchIds,
+        reviews: _reviews,
+        cards: _cards,
         today: todayLocal,
+        batchesPerDay: _batchesPerDay,
       );
 
-  int get dueReviewCount => dueStudyItems.length;
+  StreakSummary get streak => progress.streak;
+
+  int get dueReviewCount => progress.dueItems.length;
+
+  static const int batchSize = LearnerProgress.batchSize;
+
+  int _batchesPerDay = 1;
+  int get batchesPerDay => _batchesPerDay;
+
+  Future<void> setBatchesPerDay(int value) async {
+    _batchesPerDay = value.clamp(1, 3);
+    await _store.savePref('batchesPerDay', _batchesPerDay.toString());
+    await _syncReminders();
+    notifyListeners();
+  }
+
+  Set<String> get readWordIds => progress.readWordIds;
+
+  Future<void> markWordRead(String wordId) =>
+      recordReview(itemId: wordId, rating: FsrsRating.good);
+
+  List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
+
+  DailyGoal get dailyGoal => progress.dailyGoal;
+
+  StudyPath get studyPath => progress.studyPath;
 
   ReviewForecast get reviewForecast {
     final known = <String>{for (final item in catalog.items) item.id};
@@ -147,38 +225,9 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  List<StudyItem> get dueStudyItems {
-    final today = todayLocal;
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
-    final dueCards = _cards.values
-        .where((c) => c.dueDate <= today && itemsById.containsKey(c.itemId))
-        .toList()
-      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
-    return dueCards.map((c) => itemsById[c.itemId]!).toList();
-  }
+  List<StudyItem> get dueStudyItems => progress.dueItems;
 
-  List<StudyItem> get learnedStudyItems {
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
-    final learnedIds = <String>{};
-    for (final batch in catalog.batches) {
-      if (_batchProgress.isCompleted(batch.id)) {
-        learnedIds.addAll(batch.itemIds);
-      }
-    }
-    for (final card in _cards.values) {
-      if (card.reps > 0) {
-        learnedIds.add(card.itemId);
-      }
-    }
-    return learnedIds
-        .map((id) => itemsById[id])
-        .whereType<StudyItem>()
-        .toList();
-  }
+  List<StudyItem> get learnedStudyItems => progress.learnedItems;
 
   Map<String, String> _customMnemonicMapForLocale() {
     final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
@@ -207,43 +256,11 @@ class AppController extends ChangeNotifier {
   int get totalExportableAnkiCount =>
       learnedStudyItems.length + unlockedMiniWords.length;
 
-  Set<String> get knownSymbols {
-    final symbols = <String>{};
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
+  Set<String> get knownSymbols => progress.knownSymbols;
 
-    for (final batch in catalog.batches) {
-      if (_batchProgress.isCompleted(batch.id)) {
-        for (final itemId in batch.itemIds) {
-          final item = itemsById[itemId];
-          if (item != null) symbols.add(item.symbol);
-        }
-      }
-    }
-    for (final card in _cards.values) {
-      if (card.reps > 0) {
-        final item = itemsById[card.itemId];
-        if (item != null) symbols.add(item.symbol);
-      }
-    }
-    return symbols;
-  }
+  List<WordEntry> get unlockedMiniWords => progress.unlockedWords;
 
-  List<WordEntry> get unlockedMiniWords => MiniWordUnlocker.unlockableWords(
-        words: JapaneseMiniWords.entries,
-        knownSymbols: knownSymbols,
-      );
-
-  List<String> get weakItemIds {
-    final sorted = _cards.values.toList()
-      ..sort((a, b) {
-        final lapseCmp = b.lapses.compareTo(a.lapses);
-        if (lapseCmp != 0) return lapseCmp;
-        return b.difficulty.compareTo(a.difficulty);
-      });
-    return sorted.take(10).map((c) => c.itemId).toList();
-  }
+  List<String> get weakItemIds => progress.weakItemIds;
 
   StudyBatch get activeBatch {
     for (final batch in catalog.batches) {
@@ -277,6 +294,9 @@ class AppController extends ChangeNotifier {
     _customMnemonics = state.customMnemonics;
     _exportedAnkiIds = state.exportedAnkiIds;
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
+    _playlist = _parseStoredPlaylist(state.playlistUrl);
+    _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
+    _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
@@ -315,6 +335,12 @@ class AppController extends ChangeNotifier {
 
   Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
   Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
+
+  Future<bool> playItemAudio(StudyItem item) => item.script == 'kanji'
+      ? _audio.playKanjiId(item.id)
+      : _audio.playKanaReading(item.reading);
+
+  bool get kanjiOpen => progress.kanjiOpen;
 
   void setStylusOnly(bool value) {
     if (_stylusOnly == value) return;
@@ -408,7 +434,7 @@ class AppController extends ChangeNotifier {
         minute: _reminderMinute,
         activeWeekdays: const <int>{1, 2, 3, 4, 5, 6, 7},
       ),
-      completedToday: streak.completedToday,
+      completedToday: dailyGoal.met,
       title: t('reminder.title'),
       body: t('reminder.body', <String, Object>{'count': dueReviewCount}),
       lastCompletedDate: streak.lastActiveDate,
@@ -654,6 +680,17 @@ class AppController extends ChangeNotifier {
 
   /// A corrupt stored date only means "never checked": the worst outcome is
   /// one extra update check, never a crash at startup.
+  /// Only canonical links are ever saved, so a value that no longer parses
+  /// was edited outside the app: treat it as no playlist rather than crash.
+  static YouTubePlaylistLink? _parseStoredPlaylist(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return YouTubePlaylistLink.parse(raw);
+    } on DomainError {
+      return null;
+    }
+  }
+
   static CivilDate? _parseStoredDate(String? iso) {
     if (iso == null) return null;
     try {

@@ -25,6 +25,8 @@ class PersistedAppState {
     required this.aiModel,
     this.exportedAnkiIds = const <String>{},
     this.lastUpdateCheckOn,
+    this.playlistUrl,
+    this.batchesPerDay,
   });
 
   final String uiLocale;
@@ -42,9 +44,14 @@ class PersistedAppState {
   final String aiModel;
   final Set<String> exportedAnkiIds;
   final String? lastUpdateCheckOn;
+  final String? playlistUrl;
+  final int? batchesPerDay;
 }
 
 abstract interface class LocalStore {
+  /// Null when nothing is stored on disk (web, tests).
+  String? get databasePath;
+
   Future<PersistedAppState> loadState();
   Future<void> appendReview(ReviewEvent event);
   Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
@@ -60,6 +67,9 @@ abstract interface class LocalStore {
 }
 
 class MemoryLocalStore implements LocalStore {
+  @override
+  String? get databasePath => null;
+
   final Map<String, String> _prefs = <String, String>{};
   final Map<String, ReviewEvent> _reviews = <String, ReviewEvent>{};
   Set<String> _unlocked = <String>{'ja:hiragana:row_a'};
@@ -86,6 +96,8 @@ class MemoryLocalStore implements LocalStore {
       aiModel: _prefs['aiModel'] ?? '',
       exportedAnkiIds: Set<String>.from(_exportedAnkiIds),
       lastUpdateCheckOn: _prefs['lastUpdateCheckOn'],
+      playlistUrl: _prefs['playlistUrl'],
+      batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
     );
   }
 
@@ -158,9 +170,12 @@ class MemoryLocalStore implements LocalStore {
 }
 
 class SqliteLocalStore implements LocalStore {
-  SqliteLocalStore._(this._db);
+  SqliteLocalStore._(this._db, this.databasePath);
 
   final Database _db;
+
+  @override
+  final String databasePath;
 
   static Future<LocalStore> open({String? overridePath}) async {
     if (kIsWeb) {
@@ -247,7 +262,7 @@ class SqliteLocalStore implements LocalStore {
         },
       ),
     );
-    return SqliteLocalStore._(db);
+    return SqliteLocalStore._(db, dbPath);
   }
 
   @override
@@ -326,6 +341,8 @@ class SqliteLocalStore implements LocalStore {
       aiModel: prefs['aiModel'] ?? '',
       exportedAnkiIds: exportedAnkiIds,
       lastUpdateCheckOn: prefs['lastUpdateCheckOn'],
+      playlistUrl: prefs['playlistUrl'],
+      batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
     );
   }
 

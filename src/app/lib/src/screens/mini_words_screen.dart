@@ -23,6 +23,7 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
   Widget build(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
+    final readIds = c.readWordIds;
     final words = c.unlockedMiniWords;
 
     return Align(
@@ -107,6 +108,22 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                             onPressed: () => c.playWordAudio(word.id),
                             icon: const Icon(Icons.volume_up_rounded),
                           ),
+                          if (readIds.contains(word.id))
+                            Tooltip(
+                              message: c.t('words.read_done'),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: Icon(Icons.check_circle_rounded,
+                                    color: palette.strokeOverlayMatch),
+                              ),
+                            )
+                          else
+                            IconButton(
+                              tooltip: c.t('words.read'),
+                              onPressed: () => c.markWordRead(word.id),
+                              icon: const Icon(
+                                  Icons.check_circle_outline_rounded),
+                            ),
                           IconButton(
                             onPressed: () {
                               setState(() {

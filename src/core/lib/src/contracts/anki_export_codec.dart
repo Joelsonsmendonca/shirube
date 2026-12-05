@@ -59,9 +59,13 @@ class AnkiExportCodec {
     for (final item in items) {
       if (alreadyExportedIds.contains(item.id)) continue;
       final custom = customMnemonics[item.id];
-      final mnemonic = (custom != null && custom.trim().isNotEmpty)
+      final story = (custom != null && custom.trim().isNotEmpty)
           ? custom.trim()
           : item.mnemonicFor(locale);
+      // A kanji reading alone is ambiguous (ひ is both 日 and 火), so the
+      // card back leads with the meaning.
+      final meaning = item.meaningFor(locale);
+      final mnemonic = meaning == null ? story : '$meaning — $story';
       drafts.add(
         AnkiNoteDraft(
           itemId: item.id,

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:kasa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かさ",
+      "reading": "kasa",
+      "translations": {
+        "en": "umbrella",
+        "pt-BR": "guarda-chuva",
+        "es": "paraguas"
+      }
+    },
+    {
+      "id": "ja:word:tokei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "とけい",
+      "reading": "tokei",
+      "translations": {
+        "en": "clock, watch",
+        "pt-BR": "relógio",
+        "es": "reloj"
+      }
+    },
+    {
+      "id": "ja:word:denwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "でんわ",
+      "reading": "denwa",
+      "translations": {
+        "en": "telephone",
+        "pt-BR": "telefone",
+        "es": "teléfono"
+      }
+    },
+    {
+      "id": "ja:word:shashin",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しゃしん",
+      "reading": "shashin",
+      "translations": {
+        "en": "photo",
+        "pt-BR": "foto",
+        "es": "foto"
+      }
+    },
+    {
+      "id": "ja:word:kaban",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かばん",
+      "reading": "kaban",
+      "translations": {
+        "en": "bag",
+        "pt-BR": "bolsa",
+        "es": "bolso"
+      }
+    },
+    {
+      "id": "ja:word:okane",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おかね",
+      "reading": "okane",
+      "translations": {
+        "en": "money",
+        "pt-BR": "dinheiro",
+        "es": "dinero"
+      }
+    },
+    {
+      "id": "ja:word:kamera",
+      "language": "ja",
+      "script": "katakana",
+      "text": "カメラ",
+      "reading": "kamera",
+      "translations": {
+        "en": "camera",
+        "pt-BR": "câmera",
+        "es": "cámara"
+      }
+    },
+    {
+      "id": "ja:word:pen",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ペン",
+      "reading": "pen",
+      "translations": {
+        "en": "pen",
+        "pt-BR": "caneta",
+        "es": "bolígrafo"
+      }
+    },
+    {
+      "id": "ja:word:terebi",
+      "language": "ja",
+      "script": "katakana",
+      "text": "テレビ",
+      "reading": "terebi",
+      "translations": {
+        "en": "TV",
+        "pt-BR": "televisão",
+        "es": "televisión"
+      }
+    },
+    {
+      "id": "ja:word:rajio",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ラジオ",
+      "reading": "rajio",
+      "translations": {
+        "en": "radio",
+        "pt-BR": "rádio",
+        "es": "radio"
+      }
+    },
+    {
+      "id": "ja:word:sumaho",
+      "language": "ja",
+      "script": "katakana",
+      "text": "スマホ",
+      "reading": "sumaho",
+      "translations": {
+        "en": "smartphone",
+        "pt-BR": "celular",
+        "es": "móvil"
+      }
+    },
+    {
+      "id": "ja:word:naifu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ナイフ",
+      "reading": "naifu",
+      "translations": {
+        "en": "knife",
+        "pt-BR": "faca",
+        "es": "cuchillo"
+      }
+    },
+    {
+      "id": "ja:word:masuku",
+      "language": "ja",
+      "script": "katakana",
+      "text": "マスク",
+      "reading": "masuku",
+      "translations": {
+        "en": "face mask",
+        "pt-BR": "máscara",
+        "es": "mascarilla"
+      }
+    }
+  ]
+}

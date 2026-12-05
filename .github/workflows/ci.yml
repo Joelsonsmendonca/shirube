@@ -70,6 +70,29 @@ jobs:
       - name: Run unit and parity tests
         run: dart test
 
+  mcp-checks:
+    name: shirube-mcp (format, analyze, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/mcp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+
+      - name: Install dependencies
+        run: dart pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Static analysis
+        run: dart analyze --fatal-infos
+
+      - name: Run unit and stdio end-to-end tests
+        run: dart test
+
   app-checks:
     name: Flutter app (format, analyze, widget tests)
     runs-on: ubuntu-latest

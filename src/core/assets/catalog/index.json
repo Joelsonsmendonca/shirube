@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    "words/greetings.json",
+    "words/numbers.json",
+    "words/people.json",
+    "words/body.json",
+    "words/food.json",
+    "words/animals.json",
+    "words/nature.json",
+    "words/time.json",
+    "words/places.json",
+    "words/transport.json",
+    "words/school.json",
+    "words/things.json",
+    "words/clothes.json",
+    "words/colors.json",
+    "words/adjectives.json",
+    "words/verbs.json",
+    "words/leisure.json"
+  ],
+  "grammar": [
+    "grammar/pre-n5/01-wa_desu.json",
+    "grammar/pre-n5/02-negation_ka.json",
+    "grammar/pre-n5/03-demonstratives.json",
+    "grammar/pre-n5/04-no_possession.json",
+    "grammar/pre-n5/05-mo_to.json",
+    "grammar/n5/06-wa_vs_ga.json",
+    "grammar/n5/07-wo_verbs.json",
+    "grammar/n5/08-ni_de_e.json",
+    "grammar/n5/09-imasu_arimasu.json",
+    "grammar/n5/10-adjectives_i_na.json",
+    "grammar/n5/11-deshita.json",
+    "grammar/n5/12-mashita.json",
+    "grammar/n5/13-tai.json",
+    "grammar/n5/14-mashou.json",
+    "grammar/n5/15-kara_made.json",
+    "grammar/n5/16-suki_ga.json",
+    "grammar/n5/17-question_words.json",
+    "grammar/n5/18-tsu_counter.json",
+    "grammar/n5/19-te_kudasai.json",
+    "grammar/n5/20-adjectives_past.json"
+  ],
+  "kanji": [
+    "kanji/grade1.json"
+  ]
+}

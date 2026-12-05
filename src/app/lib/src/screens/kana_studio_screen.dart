@@ -62,7 +62,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       _ghostHintVisible = false;
       _freehandComparison = null;
     });
-    await widget.controller.playKanaAudio(_currentItem.reading);
+    await widget.controller.playItemAudio(_currentItem);
   }
 
   void _handleGuidedStroke(List<StrokePoint> normalizedStroke) {
@@ -254,7 +254,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                       ),
                     ),
                     TextButton.icon(
-                      onPressed: () => c.playKanaAudio(_currentItem.reading),
+                      onPressed: () => c.playItemAudio(_currentItem),
                       icon: const Icon(Icons.volume_up_rounded, size: 18),
                       label: Text(_currentItem.reading),
                     ),
@@ -341,6 +341,44 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                       ),
                                     ],
                                   ),
+                                  if (_currentItem.meaningFor(c.uiLocale)
+                                      case final meaning?) ...<Widget>[
+                                    Text(
+                                      meaning,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: palette.inkPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      _kanjiReadings(c, _currentItem),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        color: palette.inkSecondary,
+                                      ),
+                                    ),
+                                    if (_currentItem.example
+                                        case final example?) ...<Widget>[
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        c.t('kanji.example', <String, Object>{
+                                          'written': example.written,
+                                          'kana': example.kana,
+                                          'meaning':
+                                              example.meaningFor(c.uiLocale),
+                                        }),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          color: palette.inkSecondary,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
                                   const SizedBox(height: 6),
                                   Text(
                                     c.mnemonicForItem(_currentItem),
@@ -390,8 +428,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                     children: <Widget>[
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: () =>
-                              c.playKanaAudio(_currentItem.reading),
+                          onPressed: () => c.playItemAudio(_currentItem),
                           icon: const Icon(Icons.volume_up_rounded, size: 18),
                           label: Text(c.t('study.replay_audio')),
                         ),
@@ -551,3 +588,13 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     );
   }
 }
+
+String _kanjiReadings(AppController c, StudyItem item) => <String>[
+      if (item.onReadings.isNotEmpty)
+        c.t('kanji.on_readings',
+            <String, Object>{'readings': item.onReadings.join('、')}),
+      if (item.kunReadings.isNotEmpty)
+        c.t('kanji.kun_readings', <String, Object>{
+          'readings': item.kunReadings.map(StudyItem.displayKun).join('、'),
+        }),
+    ].join('   ');

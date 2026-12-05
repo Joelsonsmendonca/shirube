@@ -3,7 +3,7 @@
 # Usage: bash packaging/macos/build_dmg.sh <version>
 set -euo pipefail
 
-VERSION="${1:-0.2.0}"
+VERSION="${1:-0.3.1}"
 APP_PATH="build/macos/Build/Products/Release/shirube_app.app"
 OUT_DIR="dist/macos"
 STAGING="$(mktemp -d)"

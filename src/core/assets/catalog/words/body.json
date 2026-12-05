@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:atama",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あたま",
+      "reading": "atama",
+      "translations": {
+        "en": "head",
+        "pt-BR": "cabeça",
+        "es": "cabeza"
+      }
+    },
+    {
+      "id": "ja:word:kao",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かお",
+      "reading": "kao",
+      "translations": {
+        "en": "face",
+        "pt-BR": "rosto",
+        "es": "cara"
+      }
+    },
+    {
+      "id": "ja:word:kuchi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くち",
+      "reading": "kuchi",
+      "translations": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      }
+    },
+    {
+      "id": "ja:word:mimi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みみ",
+      "reading": "mimi",
+      "translations": {
+        "en": "ear",
+        "pt-BR": "orelha",
+        "es": "oreja"
+      }
+    },
+    {
+      "id": "ja:word:ashi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あし",
+      "reading": "ashi",
+      "translations": {
+        "en": "leg, foot",
+        "pt-BR": "perna, pé",
+        "es": "pierna, pie"
+      }
+    }
+  ]
+}

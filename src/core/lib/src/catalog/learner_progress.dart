@@ -1,0 +1,161 @@
+import '../srs/civil_date.dart';
+import '../srs/daily_goal.dart';
+import '../srs/fsrs.dart';
+import '../srs/review_log.dart';
+import '../srs/streak_calculator.dart';
+import 'grammar_progress.dart';
+import 'kana_coverage.dart';
+import 'mini_words.dart';
+import 'models.dart';
+import 'study_content.dart';
+import 'study_path.dart';
+
+/// Everything the learner has reached, derived from the review log and the
+/// completed batches. The app and shirube-mcp both read progress through
+/// this one class, so they never disagree on what was learned.
+class LearnerProgress {
+  LearnerProgress({
+    required this.catalog,
+    required this.content,
+    required Set<String> completedBatchIds,
+    required this.reviews,
+    required this.cards,
+    required this.today,
+    required this.batchesPerDay,
+  }) : completedBatchIds = Set<String>.unmodifiable(completedBatchIds);
+
+  factory LearnerProgress.fromReviews({
+    required StudyCatalog catalog,
+    required StudyContent content,
+    required Set<String> completedBatchIds,
+    required List<ReviewEvent> reviews,
+    required CivilDate today,
+    required int batchesPerDay,
+  }) {
+    final merged = SyncReducer.mergeLogs(reviews, const <ReviewEvent>[]);
+    return LearnerProgress(
+      catalog: catalog,
+      content: content,
+      completedBatchIds: completedBatchIds,
+      reviews: merged,
+      cards: SyncReducer.rebuildCards(merged, engine: FsrsEngine()),
+      today: today,
+      batchesPerDay: batchesPerDay,
+    );
+  }
+
+  static const int batchSize = 5;
+  static const int wordsStageTarget = 30;
+
+  final StudyCatalog catalog;
+  final StudyContent content;
+  final Set<String> completedBatchIds;
+  final List<ReviewEvent> reviews;
+  final Map<String, FsrsCard> cards;
+  final CivilDate today;
+  final int batchesPerDay;
+
+  late final Map<String, StudyItem> _itemsById = <String, StudyItem>{
+    for (final item in catalog.items) item.id: item,
+  };
+
+  /// A batch completed in the studio or an item reviewed at least once.
+  late final List<StudyItem> learnedItems = () {
+    final ids = <String>{};
+    for (final batch in catalog.batches) {
+      if (completedBatchIds.contains(batch.id)) ids.addAll(batch.itemIds);
+    }
+    for (final card in cards.values) {
+      if (card.reps > 0) ids.add(card.itemId);
+    }
+    return List<StudyItem>.unmodifiable(
+        ids.map((id) => _itemsById[id]).whereType<StudyItem>());
+  }();
+
+  late final Set<String> knownSymbols =
+      Set<String>.unmodifiable(learnedItems.map((i) => i.symbol));
+
+  late final List<StudyItem> dueItems = () {
+    final due = cards.values
+        .where((c) => c.dueDate <= today && _itemsById.containsKey(c.itemId))
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return List<StudyItem>.unmodifiable(due.map((c) => _itemsById[c.itemId]!));
+  }();
+
+  int get reviewsToday => reviews.where((r) => r.localDate == today).length;
+
+  /// Most forgotten first, then the hardest.
+  late final List<String> weakItemIds = () {
+    final sorted = cards.values.toList()
+      ..sort((a, b) {
+        final lapseCmp = b.lapses.compareTo(a.lapses);
+        if (lapseCmp != 0) return lapseCmp;
+        return b.difficulty.compareTo(a.difficulty);
+      });
+    return List<String>.unmodifiable(sorted.take(10).map((c) => c.itemId));
+  }();
+
+  late final List<WordEntry> unlockedWords = MiniWordUnlocker.unlockableWords(
+    words: content.words,
+    knownSymbols: knownSymbols,
+  );
+
+  late final Set<String> readWordIds = () {
+    final right = <String>{
+      for (final r in reviews)
+        if (r.rating != FsrsRating.again) r.itemId,
+    };
+    return Set<String>.unmodifiable(<String>{
+      for (final w in content.words)
+        if (right.contains(w.id)) w.id,
+    });
+  }();
+
+  late final List<GrammarLessonStatus> grammarStatuses =
+      GrammarProgress.compute(
+    lessons: content.lessons,
+    coverage: KanaCoverage(catalog.items.map((i) => i.symbol)),
+    knownSymbols: knownSymbols,
+    reviews: reviews,
+  );
+
+  late final DailyGoal dailyGoal = DailyGoal.compute(
+    reviews: reviews,
+    studyItemIds: _itemsById.keys.toSet(),
+    dueToday: dueItems.length,
+    today: today,
+    batchesPerDay: batchesPerDay,
+    batchSize: batchSize,
+    remainingNewItems: _itemsById.length - learnedItems.length,
+  );
+
+  late final StudyPath studyPath = () {
+    (int, int) scriptProgress(String script) => (
+          learnedItems.where((i) => i.script == script).length,
+          catalog.items.where((i) => i.script == script).length,
+        );
+    final wordsTotal = content.words.length;
+    return StudyPath.compute(
+      hiragana: scriptProgress('hiragana'),
+      katakana: scriptProgress('katakana'),
+      words: (
+        readWordIds.length,
+        wordsTotal < wordsStageTarget ? wordsTotal : wordsStageTarget,
+      ),
+      grammar: (
+        grammarStatuses.where((g) => g.completed).length,
+        grammarStatuses.length,
+      ),
+      kanji: scriptProgress('kanji'),
+    );
+  }();
+
+  bool get kanjiOpen => studyPath.stages
+      .any((s) => s.kind == StudyStageKind.kanji && s.available);
+
+  StreakSummary get streak => StreakCalculator.compute(
+        reviewDates: reviews.map((r) => r.localDate),
+        today: today,
+      );
+}

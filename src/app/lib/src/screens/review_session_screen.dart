@@ -52,7 +52,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
       _ghostHintVisible = false;
       _comparison = null;
     });
-    await widget.controller.playKanaAudio(item.reading);
+    await widget.controller.playItemAudio(item);
   }
 
   void _compare() {
@@ -195,8 +195,15 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                   children: <Widget>[
                     Expanded(
                       child: Text(
-                        c.t('review.prompt_draw',
-                            <String, Object>{'reading': item.reading}),
+                        switch (item.meaningFor(c.uiLocale)) {
+                          final meaning? =>
+                            c.t('review.prompt_draw_kanji', <String, Object>{
+                              'meaning': meaning,
+                              'reading': item.reading,
+                            }),
+                          null => c.t('review.prompt_draw',
+                              <String, Object>{'reading': item.reading}),
+                        },
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
@@ -205,7 +212,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                       ),
                     ),
                     TextButton.icon(
-                      onPressed: () => c.playKanaAudio(item.reading),
+                      onPressed: () => c.playItemAudio(item),
                       icon: const Icon(Icons.volume_up_rounded, size: 18),
                       label: Text(item.reading),
                     ),

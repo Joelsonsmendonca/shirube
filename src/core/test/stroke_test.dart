@@ -4,7 +4,7 @@ import 'package:shirube_core/shirube_core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('KanjiVG 0..109 parser against all 92 real Kana SVGs', () {
+  group('KanjiVG 0..109 parser against all 172 real Kana and Kanji SVGs', () {
     test(
         'parses every embedded Kana SVG cleanly within 0..109 coordinate bounds',
         () {
@@ -18,7 +18,7 @@ void main() {
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
 
-      expect(svgFiles.length, equals(92));
+      expect(svgFiles.length, equals(172));
 
       for (final file in svgFiles) {
         final content = file.readAsStringSync();

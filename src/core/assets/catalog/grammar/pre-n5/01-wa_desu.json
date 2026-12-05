@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:wa_desu",
+    "language": "ja",
+    "level": "pre-N5",
+    "order": 1,
+    "titles": {
+      "en": "A は B です — Basic Identity",
+      "pt-BR": "A は B です — Frase básica",
+      "es": "A は B です — Identidad básica"
+    },
+    "explanations": {
+      "en": "Use は (pronounced \"wa\") to set the topic and です to state politely what it is.",
+      "pt-BR": "Use は (lido \"wa\") para marcar o tema e です para afirmar educadamente o que ele é.",
+      "es": "Usa は (se lee \"wa\") para marcar el tema y です para afirmar con cortesía qué es."
+    },
+    "examples": [
+      {
+        "sentence": "わたし は がくせい です。",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "がくせい",
+            "gloss": {
+              "en": "student",
+              "pt-BR": "estudante",
+              "es": "estudiante"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "am/is",
+              "pt-BR": "sou/é",
+              "es": "soy/es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am a student.",
+          "pt-BR": "Eu sou estudante.",
+          "es": "Soy estudiante."
+        }
+      },
+      {
+        "sentence": "これ は ねこ です。",
+        "tokens": [
+          {
+            "surface": "これ",
+            "gloss": {
+              "en": "this",
+              "pt-BR": "isto",
+              "es": "esto"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This is a cat.",
+          "pt-BR": "Isto é um gato.",
+          "es": "Esto es un gato."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:wa_desu:drill_1",
+        "prompt": {
+          "en": "わたし ___ がくせい です。",
+          "pt-BR": "わたし ___ がくせい です。",
+          "es": "わたし ___ がくせい です。"
+        },
+        "options": [
+          "は",
+          "を",
+          "に"
+        ],
+        "correctOption": "は"
+      }
+    ]
+  }
+}

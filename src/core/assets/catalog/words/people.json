@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:watashi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "わたし",
+      "reading": "watashi",
+      "translations": {
+        "en": "I, me",
+        "pt-BR": "eu",
+        "es": "yo"
+      }
+    },
+    {
+      "id": "ja:word:anata",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あなた",
+      "reading": "anata",
+      "translations": {
+        "en": "you",
+        "pt-BR": "você",
+        "es": "tú"
+      }
+    },
+    {
+      "id": "ja:word:namae",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "なまえ",
+      "reading": "namae",
+      "translations": {
+        "en": "name",
+        "pt-BR": "nome",
+        "es": "nombre"
+      }
+    },
+    {
+      "id": "ja:word:tomodachi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ともだち",
+      "reading": "tomodachi",
+      "translations": {
+        "en": "friend",
+        "pt-BR": "amigo",
+        "es": "amigo"
+      }
+    },
+    {
+      "id": "ja:word:kazoku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かぞく",
+      "reading": "kazoku",
+      "translations": {
+        "en": "family",
+        "pt-BR": "família",
+        "es": "familia"
+      }
+    },
+    {
+      "id": "ja:word:chichi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ちち",
+      "reading": "chichi",
+      "translations": {
+        "en": "(my) father",
+        "pt-BR": "(meu) pai",
+        "es": "(mi) padre"
+      }
+    },
+    {
+      "id": "ja:word:haha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はは",
+      "reading": "haha",
+      "translations": {
+        "en": "(my) mother",
+        "pt-BR": "(minha) mãe",
+        "es": "(mi) madre"
+      }
+    },
+    {
+      "id": "ja:word:ani",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あに",
+      "reading": "ani",
+      "translations": {
+        "en": "(my) older brother",
+        "pt-BR": "(meu) irmão mais velho",
+        "es": "(mi) hermano mayor"
+      }
+    },
+    {
+      "id": "ja:word:ane",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あね",
+      "reading": "ane",
+      "translations": {
+        "en": "(my) older sister",
+        "pt-BR": "(minha) irmã mais velha",
+        "es": "(mi) hermana mayor"
+      }
+    },
+    {
+      "id": "ja:word:otouto",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おとうと",
+      "reading": "otouto",
+      "translations": {
+        "en": "younger brother",
+        "pt-BR": "irmão mais novo",
+        "es": "hermano menor"
+      }
+    },
+    {
+      "id": "ja:word:imouto",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いもうと",
+      "reading": "imouto",
+      "translations": {
+        "en": "younger sister",
+        "pt-BR": "irmã mais nova",
+        "es": "hermana menor"
+      }
+    },
+    {
+      "id": "ja:word:kodomo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こども",
+      "reading": "kodomo",
+      "translations": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      }
+    },
+    {
+      "id": "ja:word:otoko",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おとこ",
+      "reading": "otoko",
+      "translations": {
+        "en": "man",
+        "pt-BR": "homem",
+        "es": "hombre"
+      }
+    },
+    {
+      "id": "ja:word:onna",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おんな",
+      "reading": "onna",
+      "translations": {
+        "en": "woman",
+        "pt-BR": "mulher",
+        "es": "mujer"
+      }
+    },
+    {
+      "id": "ja:word:isha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いしゃ",
+      "reading": "isha",
+      "translations": {
+        "en": "doctor",
+        "pt-BR": "médico",
+        "es": "médico"
+      }
+    },
+    {
+      "id": "ja:word:ai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あい",
+      "reading": "ai",
+      "translations": {
+        "en": "love",
+        "pt-BR": "amor",
+        "es": "amor"
+      }
+    }
+  ]
+}
