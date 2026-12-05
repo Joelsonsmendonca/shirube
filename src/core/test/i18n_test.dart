@@ -1,0 +1,93 @@
+import 'package:shirube_core/shirube_core.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('Open BCP-47 LocaleRegistry', () {
+    test('enforces 100% key and placeholder parity across built-in locales',
+        () {
+      final registry = LocaleRegistry.withBuiltInLocales();
+      final report = LocaleParityChecker.check(
+        baseLocale: 'en',
+        bundles: registry.allBundles,
+      );
+
+      expect(report.isValid, isTrue, reason: report.describeIssues());
+      expect(registry.registeredLocales,
+          containsAll(<String>['en', 'pt-BR', 'es']));
+    });
+
+    test('resolves BCP-47 fallback chain (ko-KR -> ko -> en) dynamically', () {
+      final registry = LocaleRegistry.withBuiltInLocales()
+        ..registerLocale('ko', const <String, String>{
+          'app.title': '시루베',
+          'study.batch_progress': '{done}/{total} 완료',
+        });
+
+      expect(registry.t('ko-KR', 'app.title'), equals('시루베'));
+      expect(
+        registry.t('ko-KR', 'study.batch_progress', const <String, Object>{
+          'done': 3,
+          'total': 5,
+        }),
+        equals('3/5 완료'),
+      );
+      // Key missing in partial community pack falls back to English.
+      expect(
+        registry.t('ko-KR', 'rating.good'),
+        equals(registry.t('en', 'rating.good')),
+      );
+      // Unknown locale falls back cleanly to English.
+      expect(
+        registry.t('fr-CA', 'rating.again'),
+        equals(registry.t('en', 'rating.again')),
+      );
+    });
+
+    test(
+        'interpolates named placeholders across built-in locales without concatenation',
+        () {
+      final registry = LocaleRegistry.withBuiltInLocales();
+      for (final locale in const <String>['en', 'pt-BR', 'es']) {
+        final rendered = registry.t(
+          locale,
+          'study.due_summary',
+          const <String, Object>{'count': 12},
+        );
+        expect(rendered, contains('12'));
+        expect(rendered, isNot(contains('{count}')));
+      }
+    });
+
+    test('detects missing keys, extra keys, and mismatched placeholders', () {
+      final report = LocaleParityChecker.check(
+        baseLocale: 'en',
+        bundles: const <String, Map<String, String>>{
+          'en': <String, String>{
+            'greeting': 'Hello {name}',
+            'farewell': 'Bye',
+          },
+          'xx': <String, String>{
+            'greeting': 'Hola {user}',
+            'unexpected': 'Extra',
+          },
+        },
+      );
+
+      expect(report.isValid, isFalse);
+      expect(report.missingKeys['xx'], contains('farewell'));
+      expect(report.extraKeys['xx'], contains('unexpected'));
+      expect(report.placeholderMismatches['xx'], contains('greeting'));
+    });
+
+    test('throws explicit DomainError when translating an unknown key', () {
+      final registry = LocaleRegistry.withBuiltInLocales();
+      expect(
+        () => registry.t('en', 'nonexistent.key'),
+        throwsA(
+          isA<DomainError>()
+              .having((e) => e.code, 'code', 'I18N_KEY_NOT_FOUND'),
+        ),
+      );
+    });
+  });
+}
