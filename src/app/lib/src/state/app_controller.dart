@@ -1,0 +1,607 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:shirube_core/shirube_core.dart';
+
+import '../services/ai_tutor_http_client.dart';
+import '../services/anki_bridge_service.dart';
+import '../services/audio_service.dart';
+import '../services/local_store.dart';
+import '../services/local_sync_service.dart';
+import '../services/notification_service.dart';
+import '../services/platform_widget_service.dart';
+import '../theme/shirube_theme.dart';
+
+class AppController extends ChangeNotifier {
+  AppController({
+    required LocalStore store,
+    required AudioService audio,
+    required ReminderService reminders,
+    required SecureVault vault,
+    ServerlessUpdateService? updater,
+    LocalSyncService? localSync,
+    AnkiBridgeService? ankiBridge,
+    PlatformWidgetService? widgetService,
+    DateTime Function()? clock,
+  })  : _store = store,
+        _audio = audio,
+        _reminders = reminders,
+        _vault = vault,
+        _updater = updater ?? ServerlessUpdateService(),
+        _localSync = localSync ?? LocalSyncService(),
+        _ankiBridge = ankiBridge ?? AnkiBridgeService(),
+        _widgetService = widgetService ?? PlatformWidgetService(),
+        _clock = clock ?? DateTime.now,
+        catalog = JapaneseKanaCatalog.build(),
+        locales = LocaleRegistry.withBuiltInLocales();
+
+  final LocalStore _store;
+  final AudioService _audio;
+  final ReminderService _reminders;
+  final SecureVault _vault;
+  final ServerlessUpdateService _updater;
+  final LocalSyncService _localSync;
+  final AnkiBridgeService _ankiBridge;
+  final PlatformWidgetService _widgetService;
+  final DateTime Function() _clock;
+
+  final StudyCatalog catalog;
+  final LocaleRegistry locales;
+  final FsrsEngine fsrs = FsrsEngine();
+  final Map<String, KanjiVgGlyph> _glyphCache = <String, KanjiVgGlyph>{};
+
+  bool _loaded = false;
+  String _uiLocale = 'pt-BR';
+  ShirubeThemeId _themeId = ShirubeThemeId.sumiOled;
+  bool _followSystemTheme = false;
+  bool _stylusOnly = false;
+
+  bool _reminderEnabled = false;
+  int _reminderHour = 20;
+  int _reminderMinute = 0;
+  bool _reminderPermissionDenied = false;
+
+  BatchProgress _batchProgress = BatchProgress(
+    unlockedBatchIds: const <String>{'ja:hiragana:row_a'},
+  );
+  List<ReviewEvent> _reviews = const <ReviewEvent>[];
+  Map<String, FsrsCard> _cards = const <String, FsrsCard>{};
+  List<CustomMnemonicEntry> _customMnemonics = const <CustomMnemonicEntry>[];
+  Set<String> _exportedAnkiIds = const <String>{};
+
+  AiTutorConfig _aiConfig = const AiTutorConfig.disabled();
+  LocalSyncHostInfo? _syncHostInfo;
+
+  bool get isLoaded => _loaded;
+  String get uiLocale => _uiLocale;
+  ShirubeThemeId get themeId => _themeId;
+  bool get followSystemTheme => _followSystemTheme;
+  bool get stylusOnly => _stylusOnly;
+  bool get reminderEnabled => _reminderEnabled;
+  int get reminderHour => _reminderHour;
+  int get reminderMinute => _reminderMinute;
+  bool get reminderPermissionDenied => _reminderPermissionDenied;
+  BatchProgress get batchProgress => _batchProgress;
+  AiTutorConfig get aiConfig => _aiConfig;
+  String get currentVersion => _updater.currentVersion;
+  LocalSyncHostInfo? get syncHostInfo => _syncHostInfo;
+  int get totalReviewsCount => _reviews.length;
+
+  CivilDate get todayLocal => CivilDate.fromLocalDateTime(_clock());
+
+  String t(String key,
+          [Map<String, Object> params = const <String, Object>{}]) =>
+      locales.t(_uiLocale, key, params);
+
+  /// Returns user's personal custom mnemonic if present for this item/locale, else built-in.
+  String mnemonicForItem(StudyItem item) {
+    final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
+    for (final entry in _customMnemonics) {
+      if (entry.itemId == item.id &&
+          LocaleRegistry.normalizeLocaleTag(entry.locale) == normLocale) {
+        return entry.text;
+      }
+    }
+    return item.mnemonicFor(_uiLocale);
+  }
+
+  Future<void> saveCustomMnemonic({
+    required String itemId,
+    required String text,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    final entry = CustomMnemonicEntry(
+      itemId: itemId,
+      locale: _uiLocale,
+      text: trimmed,
+      updatedAtUtc: _clock().toUtc(),
+    );
+    await _store.saveCustomMnemonic(entry);
+    final updated = <CustomMnemonicEntry>[
+      for (final existing in _customMnemonics)
+        if (!(existing.itemId == itemId && existing.locale == _uiLocale))
+          existing,
+      entry,
+    ];
+    _customMnemonics = updated;
+    notifyListeners();
+  }
+
+  StreakSummary get streak => StreakCalculator.compute(
+        reviewDates: _reviews.map((r) => r.localDate),
+        today: todayLocal,
+      );
+
+  int get dueReviewCount => dueStudyItems.length;
+
+  List<StudyItem> get dueStudyItems {
+    final today = todayLocal;
+    final itemsById = <String, StudyItem>{
+      for (final item in catalog.items) item.id: item,
+    };
+    final dueCards = _cards.values
+        .where((c) => c.dueDate <= today && itemsById.containsKey(c.itemId))
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return dueCards.map((c) => itemsById[c.itemId]!).toList();
+  }
+
+  List<StudyItem> get learnedStudyItems {
+    final itemsById = <String, StudyItem>{
+      for (final item in catalog.items) item.id: item,
+    };
+    final learnedIds = <String>{};
+    for (final batch in catalog.batches) {
+      if (_batchProgress.isCompleted(batch.id)) {
+        learnedIds.addAll(batch.itemIds);
+      }
+    }
+    for (final card in _cards.values) {
+      if (card.reps > 0) {
+        learnedIds.add(card.itemId);
+      }
+    }
+    return learnedIds
+        .map((id) => itemsById[id])
+        .whereType<StudyItem>()
+        .toList();
+  }
+
+  Map<String, String> _customMnemonicMapForLocale() {
+    final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
+    return <String, String>{
+      for (final m in _customMnemonics)
+        if (LocaleRegistry.normalizeLocaleTag(m.locale) == normLocale)
+          m.itemId: m.text,
+    };
+  }
+
+  List<AnkiNoteDraft> get pendingAnkiNotes {
+    final itemNotes = AnkiExportCodec.buildNotesForItems(
+      items: learnedStudyItems,
+      locale: _uiLocale,
+      customMnemonics: _customMnemonicMapForLocale(),
+      alreadyExportedIds: _exportedAnkiIds,
+    );
+    final wordNotes = AnkiExportCodec.buildNotesForWords(
+      words: unlockedMiniWords,
+      locale: _uiLocale,
+      alreadyExportedIds: _exportedAnkiIds,
+    );
+    return <AnkiNoteDraft>[...itemNotes, ...wordNotes];
+  }
+
+  int get totalExportableAnkiCount =>
+      learnedStudyItems.length + unlockedMiniWords.length;
+
+  Set<String> get knownSymbols {
+    final symbols = <String>{};
+    final itemsById = <String, StudyItem>{
+      for (final item in catalog.items) item.id: item,
+    };
+
+    for (final batch in catalog.batches) {
+      if (_batchProgress.isCompleted(batch.id)) {
+        for (final itemId in batch.itemIds) {
+          final item = itemsById[itemId];
+          if (item != null) symbols.add(item.symbol);
+        }
+      }
+    }
+    for (final card in _cards.values) {
+      if (card.reps > 0) {
+        final item = itemsById[card.itemId];
+        if (item != null) symbols.add(item.symbol);
+      }
+    }
+    return symbols;
+  }
+
+  List<WordEntry> get unlockedMiniWords => MiniWordUnlocker.unlockableWords(
+        words: JapaneseMiniWords.entries,
+        knownSymbols: knownSymbols,
+      );
+
+  List<String> get weakItemIds {
+    final sorted = _cards.values.toList()
+      ..sort((a, b) {
+        final lapseCmp = b.lapses.compareTo(a.lapses);
+        if (lapseCmp != 0) return lapseCmp;
+        return b.difficulty.compareTo(a.difficulty);
+      });
+    return sorted.take(10).map((c) => c.itemId).toList();
+  }
+
+  StudyBatch get activeBatch {
+    for (final batch in catalog.batches) {
+      if (!_batchProgress.isCompleted(batch.id)) {
+        return batch;
+      }
+    }
+    return catalog.batches.first;
+  }
+
+  List<StudyItem> itemsForBatch(StudyBatch batch) {
+    final byId = <String, StudyItem>{for (final i in catalog.items) i.id: i};
+    return batch.itemIds.map((id) => byId[id]).whereType<StudyItem>().toList();
+  }
+
+  Future<void> initialize() async {
+    final state = await _store.loadState();
+    _uiLocale = state.uiLocale;
+    _themeId = ShirubeThemeId.values.firstWhere(
+      (id) => id.name == state.themeName,
+      orElse: () => ShirubeThemeId.sumiOled,
+    );
+    _followSystemTheme = state.followSystemTheme;
+    _reminderEnabled = state.reminderEnabled;
+    _reminderHour = state.reminderHour;
+    _reminderMinute = state.reminderMinute;
+    _batchProgress = BatchProgress(
+      unlockedBatchIds: state.unlockedBatchIds,
+      completedBatchIds: state.completedBatchIds,
+    );
+    _customMnemonics = state.customMnemonics;
+    _exportedAnkiIds = state.exportedAnkiIds;
+    _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
+    _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
+
+    final storedKey = await _vault.readApiKey();
+    final provider = AiProviderKind.values.firstWhere(
+      (k) => k.name == state.aiProvider,
+      orElse: () => AiProviderKind.none,
+    );
+    _aiConfig = AiTutorConfig(
+      provider: provider,
+      endpointUrl: state.aiEndpoint,
+      model: state.aiModel,
+      timeout: const Duration(seconds: 15),
+      hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
+    );
+
+    _loaded = true;
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<KanjiVgGlyph?> loadGlyphForItem(StudyItem item) async {
+    final file = item.kanjiVgFile;
+    if (file == null) return null;
+    final cached = _glyphCache[file];
+    if (cached != null) return cached;
+    try {
+      final svg = await rootBundle.loadString('assets/kanjivg/$file');
+      final glyph = KanjiVgParser.parseSvg(svg);
+      _glyphCache[file] = glyph;
+      return glyph;
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
+  Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
+
+  void setStylusOnly(bool value) {
+    if (_stylusOnly == value) return;
+    _stylusOnly = value;
+    notifyListeners();
+  }
+
+  Future<void> setLocale(String locale) async {
+    _uiLocale = locale;
+    await _store.savePref('uiLocale', locale);
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<void> setTheme(ShirubeThemeId id) async {
+    _themeId = id;
+    await _store.savePref('themeName', id.name);
+    notifyListeners();
+  }
+
+  Future<void> setFollowSystemTheme(bool follow) async {
+    _followSystemTheme = follow;
+    await _store.savePref('followSystemTheme', follow.toString());
+    notifyListeners();
+  }
+
+  Future<void> recordReview({
+    required String itemId,
+    required FsrsRating rating,
+  }) async {
+    final event = ReviewEvent.create(
+      itemId: itemId,
+      rating: rating,
+      localDate: todayLocal,
+      recordedAtUtc: _clock().toUtc(),
+      deviceId: defaultTargetPlatform.name,
+    );
+    await _store.appendReview(event);
+    _reviews = SyncReducer.mergeLogs(_reviews, <ReviewEvent>[event]);
+    _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
+    await _syncReminders();
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<void> markBatchCompleted(StudyBatch batch) async {
+    var nextProgress = _batchProgress.complete(batch.id);
+    final nextIndex = catalog.batches.indexWhere((b) => b.id == batch.id) + 1;
+    if (nextIndex > 0 && nextIndex < catalog.batches.length) {
+      nextProgress = nextProgress.unlock(catalog.batches[nextIndex].id);
+    }
+    _batchProgress = nextProgress;
+    await _store.saveUnlockedBatches(
+      _batchProgress.unlockedBatchIds,
+      _batchProgress.completedBatchIds,
+    );
+    await _syncReminders();
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<void> unlockBatchManually(String batchId) async {
+    _batchProgress = _batchProgress.unlock(batchId);
+    await _store.saveUnlockedBatches(
+      _batchProgress.unlockedBatchIds,
+      _batchProgress.completedBatchIds,
+    );
+    notifyListeners();
+  }
+
+  Future<void> updateReminder({
+    required bool enabled,
+    required int hour,
+    required int minute,
+  }) async {
+    _reminderEnabled = enabled;
+    _reminderHour = hour;
+    _reminderMinute = minute;
+    await _store.savePref('reminderEnabled', enabled.toString());
+    await _store.savePref('reminderHour', hour.toString());
+    await _store.savePref('reminderMinute', minute.toString());
+    await _syncReminders();
+    notifyListeners();
+  }
+
+  Future<void> _syncReminders() async {
+    final decision = await _reminders.syncSchedule(
+      preferences: ReminderPreferences(
+        enabled: _reminderEnabled,
+        hour: _reminderHour,
+        minute: _reminderMinute,
+        activeWeekdays: const <int>{1, 2, 3, 4, 5, 6, 7},
+      ),
+      completedToday: streak.completedToday,
+      title: t('reminder.title'),
+      body: t('reminder.body', <String, Object>{'count': dueReviewCount}),
+      lastCompletedDate: streak.lastActiveDate,
+    );
+    _reminderPermissionDenied =
+        decision.action == ReminderAction.permissionDenied;
+  }
+
+  LocalSyncPayload buildLocalSyncPayload() {
+    return LocalSyncPayload(
+      protocolVersion: LocalSyncPayload.currentProtocolVersion,
+      deviceId: defaultTargetPlatform.name,
+      sentAtUtc: _clock().toUtc(),
+      unlockedBatchIds: _batchProgress.unlockedBatchIds.toList(),
+      completedBatchIds: _batchProgress.completedBatchIds.toList(),
+      reviews: _reviews,
+      customMnemonics: _customMnemonics,
+    );
+  }
+
+  Future<void> applyLocalSyncPayload(LocalSyncPayload merged) async {
+    await _store.applyMergedSync(merged);
+    await initialize();
+  }
+
+  Future<LocalSyncHostInfo> startLocalSyncHost({
+    int port = LocalSyncPayload.defaultPort,
+  }) async {
+    final info = await _localSync.startHost(
+      readLocalPayload: buildLocalSyncPayload,
+      onMerged: applyLocalSyncPayload,
+      port: port,
+    );
+    _syncHostInfo = info;
+    notifyListeners();
+    return info;
+  }
+
+  Future<void> stopLocalSyncHost() async {
+    await _localSync.stopHost();
+    _syncHostInfo = null;
+    notifyListeners();
+  }
+
+  Future<int> syncWithHttpHost({
+    required String hostAddress,
+    required String pin,
+  }) async {
+    final merged = await _localSync.syncWithHttpHost(
+      hostAddress: hostAddress,
+      pin: pin,
+      localPayload: buildLocalSyncPayload(),
+    );
+    await applyLocalSyncPayload(merged);
+    return _reviews.length;
+  }
+
+  Future<List<PairedBluetoothDevice>> listPairedBluetoothDevices() =>
+      _localSync.listPairedBluetoothDevices();
+
+  Future<int> syncViaBluetooth({
+    required String deviceAddress,
+    required String pin,
+  }) async {
+    final merged = await _localSync.syncViaBluetooth(
+      deviceAddress: deviceAddress,
+      pin: pin,
+      localPayload: buildLocalSyncPayload(),
+    );
+    await applyLocalSyncPayload(merged);
+    return _reviews.length;
+  }
+
+  String exportBackupJson() {
+    final mnemonicsMap = <String, Map<String, String>>{};
+    for (final m in _customMnemonics) {
+      mnemonicsMap.putIfAbsent(m.itemId, () => <String, String>{})[m.locale] =
+          m.text;
+    }
+    final backup = ShirubeBackup(
+      schemaVersion: ShirubeBackup.currentSchemaVersion,
+      exportedAtUtc: _clock().toUtc(),
+      uiLocale: _uiLocale,
+      unlockedBatchIds: _batchProgress.unlockedBatchIds.toList(),
+      customMnemonics: mnemonicsMap,
+      reviews: _reviews,
+    );
+    return encodePrettyBackup(backup);
+  }
+
+  Future<void> importBackupJson(String rawJson) async {
+    final validated = BackupCodec.decode(rawJson);
+    await _store.replaceFromBackup(validated);
+    await initialize();
+  }
+
+  Future<AutoUpdateEvaluation?> checkForUpdates() => _updater.checkQuietly();
+
+  Future<UpdateCheckResult?> checkForUpdateDetails() =>
+      _updater.checkWithManifest();
+
+  Future<bool> downloadAndInstallUpdate(ReleaseAsset asset) async {
+    final verifiedPath = await _updater.downloadAndVerify(asset);
+    return _updater.launchVerifiedInstaller(verifiedPath);
+  }
+
+  Future<AnkiBridgeResult> exportPendingToAnki() async {
+    final pending = pendingAnkiNotes;
+    if (pending.isEmpty) {
+      return const AnkiBridgeResult(
+        addedCount: 0,
+        skippedCount: 0,
+        target: 'none',
+      );
+    }
+    // External bridge / HTTP call runs strictly outside any SQLite transaction.
+    final result = await _ankiBridge.exportNotes(pending);
+    final exportedIds = pending.map((n) => n.itemId).toList();
+    await _store.markAnkiExported(
+      exportedIds,
+      result.target,
+      _clock().toUtc(),
+    );
+    _exportedAnkiIds = <String>{..._exportedAnkiIds, ...exportedIds};
+    notifyListeners();
+    return result;
+  }
+
+  String buildAnkiTsv({bool onlyPending = false}) {
+    final notes = onlyPending
+        ? pendingAnkiNotes
+        : <AnkiNoteDraft>[
+            ...AnkiExportCodec.buildNotesForItems(
+              items: learnedStudyItems,
+              locale: _uiLocale,
+              customMnemonics: _customMnemonicMapForLocale(),
+            ),
+            ...AnkiExportCodec.buildNotesForWords(
+              words: unlockedMiniWords,
+              locale: _uiLocale,
+            ),
+          ];
+    return AnkiExportCodec.encodeTsv(notes);
+  }
+
+  Future<String?> consumeInitialWidgetRoute() =>
+      _widgetService.consumeInitialRoute();
+
+  Future<void> _syncHomeWidget() async {
+    final days = streak.currentDays;
+    final due = dueReviewCount;
+    await _widgetService.updateHomeWidget(
+      streakDays: days,
+      dueCount: due,
+      streakLabel: t('home.streak_days', <String, Object>{'days': days}),
+      dueLabel: due > 0
+          ? t('study.due_summary', <String, Object>{'count': due})
+          : t('review.all_caught_up'),
+      ctaLabel: due > 0
+          ? t('review.start_now', <String, Object>{'count': due})
+          : t('study.start_session'),
+    );
+  }
+
+  Future<void> saveAiSettings({
+    required AiProviderKind provider,
+    required String endpointUrl,
+    required String model,
+    String? newApiKey,
+  }) async {
+    await _store.savePref('aiProvider', provider.name);
+    await _store.savePref('aiEndpoint', endpointUrl.trim());
+    await _store.savePref('aiModel', model.trim());
+    if (newApiKey != null) {
+      await _vault.writeApiKey(newApiKey);
+    }
+    final storedKey = await _vault.readApiKey();
+    _aiConfig = AiTutorConfig(
+      provider: provider,
+      endpointUrl: endpointUrl.trim(),
+      model: model.trim(),
+      timeout: const Duration(seconds: 15),
+      hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
+    );
+    notifyListeners();
+  }
+
+  Future<AiTutorResponse> askAiTutor({
+    required String question,
+    String? currentLessonId,
+  }) async {
+    final request = TutorContextBuilder.buildQuestion(
+      uiLocale: _uiLocale,
+      targetLanguage: 'ja',
+      userQuestion: question,
+      knownSymbols: knownSymbols,
+      weakItemIds: weakItemIds,
+      currentLessonId: currentLessonId,
+    );
+    final client = ByokAiTutorHttpClient(config: _aiConfig, vault: _vault);
+    return client.ask(request);
+  }
+
+  @override
+  void dispose() {
+    _localSync.stopHost();
+    _audio.dispose();
+    super.dispose();
+  }
+}

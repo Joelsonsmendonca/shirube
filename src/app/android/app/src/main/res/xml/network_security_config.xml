@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Local peer-to-peer Wi-Fi/USB sync runs over loopback/LAN HTTP protected by an ephemeral 6-digit PIN. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

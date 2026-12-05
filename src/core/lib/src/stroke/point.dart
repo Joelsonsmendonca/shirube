@@ -1,0 +1,99 @@
+import 'dart:math' as math;
+
+import 'package:meta/meta.dart';
+
+/// Canonical point in KanjiVG 0..109 coordinate space (or raw canvas pixels before normalization).
+@immutable
+class StrokePoint {
+  const StrokePoint(this.x, this.y);
+
+  final double x;
+  final double y;
+
+  double distanceTo(StrokePoint other) {
+    final dx = x - other.x;
+    final dy = y - other.y;
+    return math.sqrt(dx * dx + dy * dy);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is StrokePoint && x == other.x && y == other.y;
+
+  @override
+  int get hashCode => Object.hash(x, y);
+
+  @override
+  String toString() => 'StrokePoint($x, $y)';
+}
+
+@immutable
+class StrokePolyline {
+  StrokePolyline(Iterable<StrokePoint> points)
+      : points = List<StrokePoint>.unmodifiable(points);
+
+  final List<StrokePoint> points;
+
+  double get totalLength {
+    if (points.length < 2) return 0.0;
+    var length = 0.0;
+    for (var i = 1; i < points.length; i++) {
+      length += points[i - 1].distanceTo(points[i]);
+    }
+    return length;
+  }
+
+  /// Resamples the polyline into [sampleCount] equidistant points for stable comparison.
+  StrokePolyline resample(int sampleCount) {
+    if (points.length < 2 || sampleCount < 2) {
+      return this;
+    }
+    final length = totalLength;
+    if (length <= 1e-6) {
+      return StrokePolyline(
+          List<StrokePoint>.filled(sampleCount, points.first));
+    }
+
+    final step = length / (sampleCount - 1);
+    final resampled = <StrokePoint>[points.first];
+    var accumulated = 0.0;
+    var prev = points.first;
+
+    for (var i = 1; i < points.length; i++) {
+      final curr = points[i];
+      var segLen = prev.distanceTo(curr);
+      while (accumulated + segLen >= step && resampled.length < sampleCount) {
+        final t = segLen <= 1e-9 ? 0.0 : (step - accumulated) / segLen;
+        final interpolated = StrokePoint(
+          prev.x + t * (curr.x - prev.x),
+          prev.y + t * (curr.y - prev.y),
+        );
+        resampled.add(interpolated);
+        prev = interpolated;
+        segLen = prev.distanceTo(curr);
+        accumulated = 0.0;
+      }
+      accumulated += segLen;
+      prev = curr;
+    }
+
+    while (resampled.length < sampleCount) {
+      resampled.add(points.last);
+    }
+    return StrokePolyline(resampled);
+  }
+}
+
+@immutable
+class KanjiVgGlyph {
+  KanjiVgGlyph({
+    required List<StrokePolyline> strokes,
+    required List<String> rawPaths,
+  })  : strokes = List<StrokePolyline>.unmodifiable(strokes),
+        rawPaths = List<String>.unmodifiable(rawPaths);
+
+  static const double coordinateSize = 109.0;
+
+  final List<StrokePolyline> strokes;
+  final List<String> rawPaths;
+}

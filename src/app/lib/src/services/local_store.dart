@@ -1,0 +1,515 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shirube_core/shirube_core.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+/// Persisted offline snapshot read on startup.
+class PersistedAppState {
+  const PersistedAppState({
+    required this.uiLocale,
+    required this.themeName,
+    required this.followSystemTheme,
+    required this.reminderEnabled,
+    required this.reminderHour,
+    required this.reminderMinute,
+    required this.unlockedBatchIds,
+    required this.completedBatchIds,
+    required this.customMnemonics,
+    required this.reviews,
+    required this.aiProvider,
+    required this.aiEndpoint,
+    required this.aiModel,
+    this.exportedAnkiIds = const <String>{},
+  });
+
+  final String uiLocale;
+  final String themeName;
+  final bool followSystemTheme;
+  final bool reminderEnabled;
+  final int reminderHour;
+  final int reminderMinute;
+  final Set<String> unlockedBatchIds;
+  final Set<String> completedBatchIds;
+  final List<CustomMnemonicEntry> customMnemonics;
+  final List<ReviewEvent> reviews;
+  final String aiProvider;
+  final String aiEndpoint;
+  final String aiModel;
+  final Set<String> exportedAnkiIds;
+}
+
+abstract interface class LocalStore {
+  Future<PersistedAppState> loadState();
+  Future<void> appendReview(ReviewEvent event);
+  Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry);
+  Future<void> savePref(String key, String value);
+  Future<void> replaceFromBackup(ShirubeBackup backup);
+  Future<void> applyMergedSync(LocalSyncPayload merged);
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  );
+}
+
+class MemoryLocalStore implements LocalStore {
+  final Map<String, String> _prefs = <String, String>{};
+  final Map<String, ReviewEvent> _reviews = <String, ReviewEvent>{};
+  Set<String> _unlocked = <String>{'ja:hiragana:row_a'};
+  Set<String> _completed = <String>{};
+  final Map<String, CustomMnemonicEntry> _mnemonics =
+      <String, CustomMnemonicEntry>{};
+  final Set<String> _exportedAnkiIds = <String>{};
+
+  @override
+  Future<PersistedAppState> loadState() async {
+    return PersistedAppState(
+      uiLocale: _prefs['uiLocale'] ?? 'pt-BR',
+      themeName: _prefs['themeName'] ?? 'sumiOled',
+      followSystemTheme: _prefs['followSystemTheme'] == 'true',
+      reminderEnabled: _prefs['reminderEnabled'] == 'true',
+      reminderHour: int.tryParse(_prefs['reminderHour'] ?? '') ?? 20,
+      reminderMinute: int.tryParse(_prefs['reminderMinute'] ?? '') ?? 0,
+      unlockedBatchIds: Set<String>.from(_unlocked),
+      completedBatchIds: Set<String>.from(_completed),
+      customMnemonics: _mnemonics.values.toList(),
+      reviews: _reviews.values.toList(),
+      aiProvider: _prefs['aiProvider'] ?? 'none',
+      aiEndpoint: _prefs['aiEndpoint'] ?? '',
+      aiModel: _prefs['aiModel'] ?? '',
+      exportedAnkiIds: Set<String>.from(_exportedAnkiIds),
+    );
+  }
+
+  @override
+  Future<void> appendReview(ReviewEvent event) async {
+    _reviews.putIfAbsent(event.reviewId, () => event);
+  }
+
+  @override
+  Future<void> saveUnlockedBatches(
+      Set<String> unlocked, Set<String> completed) async {
+    _unlocked = Set<String>.from(unlocked);
+    _completed = Set<String>.from(completed);
+  }
+
+  @override
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry) async {
+    _mnemonics['${entry.itemId}|${entry.locale}'] = entry;
+  }
+
+  @override
+  Future<void> savePref(String key, String value) async {
+    _prefs[key] = value;
+  }
+
+  @override
+  Future<void> replaceFromBackup(ShirubeBackup backup) async {
+    _reviews
+      ..clear()
+      ..addEntries(backup.reviews
+          .map((e) => MapEntry<String, ReviewEvent>(e.reviewId, e)));
+    _unlocked = backup.unlockedBatchIds.toSet();
+    if (_unlocked.isEmpty) {
+      _unlocked.add('ja:hiragana:row_a');
+    }
+    _mnemonics.clear();
+    for (final entry in backup.customMnemonics.entries) {
+      for (final loc in entry.value.entries) {
+        _mnemonics['${entry.key}|${loc.key}'] = CustomMnemonicEntry(
+          itemId: entry.key,
+          locale: loc.key,
+          text: loc.value,
+          updatedAtUtc: backup.exportedAtUtc,
+        );
+      }
+    }
+    _prefs['uiLocale'] = backup.uiLocale;
+  }
+
+  @override
+  Future<void> applyMergedSync(LocalSyncPayload merged) async {
+    for (final review in merged.reviews) {
+      _reviews.putIfAbsent(review.reviewId, () => review);
+    }
+    _unlocked = <String>{..._unlocked, ...merged.unlockedBatchIds};
+    _completed = <String>{..._completed, ...merged.completedBatchIds};
+    for (final m in merged.customMnemonics) {
+      _mnemonics['${m.itemId}|${m.locale}'] = m;
+    }
+  }
+
+  @override
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  ) async {
+    _exportedAnkiIds.addAll(itemIds);
+  }
+}
+
+class SqliteLocalStore implements LocalStore {
+  SqliteLocalStore._(this._db);
+
+  final Database _db;
+
+  static Future<LocalStore> open({String? overridePath}) async {
+    if (kIsWeb) {
+      return MemoryLocalStore();
+    }
+    if (Platform.isLinux || Platform.isWindows || Platform.isMacOS) {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    }
+
+    final String dbPath;
+    if (overridePath != null) {
+      dbPath = overridePath;
+    } else {
+      final dir = await getApplicationSupportDirectory();
+      await dir.create(recursive: true);
+      dbPath = p.join(dir.path, 'shirube.db');
+    }
+
+    final db = await databaseFactory.openDatabase(
+      dbPath,
+      options: OpenDatabaseOptions(
+        version: 3,
+        onCreate: (database, version) async {
+          await database.execute('''
+            CREATE TABLE reviews (
+              review_id TEXT PRIMARY KEY,
+              item_id TEXT NOT NULL,
+              rating INTEGER NOT NULL,
+              local_date TEXT NOT NULL,
+              recorded_at_utc TEXT NOT NULL,
+              device_id TEXT NOT NULL
+            )
+          ''');
+          await database.execute('''
+            CREATE TABLE batch_progress (
+              batch_id TEXT PRIMARY KEY,
+              completed INTEGER NOT NULL DEFAULT 0
+            )
+          ''');
+          await database.execute('''
+            CREATE TABLE custom_mnemonics (
+              item_id TEXT NOT NULL,
+              locale TEXT NOT NULL,
+              text TEXT NOT NULL,
+              updated_at_utc TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.000Z',
+              PRIMARY KEY (item_id, locale)
+            )
+          ''');
+          await database.execute('''
+            CREATE TABLE prefs (
+              key TEXT PRIMARY KEY,
+              value TEXT NOT NULL
+            )
+          ''');
+          await database.execute('''
+            CREATE TABLE anki_exports (
+              item_id TEXT PRIMARY KEY,
+              exported_at_utc TEXT NOT NULL,
+              target TEXT NOT NULL
+            )
+          ''');
+          await database.insert('batch_progress', <String, Object?>{
+            'batch_id': 'ja:hiragana:row_a',
+            'completed': 0,
+          });
+        },
+        // Forward-only zero-data-loss migrations (v1 -> v2 -> v3).
+        onUpgrade: (database, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            await database.execute(
+              "ALTER TABLE custom_mnemonics ADD COLUMN updated_at_utc TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.000Z'",
+            );
+          }
+          if (oldVersion < 3) {
+            await database.execute('''
+              CREATE TABLE IF NOT EXISTS anki_exports (
+                item_id TEXT PRIMARY KEY,
+                exported_at_utc TEXT NOT NULL,
+                target TEXT NOT NULL
+              )
+            ''');
+          }
+        },
+      ),
+    );
+    return SqliteLocalStore._(db);
+  }
+
+  @override
+  Future<PersistedAppState> loadState() async {
+    final prefRows = await _db.query('prefs');
+    final prefs = <String, String>{
+      for (final row in prefRows)
+        row['key']! as String: row['value']! as String,
+    };
+
+    final batchRows = await _db.query('batch_progress');
+    final unlocked = <String>{};
+    final completed = <String>{};
+    for (final row in batchRows) {
+      final id = row['batch_id']! as String;
+      unlocked.add(id);
+      if ((row['completed']! as int) == 1) {
+        completed.add(id);
+      }
+    }
+    if (unlocked.isEmpty) {
+      unlocked.add('ja:hiragana:row_a');
+    }
+
+    final mnemonicRows = await _db.query('custom_mnemonics');
+    final mnemonics = <CustomMnemonicEntry>[];
+    for (final row in mnemonicRows) {
+      final updatedRaw = row['updated_at_utc'] as String?;
+      final updatedAt =
+          (updatedRaw != null ? DateTime.tryParse(updatedRaw) : null) ??
+              DateTime.utc(1970, 1, 1);
+      mnemonics.add(
+        CustomMnemonicEntry(
+          itemId: row['item_id']! as String,
+          locale: row['locale']! as String,
+          text: row['text']! as String,
+          updatedAtUtc: updatedAt.toUtc(),
+        ),
+      );
+    }
+
+    final reviewRows = await _db.query('reviews');
+    final reviews = <ReviewEvent>[];
+    for (final row in reviewRows) {
+      reviews.add(
+        ReviewEvent(
+          reviewId: row['review_id']! as String,
+          itemId: row['item_id']! as String,
+          rating: FsrsRating.fromValue(row['rating']! as int),
+          localDate: CivilDate.parse(row['local_date']! as String),
+          recordedAtUtc:
+              DateTime.parse(row['recorded_at_utc']! as String).toUtc(),
+          deviceId: row['device_id']! as String,
+        ),
+      );
+    }
+
+    final ankiRows = await _db.query('anki_exports');
+    final exportedAnkiIds = <String>{
+      for (final row in ankiRows) row['item_id']! as String,
+    };
+
+    return PersistedAppState(
+      uiLocale: prefs['uiLocale'] ?? 'pt-BR',
+      themeName: prefs['themeName'] ?? 'sumiOled',
+      followSystemTheme: prefs['followSystemTheme'] == 'true',
+      reminderEnabled: prefs['reminderEnabled'] == 'true',
+      reminderHour: int.tryParse(prefs['reminderHour'] ?? '') ?? 20,
+      reminderMinute: int.tryParse(prefs['reminderMinute'] ?? '') ?? 0,
+      unlockedBatchIds: unlocked,
+      completedBatchIds: completed,
+      customMnemonics: mnemonics,
+      reviews: reviews,
+      aiProvider: prefs['aiProvider'] ?? 'none',
+      aiEndpoint: prefs['aiEndpoint'] ?? '',
+      aiModel: prefs['aiModel'] ?? '',
+      exportedAnkiIds: exportedAnkiIds,
+    );
+  }
+
+  @override
+  Future<void> appendReview(ReviewEvent event) async {
+    await _db.insert(
+      'reviews',
+      <String, Object?>{
+        'review_id': event.reviewId,
+        'item_id': event.itemId,
+        'rating': event.rating.value,
+        'local_date': event.localDate.toIsoDate(),
+        'recorded_at_utc': event.recordedAtUtc.toUtc().toIso8601String(),
+        'device_id': event.deviceId,
+      },
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+  }
+
+  @override
+  Future<void> saveUnlockedBatches(
+      Set<String> unlocked, Set<String> completed) async {
+    await _db.transaction((txn) async {
+      for (final id in unlocked) {
+        await txn.insert(
+          'batch_progress',
+          <String, Object?>{
+            'batch_id': id,
+            'completed': completed.contains(id) ? 1 : 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
+
+  @override
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry) async {
+    await _db.insert(
+      'custom_mnemonics',
+      <String, Object?>{
+        'item_id': entry.itemId,
+        'locale': entry.locale,
+        'text': entry.text,
+        'updated_at_utc': entry.updatedAtUtc.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
+  Future<void> savePref(String key, String value) async {
+    await _db.insert(
+      'prefs',
+      <String, Object?>{'key': key, 'value': value},
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
+  Future<void> replaceFromBackup(ShirubeBackup backup) async {
+    await _db.transaction((txn) async {
+      await txn.delete('reviews');
+      for (final event in backup.reviews) {
+        await txn.insert(
+          'reviews',
+          <String, Object?>{
+            'review_id': event.reviewId,
+            'item_id': event.itemId,
+            'rating': event.rating.value,
+            'local_date': event.localDate.toIsoDate(),
+            'recorded_at_utc': event.recordedAtUtc.toUtc().toIso8601String(),
+            'device_id': event.deviceId,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      await txn.delete('batch_progress');
+      final unlocked = backup.unlockedBatchIds.isEmpty
+          ? const <String>['ja:hiragana:row_a']
+          : backup.unlockedBatchIds;
+      for (final batchId in unlocked) {
+        await txn.insert(
+          'batch_progress',
+          <String, Object?>{'batch_id': batchId, 'completed': 0},
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+
+      await txn.delete('custom_mnemonics');
+      for (final entry in backup.customMnemonics.entries) {
+        for (final localeEntry in entry.value.entries) {
+          await txn.insert(
+            'custom_mnemonics',
+            <String, Object?>{
+              'item_id': entry.key,
+              'locale': localeEntry.key,
+              'text': localeEntry.value,
+              'updated_at_utc': backup.exportedAtUtc.toUtc().toIso8601String(),
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
+        }
+      }
+
+      await txn.insert(
+        'prefs',
+        <String, Object?>{'key': 'uiLocale', 'value': backup.uiLocale},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    });
+  }
+
+  @override
+  Future<void> applyMergedSync(LocalSyncPayload merged) async {
+    await _db.transaction((txn) async {
+      for (final event in merged.reviews) {
+        await txn.insert(
+          'reviews',
+          <String, Object?>{
+            'review_id': event.reviewId,
+            'item_id': event.itemId,
+            'rating': event.rating.value,
+            'local_date': event.localDate.toIsoDate(),
+            'recorded_at_utc': event.recordedAtUtc.toUtc().toIso8601String(),
+            'device_id': event.deviceId,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      final completed = merged.completedBatchIds.toSet();
+      for (final batchId in <String>{
+        ...merged.unlockedBatchIds,
+        ...completed
+      }) {
+        await txn.insert(
+          'batch_progress',
+          <String, Object?>{
+            'batch_id': batchId,
+            'completed': completed.contains(batchId) ? 1 : 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+
+      for (final m in merged.customMnemonics) {
+        await txn.insert(
+          'custom_mnemonics',
+          <String, Object?>{
+            'item_id': m.itemId,
+            'locale': m.locale,
+            'text': m.text,
+            'updated_at_utc': m.updatedAtUtc.toUtc().toIso8601String(),
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
+
+  @override
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  ) async {
+    if (itemIds.isEmpty) return;
+    final iso = exportedAtUtc.toUtc().toIso8601String();
+    await _db.transaction((txn) async {
+      for (final id in itemIds) {
+        await txn.insert(
+          'anki_exports',
+          <String, Object?>{
+            'item_id': id,
+            'exported_at_utc': iso,
+            'target': target,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
+}
+
+String encodePrettyBackup(ShirubeBackup backup) {
+  final raw = BackupCodec.encode(backup);
+  final decoded = jsonDecode(raw);
+  return const JsonEncoder.withIndent('  ').convert(decoded);
+}

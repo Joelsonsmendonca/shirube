@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shirube (標) — Calm Offline Japanese Writing &amp; Recall</title>
+  <meta name="description" content="Open-source, 100% offline Japanese writing companion for S Pen, Apple Pencil, Linux, Windows, macOS, and Android. Real KanjiVG tracing, FSRS-5 spaced repetition, Anki integration, and direct Bluetooth/USB/Wi-Fi sync." />
+  <link rel="icon" type="image/png" href="assets/shirube_logo.png" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0e1115;
+      --elevated: #151a21;
+      --ink: #f2efe9;
+      --muted: #8e95a0;
+      --hairline: #202630;
+      --indigo: #5b8def;
+      --hanko: #c83e37;
+      --match: #4caf7d;
+      --gold: #d4a853;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: "Noto Serif JP", "Yu Mincho", Georgia, serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .brand-title { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+    .brand-jp { color: var(--hanko); font-weight: 500; margin-left: 4px; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 999px; padding: 3px;
+    }
+    .lang-toggle button {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .lang-toggle button.active { background: var(--elevated); color: var(--ink); font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      text-decoration: none; transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); }
+    .btn-ghost:hover { border-color: var(--indigo); }
+
+    .hero {
+      padding: 72px 0 56px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 54px); line-height: 1.12; margin: 0 0 20px;
+      letter-spacing: -0.025em; font-weight: 600;
+    }
+    .hero p.lead {
+      font-size: 18px; color: var(--muted); max-width: 56ch; margin: 0 0 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .meta-row {
+      display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 13.5px;
+    }
+    .meta-row span::before { content: "● "; color: var(--match); font-size: 10px; }
+
+    .phone-stage {
+      display: flex; justify-content: center; gap: 16px; align-items: flex-start;
+    }
+    .phone-frame {
+      width: 220px; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--hairline); background: var(--surface);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .phone-frame.offset { margin-top: 32px; }
+    .phone-frame img { width: 100%; display: block; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--hairline); }
+    h2 { font-size: 28px; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); max-width: 62ch; margin: 0 0 36px; font-size: 16px; }
+
+    .pillars {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    .pillar {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 14px; padding: 24px;
+    }
+    .pillar-kana {
+      font-size: 28px; color: var(--hanko); margin-bottom: 10px; display: inline-block;
+    }
+    .pillar h3 { margin: 0 0 8px; font-size: 18px; }
+    .pillar p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .showcase {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .shot {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 16px; padding: 14px; text-align: center;
+    }
+    .shot img { width: 100%; border-radius: 14px; border: 1px solid var(--hairline); }
+    .shot figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+    .downloads {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .dl-card {
+      background: var(--surface); border: 1px solid var(--hairline);
+      border-radius: 12px; padding: 20px; text-decoration: none; color: var(--ink);
+      transition: border-color 140ms ease;
+    }
+    .dl-card:hover { border-color: var(--indigo); }
+    .dl-card strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .dl-card span { color: var(--muted); font-size: 13px; }
+
+    footer {
+      border-top: 1px solid var(--hairline); padding: 36px 0 48px;
+      color: var(--muted); font-size: 13.5px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    }
+    footer a { color: var(--ink); text-decoration: none; }
+
+    [data-lang="pt"] { display: none; }
+    body.pt [data-lang="en"] { display: none; }
+    body.pt [data-lang="pt"] { display: initial; }
+    body.pt .block[data-lang="pt"] { display: block; }
+    .block[data-lang="en"] { display: block; }
+    body.pt .block[data-lang="en"] { display: none; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+      .pillars, .showcase, .downloads { grid-template-columns: 1fr; }
+      .phone-frame { width: 46%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <img src="assets/shirube_logo.png" alt="Shirube Kitsune logo" />
+        <span class="brand-title">Shirube <span class="brand-jp serif">標</span></span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+          <button id="btn-pt" onclick="setLang('pt')">PT-BR</button>
+        </div>
+        <a class="btn btn-ghost" href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:0;">
+      <div>
+        <h1 class="serif">
+          <span data-lang="en">Learn Japanese by writing it — calmly, offline, with your S Pen.</span>
+          <span data-lang="pt">Aprenda japonês escrevendo de verdade — offline, calmo e feito para S Pen.</span>
+        </h1>
+        <p class="lead block" data-lang="en">
+          Shirube is a GPL-3.0, local-first companion to Anki. Trace all 92 Hiragana &amp; Katakana on real KanjiVG stroke data, unlock real words immediately, review with FSRS-5, and sync PC ↔ phone directly over Bluetooth, USB, or Wi-Fi with zero cloud accounts.
+        </p>
+        <p class="lead block" data-lang="pt">
+          O Shirube é um companheiro open-source (GPL-3.0) e 100% offline para o Anki. Pratique os 92 Hiragana e Katakana com traços reais do KanjiVG, desbloqueie palavras reais na hora, revise com FSRS-5 e sincronize PC ↔ celular direto por Bluetooth, Cabo USB ou Wi-Fi sem precisar de conta na nuvem.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/Joelsonsmendonca/shirube/releases/latest">
+            <span data-lang="en">Download latest release</span>
+            <span data-lang="pt">Baixar última versão</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">
+            <span data-lang="en">View source (GPL-3.0)</span>
+            <span data-lang="pt">Ver código (GPL-3.0)</span>
+          </a>
+        </div>
+        <div class="meta-row">
+          <span><span data-lang="en">100% offline SQLite</span><span data-lang="pt">100% offline em SQLite</span></span>
+          <span><span data-lang="en">~24 MB Android ARM64</span><span data-lang="pt">~24 MB no Android ARM64</span></span>
+          <span><span data-lang="en">Zero ads, zero tracking</span><span data-lang="pt">Zero anúncios, zero rastreio</span></span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <img src="assets/screen_tracing.png" alt="Shirube KanjiVG guided stroke tracing on Sumi OLED" />
+        </div>
+        <div class="phone-frame offset">
+          <img src="assets/screen_mnemonic.png" alt="Shirube visual mnemonic screen for hiragana a" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="serif">
+        <span data-lang="en">Built for real retention, not dopamine loops</span>
+        <span data-lang="pt">Feito para retenção real, não para viciar em pontos</span>
+      </h2>
+      <p class="section-sub block" data-lang="en">
+        Every detail removes friction from a calm 40-minute daily writing practice across phone, tablet, and desktop.
+      </p>
+      <p class="section-sub block" data-lang="pt">
+        Cada tela tira o ruído da frente para você focar no som, na forma e na memória motora do traço no celular, tablet ou PC.
+      </p>
+
+      <div class="pillars">
+        <article class="pillar">
+          <span class="pillar-kana serif">筆</span>
+          <h3><span data-lang="en">S Pen &amp; Apple Pencil calligraphy canvas</span><span data-lang="pt">Canvas nativo para S Pen e Apple Pencil</span></h3>
+          <p class="block" data-lang="en">Automatic stylus-only palm rejection, canonical 0..109 KanjiVG stroke validation, non-punitive freehand overlay comparison, and 1-tap Ghost Hint.</p>
+          <p class="block" data-lang="pt">Rejeição de palma automática ao encostar a S Pen, traços oficiais do KanjiVG, comparação visual verde sem punição e dica fantasma em 1 toque.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-kana serif">標</span>
+          <h3><span data-lang="en">FSRS-5 + Android Home-Screen Widget</span><span data-lang="pt">FSRS-5 + Widget nativo na tela inicial</span></h3>
+          <p class="block" data-lang="en">Dedicated due-review sessions scheduled on your local civil date, 2-minute confusable pairs drills (ぬ/め, シ/ツ, ソ/ン), and 1-tap review launch from your Android home screen.</p>
+          <p class="block" data-lang="pt">Sessão dedicada de revisões vencidas no seu fuso local, treino de pares confusos (ぬ/め, シ/ツ, ソ/ン) e widget nativo no Android mostrando sua sequência e pendências.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-kana serif">繋</span>
+          <h3><span data-lang="en">Serverless Bluetooth, USB &amp; Wi-Fi sync</span><span data-lang="pt">Sync direto por Bluetooth, Cabo USB e Wi-Fi</span></h3>
+          <p class="block" data-lang="en">Merge your study history bidirectionally between Linux PC and Android over direct Bluetooth RFCOMM (no tethering), USB cable, or LAN Wi-Fi protected by an ephemeral 6-digit PIN.</p>
+          <p class="block" data-lang="pt">Sincronize seu histórico nos dois sentidos entre PC e celular via Bluetooth RFCOMM direto (sem tethering), cabo USB ou Wi-Fi local com PIN temporário de 6 dígitos.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-kana serif">暗</span>
+          <h3><span data-lang="en">First-class Anki companion</span><span data-lang="pt">Companheiro nativo do Anki</span></h3>
+          <p class="block" data-lang="en">Push learned kana, personal mnemonics, and unlocked words directly into AnkiDroid on Android or AnkiConnect on desktop — idempotently, without duplicate notes, or export clean .tsv files.</p>
+          <p class="block" data-lang="pt">Envie kanas aprendidos, seus mnemônicos pessoais e palavras desbloqueadas direto para o AnkiDroid (Android) ou AnkiConnect (PC) sem duplicar notas — ou exporte em .tsv.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="serif">
+        <span data-lang="en">Three steps from visual cue to motor memory</span>
+        <span data-lang="pt">Três passos da associação visual até a memória motora</span>
+      </h2>
+      <p class="section-sub block" data-lang="en">
+        Captured directly on a Samsung Galaxy S25 Ultra running Sumi OLED mode. Also ships with Washi paper, Standard Dark, and Standard Light themes.
+      </p>
+      <p class="section-sub block" data-lang="pt">
+        Capturas reais no Samsung Galaxy S25 Ultra em modo Sumi OLED. Também inclui os temas Papel Washi, Escuro Padrão e Claro Padrão.
+      </p>
+      <div class="showcase">
+        <figure class="shot">
+          <img src="assets/screen_home.png" alt="Shirube home screen with batches and streak" />
+          <figcaption><span data-lang="en">1. Daily batches, streak &amp; due FSRS reviews</span><span data-lang="pt">1. Lotes diários, sequência e revisões FSRS</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screen_mnemonic.png" alt="Shirube visual mnemonic cue and native audio" />
+          <figcaption><span data-lang="en">2. Visual mnemonic cue + offline Japanese audio</span><span data-lang="pt">2. Mnemônico visual + áudio japonês offline</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screen_tracing.png" alt="Shirube KanjiVG guided stroke tracing" />
+          <figcaption><span data-lang="en">3. Guided KanjiVG tracing &amp; freehand recall</span><span data-lang="pt">3. Traço guiado KanjiVG e escrita livre</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2 class="serif">
+        <span data-lang="en">Download free &amp; open source</span>
+        <span data-lang="pt">Baixe grátis e open-source</span>
+      </h2>
+      <p class="section-sub block" data-lang="en">
+        Every release ships with a SHA-256 verified manifest built automatically in GitHub Actions.
+      </p>
+      <p class="section-sub block" data-lang="pt">
+        Todas as versões são compiladas automaticamente no GitHub Actions com verificação de integridade SHA-256.
+      </p>
+      <div class="downloads">
+        <a class="dl-card" href="https://github.com/Joelsonsmendonca/shirube/releases/latest">
+          <strong>Android (ARM64)</strong>
+          <span>.apk · S Pen ready · ~24 MB</span>
+        </a>
+        <a class="dl-card" href="https://github.com/Joelsonsmendonca/shirube/releases/latest">
+          <strong>Linux (x64)</strong>
+          <span>.deb &amp; .tar.gz · Native GTK</span>
+        </a>
+        <a class="dl-card" href="https://github.com/Joelsonsmendonca/shirube/releases/latest">
+          <strong>Windows (x64)</strong>
+          <span>Inno Setup .exe installer</span>
+        </a>
+        <a class="dl-card" href="https://github.com/Joelsonsmendonca/shirube/releases/latest">
+          <strong>macOS</strong>
+          <span>Universal .dmg bundle</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>Shirube (標) · GPL-3.0 Open Source · KanjiVG (CC BY-SA 3.0)</div>
+    <div>
+      <a href="https://github.com/Joelsonsmendonca/shirube">GitHub</a> ·
+      <a href="https://github.com/Joelsonsmendonca/shirube/releases">Releases</a>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('pt', lang === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+      localStorage.setItem('shirube_site_lang', lang);
+    }
+    const saved = localStorage.getItem('shirube_site_lang');
+    if (saved === 'pt' || (!saved && navigator.language && navigator.language.toLowerCase().startsWith('pt'))) {
+      setLang('pt');
+    }
+  </script>
+</body>
+</html>
