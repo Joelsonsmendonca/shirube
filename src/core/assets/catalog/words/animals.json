@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:neko",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ねこ",
+      "reading": "neko",
+      "translations": {
+        "en": "cat",
+        "pt-BR": "gato",
+        "es": "gato"
+      }
+    },
+    {
+      "id": "ja:word:inu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いぬ",
+      "reading": "inu",
+      "translations": {
+        "en": "dog",
+        "pt-BR": "cachorro",
+        "es": "perro"
+      }
+    },
+    {
+      "id": "ja:word:ushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うし",
+      "reading": "ushi",
+      "translations": {
+        "en": "cow",
+        "pt-BR": "vaca",
+        "es": "vaca"
+      }
+    },
+    {
+      "id": "ja:word:tako",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たこ",
+      "reading": "tako",
+      "translations": {
+        "en": "octopus",
+        "pt-BR": "polvo",
+        "es": "pulpo"
+      }
+    },
+    {
+      "id": "ja:word:tori",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "とり",
+      "reading": "tori",
+      "translations": {
+        "en": "bird",
+        "pt-BR": "pássaro",
+        "es": "pájaro"
+      }
+    },
+    {
+      "id": "ja:word:uma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うま",
+      "reading": "uma",
+      "translations": {
+        "en": "horse",
+        "pt-BR": "cavalo",
+        "es": "caballo"
+      }
+    },
+    {
+      "id": "ja:word:saru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さる",
+      "reading": "saru",
+      "translations": {
+        "en": "monkey",
+        "pt-BR": "macaco",
+        "es": "mono"
+      }
+    },
+    {
+      "id": "ja:word:kuma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くま",
+      "reading": "kuma",
+      "translations": {
+        "en": "bear",
+        "pt-BR": "urso",
+        "es": "oso"
+      }
+    },
+    {
+      "id": "ja:word:iruka",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いるか",
+      "reading": "iruka",
+      "translations": {
+        "en": "dolphin",
+        "pt-BR": "golfinho",
+        "es": "delfín"
+      }
+    },
+    {
+      "id": "ja:word:usagi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うさぎ",
+      "reading": "usagi",
+      "translations": {
+        "en": "rabbit",
+        "pt-BR": "coelho",
+        "es": "conejo"
+      }
+    },
+    {
+      "id": "ja:word:kame",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かめ",
+      "reading": "kame",
+      "translations": {
+        "en": "turtle",
+        "pt-BR": "tartaruga",
+        "es": "tortuga"
+      }
+    },
+    {
+      "id": "ja:word:mushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "むし",
+      "reading": "mushi",
+      "translations": {
+        "en": "insect",
+        "pt-BR": "inseto",
+        "es": "insecto"
+      }
+    },
+    {
+      "id": "ja:word:kingyo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きんぎょ",
+      "reading": "kingyo",
+      "translations": {
+        "en": "goldfish",
+        "pt-BR": "peixinho dourado",
+        "es": "pez dorado"
+      }
+    },
+    {
+      "id": "ja:word:kirin",
+      "language": "ja",
+      "script": "katakana",
+      "text": "キリン",
+      "reading": "kirin",
+      "translations": {
+        "en": "giraffe",
+        "pt-BR": "girafa",
+        "es": "jirafa"
+      }
+    },
+    {
+      "id": "ja:word:raion",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ライオン",
+      "reading": "raion",
+      "translations": {
+        "en": "lion",
+        "pt-BR": "leão",
+        "es": "león"
+      }
+    },
+    {
+      "id": "ja:word:panda",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パンダ",
+      "reading": "panda",
+      "translations": {
+        "en": "panda",
+        "pt-BR": "panda",
+        "es": "panda"
+      }
+    }
+  ]
+}

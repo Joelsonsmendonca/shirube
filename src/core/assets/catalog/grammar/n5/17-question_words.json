@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:question_words",
+    "language": "ja",
+    "level": "N5",
+    "order": 17,
+    "titles": {
+      "en": "なに / だれ / どこ / いつ — Question words",
+      "pt-BR": "なに / だれ / どこ / いつ — Palavras de pergunta",
+      "es": "なに / だれ / どこ / いつ — Palabras de pregunta"
+    },
+    "explanations": {
+      "en": "Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).",
+      "pt-BR": "Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).",
+      "es": "Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo)."
+    },
+    "examples": [
+      {
+        "sentence": "トイレ は どこ です か。",
+        "tokens": [
+          {
+            "surface": "トイレ",
+            "gloss": {
+              "en": "toilet",
+              "pt-BR": "banheiro",
+              "es": "baño"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "どこ",
+            "gloss": {
+              "en": "where",
+              "pt-BR": "onde",
+              "es": "dónde"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "gloss": {
+              "en": "question",
+              "pt-BR": "pergunta",
+              "es": "pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Where is the toilet?",
+          "pt-BR": "Onde fica o banheiro?",
+          "es": "¿Dónde está el baño?"
+        }
+      },
+      {
+        "sentence": "あの ひと は だれ です か。",
+        "tokens": [
+          {
+            "surface": "あの",
+            "gloss": {
+              "en": "that",
+              "pt-BR": "aquela",
+              "es": "esa"
+            }
+          },
+          {
+            "surface": "ひと",
+            "gloss": {
+              "en": "person",
+              "pt-BR": "pessoa",
+              "es": "persona"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "だれ",
+            "gloss": {
+              "en": "who",
+              "pt-BR": "quem",
+              "es": "quién"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "gloss": {
+              "en": "question",
+              "pt-BR": "pergunta",
+              "es": "pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Who is that person?",
+          "pt-BR": "Quem é aquela pessoa?",
+          "es": "¿Quién es esa persona?"
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:question_words:drill_1",
+        "prompt": {
+          "en": "えき は ___ です か。 (where?)",
+          "pt-BR": "えき は ___ です か。 (onde?)",
+          "es": "えき は ___ です か。 (¿dónde?)"
+        },
+        "options": [
+          "どこ",
+          "だれ",
+          "いつ"
+        ],
+        "correctOption": "どこ"
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:negation_ka",
+    "language": "ja",
+    "level": "pre-N5",
+    "order": 2,
+    "titles": {
+      "en": "Negation & Questions (じゃありません / か)",
+      "pt-BR": "Negativa e Perguntas (じゃありません / か)",
+      "es": "Negación y Preguntas (じゃありません / か)"
+    },
+    "explanations": {
+      "en": "Replace です with じゃありません for polite negation, and add か at the end to ask a yes/no question.",
+      "pt-BR": "Troque です por じゃありません para negar educadamente, e coloque か no fim para transformar em pergunta.",
+      "es": "Cambia です por じゃありません para negar con cortesía y añade か al final para preguntar."
+    },
+    "examples": [
+      {
+        "sentence": "ねこ です か。",
+        "tokens": [
+          {
+            "surface": "ねこ",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          },
+          {
+            "surface": "か",
+            "gloss": {
+              "en": "?",
+              "pt-BR": "?",
+              "es": "?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Is it a cat?",
+          "pt-BR": "É um gato?",
+          "es": "¿Es un gato?"
+        }
+      },
+      {
+        "sentence": "いぬ じゃありません。",
+        "tokens": [
+          {
+            "surface": "いぬ",
+            "gloss": {
+              "en": "dog",
+              "pt-BR": "cachorro",
+              "es": "perro"
+            }
+          },
+          {
+            "surface": "じゃありません",
+            "gloss": {
+              "en": "is not",
+              "pt-BR": "não é",
+              "es": "no es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is not a dog.",
+          "pt-BR": "Não é um cachorro.",
+          "es": "No es un perro."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:negation_ka:drill_1",
+        "prompt": {
+          "en": "がくせい です ___。 (Are you a student?)",
+          "pt-BR": "がくせい です ___。 (Você é estudante?)",
+          "es": "がくせい です ___。 (¿Eres estudiante?)"
+        },
+        "options": [
+          "か",
+          "の",
+          "も"
+        ],
+        "correctOption": "か"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:kuruma",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くるま",
+      "reading": "kuruma",
+      "translations": {
+        "en": "car",
+        "pt-BR": "carro",
+        "es": "coche"
+      }
+    },
+    {
+      "id": "ja:word:densha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "でんしゃ",
+      "reading": "densha",
+      "translations": {
+        "en": "train",
+        "pt-BR": "trem",
+        "es": "tren"
+      }
+    },
+    {
+      "id": "ja:word:jitensha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "じてんしゃ",
+      "reading": "jitensha",
+      "translations": {
+        "en": "bicycle",
+        "pt-BR": "bicicleta",
+        "es": "bicicleta"
+      }
+    },
+    {
+      "id": "ja:word:fune",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ふね",
+      "reading": "fune",
+      "translations": {
+        "en": "boat",
+        "pt-BR": "barco",
+        "es": "barco"
+      }
+    },
+    {
+      "id": "ja:word:basu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "バス",
+      "reading": "basu",
+      "translations": {
+        "en": "bus",
+        "pt-BR": "ônibus",
+        "es": "autobús"
+      }
+    }
+  ]
+}

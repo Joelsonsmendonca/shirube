@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:sensei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "せんせい",
+      "reading": "sensei",
+      "translations": {
+        "en": "teacher",
+        "pt-BR": "professor",
+        "es": "profesor"
+      }
+    },
+    {
+      "id": "ja:word:gakusei",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "がくせい",
+      "reading": "gakusei",
+      "translations": {
+        "en": "student",
+        "pt-BR": "estudante",
+        "es": "estudiante"
+      }
+    },
+    {
+      "id": "ja:word:kurasu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "クラス",
+      "reading": "kurasu",
+      "translations": {
+        "en": "class",
+        "pt-BR": "turma",
+        "es": "clase"
+      }
+    },
+    {
+      "id": "ja:word:benkyou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "べんきょう",
+      "reading": "benkyou",
+      "translations": {
+        "en": "study",
+        "pt-BR": "estudo",
+        "es": "estudio"
+      }
+    },
+    {
+      "id": "ja:word:eigo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えいご",
+      "reading": "eigo",
+      "translations": {
+        "en": "English (language)",
+        "pt-BR": "inglês",
+        "es": "inglés"
+      }
+    },
+    {
+      "id": "ja:word:nihongo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にほんご",
+      "reading": "nihongo",
+      "translations": {
+        "en": "Japanese (language)",
+        "pt-BR": "japonês",
+        "es": "japonés"
+      }
+    },
+    {
+      "id": "ja:word:hon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ほん",
+      "reading": "hon",
+      "translations": {
+        "en": "book",
+        "pt-BR": "livro",
+        "es": "libro"
+      }
+    },
+    {
+      "id": "ja:word:enpitsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えんぴつ",
+      "reading": "enpitsu",
+      "translations": {
+        "en": "pencil",
+        "pt-BR": "lápis",
+        "es": "lápiz"
+      }
+    },
+    {
+      "id": "ja:word:tsukue",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "つくえ",
+      "reading": "tsukue",
+      "translations": {
+        "en": "desk",
+        "pt-BR": "escrivaninha",
+        "es": "escritorio"
+      }
+    },
+    {
+      "id": "ja:word:isu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いす",
+      "reading": "isu",
+      "translations": {
+        "en": "chair",
+        "pt-BR": "cadeira",
+        "es": "silla"
+      }
+    },
+    {
+      "id": "ja:word:memo",
+      "language": "ja",
+      "script": "katakana",
+      "text": "メモ",
+      "reading": "memo",
+      "translations": {
+        "en": "note",
+        "pt-BR": "anotação",
+        "es": "nota"
+      }
+    }
+  ]
+}

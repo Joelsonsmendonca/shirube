@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:suki_ga",
+    "language": "ja",
+    "level": "N5",
+    "order": 16,
+    "titles": {
+      "en": "が すき です — Liking something",
+      "pt-BR": "が すき です — Gostar de algo",
+      "es": "が すき です — Gustar algo"
+    },
+    "explanations": {
+      "en": "To say you like something, mark it with が: ねこ が すき です (\"I like cats\"). きらい means the opposite.",
+      "pt-BR": "Para dizer do que você gosta, marque a coisa com が: ねこ が すき です (\"eu gosto de gatos\"). きらい é o contrário.",
+      "es": "Para decir lo que te gusta, marca la cosa con が: ねこ が すき です (\"me gustan los gatos\"). きらい es lo contrario."
+    },
+    "examples": [
+      {
+        "sentence": "わたし は すし が すき です。",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "すし",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like sushi.",
+          "pt-BR": "Eu gosto de sushi.",
+          "es": "Me gusta el sushi."
+        }
+      },
+      {
+        "sentence": "あに は さかな が きらい です。",
+        "tokens": [
+          {
+            "surface": "あに",
+            "gloss": {
+              "en": "my older brother",
+              "pt-BR": "meu irmão mais velho",
+              "es": "mi hermano mayor"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "さかな",
+            "gloss": {
+              "en": "fish",
+              "pt-BR": "peixe",
+              "es": "pescado"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "きらい",
+            "gloss": {
+              "en": "disliked",
+              "pt-BR": "não gosta",
+              "es": "no le gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My older brother doesn't like fish.",
+          "pt-BR": "Meu irmão mais velho não gosta de peixe.",
+          "es": "A mi hermano mayor no le gusta el pescado."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:suki_ga:drill_1",
+        "prompt": {
+          "en": "ねこ ___ すき です。",
+          "pt-BR": "ねこ ___ すき です。",
+          "es": "ねこ ___ すき です。"
+        },
+        "options": [
+          "が",
+          "を",
+          "で"
+        ],
+        "correctOption": "が"
+      }
+    ]
+  }
+}

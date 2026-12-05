@@ -20,3 +20,6 @@ dev_dependencies:
 flutter:
   assets:
     - assets/catalog/
+    - assets/catalog/words/
+    - assets/catalog/grammar/pre-n5/
+    - assets/catalog/grammar/n5/

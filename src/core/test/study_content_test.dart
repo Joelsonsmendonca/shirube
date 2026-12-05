@@ -78,19 +78,87 @@ void main() {
     });
   });
 
-  group('StudyContentCodec.parseGrammar', () {
+  group('StudyContentCodec.parseGrammarLesson', () {
     test('rejects a drill whose answer is not one of its options', () {
-      final doc =
-          jsonDecode(File('assets/catalog/grammar.json').readAsStringSync())
-              as Map<String, Object?>;
-      final lessons = doc['lessons']! as List<Object?>;
-      final first = lessons.first! as Map<String, Object?>;
+      final doc = jsonDecode(
+          File('${StudyContent.catalogDir}/grammar/pre-n5/01-wa_desu.json')
+              .readAsStringSync()) as Map<String, Object?>;
+      final lesson = doc['lesson']! as Map<String, Object?>;
       final drill =
-          (first['drills']! as List<Object?>).first! as Map<String, Object?>;
+          (lesson['drills']! as List<Object?>).first! as Map<String, Object?>;
       drill['correctOption'] = 'ぬ';
-      expect(() => StudyContentCodec.parseGrammar(jsonEncode(doc)),
+      expect(() => StudyContentCodec.parseGrammarLesson(jsonEncode(doc)),
           _domainError('CATALOG_INVALID_FIELD'));
     });
+  });
+
+  group('StudyContent.parse', () {
+    final word = jsonEncode(_wordsDoc([_word()]));
+    String index(List<String> words) => jsonEncode(
+        <String, Object?>{'schemaVersion': 1, 'words': words, 'grammar': []});
+
+    test('rejects index paths that escape the catalog or repeat', () {
+      for (final bad in <String>['../x.json', '/abs.json', 'a.txt', 'A.json']) {
+        expect(() => StudyContentCodec.parseIndex(index([bad])),
+            _domainError('CATALOG_INVALID_FIELD'),
+            reason: bad);
+      }
+      expect(() => StudyContentCodec.parseIndex(index(['a.json', 'a.json'])),
+          _domainError('CATALOG_INVALID_FIELD'));
+    });
+
+    test('names the file that is missing or broken', () {
+      expect(
+          () => StudyContent.parse(
+              indexJson: index(['words/a.json']), files: const {}),
+          throwsA(isA<DomainError>()
+              .having((e) => e.code, 'code', 'CATALOG_FILE_MISSING')
+              .having((e) => e.params['file'], 'file', 'words/a.json')));
+      expect(
+          () => StudyContent.parse(
+              indexJson: index(['words/a.json']),
+              files: const {'words/a.json': '{'}),
+          throwsA(isA<DomainError>()
+              .having((e) => e.code, 'code', 'CATALOG_INVALID_JSON')
+              .having((e) => e.params['file'], 'file', 'words/a.json')));
+    });
+
+    test('rejects the same word id in two files', () {
+      expect(
+          () => StudyContent.parse(
+              indexJson: index(['words/a.json', 'words/b.json']),
+              files: {'words/a.json': word, 'words/b.json': word}),
+          _domainError('CATALOG_DUPLICATE_ID'));
+    });
+  });
+
+  test('every catalog file is listed in the index and the index lists no ghost',
+      () {
+    final index = StudyContentCodec.parseIndex(
+        File(StudyContent.indexAsset).readAsStringSync());
+    final onDisk = Directory(StudyContent.catalogDir)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .map((f) => f.path.substring(StudyContent.catalogDir.length + 1))
+        .where((p) => p != 'index.json')
+        .toSet();
+    expect(index.files.toSet(), onDisk);
+  });
+
+  test('every catalog folder is declared as a Flutter asset folder', () {
+    // Flutter asset folders are not recursive: a folder missing from
+    // pubspec.yaml ships without its files and the app fails at startup.
+    final pubspec = File('pubspec.yaml').readAsLinesSync().map((l) => l.trim());
+    final folders = StudyContentCodec.parseIndex(
+            File(StudyContent.indexAsset).readAsStringSync())
+        .files
+        .map((p) =>
+            '${StudyContent.catalogDir}/${p.substring(0, p.lastIndexOf('/') + 1)}')
+        .toSet()
+      ..add('${StudyContent.catalogDir}/');
+    for (final folder in folders) {
+      expect(pubspec, contains('- $folder'), reason: folder);
+    }
   });
 
   test('the shipped files load and carry pt-BR, en and es everywhere', () {

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:iro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いろ",
+      "reading": "iro",
+      "translations": {
+        "en": "color",
+        "pt-BR": "cor",
+        "es": "color"
+      }
+    },
+    {
+      "id": "ja:word:aka",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あか",
+      "reading": "aka",
+      "translations": {
+        "en": "red",
+        "pt-BR": "vermelho",
+        "es": "rojo"
+      }
+    },
+    {
+      "id": "ja:word:ao",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あお",
+      "reading": "ao",
+      "translations": {
+        "en": "blue",
+        "pt-BR": "azul",
+        "es": "azul"
+      }
+    },
+    {
+      "id": "ja:word:shiro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しろ",
+      "reading": "shiro",
+      "translations": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      }
+    },
+    {
+      "id": "ja:word:kuro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くろ",
+      "reading": "kuro",
+      "translations": {
+        "en": "black",
+        "pt-BR": "preto",
+        "es": "negro"
+      }
+    },
+    {
+      "id": "ja:word:kiiro",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きいろ",
+      "reading": "kiiro",
+      "translations": {
+        "en": "yellow",
+        "pt-BR": "amarelo",
+        "es": "amarillo"
+      }
+    }
+  ]
+}

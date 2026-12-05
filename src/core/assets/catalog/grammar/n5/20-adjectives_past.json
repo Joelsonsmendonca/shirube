@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:adjectives_past",
+    "language": "ja",
+    "level": "N5",
+    "order": 20,
+    "titles": {
+      "en": "かった / でした — Adjectives in the past",
+      "pt-BR": "かった / でした — Adjetivos no passado",
+      "es": "かった / でした — Adjetivos en pasado"
+    },
+    "explanations": {
+      "en": "い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.",
+      "pt-BR": "Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.",
+      "es": "Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした."
+    },
+    "examples": [
+      {
+        "sentence": "きのう は さむかった です。",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "さむかった",
+            "gloss": {
+              "en": "was cold",
+              "pt-BR": "estava frio",
+              "es": "hizo frío"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It was cold yesterday.",
+          "pt-BR": "Ontem estava frio.",
+          "es": "Ayer hizo frío."
+        }
+      },
+      {
+        "sentence": "こうえん は しずか でした。",
+        "tokens": [
+          {
+            "surface": "こうえん",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "しずか",
+            "gloss": {
+              "en": "quiet",
+              "pt-BR": "tranquilo",
+              "es": "tranquilo"
+            }
+          },
+          {
+            "surface": "でした",
+            "gloss": {
+              "en": "was",
+              "pt-BR": "estava",
+              "es": "estaba"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The park was quiet.",
+          "pt-BR": "O parque estava tranquilo.",
+          "es": "El parque estaba tranquilo."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:adjectives_past:drill_1",
+        "prompt": {
+          "en": "すし は おいし___ です。 (past)",
+          "pt-BR": "すし は おいし___ です。 (passado)",
+          "es": "すし は おいし___ です。 (pasado)"
+        },
+        "options": [
+          "かった",
+          "い",
+          "でした"
+        ],
+        "correctOption": "かった"
+      }
+    ]
+  }
+}

@@ -3,7 +3,8 @@ import 'dart:convert';
 import '../catalog/models.dart';
 import '../errors/domain_error.dart';
 
-/// Reads the study content shipped as JSON (words, grammar). The files are
+/// Reads the study content shipped as JSON: an index plus one file per word
+/// category and per grammar lesson. The files are
 /// edited by hand and by contributors, so every level rejects unknown or
 /// malformed fields instead of guessing: a typo must fail the test suite,
 /// never reach a learner as a blank card.
@@ -31,30 +32,42 @@ class StudyContentCodec {
     ]);
   }
 
-  static List<GrammarLesson> parseGrammar(String raw) {
+  static GrammarLesson parseGrammarLesson(String raw) {
     final doc =
-        _Obj(_decode(raw), 'root', const <String>{'schemaVersion', 'lessons'});
+        _Obj(_decode(raw), 'root', const <String>{'schemaVersion', 'lesson'});
     _checkVersion(doc);
-    final ids = <String>{};
-    final orders = <int>{};
-    final drillIds = <String>{};
-    return List<GrammarLesson>.unmodifiable(<GrammarLesson>[
-      for (final (i, item) in doc.list('lessons').indexed)
-        _lesson(
-            _Obj(item, 'lessons[$i]', const <String>{
-              'id',
-              'language',
-              'level',
-              'order',
-              'titles',
-              'explanations',
-              'examples',
-              'drills',
-            }),
-            ids,
-            orders,
-            drillIds),
-    ]);
+    return _lesson(
+        _Obj(doc.raw['lesson'], 'lesson', const <String>{
+          'id',
+          'language',
+          'level',
+          'order',
+          'titles',
+          'explanations',
+          'examples',
+          'drills',
+        }),
+        <String>{});
+  }
+
+  static final RegExp _catalogPath =
+      RegExp(r'^[a-z0-9_-]+(/[a-z0-9_-]+)*\.json$');
+
+  /// Paths are relative to the catalog folder and limited to lowercase
+  /// segments, so an index can never point outside it.
+  static StudyContentIndex parseIndex(String raw) {
+    final doc = _Obj(_decode(raw), 'root',
+        const <String>{'schemaVersion', 'words', 'grammar'});
+    _checkVersion(doc);
+    final seen = <String>{};
+    List<String> paths(String key) => List<String>.unmodifiable(<String>[
+          for (final (i, path) in doc.list(key).indexed)
+            if (path is String && _catalogPath.hasMatch(path) && seen.add(path))
+              path
+            else
+              doc.fail('$key[$i]'),
+        ]);
+    return StudyContentIndex(words: paths('words'), grammar: paths('grammar'));
   }
 
   static Object? _decode(String raw) {
@@ -89,15 +102,12 @@ class StudyContentCodec {
     );
   }
 
-  static GrammarLesson _lesson(
-      _Obj o, Set<String> ids, Set<int> orders, Set<String> drillIds) {
-    final order = o.integer('order');
-    if (!orders.add(order)) o.fail('order');
+  static GrammarLesson _lesson(_Obj o, Set<String> drillIds) {
     return GrammarLesson(
-      id: o.unique('id', ids),
+      id: o.string('id'),
       language: o.string('language'),
       level: o.string('level'),
-      order: order,
+      order: o.integer('order'),
       titles: o.localized('titles'),
       explanations: o.localized('explanations'),
       examples: <GrammarExample>[
@@ -149,6 +159,15 @@ class StudyContentCodec {
       correctOption: correct,
     );
   }
+}
+
+class StudyContentIndex {
+  const StudyContentIndex({required this.words, required this.grammar});
+
+  final List<String> words;
+  final List<String> grammar;
+
+  List<String> get files => <String>[...words, ...grammar];
 }
 
 class _Obj {

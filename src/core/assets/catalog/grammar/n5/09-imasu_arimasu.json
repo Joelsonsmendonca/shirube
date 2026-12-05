@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:imasu_arimasu",
+    "language": "ja",
+    "level": "N5",
+    "order": 9,
+    "titles": {
+      "en": "Existence: います (Living) vs. あります (Things)",
+      "pt-BR": "Existência: います (Seres vivos) vs. あります (Objetos)",
+      "es": "Existencia: います (Seres vivos) vs. あります (Objetos)"
+    },
+    "explanations": {
+      "en": "Use います for people and animals, and あります for objects and plants. Mark the location with に.",
+      "pt-BR": "Use います para pessoas e animais, e あります para objetos e plantas. O lugar leva に.",
+      "es": "Usa います para personas y animales, y あります para objetos y plantas. El lugar lleva に."
+    },
+    "examples": [
+      {
+        "sentence": "いえ に ねこ が います。",
+        "tokens": [
+          {
+            "surface": "いえ",
+            "gloss": {
+              "en": "house",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "に",
+            "gloss": {
+              "en": "in/at",
+              "pt-BR": "em",
+              "es": "en"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "います",
+            "gloss": {
+              "en": "exists (living)",
+              "pt-BR": "há/está (vivo)",
+              "es": "hay/está (vivo)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is a cat at home.",
+          "pt-BR": "Há um gato em casa.",
+          "es": "Hay un gato en casa."
+        }
+      },
+      {
+        "sentence": "いえ に ほん が あります。",
+        "tokens": [
+          {
+            "surface": "いえ",
+            "gloss": {
+              "en": "house",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "に",
+            "gloss": {
+              "en": "in/at",
+              "pt-BR": "em",
+              "es": "en"
+            }
+          },
+          {
+            "surface": "ほん",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "あります",
+            "gloss": {
+              "en": "exists (object)",
+              "pt-BR": "há/existe (coisa)",
+              "es": "hay (objeto)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is a book at home.",
+          "pt-BR": "Há um livro em casa.",
+          "es": "Hay un libro en casa."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:imasu_arimasu:drill_1",
+        "prompt": {
+          "en": "いえ に いぬ が ___。 (a dog is at home)",
+          "pt-BR": "いえ に いぬ が ___。 (há um cachorro em casa)",
+          "es": "いえ に いぬ が ___。 (hay un perro en casa)"
+        },
+        "options": [
+          "います",
+          "あります",
+          "です"
+        ],
+        "correctOption": "います"
+      }
+    ]
+  }
+}

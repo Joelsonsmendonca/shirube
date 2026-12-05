@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:mashita",
+    "language": "ja",
+    "level": "N5",
+    "order": 12,
+    "titles": {
+      "en": "ました — Past of verbs",
+      "pt-BR": "ました — Passado dos verbos",
+      "es": "ました — Pasado de los verbos"
+    },
+    "explanations": {
+      "en": "Change ます to ました for the past (\"did\"), and to ませんでした for the negative past (\"did not\").",
+      "pt-BR": "Troque ます por ました para o passado (\"fiz\") e por ませんでした para o negativo no passado (\"não fiz\").",
+      "es": "Cambia ます por ました para el pasado (\"hice\") y por ませんでした para el negativo en pasado (\"no hice\")."
+    },
+    "examples": [
+      {
+        "sentence": "きのう すし を たべました。",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "すし",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "たべました",
+            "gloss": {
+              "en": "ate",
+              "pt-BR": "comi",
+              "es": "comí"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I ate sushi yesterday.",
+          "pt-BR": "Ontem eu comi sushi.",
+          "es": "Ayer comí sushi."
+        }
+      },
+      {
+        "sentence": "けさ なにも たべませんでした。",
+        "tokens": [
+          {
+            "surface": "けさ",
+            "gloss": {
+              "en": "this morning",
+              "pt-BR": "hoje de manhã",
+              "es": "esta mañana"
+            }
+          },
+          {
+            "surface": "なにも",
+            "gloss": {
+              "en": "nothing",
+              "pt-BR": "nada",
+              "es": "nada"
+            }
+          },
+          {
+            "surface": "たべませんでした",
+            "gloss": {
+              "en": "did not eat",
+              "pt-BR": "não comi",
+              "es": "no comí"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I did not eat anything this morning.",
+          "pt-BR": "Hoje de manhã eu não comi nada.",
+          "es": "Esta mañana no comí nada."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:mashita:drill_1",
+        "prompt": {
+          "en": "きのう ほん を よみ___。",
+          "pt-BR": "きのう ほん を よみ___。",
+          "es": "きのう ほん を よみ___。"
+        },
+        "options": [
+          "ました",
+          "ます",
+          "ません"
+        ],
+        "correctOption": "ました"
+      }
+    ]
+  }
+}

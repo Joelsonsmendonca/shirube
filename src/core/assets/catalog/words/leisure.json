@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:anime",
+      "language": "ja",
+      "script": "katakana",
+      "text": "アニメ",
+      "reading": "anime",
+      "translations": {
+        "en": "anime",
+        "pt-BR": "anime",
+        "es": "anime"
+      }
+    },
+    {
+      "id": "ja:word:piano",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ピアノ",
+      "reading": "piano",
+      "translations": {
+        "en": "piano",
+        "pt-BR": "piano",
+        "es": "piano"
+      }
+    },
+    {
+      "id": "ja:word:tenisu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "テニス",
+      "reading": "tenisu",
+      "translations": {
+        "en": "tennis",
+        "pt-BR": "tênis",
+        "es": "tenis"
+      }
+    },
+    {
+      "id": "ja:word:gorufu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ゴルフ",
+      "reading": "gorufu",
+      "translations": {
+        "en": "golf",
+        "pt-BR": "golfe",
+        "es": "golf"
+      }
+    }
+  ]
+}

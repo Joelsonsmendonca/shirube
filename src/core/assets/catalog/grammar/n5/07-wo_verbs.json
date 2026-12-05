@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:wo_verbs",
+    "language": "ja",
+    "level": "N5",
+    "order": 7,
+    "titles": {
+      "en": "Direct Object を + Essential Verbs",
+      "pt-BR": "Objeto Direto を + Verbos Essenciais",
+      "es": "Objeto Directo を + Verbos Esenciales"
+    },
+    "explanations": {
+      "en": "Japanese places the verb at the end. Mark the object receiving the action with を (pronounced \"o\").",
+      "pt-BR": "Em japonês o verbo vai no final. Marque o objeto que recebe a ação com を (lido \"o\").",
+      "es": "En japonés el verbo va al final. Marca el objeto de la acción con を (se lee \"o\")."
+    },
+    "examples": [
+      {
+        "sentence": "すし を たべます。",
+        "tokens": [
+          {
+            "surface": "すし",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "たべます",
+            "gloss": {
+              "en": "eat",
+              "pt-BR": "como",
+              "es": "como"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I eat sushi.",
+          "pt-BR": "Eu como sushi.",
+          "es": "Como sushi."
+        }
+      },
+      {
+        "sentence": "みず を のみます。",
+        "tokens": [
+          {
+            "surface": "みず",
+            "gloss": {
+              "en": "water",
+              "pt-BR": "água",
+              "es": "agua"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "のみます",
+            "gloss": {
+              "en": "drink",
+              "pt-BR": "bebo",
+              "es": "bebo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I drink water.",
+          "pt-BR": "Eu bebo água.",
+          "es": "Bebo agua."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:wo_verbs:drill_1",
+        "prompt": {
+          "en": "すし ___ たべます。",
+          "pt-BR": "すし ___ たべます。",
+          "es": "すし ___ たべます。"
+        },
+        "options": [
+          "を",
+          "の",
+          "か"
+        ],
+        "correctOption": "を"
+      }
+    ]
+  }
+}

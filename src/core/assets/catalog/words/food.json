@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:mizu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みず",
+      "reading": "mizu",
+      "translations": {
+        "en": "water",
+        "pt-BR": "água",
+        "es": "agua"
+      }
+    },
+    {
+      "id": "ja:word:ocha",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おちゃ",
+      "reading": "ocha",
+      "translations": {
+        "en": "green tea",
+        "pt-BR": "chá verde",
+        "es": "té verde"
+      }
+    },
+    {
+      "id": "ja:word:gohan",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ごはん",
+      "reading": "gohan",
+      "translations": {
+        "en": "rice, meal",
+        "pt-BR": "arroz, refeição",
+        "es": "arroz, comida"
+      }
+    },
+    {
+      "id": "ja:word:sakana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さかな",
+      "reading": "sakana",
+      "translations": {
+        "en": "fish",
+        "pt-BR": "peixe",
+        "es": "pescado"
+      }
+    },
+    {
+      "id": "ja:word:niku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にく",
+      "reading": "niku",
+      "translations": {
+        "en": "meat",
+        "pt-BR": "carne",
+        "es": "carne"
+      }
+    },
+    {
+      "id": "ja:word:tamago",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たまご",
+      "reading": "tamago",
+      "translations": {
+        "en": "egg",
+        "pt-BR": "ovo",
+        "es": "huevo"
+      }
+    },
+    {
+      "id": "ja:word:yasai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やさい",
+      "reading": "yasai",
+      "translations": {
+        "en": "vegetables",
+        "pt-BR": "verduras e legumes",
+        "es": "verduras"
+      }
+    },
+    {
+      "id": "ja:word:kudamono",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くだもの",
+      "reading": "kudamono",
+      "translations": {
+        "en": "fruit",
+        "pt-BR": "fruta",
+        "es": "fruta"
+      }
+    },
+    {
+      "id": "ja:word:ringo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "りんご",
+      "reading": "ringo",
+      "translations": {
+        "en": "apple",
+        "pt-BR": "maçã",
+        "es": "manzana"
+      }
+    },
+    {
+      "id": "ja:word:mikan",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みかん",
+      "reading": "mikan",
+      "translations": {
+        "en": "tangerine",
+        "pt-BR": "tangerina",
+        "es": "mandarina"
+      }
+    },
+    {
+      "id": "ja:word:ichigo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いちご",
+      "reading": "ichigo",
+      "translations": {
+        "en": "strawberry",
+        "pt-BR": "morango",
+        "es": "fresa"
+      }
+    },
+    {
+      "id": "ja:word:suika",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すいか",
+      "reading": "suika",
+      "translations": {
+        "en": "watermelon",
+        "pt-BR": "melancia",
+        "es": "sandía"
+      }
+    },
+    {
+      "id": "ja:word:gyuunyuu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ぎゅうにゅう",
+      "reading": "gyuunyuu",
+      "translations": {
+        "en": "milk",
+        "pt-BR": "leite",
+        "es": "leche"
+      }
+    },
+    {
+      "id": "ja:word:sushi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すし",
+      "reading": "sushi",
+      "translations": {
+        "en": "sushi",
+        "pt-BR": "sushi",
+        "es": "sushi"
+      }
+    },
+    {
+      "id": "ja:word:aisu",
+      "language": "ja",
+      "script": "katakana",
+      "text": "アイス",
+      "reading": "aisu",
+      "translations": {
+        "en": "ice cream",
+        "pt-BR": "sorvete",
+        "es": "helado"
+      }
+    },
+    {
+      "id": "ja:word:pan",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パン",
+      "reading": "pan",
+      "translations": {
+        "en": "bread",
+        "pt-BR": "pão",
+        "es": "pan"
+      }
+    },
+    {
+      "id": "ja:word:tomato",
+      "language": "ja",
+      "script": "katakana",
+      "text": "トマト",
+      "reading": "tomato",
+      "translations": {
+        "en": "tomato",
+        "pt-BR": "tomate",
+        "es": "tomate"
+      }
+    },
+    {
+      "id": "ja:word:banana",
+      "language": "ja",
+      "script": "katakana",
+      "text": "バナナ",
+      "reading": "banana",
+      "translations": {
+        "en": "banana",
+        "pt-BR": "banana",
+        "es": "plátano"
+      }
+    },
+    {
+      "id": "ja:word:meron",
+      "language": "ja",
+      "script": "katakana",
+      "text": "メロン",
+      "reading": "meron",
+      "translations": {
+        "en": "melon",
+        "pt-BR": "melão",
+        "es": "melón"
+      }
+    },
+    {
+      "id": "ja:word:sarada",
+      "language": "ja",
+      "script": "katakana",
+      "text": "サラダ",
+      "reading": "sarada",
+      "translations": {
+        "en": "salad",
+        "pt-BR": "salada",
+        "es": "ensalada"
+      }
+    },
+    {
+      "id": "ja:word:miruku",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ミルク",
+      "reading": "miruku",
+      "translations": {
+        "en": "milk",
+        "pt-BR": "leite",
+        "es": "leche"
+      }
+    },
+    {
+      "id": "ja:word:remon",
+      "language": "ja",
+      "script": "katakana",
+      "text": "レモン",
+      "reading": "remon",
+      "translations": {
+        "en": "lemon",
+        "pt-BR": "limão",
+        "es": "limón"
+      }
+    },
+    {
+      "id": "ja:word:pasuta",
+      "language": "ja",
+      "script": "katakana",
+      "text": "パスタ",
+      "reading": "pasuta",
+      "translations": {
+        "en": "pasta",
+        "pt-BR": "macarrão",
+        "es": "pasta"
+      }
+    },
+    {
+      "id": "ja:word:piza",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ピザ",
+      "reading": "piza",
+      "translations": {
+        "en": "pizza",
+        "pt-BR": "pizza",
+        "es": "pizza"
+      }
+    },
+    {
+      "id": "ja:word:orenji",
+      "language": "ja",
+      "script": "katakana",
+      "text": "オレンジ",
+      "reading": "orenji",
+      "translations": {
+        "en": "orange",
+        "pt-BR": "laranja",
+        "es": "naranja"
+      }
+    },
+    {
+      "id": "ja:word:wain",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ワイン",
+      "reading": "wain",
+      "translations": {
+        "en": "wine",
+        "pt-BR": "vinho",
+        "es": "vino"
+      }
+    }
+  ]
+}

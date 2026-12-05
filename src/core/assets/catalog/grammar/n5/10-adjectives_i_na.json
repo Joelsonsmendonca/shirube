@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:adjectives_i_na",
+    "language": "ja",
+    "level": "N5",
+    "order": 10,
+    "titles": {
+      "en": "-い and -な Adjectives Basics",
+      "pt-BR": "Adjetivos -い e -な (Básico)",
+      "es": "Adjetivos -い y -な (Básico)"
+    },
+    "explanations": {
+      "en": "-い adjectives connect directly to nouns (あかい はな) and negate with くない; -な adjectives insert な before nouns (しずか な いえ).",
+      "pt-BR": "Adjetivos -い ligam direto ao substantivo (あかい はな) e negam com くない; adjetivos -な usam な antes do substantivo (しずか な いえ).",
+      "es": "Los adjetivos -い se unen directo al sustantivo (あかい はな) y niegan con くない; los -な usan な antes del sustantivo (しずか な いえ)."
+    },
+    "examples": [
+      {
+        "sentence": "あかい はな です。",
+        "tokens": [
+          {
+            "surface": "あかい",
+            "gloss": {
+              "en": "red (-i)",
+              "pt-BR": "vermelha (-i)",
+              "es": "roja (-i)"
+            }
+          },
+          {
+            "surface": "はな",
+            "gloss": {
+              "en": "flower",
+              "pt-BR": "flor",
+              "es": "flor"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is a red flower.",
+          "pt-BR": "É uma flor vermelha.",
+          "es": "Es una flor roja."
+        }
+      },
+      {
+        "sentence": "しずか な いえ です。",
+        "tokens": [
+          {
+            "surface": "しずか",
+            "gloss": {
+              "en": "quiet (-na)",
+              "pt-BR": "silenciosa (-na)",
+              "es": "tranquila (-na)"
+            }
+          },
+          {
+            "surface": "な",
+            "gloss": {
+              "en": "connector",
+              "pt-BR": "conector",
+              "es": "conector"
+            }
+          },
+          {
+            "surface": "いえ",
+            "gloss": {
+              "en": "house",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is a quiet house.",
+          "pt-BR": "É uma casa silenciosa.",
+          "es": "Es una casa tranquila."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:adjectives_i_na:drill_1",
+        "prompt": {
+          "en": "しずか ___ いえ です。 (quiet house)",
+          "pt-BR": "しずか ___ いえ です。 (casa silenciosa)",
+          "es": "しずか ___ いえ です。 (casa tranquila)"
+        },
+        "options": [
+          "な",
+          "を",
+          "か"
+        ],
+        "correctOption": "な"
+      }
+    ]
+  }
+}
