@@ -361,6 +361,23 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                         color: palette.inkSecondary,
                                       ),
                                     ),
+                                    if (_currentItem.example
+                                        case final example?) ...<Widget>[
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        c.t('kanji.example', <String, Object>{
+                                          'written': example.written,
+                                          'kana': example.kana,
+                                          'meaning':
+                                              example.meaningFor(c.uiLocale),
+                                        }),
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          color: palette.inkSecondary,
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                   const SizedBox(height: 6),
                                   Text(

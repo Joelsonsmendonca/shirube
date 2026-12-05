@@ -25,6 +25,15 @@ Map<String, Object?> _kanji([Map<String, Object?> extra = const {}]) =>
         'pt-BR': 'Três picos.',
         'es': 'Tres picos.'
       },
+      'example': <String, Object?>{
+        'written': '富士山',
+        'kana': 'ふじさん',
+        'meanings': <String, String>{
+          'en': 'Mount Fuji',
+          'pt-BR': 'monte Fuji',
+          'es': 'monte Fuji'
+        },
+      },
       ...extra,
     };
 
@@ -39,6 +48,12 @@ void main() {
               6,
               (i) => _kanji(<String, Object?>{
                     'symbol': String.fromCharCode(0x5c71 + i),
+                    if (i > 0)
+                      'example': <String, Object?>{
+                        'written': String.fromCharCode(0x5c71 + i),
+                        'kana': 'かな',
+                        'meanings': <String, String>{'en': 'word'},
+                      },
                   }))));
       final first = items.first;
       expect(first.id, 'ja:kanji:5c71');
@@ -47,6 +62,9 @@ void main() {
       expect(first.kanjiVgFile, '05c71.svg');
       expect(first.meaningFor('pt-BR'), 'montanha');
       expect(first.onReadings, <String>['サン']);
+      expect(first.example!.written, '富士山');
+      expect(first.example!.kana, 'ふじさん');
+      expect(first.example!.meaningFor('es'), 'monte Fuji');
       expect(items.map((i) => i.groupId).toSet(),
           <String>{'ja:kanji:grade1_01', 'ja:kanji:grade1_02'});
       expect(items[4].groupId, 'ja:kanji:grade1_01');
@@ -67,6 +85,20 @@ void main() {
         _kanji(<String, Object?>{'on': <String>[], 'kun': <String>[]}),
         _kanji(<String, Object?>{
           'meanings': <String, String>{'pt-BR': 'x'}
+        }),
+        _kanji(<String, Object?>{
+          'example': <String, Object?>{
+            'written': '川',
+            'kana': 'かわ',
+            'meanings': <String, String>{'en': 'river'},
+          },
+        }),
+        _kanji(<String, Object?>{
+          'example': <String, Object?>{
+            'written': '山',
+            'kana': '山',
+            'meanings': <String, String>{'en': 'mountain'},
+          },
         }),
       ]) {
         expect(() => StudyContentCodec.parseKanji(_file([bad])), _invalid(),
@@ -91,6 +123,16 @@ void main() {
   group('shipped grade 1 kanji', () {
     final content = loadTestContent();
 
+    test('each example is written only with kana the app teaches', () {
+      final kana =
+          JapaneseKanaCatalog.build().items.map((i) => i.symbol).toSet();
+      for (final item in content.kanji) {
+        expect(
+            MiniWordUnlocker.isWordUnlocked(item.example!.kana, kana), isTrue,
+            reason: '${item.symbol} ${item.example!.kana}');
+      }
+    });
+
     test('are the 80 first-grade kanji in 16 batches of five', () {
       expect(content.kanji, hasLength(80));
       expect(content.kanjiBatches, hasLength(16));
@@ -110,6 +152,8 @@ void main() {
         for (final locale in <String>['pt-BR', 'en', 'es']) {
           expect(item.meanings[locale], isNotNull, reason: item.symbol);
           expect(item.mnemonics[locale], isNotNull, reason: item.symbol);
+          expect(item.example!.meanings[locale], isNotNull,
+              reason: item.symbol);
         }
       }
     });

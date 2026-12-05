@@ -113,6 +113,7 @@ const Map<String, String> esBundle = <String, String>{
   'review.prompt_draw_kanji': 'Escribe de memoria: {meaning} ({reading})',
   'kanji.on_readings': 'on: {readings}',
   'kanji.kun_readings': 'kun: {readings}',
+  'kanji.example': '{written} ({kana}): {meaning}',
   'review.progress': '{done}/{total} pendientes',
   'review.completed': '¡Repaso FSRS de hoy completado!',
   'confusable.title': 'Práctica de pares confusos',

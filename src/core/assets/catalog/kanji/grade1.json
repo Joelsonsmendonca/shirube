@@ -20,6 +20,15 @@
         "en": "A single horizontal stroke: one finger laid flat.",
         "pt-BR": "Um só traço deitado: um dedo na horizontal.",
         "es": "Un solo trazo horizontal: un dedo tumbado."
+      },
+      "example": {
+        "written": "一つ",
+        "kana": "ひとつ",
+        "meanings": {
+          "en": "one (thing)",
+          "pt-BR": "um (objeto)",
+          "es": "uno (cosa)"
+        }
       }
     },
     {
@@ -40,6 +49,15 @@
         "en": "Two lines, the lower one longer, like two steps.",
         "pt-BR": "Duas linhas, a de baixo mais longa, como dois degraus.",
         "es": "Dos líneas, la de abajo más larga, como dos escalones."
+      },
+      "example": {
+        "written": "二つ",
+        "kana": "ふたつ",
+        "meanings": {
+          "en": "two (things)",
+          "pt-BR": "dois (objetos)",
+          "es": "dos (cosas)"
+        }
       }
     },
     {
@@ -60,6 +78,15 @@
         "en": "Three lines stacked: count them, one, two, three.",
         "pt-BR": "Três linhas empilhadas: conte, um, dois, três.",
         "es": "Tres líneas apiladas: cuéntalas, uno, dos, tres."
+      },
+      "example": {
+        "written": "三月",
+        "kana": "さんがつ",
+        "meanings": {
+          "en": "March",
+          "pt-BR": "março",
+          "es": "marzo"
+        }
       }
     },
     {
@@ -81,6 +108,15 @@
         "en": "A box with four walls and two legs inside.",
         "pt-BR": "Uma caixa de quatro paredes com duas pernas dentro.",
         "es": "Una caja de cuatro paredes con dos patas dentro."
+      },
+      "example": {
+        "written": "四月",
+        "kana": "しがつ",
+        "meanings": {
+          "en": "April",
+          "pt-BR": "abril",
+          "es": "abril"
+        }
       }
     },
     {
@@ -101,6 +137,15 @@
         "en": "A tall chair with a lid on top: sit and rest for five.",
         "pt-BR": "Uma cadeira alta com tampa em cima: sente e descanse cinco minutos.",
         "es": "Una silla alta con tapa arriba: siéntate a descansar cinco minutos."
+      },
+      "example": {
+        "written": "五つ",
+        "kana": "いつつ",
+        "meanings": {
+          "en": "five (things)",
+          "pt-BR": "cinco (objetos)",
+          "es": "cinco (cosas)"
+        }
       }
     },
     {
@@ -121,6 +166,15 @@
         "en": "A hat on a person with two legs spread: six.",
         "pt-BR": "Um chapéu sobre uma pessoa de pernas abertas: seis.",
         "es": "Un sombrero sobre una persona con las piernas abiertas: seis."
+      },
+      "example": {
+        "written": "六月",
+        "kana": "ろくがつ",
+        "meanings": {
+          "en": "June",
+          "pt-BR": "junho",
+          "es": "junio"
+        }
       }
     },
     {
@@ -142,6 +196,15 @@
         "en": "An upside-down 7 with a line cutting through it.",
         "pt-BR": "Um 7 de cabeça para baixo cortado por uma linha.",
         "es": "Un 7 al revés cortado por una línea."
+      },
+      "example": {
+        "written": "七月",
+        "kana": "しちがつ",
+        "meanings": {
+          "en": "July",
+          "pt-BR": "julho",
+          "es": "julio"
+        }
       }
     },
     {
@@ -162,6 +225,15 @@
         "en": "Two strokes opening outward like a fan: eight.",
         "pt-BR": "Dois traços se abrindo como um leque: oito.",
         "es": "Dos trazos que se abren como un abanico: ocho."
+      },
+      "example": {
+        "written": "八月",
+        "kana": "はちがつ",
+        "meanings": {
+          "en": "August",
+          "pt-BR": "agosto",
+          "es": "agosto"
+        }
       }
     },
     {
@@ -183,6 +255,15 @@
         "en": "An arm bent with a hook, like a curled 9.",
         "pt-BR": "Um braço dobrado com gancho, como um 9 encolhido.",
         "es": "Un brazo doblado con gancho, como un 9 encogido."
+      },
+      "example": {
+        "written": "九月",
+        "kana": "くがつ",
+        "meanings": {
+          "en": "September",
+          "pt-BR": "setembro",
+          "es": "septiembre"
+        }
       }
     },
     {
@@ -203,6 +284,15 @@
         "en": "A plus sign: the cross that marks ten.",
         "pt-BR": "Um sinal de mais: a cruz que marca o dez.",
         "es": "Un signo más: la cruz que marca el diez."
+      },
+      "example": {
+        "written": "十月",
+        "kana": "じゅうがつ",
+        "meanings": {
+          "en": "October",
+          "pt-BR": "outubro",
+          "es": "octubre"
+        }
       }
     },
     {
@@ -221,6 +311,15 @@
         "en": "One line over white (白): a hundred white sheets.",
         "pt-BR": "Um traço sobre branco (白): cem folhas brancas.",
         "es": "Un trazo sobre blanco (白): cien hojas blancas."
+      },
+      "example": {
+        "written": "百円",
+        "kana": "ひゃくえん",
+        "meanings": {
+          "en": "100 yen",
+          "pt-BR": "100 ienes",
+          "es": "100 yenes"
+        }
       }
     },
     {
@@ -241,6 +340,15 @@
         "en": "Ten (十) with a slanted roof: a thousand on top of ten.",
         "pt-BR": "Dez (十) com um telhado inclinado: mil por cima do dez.",
         "es": "Diez (十) con un tejado inclinado: mil sobre el diez."
+      },
+      "example": {
+        "written": "千円",
+        "kana": "せんえん",
+        "meanings": {
+          "en": "1,000 yen",
+          "pt-BR": "1.000 ienes",
+          "es": "1.000 yenes"
+        }
       }
     },
     {
@@ -261,6 +369,15 @@
         "en": "A coin purse with an open top: where the yen go.",
         "pt-BR": "Uma bolsinha de moedas aberta em cima: onde ficam os ienes.",
         "es": "Un monedero abierto por arriba: donde van los yenes."
+      },
+      "example": {
+        "written": "円い",
+        "kana": "まるい",
+        "meanings": {
+          "en": "round",
+          "pt-BR": "redondo",
+          "es": "redondo"
+        }
       }
     },
     {
@@ -282,6 +399,15 @@
         "en": "A window with the sun shining through the middle.",
         "pt-BR": "Uma janela com o sol brilhando no meio.",
         "es": "Una ventana con el sol brillando en medio."
+      },
+      "example": {
+        "written": "日曜日",
+        "kana": "にちようび",
+        "meanings": {
+          "en": "Sunday",
+          "pt-BR": "domingo",
+          "es": "domingo"
+        }
       }
     },
     {
@@ -303,6 +429,15 @@
         "en": "A crescent moon drawn tall, with two clouds inside.",
         "pt-BR": "Uma lua crescente alta, com duas nuvens dentro.",
         "es": "Una luna creciente alta, con dos nubes dentro."
+      },
+      "example": {
+        "written": "月曜日",
+        "kana": "げつようび",
+        "meanings": {
+          "en": "Monday",
+          "pt-BR": "segunda-feira",
+          "es": "lunes"
+        }
       }
     },
     {
@@ -323,6 +458,15 @@
         "en": "A person with sparks flying from both sides: fire.",
         "pt-BR": "Uma pessoa com faíscas saltando dos dois lados: fogo.",
         "es": "Una persona con chispas saltando a los lados: fuego."
+      },
+      "example": {
+        "written": "火曜日",
+        "kana": "かようび",
+        "meanings": {
+          "en": "Tuesday",
+          "pt-BR": "terça-feira",
+          "es": "martes"
+        }
       }
     },
     {
@@ -343,6 +487,15 @@
         "en": "A stream down the middle with splashes on both sides.",
         "pt-BR": "Um fio d’água no meio com respingos dos dois lados.",
         "es": "Un chorro en el centro con salpicaduras a los lados."
+      },
+      "example": {
+        "written": "水曜日",
+        "kana": "すいようび",
+        "meanings": {
+          "en": "Wednesday",
+          "pt-BR": "quarta-feira",
+          "es": "miércoles"
+        }
       }
     },
     {
@@ -364,6 +517,15 @@
         "en": "A trunk, branches across and roots spreading below.",
         "pt-BR": "Um tronco, galhos de lado e raízes se abrindo embaixo.",
         "es": "Un tronco, ramas a los lados y raíces abiertas abajo."
+      },
+      "example": {
+        "written": "木曜日",
+        "kana": "もくようび",
+        "meanings": {
+          "en": "Thursday",
+          "pt-BR": "quinta-feira",
+          "es": "jueves"
+        }
       }
     },
     {
@@ -385,6 +547,15 @@
         "en": "A roof over a mine with nuggets of gold underground.",
         "pt-BR": "Um telhado sobre a mina, com pepitas de ouro embaixo da terra.",
         "es": "Un tejado sobre la mina, con pepitas de oro bajo tierra."
+      },
+      "example": {
+        "written": "金曜日",
+        "kana": "きんようび",
+        "meanings": {
+          "en": "Friday",
+          "pt-BR": "sexta-feira",
+          "es": "viernes"
+        }
       }
     },
     {
@@ -406,6 +577,15 @@
         "en": "A sprout (十) rising from the long line of the ground.",
         "pt-BR": "Um broto (十) saindo da linha comprida do chão.",
         "es": "Un brote (十) saliendo de la línea larga del suelo."
+      },
+      "example": {
+        "written": "土曜日",
+        "kana": "どようび",
+        "meanings": {
+          "en": "Saturday",
+          "pt-BR": "sábado",
+          "es": "sábado"
+        }
       }
     },
     {
@@ -426,6 +606,15 @@
         "en": "Three peaks, the middle one the highest.",
         "pt-BR": "Três picos, o do meio o mais alto.",
         "es": "Tres picos, el del medio el más alto."
+      },
+      "example": {
+        "written": "富士山",
+        "kana": "ふじさん",
+        "meanings": {
+          "en": "Mount Fuji",
+          "pt-BR": "monte Fuji",
+          "es": "monte Fuji"
+        }
       }
     },
     {
@@ -446,6 +635,15 @@
         "en": "Three lines of water flowing downhill.",
         "pt-BR": "Três linhas de água descendo o morro.",
         "es": "Tres líneas de agua bajando la ladera."
+      },
+      "example": {
+        "written": "川",
+        "kana": "かわ",
+        "meanings": {
+          "en": "river",
+          "pt-BR": "rio",
+          "es": "río"
+        }
       }
     },
     {
@@ -466,6 +664,15 @@
         "en": "A field split into four plots by paths.",
         "pt-BR": "Um campo dividido em quatro lotes por caminhos.",
         "es": "Un campo dividido en cuatro parcelas por caminos."
+      },
+      "example": {
+        "written": "田んぼ",
+        "kana": "たんぼ",
+        "meanings": {
+          "en": "rice paddy",
+          "pt-BR": "plantação de arroz",
+          "es": "arrozal"
+        }
       }
     },
     {
@@ -486,6 +693,15 @@
         "en": "Two trees (木) side by side: a small grove.",
         "pt-BR": "Duas árvores (木) lado a lado: um bosque pequeno.",
         "es": "Dos árboles (木) juntos: una arboleda."
+      },
+      "example": {
+        "written": "林",
+        "kana": "はやし",
+        "meanings": {
+          "en": "grove",
+          "pt-BR": "bosque",
+          "es": "arboleda"
+        }
       }
     },
     {
@@ -506,6 +722,15 @@
         "en": "Three trees (木) piled up: a deep forest.",
         "pt-BR": "Três árvores (木) juntas: uma floresta fechada.",
         "es": "Tres árboles (木) juntos: un bosque espeso."
+      },
+      "example": {
+        "written": "森",
+        "kana": "もり",
+        "meanings": {
+          "en": "forest",
+          "pt-BR": "floresta",
+          "es": "bosque"
+        }
       }
     },
     {
@@ -527,6 +752,15 @@
         "en": "Two legs walking: a person seen from the side.",
         "pt-BR": "Duas pernas andando: uma pessoa vista de lado.",
         "es": "Dos piernas caminando: una persona de perfil."
+      },
+      "example": {
+        "written": "日本人",
+        "kana": "にほんじん",
+        "meanings": {
+          "en": "Japanese person",
+          "pt-BR": "japonês (pessoa)",
+          "es": "japonés (persona)"
+        }
       }
     },
     {
@@ -548,6 +782,15 @@
         "en": "An open mouth, square and wide.",
         "pt-BR": "Uma boca aberta, quadrada e larga.",
         "es": "Una boca abierta, cuadrada y ancha."
+      },
+      "example": {
+        "written": "入口",
+        "kana": "いりぐち",
+        "meanings": {
+          "en": "entrance",
+          "pt-BR": "entrada",
+          "es": "entrada"
+        }
       }
     },
     {
@@ -568,6 +811,15 @@
         "en": "An eye turned upright, with two lines for the pupil.",
         "pt-BR": "Um olho em pé, com dois traços na pupila.",
         "es": "Un ojo de pie, con dos trazos en la pupila."
+      },
+      "example": {
+        "written": "目",
+        "kana": "め",
+        "meanings": {
+          "en": "eye",
+          "pt-BR": "olho",
+          "es": "ojo"
+        }
       }
     },
     {
@@ -588,6 +840,15 @@
         "en": "An ear with folds inside and the lobe hanging down.",
         "pt-BR": "Uma orelha com dobras por dentro e o lóbulo caído.",
         "es": "Una oreja con pliegues dentro y el lóbulo colgando."
+      },
+      "example": {
+        "written": "耳",
+        "kana": "みみ",
+        "meanings": {
+          "en": "ear",
+          "pt-BR": "orelha",
+          "es": "oreja"
+        }
       }
     },
     {
@@ -608,6 +869,15 @@
         "en": "A palm with fingers across and the arm going down.",
         "pt-BR": "Uma palma com dedos atravessados e o braço descendo.",
         "es": "Una palma con los dedos cruzados y el brazo bajando."
+      },
+      "example": {
+        "written": "上手",
+        "kana": "じょうず",
+        "meanings": {
+          "en": "skilled",
+          "pt-BR": "bom em algo",
+          "es": "hábil"
+        }
       }
     },
     {
@@ -629,6 +899,15 @@
         "en": "A knee (口) on top of a leg taking a step.",
         "pt-BR": "Um joelho (口) em cima de uma perna dando um passo.",
         "es": "Una rodilla (口) sobre una pierna que da un paso."
+      },
+      "example": {
+        "written": "足",
+        "kana": "あし",
+        "meanings": {
+          "en": "foot, leg",
+          "pt-BR": "pé, perna",
+          "es": "pie, pierna"
+        }
       }
     },
     {
@@ -650,6 +929,15 @@
         "en": "A baby wrapped up, arms out and one leg showing.",
         "pt-BR": "Um bebê enrolado, braços abertos e uma perna aparecendo.",
         "es": "Un bebé envuelto, brazos abiertos y una pierna asomando."
+      },
+      "example": {
+        "written": "子ども",
+        "kana": "こども",
+        "meanings": {
+          "en": "child",
+          "pt-BR": "criança",
+          "es": "niño"
+        }
       }
     },
     {
@@ -671,6 +959,15 @@
         "en": "A woman sitting with crossed legs and open arms.",
         "pt-BR": "Uma mulher sentada de pernas cruzadas e braços abertos.",
         "es": "Una mujer sentada con las piernas cruzadas y los brazos abiertos."
+      },
+      "example": {
+        "written": "女の子",
+        "kana": "おんなのこ",
+        "meanings": {
+          "en": "girl",
+          "pt-BR": "menina",
+          "es": "niña"
+        }
       }
     },
     {
@@ -692,6 +989,15 @@
         "en": "Rice field (田) over strength (力): the man working the field.",
         "pt-BR": "Arrozal (田) sobre força (力): o homem que trabalha no campo.",
         "es": "Arrozal (田) sobre fuerza (力): el hombre que trabaja el campo."
+      },
+      "example": {
+        "written": "男の子",
+        "kana": "おとこのこ",
+        "meanings": {
+          "en": "boy",
+          "pt-BR": "menino",
+          "es": "niño"
+        }
       }
     },
     {
@@ -713,6 +1019,15 @@
         "en": "A flexed arm showing its muscle.",
         "pt-BR": "Um braço dobrado mostrando o músculo.",
         "es": "Un brazo doblado mostrando el músculo."
+      },
+      "example": {
+        "written": "力",
+        "kana": "ちから",
+        "meanings": {
+          "en": "strength",
+          "pt-BR": "força",
+          "es": "fuerza"
+        }
       }
     },
     {
@@ -734,6 +1049,15 @@
         "en": "A line on the ground with a stick pointing up.",
         "pt-BR": "Uma linha no chão com um pau apontando para cima.",
         "es": "Una línea en el suelo con un palo apuntando arriba."
+      },
+      "example": {
+        "written": "上",
+        "kana": "うえ",
+        "meanings": {
+          "en": "above",
+          "pt-BR": "em cima",
+          "es": "arriba"
+        }
       }
     },
     {
@@ -756,6 +1080,15 @@
         "en": "A line on top with a stick hanging down.",
         "pt-BR": "Uma linha em cima com um pau pendurado para baixo.",
         "es": "Una línea arriba con un palo colgando hacia abajo."
+      },
+      "example": {
+        "written": "下",
+        "kana": "した",
+        "meanings": {
+          "en": "below",
+          "pt-BR": "embaixo",
+          "es": "abajo"
+        }
       }
     },
     {
@@ -776,6 +1109,15 @@
         "en": "A box pierced right through the middle.",
         "pt-BR": "Uma caixa atravessada bem no meio.",
         "es": "Una caja atravesada justo por el medio."
+      },
+      "example": {
+        "written": "中",
+        "kana": "なか",
+        "meanings": {
+          "en": "inside",
+          "pt-BR": "dentro",
+          "es": "dentro"
+        }
       }
     },
     {
@@ -797,6 +1139,15 @@
         "en": "A person (人) with arms stretched wide: this big!",
         "pt-BR": "Uma pessoa (人) de braços bem abertos: deste tamanho!",
         "es": "Una persona (人) con los brazos abiertos: ¡así de grande!"
+      },
+      "example": {
+        "written": "大きい",
+        "kana": "おおきい",
+        "meanings": {
+          "en": "big",
+          "pt-BR": "grande",
+          "es": "grande"
+        }
       }
     },
     {
@@ -817,6 +1168,15 @@
         "en": "A tiny hook with two little drops beside it.",
         "pt-BR": "Um ganchinho com duas gotinhas do lado.",
         "es": "Un ganchito con dos gotitas al lado."
+      },
+      "example": {
+        "written": "小さい",
+        "kana": "ちいさい",
+        "meanings": {
+          "en": "small",
+          "pt-BR": "pequeno",
+          "es": "pequeño"
+        }
       }
     },
     {
@@ -837,6 +1197,15 @@
         "en": "A hand holding a ruler (工): the left hand holds the tool.",
         "pt-BR": "Uma mão segurando uma régua (工): a esquerda segura a ferramenta.",
         "es": "Una mano sujetando una regla (工): la izquierda sujeta la herramienta."
+      },
+      "example": {
+        "written": "左",
+        "kana": "ひだり",
+        "meanings": {
+          "en": "left",
+          "pt-BR": "esquerda",
+          "es": "izquierda"
+        }
       }
     },
     {
@@ -858,6 +1227,15 @@
         "en": "A hand bringing food to the mouth (口): the right hand eats.",
         "pt-BR": "Uma mão levando comida à boca (口): a direita come.",
         "es": "Una mano llevando comida a la boca (口): la derecha come."
+      },
+      "example": {
+        "written": "右",
+        "kana": "みぎ",
+        "meanings": {
+          "en": "right",
+          "pt-BR": "direita",
+          "es": "derecha"
+        }
       }
     },
     {
@@ -879,6 +1257,15 @@
         "en": "A tent flap opening: step inside.",
         "pt-BR": "A aba da barraca se abrindo: entre.",
         "es": "La lona de la tienda abriéndose: entra."
+      },
+      "example": {
+        "written": "入る",
+        "kana": "はいる",
+        "meanings": {
+          "en": "to enter",
+          "pt-BR": "entrar",
+          "es": "entrar"
+        }
       }
     },
     {
@@ -900,6 +1287,15 @@
         "en": "Two mountains (山) stacked: climb over and get out.",
         "pt-BR": "Duas montanhas (山) empilhadas: suba e saia.",
         "es": "Dos montañas (山) apiladas: sube y sal."
+      },
+      "example": {
+        "written": "出口",
+        "kana": "でぐち",
+        "meanings": {
+          "en": "exit",
+          "pt-BR": "saída",
+          "es": "salida"
+        }
       }
     },
     {
@@ -920,6 +1316,15 @@
         "en": "A person standing on the ground with a hat on.",
         "pt-BR": "Uma pessoa de pé no chão, de chapéu.",
         "es": "Una persona de pie en el suelo, con sombrero."
+      },
+      "example": {
+        "written": "立つ",
+        "kana": "たつ",
+        "meanings": {
+          "en": "to stand up",
+          "pt-BR": "ficar de pé",
+          "es": "ponerse de pie"
+        }
       }
     },
     {
@@ -938,6 +1343,15 @@
         "en": "Big (大) with a line above its head: the sky.",
         "pt-BR": "Grande (大) com um traço acima da cabeça: o céu.",
         "es": "Grande (大) con una línea sobre la cabeza: el cielo."
+      },
+      "example": {
+        "written": "天気",
+        "kana": "てんき",
+        "meanings": {
+          "en": "weather",
+          "pt-BR": "tempo (clima)",
+          "es": "clima"
+        }
       }
     },
     {
@@ -957,6 +1371,15 @@
         "en": "Steam rising from a pot of rice: air and energy.",
         "pt-BR": "Vapor subindo da panela de arroz: ar e energia.",
         "es": "Vapor saliendo de la olla de arroz: aire y energía."
+      },
+      "example": {
+        "written": "元気",
+        "kana": "げんき",
+        "meanings": {
+          "en": "well, energetic",
+          "pt-BR": "bem, animado",
+          "es": "bien, con energía"
+        }
       }
     },
     {
@@ -977,6 +1400,15 @@
         "en": "A cloud under the sky with raindrops falling.",
         "pt-BR": "Uma nuvem embaixo do céu com gotas caindo.",
         "es": "Una nube bajo el cielo con gotas cayendo."
+      },
+      "example": {
+        "written": "雨",
+        "kana": "あめ",
+        "meanings": {
+          "en": "rain",
+          "pt-BR": "chuva",
+          "es": "lluvia"
+        }
       }
     },
     {
@@ -998,6 +1430,15 @@
         "en": "A hole in the roof: look up and see the empty sky.",
         "pt-BR": "Um buraco no telhado: olhe para cima e veja o céu vazio.",
         "es": "Un agujero en el tejado: mira arriba y ve el cielo vacío."
+      },
+      "example": {
+        "written": "空",
+        "kana": "そら",
+        "meanings": {
+          "en": "sky",
+          "pt-BR": "céu",
+          "es": "cielo"
+        }
       }
     },
     {
@@ -1018,6 +1459,15 @@
         "en": "A moon (月) missing a line: half-risen in the evening.",
         "pt-BR": "Uma lua (月) faltando um traço: meio nascida no fim da tarde.",
         "es": "Una luna (月) sin un trazo: a medio salir al atardecer."
+      },
+      "example": {
+        "written": "夕方",
+        "kana": "ゆうがた",
+        "meanings": {
+          "en": "early evening",
+          "pt-BR": "fim de tarde",
+          "es": "atardecer"
+        }
       }
     },
     {
@@ -1039,6 +1489,15 @@
         "en": "The sun (日) with one ray on top: bright white light.",
         "pt-BR": "O sol (日) com um raio em cima: luz branca.",
         "es": "El sol (日) con un rayo arriba: luz blanca."
+      },
+      "example": {
+        "written": "白い",
+        "kana": "しろい",
+        "meanings": {
+          "en": "white",
+          "pt-BR": "branco",
+          "es": "blanco"
+        }
       }
     },
     {
@@ -1060,6 +1519,15 @@
         "en": "Earth (土) over fire: soil glowing red.",
         "pt-BR": "Terra (土) sobre o fogo: o chão em brasa, vermelho.",
         "es": "Tierra (土) sobre el fuego: el suelo al rojo vivo."
+      },
+      "example": {
+        "written": "赤い",
+        "kana": "あかい",
+        "meanings": {
+          "en": "red",
+          "pt-BR": "vermelho",
+          "es": "rojo"
+        }
       }
     },
     {
@@ -1081,6 +1549,15 @@
         "en": "A sprout over the moon (月): fresh blue-green.",
         "pt-BR": "Um broto sobre a lua (月): azul-esverdeado novo.",
         "es": "Un brote sobre la luna (月): azul verdoso fresco."
+      },
+      "example": {
+        "written": "青い",
+        "kana": "あおい",
+        "meanings": {
+          "en": "blue",
+          "pt-BR": "azul",
+          "es": "azul"
+        }
       }
     },
     {
@@ -1101,6 +1578,15 @@
         "en": "Grass on top of a person changing: a bud becomes a flower.",
         "pt-BR": "Grama sobre uma pessoa se transformando: o botão vira flor.",
         "es": "Hierba sobre una persona que cambia: el capullo se vuelve flor."
+      },
+      "example": {
+        "written": "花",
+        "kana": "はな",
+        "meanings": {
+          "en": "flower",
+          "pt-BR": "flor",
+          "es": "flor"
+        }
       }
     },
     {
@@ -1121,6 +1607,15 @@
         "en": "Grass on top of early (早): grass grows early.",
         "pt-BR": "Grama em cima de cedo (早): a grama cresce cedo.",
         "es": "Hierba sobre temprano (早): la hierba crece temprano."
+      },
+      "example": {
+        "written": "草",
+        "kana": "くさ",
+        "meanings": {
+          "en": "grass",
+          "pt-BR": "grama",
+          "es": "hierba"
+        }
       }
     },
     {
@@ -1141,6 +1636,15 @@
         "en": "Big (大) with a dot: a big dog with one perked ear.",
         "pt-BR": "Grande (大) com um ponto: um cachorrão de orelha em pé.",
         "es": "Grande (大) con un punto: un perrazo con una oreja levantada."
+      },
+      "example": {
+        "written": "犬",
+        "kana": "いぬ",
+        "meanings": {
+          "en": "dog",
+          "pt-BR": "cachorro",
+          "es": "perro"
+        }
       }
     },
     {
@@ -1161,6 +1665,15 @@
         "en": "A bug with a round body and a long tail.",
         "pt-BR": "Um bicho de corpo redondo e cauda comprida.",
         "es": "Un bicho de cuerpo redondo y cola larga."
+      },
+      "example": {
+        "written": "虫",
+        "kana": "むし",
+        "meanings": {
+          "en": "insect",
+          "pt-BR": "inseto",
+          "es": "insecto"
+        }
       }
     },
     {
@@ -1181,6 +1694,15 @@
         "en": "An eye (目) on two little legs: a clam peeking out.",
         "pt-BR": "Um olho (目) sobre duas perninhas: um marisco espiando.",
         "es": "Un ojo (目) sobre dos patitas: una almeja asomándose."
+      },
+      "example": {
+        "written": "貝",
+        "kana": "かい",
+        "meanings": {
+          "en": "shellfish",
+          "pt-BR": "concha",
+          "es": "concha"
+        }
       }
     },
     {
@@ -1201,6 +1723,15 @@
         "en": "Two bamboo stalks with leaves hanging.",
         "pt-BR": "Dois caules de bambu com folhas penduradas.",
         "es": "Dos tallos de bambú con hojas colgando."
+      },
+      "example": {
+        "written": "竹",
+        "kana": "たけ",
+        "meanings": {
+          "en": "bamboo",
+          "pt-BR": "bambu",
+          "es": "bambú"
+        }
       }
     },
     {
@@ -1221,6 +1752,15 @@
         "en": "A rock (口) rolling down from under a cliff.",
         "pt-BR": "Uma pedra (口) rolando de baixo do penhasco.",
         "es": "Una piedra (口) rodando bajo el acantilado."
+      },
+      "example": {
+        "written": "石",
+        "kana": "いし",
+        "meanings": {
+          "en": "stone",
+          "pt-BR": "pedra",
+          "es": "piedra"
+        }
       }
     },
     {
@@ -1241,6 +1781,15 @@
         "en": "A tree (木) with a line at its root: where things begin.",
         "pt-BR": "Uma árvore (木) com um traço na raiz: onde tudo começa.",
         "es": "Un árbol (木) con un trazo en la raíz: donde todo empieza."
+      },
+      "example": {
+        "written": "日本",
+        "kana": "にほん",
+        "meanings": {
+          "en": "Japan",
+          "pt-BR": "Japão",
+          "es": "Japón"
+        }
       }
     },
     {
@@ -1260,6 +1809,15 @@
         "en": "A person with a pattern on the chest: written signs.",
         "pt-BR": "Uma pessoa com um desenho no peito: sinais escritos.",
         "es": "Una persona con un dibujo en el pecho: signos escritos."
+      },
+      "example": {
+        "written": "文化",
+        "kana": "ぶんか",
+        "meanings": {
+          "en": "culture",
+          "pt-BR": "cultura",
+          "es": "cultura"
+        }
       }
     },
     {
@@ -1278,6 +1836,15 @@
         "en": "A child (子) under a roof learning letters.",
         "pt-BR": "Uma criança (子) debaixo do teto aprendendo letras.",
         "es": "Un niño (子) bajo el techo aprendiendo letras."
+      },
+      "example": {
+        "written": "漢字",
+        "kana": "かんじ",
+        "meanings": {
+          "en": "kanji",
+          "pt-BR": "kanji",
+          "es": "kanji"
+        }
       }
     },
     {
@@ -1298,6 +1865,15 @@
         "en": "A child (子) under a roof with ideas sparking above.",
         "pt-BR": "Uma criança (子) sob o teto com ideias faiscando em cima.",
         "es": "Un niño (子) bajo el techo con ideas chispeando arriba."
+      },
+      "example": {
+        "written": "大学",
+        "kana": "だいがく",
+        "meanings": {
+          "en": "university",
+          "pt-BR": "universidade",
+          "es": "universidad"
+        }
       }
     },
     {
@@ -1316,6 +1892,15 @@
         "en": "A tree (木) next to people crossing: the schoolyard.",
         "pt-BR": "Uma árvore (木) ao lado de gente se cruzando: o pátio da escola.",
         "es": "Un árbol (木) junto a gente que se cruza: el patio de la escuela."
+      },
+      "example": {
+        "written": "高校",
+        "kana": "こうこう",
+        "meanings": {
+          "en": "high school",
+          "pt-BR": "ensino médio",
+          "es": "bachillerato"
+        }
       }
     },
     {
@@ -1336,6 +1921,15 @@
         "en": "Legs walking under a sprout: the one who goes ahead.",
         "pt-BR": "Pernas andando sob um broto: quem vai na frente.",
         "es": "Piernas caminando bajo un brote: quien va delante."
+      },
+      "example": {
+        "written": "先生",
+        "kana": "せんせい",
+        "meanings": {
+          "en": "teacher",
+          "pt-BR": "professor",
+          "es": "profesor"
+        }
       }
     },
     {
@@ -1358,6 +1952,15 @@
         "en": "A sprout rising out of the ground: life is born.",
         "pt-BR": "Um broto saindo da terra: a vida nasce.",
         "es": "Un brote saliendo de la tierra: nace la vida."
+      },
+      "example": {
+        "written": "学生",
+        "kana": "がくせい",
+        "meanings": {
+          "en": "student",
+          "pt-BR": "estudante",
+          "es": "estudiante"
+        }
       }
     },
     {
@@ -1378,6 +1981,15 @@
         "en": "A farmer carrying the harvest: one more year.",
         "pt-BR": "Um lavrador carregando a colheita: mais um ano.",
         "es": "Un campesino cargando la cosecha: un año más."
+      },
+      "example": {
+        "written": "今年",
+        "kana": "ことし",
+        "meanings": {
+          "en": "this year",
+          "pt-BR": "este ano",
+          "es": "este año"
+        }
       }
     },
     {
@@ -1398,6 +2010,15 @@
         "en": "The sun (日) on top of ten (十): up early.",
         "pt-BR": "O sol (日) em cima do dez (十): acordar cedo.",
         "es": "El sol (日) sobre el diez (十): levantarse temprano."
+      },
+      "example": {
+        "written": "早い",
+        "kana": "はやい",
+        "meanings": {
+          "en": "early",
+          "pt-BR": "cedo",
+          "es": "temprano"
+        }
       }
     },
     {
@@ -1419,6 +2040,15 @@
         "en": "Evening (夕) and a mouth (口): in the dark, call out your name.",
         "pt-BR": "Entardecer (夕) e boca (口): no escuro, diga seu nome.",
         "es": "Atardecer (夕) y boca (口): a oscuras, di tu nombre."
+      },
+      "example": {
+        "written": "名前",
+        "kana": "なまえ",
+        "meanings": {
+          "en": "name",
+          "pt-BR": "nome",
+          "es": "nombre"
+        }
       }
     },
     {
@@ -1439,6 +2069,15 @@
         "en": "A big eye (目) on walking legs: going to look.",
         "pt-BR": "Um olho (目) grande em pernas que andam: indo ver.",
         "es": "Un ojo (目) grande sobre piernas que andan: va a mirar."
+      },
+      "example": {
+        "written": "見る",
+        "kana": "みる",
+        "meanings": {
+          "en": "to see",
+          "pt-BR": "ver",
+          "es": "ver"
+        }
       }
     },
     {
@@ -1459,6 +2098,15 @@
         "en": "A person (人) leaning on a tree (木): resting.",
         "pt-BR": "Uma pessoa (人) encostada numa árvore (木): descansando.",
         "es": "Una persona (人) apoyada en un árbol (木): descansando."
+      },
+      "example": {
+        "written": "休み",
+        "kana": "やすみ",
+        "meanings": {
+          "en": "day off, break",
+          "pt-BR": "folga, intervalo",
+          "es": "descanso, día libre"
+        }
       }
     },
     {
@@ -1480,6 +2128,15 @@
         "en": "A foot stopping right at the line: correct.",
         "pt-BR": "Um pé parando bem na linha: correto.",
         "es": "Un pie que se detiene justo en la línea: correcto."
+      },
+      "example": {
+        "written": "正しい",
+        "kana": "ただしい",
+        "meanings": {
+          "en": "correct",
+          "pt-BR": "correto",
+          "es": "correcto"
+        }
       }
     },
     {
@@ -1501,6 +2158,15 @@
         "en": "Stand (立) over the sun (日): the sound of the morning.",
         "pt-BR": "Ficar de pé (立) sobre o sol (日): o som da manhã.",
         "es": "De pie (立) sobre el sol (日): el sonido de la mañana."
+      },
+      "example": {
+        "written": "音楽",
+        "kana": "おんがく",
+        "meanings": {
+          "en": "music",
+          "pt-BR": "música",
+          "es": "música"
+        }
       }
     },
     {
@@ -1521,6 +2187,15 @@
         "en": "A king (王) with a jewel at his side.",
         "pt-BR": "Um rei (王) com uma joia do lado.",
         "es": "Un rey (王) con una joya al lado."
+      },
+      "example": {
+        "written": "十円玉",
+        "kana": "じゅうえんだま",
+        "meanings": {
+          "en": "10-yen coin",
+          "pt-BR": "moeda de 10 ienes",
+          "es": "moneda de 10 yenes"
+        }
       }
     },
     {
@@ -1539,6 +2214,15 @@
         "en": "Heaven, people and earth joined by one line: the king.",
         "pt-BR": "Céu, povo e terra unidos por uma linha: o rei.",
         "es": "Cielo, pueblo y tierra unidos por una línea: el rey."
+      },
+      "example": {
+        "written": "王さま",
+        "kana": "おうさま",
+        "meanings": {
+          "en": "king",
+          "pt-BR": "rei",
+          "es": "rey"
+        }
       }
     },
     {
@@ -1559,6 +2243,15 @@
         "en": "A cart seen from above, with an axle through the wheels.",
         "pt-BR": "Uma carroça vista de cima, com o eixo atravessando as rodas.",
         "es": "Un carro visto desde arriba, con el eje entre las ruedas."
+      },
+      "example": {
+        "written": "電車",
+        "kana": "でんしゃ",
+        "meanings": {
+          "en": "train",
+          "pt-BR": "trem",
+          "es": "tren"
+        }
       }
     },
     {
@@ -1579,6 +2272,15 @@
         "en": "Rice fields (田) next to a street: a little town.",
         "pt-BR": "Arrozais (田) ao lado de uma rua: uma cidadezinha.",
         "es": "Arrozales (田) junto a una calle: un pueblito."
+      },
+      "example": {
+        "written": "町",
+        "kana": "まち",
+        "meanings": {
+          "en": "town",
+          "pt-BR": "cidade",
+          "es": "pueblo"
+        }
       }
     },
     {
@@ -1599,6 +2301,15 @@
         "en": "A tree (木) and a hand measuring land: a village.",
         "pt-BR": "Uma árvore (木) e uma mão medindo terra: uma vila.",
         "es": "Un árbol (木) y una mano midiendo tierra: una aldea."
+      },
+      "example": {
+        "written": "村",
+        "kana": "むら",
+        "meanings": {
+          "en": "village",
+          "pt-BR": "vila",
+          "es": "aldea"
+        }
       }
     },
     {
@@ -1619,6 +2330,15 @@
         "en": "Twisted silk with strands hanging below.",
         "pt-BR": "Seda torcida com fios pendurados embaixo.",
         "es": "Seda retorcida con hebras colgando abajo."
+      },
+      "example": {
+        "written": "糸",
+        "kana": "いと",
+        "meanings": {
+          "en": "thread",
+          "pt-BR": "fio, linha",
+          "es": "hilo"
+        }
       }
     }
   ]

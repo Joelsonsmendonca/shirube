@@ -18,6 +18,7 @@ class StudyItem {
     Map<String, String> meanings = const <String, String>{},
     List<String> onReadings = const <String>[],
     List<String> kunReadings = const <String>[],
+    this.example,
   })  : mnemonics = Map<String, String>.unmodifiable(mnemonics),
         meanings = Map<String, String>.unmodifiable(meanings),
         onReadings = List<String>.unmodifiable(onReadings),
@@ -39,6 +40,7 @@ class StudyItem {
 
   /// KANJIDIC notation: the okurigana follows a dot, as in おお.きい.
   final List<String> kunReadings;
+  final KanjiExample? example;
 
   String? meaningFor(String locale, {String fallbackLocale = 'en'}) =>
       meanings.isEmpty
@@ -59,6 +61,25 @@ class StudyItem {
         locale,
         fallbackLocale: fallbackLocale,
       );
+}
+
+/// A common word using the kanji, also spelled in kana so a learner who
+/// knows the kana can read it.
+@immutable
+class KanjiExample {
+  KanjiExample({
+    required this.written,
+    required this.kana,
+    required Map<String, String> meanings,
+  }) : meanings = Map<String, String>.unmodifiable(meanings);
+
+  final String written;
+  final String kana;
+  final Map<String, String> meanings;
+
+  String meaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      LocaleRegistry.resolveLocalizedMap(meanings, locale,
+          fallbackLocale: fallbackLocale);
 }
 
 @immutable

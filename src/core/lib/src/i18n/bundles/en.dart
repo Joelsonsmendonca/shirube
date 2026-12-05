@@ -112,6 +112,7 @@ const Map<String, String> enBundle = <String, String>{
   'review.prompt_draw_kanji': 'Draw from memory: {meaning} ({reading})',
   'kanji.on_readings': 'on: {readings}',
   'kanji.kun_readings': 'kun: {readings}',
+  'kanji.example': '{written} ({kana}): {meaning}',
   'review.progress': '{done}/{total} due',
   'review.completed': 'Daily FSRS review complete!',
   'confusable.title': 'Confusable pairs drill',

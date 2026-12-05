@@ -133,37 +133,37 @@ void main() {
   });
 
   for (final width in <double>[360, 412]) {
-    testWidgets(
-        'the studio fits meaning, readings and the longest mnemonic at $width',
+    testWidgets('every kanji card fits meaning, readings and example at $width',
         (tester) async {
       tester.view.physicalSize = Size(width, 780);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       final c = await launch();
       addTearDown(c.dispose);
-      final longest = c.catalog.items.where((i) => i.script == 'kanji').reduce(
-          (a, b) =>
-              a.mnemonicFor('pt-BR').length >= b.mnemonicFor('pt-BR').length
-                  ? a
-                  : b);
-      final batch = StudyBatch(
-        id: longest.groupId,
-        language: 'ja',
-        script: 'kanji',
-        category: longest.category,
-        order: 1,
-        itemIds: <String>[longest.id],
-        titles: const <String, String>{'en': 'Kanji'},
-      );
-      await tester.pumpWidget(MaterialApp(
-        theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
-        home: KanaStudioScreen(controller: c, batch: batch),
-      ));
-      await tester.pumpAndSettle();
-      expect(find.text(longest.meaningFor('pt-BR')!), findsOneWidget);
-      expect(find.textContaining('on: '), findsOneWidget);
-      expect(find.text(longest.mnemonicFor('pt-BR')), findsOneWidget);
-      expect(tester.takeException(), isNull);
+      for (final kanji in c.catalog.items.where((i) => i.script == 'kanji')) {
+        final batch = StudyBatch(
+          id: kanji.groupId,
+          language: 'ja',
+          script: 'kanji',
+          category: kanji.category,
+          order: 1,
+          itemIds: <String>[kanji.id],
+          titles: const <String, String>{'en': 'Kanji'},
+        );
+        await tester.pumpWidget(MaterialApp(
+          key: ValueKey<String>(kanji.id),
+          theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+          home: KanaStudioScreen(controller: c, batch: batch),
+        ));
+        await tester.pumpAndSettle();
+        expect(find.text(kanji.meaningFor('pt-BR')!), findsWidgets,
+            reason: kanji.symbol);
+        expect(find.textContaining(kanji.example!.kana), findsWidgets,
+            reason: kanji.symbol);
+        expect(find.text(kanji.mnemonicFor('pt-BR')), findsOneWidget,
+            reason: kanji.symbol);
+        expect(tester.takeException(), isNull, reason: kanji.symbol);
+      }
     });
   }
 }

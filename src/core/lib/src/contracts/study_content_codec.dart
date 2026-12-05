@@ -53,6 +53,7 @@ class StudyContentCodec {
   static final RegExp _hiragana = RegExp(r'^[\u3041-\u3096]+$');
   static final RegExp _katakana = RegExp(r'^[\u30A1-\u30FA\u30FC]+$');
   static final RegExp _kun = RegExp(r'^[\u3041-\u3096]+(\.[\u3041-\u3096]+)?$');
+  static final RegExp _kana = RegExp(r'^[\u3041-\u3096\u30A1-\u30FA\u30FC]+$');
   static final RegExp _level = RegExp(r'^[a-z0-9_]+$');
   static const int kanjiBatchSize = 5;
 
@@ -75,6 +76,7 @@ class StudyContentCodec {
               'kun',
               'meanings',
               'mnemonics',
+              'example',
             }),
             level,
             'ja:kanji:${level}_${(i ~/ kanjiBatchSize + 1).toString().padLeft(2, '0')}',
@@ -98,6 +100,12 @@ class StudyContentCodec {
     final on = readings('on', _katakana);
     final kun = readings('kun', _kun);
     if (on.isEmpty && kun.isEmpty) o.fail('on');
+    final ex = _Obj(o.raw['example'], '${o.path}.example',
+        const <String>{'written', 'kana', 'meanings'});
+    final written = ex.string('written');
+    if (!written.contains(symbol)) ex.fail('written');
+    final kana = ex.string('kana');
+    if (!_kana.hasMatch(kana)) ex.fail('kana');
     final hex = runes.single.toRadixString(16);
     return StudyItem(
       id: 'ja:kanji:$hex',
@@ -112,6 +120,8 @@ class StudyContentCodec {
       mnemonics: o.localized('mnemonics'),
       onReadings: on,
       kunReadings: kun,
+      example: KanjiExample(
+          written: written, kana: kana, meanings: ex.localized('meanings')),
     );
   }
 

@@ -115,6 +115,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'review.prompt_draw_kanji': 'Escreva de memória: {meaning} ({reading})',
   'kanji.on_readings': 'on: {readings}',
   'kanji.kun_readings': 'kun: {readings}',
+  'kanji.example': '{written} ({kana}): {meaning}',
   'review.progress': '{done}/{total} pendentes',
   'review.completed': 'Revisão FSRS de hoje concluída!',
   'confusable.title': 'Treino de pares confusos',
