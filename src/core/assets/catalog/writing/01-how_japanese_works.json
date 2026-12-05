@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:how_japanese_works",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 1,
+    "titles": {
+      "en": "How Japanese works",
+      "pt-BR": "Como o japonês funciona",
+      "es": "Cómo funciona el japonés"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Japanese uses three scripts, often in the same sentence. Hiragana and katakana show sounds; kanji show ideas.",
+          "pt-BR": "O japonês usa três escritas, muitas vezes na mesma frase. Hiragana e katakana mostram sons; kanji mostram ideias.",
+          "es": "El japonés usa tres escrituras, muchas veces en la misma frase. Hiragana y katakana muestran sonidos; los kanji muestran ideas."
+        },
+        "pattern": "ひらがな　カタカナ　漢字"
+      },
+      {
+        "body": {
+          "en": "All three say neko, cat. Hiragana is the base, katakana writes foreign words and kanji shortens common words.",
+          "pt-BR": "As três dizem neko, gato. O hiragana é a base, o katakana escreve palavras de fora e o kanji encurta palavras comuns.",
+          "es": "Las tres dicen neko, gato. El hiragana es la base, el katakana escribe palabras extranjeras y el kanji abrevia palabras comunes."
+        },
+        "pattern": "ねこ　ネコ　猫"
+      },
+      {
+        "body": {
+          "en": "The verb goes at the end of the sentence. Word by word, this sentence says: I, water, drink.",
+          "pt-BR": "O verbo fica no fim da frase. Palavra por palavra, esta frase diz: eu, água, bebo.",
+          "es": "El verbo va al final de la frase. Palabra por palabra, esta frase dice: yo, agua, bebo."
+        },
+        "pattern": "わたし は みず を のみます。"
+      },
+      {
+        "body": {
+          "en": "After a word comes a particle, a tag that says what the word does. を marks what receives the action: the water is what gets drunk.",
+          "pt-BR": "Depois de uma palavra vem uma partícula, uma etiqueta que diz o papel dela. を marca o que recebe a ação: a água é o que se bebe.",
+          "es": "Después de una palabra viene una partícula, una etiqueta que dice su papel. を marca lo que recibe la acción: el agua es lo que se bebe."
+        },
+        "pattern": "みず を"
+      },
+      {
+        "body": {
+          "en": "There is no plural and no article: ねこ means cat, cats, the cat or a cat. The one doing the action is also left out when it is clear.",
+          "pt-BR": "Não existe plural nem artigo: ねこ serve para gato, gatos, o gato ou um gato. Quem faz a ação também some quando está claro.",
+          "es": "No hay plural ni artículo: ねこ sirve para gato, gatos, el gato o un gato. Quien hace la acción también se omite cuando está claro."
+        },
+        "pattern": "ねこ = gato, gatos, o gato"
+      },
+      {
+        "body": {
+          "en": "Shirube teaches the polite way, which works with anyone. That is why the sentences end in です or ます.",
+          "pt-BR": "O Shirube ensina o jeito educado, que serve para falar com qualquer pessoa. Por isso as frases terminam em です ou ます.",
+          "es": "Shirube enseña la forma educada, que sirve para hablar con cualquier persona. Por eso las frases terminan en です o ます."
+        },
+        "pattern": "です　ます"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "私 は コーヒー が 好き です。",
+        "audio": "how_japanese_works_1",
+        "tokens": [
+          {
+            "surface": "私",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I (kanji)",
+              "pt-BR": "eu (kanji)",
+              "es": "yo (kanji)"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "コーヒー",
+            "reading": "koohii",
+            "gloss": {
+              "en": "coffee (katakana: a foreign word)",
+              "pt-BR": "café (katakana: palavra de fora)",
+              "es": "café (katakana: palabra extranjera)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks what is liked",
+              "pt-BR": "marca o que se gosta",
+              "es": "marca lo que gusta"
+            }
+          },
+          {
+            "surface": "好き",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like (kanji + hiragana)",
+              "pt-BR": "gostar (kanji + hiragana)",
+              "es": "gustar (kanji + hiragana)"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "polite ending",
+              "pt-BR": "final educado",
+              "es": "final educado"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like coffee.",
+          "pt-BR": "Eu gosto de café.",
+          "es": "Me gusta el café."
+        }
+      },
+      {
+        "sentence": "わたし は みず を のみます。",
+        "audio": "how_japanese_works_2",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "みず",
+            "reading": "mizu",
+            "gloss": {
+              "en": "water",
+              "pt-BR": "água",
+              "es": "agua"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action",
+              "pt-BR": "marca o que recebe a ação",
+              "es": "marca lo que recibe la acción"
+            }
+          },
+          {
+            "surface": "のみます",
+            "reading": "nomimasu",
+            "gloss": {
+              "en": "to drink (polite)",
+              "pt-BR": "beber (educado)",
+              "es": "beber (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I drink water.",
+          "pt-BR": "Eu bebo água.",
+          "es": "Yo bebo agua."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:how_japanese_works:q1",
+        "prompt": {
+          "en": "How many scripts appear in this sentence?",
+          "pt-BR": "Quantas escritas aparecem nesta frase?",
+          "es": "¿Cuántas escrituras aparecen en esta frase?"
+        },
+        "sentence": "私 は コーヒー が 好き です。",
+        "options": [
+          {
+            "en": "One",
+            "pt-BR": "Uma",
+            "es": "Una"
+          },
+          {
+            "en": "Two",
+            "pt-BR": "Duas",
+            "es": "Dos"
+          },
+          {
+            "en": "Three",
+            "pt-BR": "Três",
+            "es": "Tres"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "私 and 好 are kanji, コーヒー is katakana and the rest is hiragana.",
+          "pt-BR": "私 e 好 são kanji, コーヒー é katakana e o resto é hiragana.",
+          "es": "私 y 好 son kanji, コーヒー es katakana y el resto es hiragana."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:how_japanese_works:q2",
+        "prompt": {
+          "en": "Where is the verb のみます (to drink)?",
+          "pt-BR": "Onde fica o verbo のみます (beber)?",
+          "es": "¿Dónde está el verbo のみます (beber)?"
+        },
+        "sentence": "わたし は みず を のみます。",
+        "options": [
+          {
+            "en": "At the start",
+            "pt-BR": "No começo",
+            "es": "Al principio"
+          },
+          {
+            "en": "In the middle",
+            "pt-BR": "No meio",
+            "es": "En el medio"
+          },
+          {
+            "en": "At the end",
+            "pt-BR": "No fim",
+            "es": "Al final"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "In Japanese, the verb closes the sentence.",
+          "pt-BR": "Em japonês, o verbo fecha a frase.",
+          "es": "En japonés, el verbo cierra la frase."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:how_japanese_works:q3",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "みず を のみます。",
+        "options": [
+          {
+            "en": "I drink water.",
+            "pt-BR": "Bebo água.",
+            "es": "Bebo agua."
+          },
+          {
+            "en": "The water drinks.",
+            "pt-BR": "A água bebe.",
+            "es": "El agua bebe."
+          },
+          {
+            "en": "Water and a drink.",
+            "pt-BR": "Água e bebida.",
+            "es": "Agua y bebida."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Who drinks is left out because it is clear, and を marks what gets drunk.",
+          "pt-BR": "Quem bebe sumiu porque está claro, e を marca o que se bebe.",
+          "es": "Quien bebe se omite porque está claro, y を marca lo que se bebe."
+        }
+      }
+    ],
+    "before": "ja:hiragana:row_a"
+  }
+}

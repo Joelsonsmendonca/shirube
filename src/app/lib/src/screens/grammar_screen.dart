@@ -29,6 +29,11 @@ class _GrammarScreenState extends State<GrammarScreen> {
   Widget build(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
+    TextStyle heading(double size) => TextStyle(
+          fontSize: size,
+          fontWeight: FontWeight.w600,
+          color: palette.inkPrimary,
+        );
 
     return Align(
       alignment: Alignment.topCenter,
@@ -37,99 +42,94 @@ class _GrammarScreenState extends State<GrammarScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
           children: <Widget>[
-            Text(
-              c.t('study.grammar_title'),
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                color: palette.inkPrimary,
-              ),
-            ),
+            Text(c.t('study.grammar_title'), style: heading(22)),
             const SizedBox(height: 16),
-            ...c.grammarStatuses.map((status) {
-              final lesson = status.lesson;
-              if (!status.unlocked) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 14),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: palette.sheetSurface,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: palette.hairline),
-                    ),
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 6),
-                      leading: Icon(Icons.lock_outline_rounded,
-                          color: palette.inkSecondary),
-                      title: Text(
-                        lesson.titleFor(c.uiLocale),
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: palette.inkSecondary,
-                        ),
-                      ),
-                      subtitle: Text(
-                        c.t('grammar.locked_missing', <String, Object>{
-                          'kana': status.missingKana.join(' '),
-                        }),
-                        style: TextStyle(
-                            fontSize: 12, color: palette.inkSecondary),
-                      ),
-                    ),
-                  ),
-                );
-              }
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Material(
-                  color: palette.sheetSurface,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: palette.hairline),
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: ListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
-                    onTap: () => _open(lesson),
-                    leading: Icon(
-                      status.completed
-                          ? Icons.check_circle_rounded
-                          : Icons.menu_book_rounded,
-                      color: status.completed
-                          ? palette.strokeOverlayMatch
-                          : palette.inkSecondary,
-                    ),
-                    title: Text(
-                      lesson.titleFor(c.uiLocale),
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: palette.inkPrimary,
-                      ),
-                    ),
-                    subtitle: Text(
-                      status.completed
-                          ? c.t('grammar.completed')
-                          : lesson.level,
-                      style:
-                          TextStyle(fontSize: 12, color: palette.inkSecondary),
-                    ),
-                    trailing: Text(
-                      c.t(status.completed ? 'lesson.again' : 'lesson.start'),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: palette.accentIndigo,
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }),
+            Text(c.t('lessons.writing_title'), style: heading(17)),
+            const SizedBox(height: 10),
+            for (final s in c.writingStatuses)
+              _tile(
+                palette,
+                lesson: s.lesson,
+                unlocked: s.unlocked,
+                completed: s.completed,
+                lockedText: c.t('lessons.writing_locked'),
+              ),
+            const SizedBox(height: 18),
+            Text(c.t('lessons.grammar_title'), style: heading(17)),
+            const SizedBox(height: 10),
+            for (final s in c.grammarStatuses)
+              _tile(
+                palette,
+                lesson: s.lesson,
+                unlocked: s.unlocked,
+                completed: s.completed,
+                lockedText: c.t('grammar.locked_missing', <String, Object>{
+                  'kana': s.missingKana.join(' '),
+                }),
+              ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tile(
+    ShirubePalette palette, {
+    required GrammarLesson lesson,
+    required bool unlocked,
+    required bool completed,
+    required String lockedText,
+  }) {
+    final c = widget.controller;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: palette.sheetSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: palette.hairline),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+          onTap: unlocked ? () => _open(lesson) : null,
+          leading: Icon(
+            !unlocked
+                ? Icons.lock_outline_rounded
+                : completed
+                    ? Icons.check_circle_rounded
+                    : Icons.menu_book_rounded,
+            color: unlocked && completed
+                ? palette.strokeOverlayMatch
+                : palette.inkSecondary,
+          ),
+          title: Text(
+            lesson.titleFor(c.uiLocale),
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: unlocked ? palette.inkPrimary : palette.inkSecondary,
+            ),
+          ),
+          subtitle: Text(
+            !unlocked
+                ? lockedText
+                : completed
+                    ? c.t('grammar.completed')
+                    : lesson.level,
+            style: TextStyle(fontSize: 12, color: palette.inkSecondary),
+          ),
+          trailing: unlocked
+              ? Text(
+                  c.t(completed ? 'lesson.again' : 'lesson.start'),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: palette.accentIndigo,
+                  ),
+                )
+              : null,
         ),
       ),
     );

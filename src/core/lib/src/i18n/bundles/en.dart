@@ -259,6 +259,7 @@ const Map<String, String> enBundle = <String, String>{
   'settings.playlist_save': 'Save',
   'settings.playlist_remove': 'Remove',
   'settings.playlist_saved': 'Playlist saved. It shows on the home screen.',
+  'home.lesson_subtitle': 'A short lesson before you go on: about 3 minutes.',
   'home.listen_title': 'Listen to Japanese',
   'home.listen_subtitle': 'Open your YouTube playlist',
   'error.PLAYLIST_INVALID_URL':
@@ -287,6 +288,9 @@ const Map<String, String> enBundle = <String, String>{
   'settings.goal_section': 'Daily goal',
   'settings.goal_caption': 'New batches per day (5 kana each)',
   'grammar.locked_missing': 'Still to learn: {kana}',
+  'lessons.writing_title': 'How the writing works',
+  'lessons.grammar_title': 'Grammar',
+  'lessons.writing_locked': 'Opens when you reach this part of the path.',
   'lesson.start': 'Start lesson',
   'lesson.again': 'Review lesson',
   'lesson.next': 'Continue',

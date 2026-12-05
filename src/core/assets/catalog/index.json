@@ -41,6 +41,13 @@
     "grammar/n5/19-te_kudasai.json",
     "grammar/n5/20-adjectives_past.json"
   ],
+  "writing": [
+    "writing/01-how_japanese_works.json",
+    "writing/02-dakuten.json",
+    "writing/03-small_tsu_long_vowels.json",
+    "writing/04-yoon.json",
+    "writing/05-particle_readings.json"
+  ],
   "kanji": [
     "kanji/grade1.json"
   ]

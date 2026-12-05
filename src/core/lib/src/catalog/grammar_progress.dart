@@ -29,25 +29,27 @@ class GrammarProgress {
     required Set<String> knownSymbols,
     required Iterable<ReviewEvent> reviews,
   }) {
-    final answeredRight = <String>{
-      for (final r in reviews)
-        if (r.rating != FsrsRating.again) r.itemId,
-    };
+    final answeredRight = rightAnswers(reviews);
     return <GrammarLessonStatus>[
       for (final lesson in lessons)
         GrammarLessonStatus(
           lesson: lesson,
           missingKana: coverage.missing(_textOf(lesson), knownSymbols),
-          completed: _completed(lesson, answeredRight),
+          completed: isCompleted(lesson, answeredRight),
         ),
     ];
   }
+
+  static Set<String> rightAnswers(Iterable<ReviewEvent> reviews) => <String>{
+        for (final r in reviews)
+          if (r.rating != FsrsRating.again) r.itemId,
+      };
 
   /// In 0.3.1 every lesson had one drill, `<id>:drill_1`, and answering it
   /// finished the lesson. That drill keeps its id as the lesson's first
   /// exercise, so a lesson finished then stays finished after new exercises
   /// were added.
-  static bool _completed(GrammarLesson lesson, Set<String> answeredRight) =>
+  static bool isCompleted(GrammarLesson lesson, Set<String> answeredRight) =>
       answeredRight.contains('${lesson.id}:drill_1') ||
       lesson.exercises.every((e) => answeredRight.contains(e.srsItemId));
 

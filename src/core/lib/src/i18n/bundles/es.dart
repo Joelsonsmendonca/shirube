@@ -267,6 +267,7 @@ const Map<String, String> esBundle = <String, String>{
   'settings.playlist_remove': 'Quitar',
   'settings.playlist_saved':
       'Lista guardada. Aparece en la pantalla de inicio.',
+  'home.lesson_subtitle': 'Una clase corta antes de seguir: unos 3 minutos.',
   'home.listen_title': 'Escuchar japonés',
   'home.listen_subtitle': 'Abrir tu lista en YouTube',
   'error.PLAYLIST_INVALID_URL':
@@ -296,6 +297,9 @@ const Map<String, String> esBundle = <String, String>{
   'settings.goal_section': 'Meta diaria',
   'settings.goal_caption': 'Lotes nuevos por día (5 kanas cada uno)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
+  'lessons.writing_title': 'Cómo funciona la escritura',
+  'lessons.grammar_title': 'Gramática',
+  'lessons.writing_locked': 'Se abre cuando llegues a esta parte de la ruta.',
   'lesson.start': 'Empezar clase',
   'lesson.again': 'Repasar clase',
   'lesson.next': 'Continuar',

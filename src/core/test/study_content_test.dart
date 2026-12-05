@@ -98,6 +98,7 @@ void main() {
           'schemaVersion': 1,
           'words': words,
           'grammar': [],
+          'writing': [],
           'kanji': [],
         });
 

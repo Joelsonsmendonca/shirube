@@ -213,6 +213,10 @@ class AppController extends ChangeNotifier {
 
   List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
 
+  List<WritingLessonStatus> get writingStatuses => progress.writingStatuses;
+
+  GrammarLesson? get suggestedLesson => progress.suggestedLesson;
+
   DailyGoal get dailyGoal => progress.dailyGoal;
 
   StudyPath get studyPath => progress.studyPath;

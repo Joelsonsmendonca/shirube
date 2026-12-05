@@ -151,6 +151,49 @@ class LearnerProgress {
     );
   }();
 
+  /// The first batch not yet completed, or null once every batch is done.
+  late final StudyBatch? nextBatch = () {
+    for (final batch in catalog.batches) {
+      if (!completedBatchIds.contains(batch.id)) return batch;
+    }
+    return null;
+  }();
+
+  /// A writing lesson opens once the learner reaches the batch or lesson it
+  /// comes before, and never closes again, so someone already past that
+  /// point finds it open.
+  late final List<WritingLessonStatus> writingStatuses = () {
+    final batchIndex = <String, int>{
+      for (final (i, b) in catalog.batches.indexed) b.id: i,
+    };
+    final reached =
+        nextBatch == null ? catalog.batches.length : batchIndex[nextBatch!.id]!;
+    final grammarOpen = <String, bool>{
+      for (final s in grammarStatuses) s.lesson.id: s.unlocked,
+    };
+    final right = GrammarProgress.rightAnswers(reviews);
+    return List<WritingLessonStatus>.unmodifiable(<WritingLessonStatus>[
+      for (final lesson in content.writingLessons)
+        WritingLessonStatus(
+          lesson: lesson,
+          unlocked: switch (batchIndex[lesson.before]) {
+            final int i => i <= reached,
+            null => grammarOpen[lesson.before] ?? false,
+          },
+          completed: GrammarProgress.isCompleted(lesson, right),
+        ),
+    ]);
+  }();
+
+  /// Shown on the home screen as the next thing to read; it never blocks a
+  /// batch, so skipping it costs nothing.
+  late final GrammarLesson? suggestedLesson = () {
+    for (final s in writingStatuses) {
+      if (s.unlocked && !s.completed) return s.lesson;
+    }
+    return null;
+  }();
+
   bool get kanjiOpen => studyPath.stages
       .any((s) => s.kind == StudyStageKind.kanji && s.available);
 
@@ -158,4 +201,16 @@ class LearnerProgress {
         reviewDates: reviews.map((r) => r.localDate),
         today: today,
       );
+}
+
+class WritingLessonStatus {
+  const WritingLessonStatus({
+    required this.lesson,
+    required this.unlocked,
+    required this.completed,
+  });
+
+  final GrammarLesson lesson;
+  final bool unlocked;
+  final bool completed;
 }

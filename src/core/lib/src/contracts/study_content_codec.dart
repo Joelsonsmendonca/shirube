@@ -135,8 +135,13 @@ class StudyContentCodec {
   /// Paths are relative to the catalog folder and limited to lowercase
   /// segments, so an index can never point outside it.
   static StudyContentIndex parseIndex(String raw) {
-    final doc = _Obj(_decode(raw), 'root',
-        const <String>{'schemaVersion', 'words', 'grammar', 'kanji'});
+    final doc = _Obj(_decode(raw), 'root', const <String>{
+      'schemaVersion',
+      'words',
+      'grammar',
+      'writing',
+      'kanji'
+    });
     _checkVersion(doc);
     final seen = <String>{};
     List<String> paths(String key) => List<String>.unmodifiable(<String>[
@@ -149,6 +154,7 @@ class StudyContentCodec {
     return StudyContentIndex(
         words: paths('words'),
         grammar: paths('grammar'),
+        writing: paths('writing'),
         kanji: paths('kanji'));
   }
 
@@ -372,14 +378,17 @@ class StudyContentIndex {
   const StudyContentIndex({
     required this.words,
     required this.grammar,
+    required this.writing,
     required this.kanji,
   });
 
   final List<String> words;
   final List<String> grammar;
+  final List<String> writing;
   final List<String> kanji;
 
-  List<String> get files => <String>[...words, ...grammar, ...kanji];
+  List<String> get files =>
+      <String>[...words, ...grammar, ...writing, ...kanji];
 }
 
 class _Obj {

@@ -266,6 +266,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'settings.playlist_save': 'Salvar',
   'settings.playlist_remove': 'Remover',
   'settings.playlist_saved': 'Playlist salva. Ela aparece na tela inicial.',
+  'home.lesson_subtitle': 'Aula curta antes de seguir: uns 3 minutos.',
   'home.listen_title': 'Ouvir japonês',
   'home.listen_subtitle': 'Abrir sua playlist no YouTube',
   'error.PLAYLIST_INVALID_URL':
@@ -295,6 +296,9 @@ const Map<String, String> ptBrBundle = <String, String>{
   'settings.goal_section': 'Meta diária',
   'settings.goal_caption': 'Lotes novos por dia (5 kanas cada)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
+  'lessons.writing_title': 'Como a escrita funciona',
+  'lessons.grammar_title': 'Gramática',
+  'lessons.writing_locked': 'Abre quando você chegar a esta parte da trilha.',
   'lesson.start': 'Começar aula',
   'lesson.again': 'Rever aula',
   'lesson.next': 'Continuar',

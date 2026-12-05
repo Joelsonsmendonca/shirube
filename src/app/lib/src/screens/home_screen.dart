@@ -5,6 +5,7 @@ import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import 'confusable_pairs_screen.dart';
 import 'kana_studio_screen.dart';
+import 'lesson_player_screen.dart';
 import 'review_session_screen.dart';
 import 'study_path_screen.dart';
 
@@ -113,6 +114,14 @@ class _HomeScreenState extends State<HomeScreen> {
               onOpenReview: () => _openReview(context),
               onOpenBatch: () => _openBatch(context, activeBatch),
             ),
+            if (c.suggestedLesson case final lesson?) ...<Widget>[
+              const SizedBox(height: 14),
+              _LessonCard(
+                controller: c,
+                lesson: lesson,
+                onOpen: () => _openLesson(context, lesson),
+              ),
+            ],
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(22),
@@ -355,6 +364,15 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute<void>(
         builder: (_) =>
             KanaStudioScreen(controller: widget.controller, batch: batch),
+      ),
+    );
+  }
+
+  Future<void> _openLesson(BuildContext context, GrammarLesson lesson) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            LessonPlayerScreen(controller: widget.controller, lesson: lesson),
       ),
     );
   }
@@ -649,6 +667,74 @@ class _PathCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Icon(Icons.chevron_right_rounded, color: palette.inkSecondary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LessonCard extends StatelessWidget {
+  const _LessonCard({
+    required this.controller,
+    required this.lesson,
+    required this.onOpen,
+  });
+
+  final AppController controller;
+  final GrammarLesson lesson;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.accentIndigo),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.menu_book_rounded,
+                  size: 22, color: palette.accentIndigo),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      lesson.titleFor(c.uiLocale),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      c.t('home.lesson_subtitle'),
+                      style:
+                          TextStyle(fontSize: 14, color: palette.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                c.t('lesson.start'),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: palette.accentIndigo,
+                ),
+              ),
             ],
           ),
         ),
