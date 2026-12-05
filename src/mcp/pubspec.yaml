@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   dart_mcp: ^0.5.2
+  path: ^1.9.1
   shirube_core:
     path: ../core
   sqlite3: ^3.9.2
