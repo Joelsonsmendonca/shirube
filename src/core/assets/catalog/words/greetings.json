@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:hai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はい",
+      "reading": "hai",
+      "translations": {
+        "en": "yes",
+        "pt-BR": "sim",
+        "es": "sí"
+      }
+    },
+    {
+      "id": "ja:word:iie",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いいえ",
+      "reading": "iie",
+      "translations": {
+        "en": "no",
+        "pt-BR": "não",
+        "es": "no"
+      }
+    },
+    {
+      "id": "ja:word:arigatou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ありがとう",
+      "reading": "arigatou",
+      "translations": {
+        "en": "thank you",
+        "pt-BR": "obrigado",
+        "es": "gracias"
+      }
+    },
+    {
+      "id": "ja:word:sumimasen",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すみません",
+      "reading": "sumimasen",
+      "translations": {
+        "en": "excuse me",
+        "pt-BR": "com licença",
+        "es": "disculpe"
+      }
+    },
+    {
+      "id": "ja:word:sayounara",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さようなら",
+      "reading": "sayounara",
+      "translations": {
+        "en": "goodbye",
+        "pt-BR": "adeus",
+        "es": "adiós"
+      }
+    },
+    {
+      "id": "ja:word:ohayou",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おはよう",
+      "reading": "ohayou",
+      "translations": {
+        "en": "good morning",
+        "pt-BR": "bom dia",
+        "es": "buenos días"
+      }
+    },
+    {
+      "id": "ja:word:konnichiwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こんにちは",
+      "reading": "konnichiwa",
+      "translations": {
+        "en": "hello",
+        "pt-BR": "olá",
+        "es": "hola"
+      }
+    },
+    {
+      "id": "ja:word:konbanwa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "こんばんは",
+      "reading": "konbanwa",
+      "translations": {
+        "en": "good evening",
+        "pt-BR": "boa noite (ao chegar)",
+        "es": "buenas noches (al saludar)"
+      }
+    },
+    {
+      "id": "ja:word:oyasumi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おやすみ",
+      "reading": "oyasumi",
+      "translations": {
+        "en": "good night",
+        "pt-BR": "boa noite (ao dormir)",
+        "es": "buenas noches (al dormir)"
+      }
+    }
+  ]
+}

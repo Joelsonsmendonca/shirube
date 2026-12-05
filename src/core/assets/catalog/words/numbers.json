@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:ichi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いち",
+      "reading": "ichi",
+      "translations": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      }
+    },
+    {
+      "id": "ja:word:san",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さん",
+      "reading": "san",
+      "translations": {
+        "en": "three",
+        "pt-BR": "três",
+        "es": "tres"
+      }
+    },
+    {
+      "id": "ja:word:yon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "よん",
+      "reading": "yon",
+      "translations": {
+        "en": "four",
+        "pt-BR": "quatro",
+        "es": "cuatro"
+      }
+    },
+    {
+      "id": "ja:word:roku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ろく",
+      "reading": "roku",
+      "translations": {
+        "en": "six",
+        "pt-BR": "seis",
+        "es": "seis"
+      }
+    },
+    {
+      "id": "ja:word:nana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "なな",
+      "reading": "nana",
+      "translations": {
+        "en": "seven",
+        "pt-BR": "sete",
+        "es": "siete"
+      }
+    },
+    {
+      "id": "ja:word:hachi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はち",
+      "reading": "hachi",
+      "translations": {
+        "en": "eight",
+        "pt-BR": "oito",
+        "es": "ocho"
+      }
+    },
+    {
+      "id": "ja:word:kyuu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きゅう",
+      "reading": "kyuu",
+      "translations": {
+        "en": "nine",
+        "pt-BR": "nove",
+        "es": "nueve"
+      }
+    },
+    {
+      "id": "ja:word:juu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "じゅう",
+      "reading": "juu",
+      "translations": {
+        "en": "ten",
+        "pt-BR": "dez",
+        "es": "diez"
+      }
+    }
+  ]
+}

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version (SemVer, e.g. 0.2.0)"
+        description: "Release version (SemVer, e.g. 0.3.1)"
         required: true
-        default: "0.2.0"
+        default: "0.3.1"
 
 permissions:
   contents: write
@@ -38,6 +38,9 @@ jobs:
           CLEAN_VER="${VERSION#v}"
           flutter pub get
           flutter build linux --release
+          (cd ../mcp && dart pub get && dart build cli -o build/mcp)
+          cp -R ../mcp/build/mcp/bundle build/linux/x64/release/bundle/mcp
+          test -x build/linux/x64/release/bundle/mcp/bin/shirube_mcp
           bash packaging/linux/build_deb.sh "$CLEAN_VER"
 
       - uses: actions/upload-artifact@v4
@@ -70,7 +73,12 @@ jobs:
           $cleanVer = $env:VERSION.TrimStart('v')
           flutter pub get
           flutter build windows --release
-          foreach ($required in @('build\windows\x64\runner\Release\flutter_windows.dll', 'build\windows\x64\runner\Release\data\app.so')) {
+          Push-Location ..\mcp
+          dart pub get
+          dart build cli -o build\mcp
+          Pop-Location
+          Copy-Item -Recurse ..\mcp\build\mcp\bundle build\windows\x64\runner\Release\mcp
+          foreach ($required in @('build\windows\x64\runner\Release\flutter_windows.dll', 'build\windows\x64\runner\Release\data\app.so', 'build\windows\x64\runner\Release\mcp\bin\shirube_mcp.exe')) {
             if (-not (Test-Path $required)) { throw "Missing $required after flutter build windows" }
           }
           iscc /DMyAppVersion="$cleanVer" packaging\windows\shirube.iss
@@ -98,6 +106,18 @@ jobs:
           CLEAN_VER="${VERSION#v}"
           flutter pub get
           flutter build macos --release
+          (cd ../mcp && dart pub get && dart build cli -o build/mcp)
+          APP=build/macos/Build/Products/Release/shirube_app.app
+          mkdir -p "$APP/Contents/Helpers"
+          cp -R ../mcp/build/mcp/bundle "$APP/Contents/Helpers/mcp"
+          # Adding files breaks the app's seal, so it is signed again. The
+          # entitlements are read back from the built app: losing the sandbox
+          # would move its data folder and hide the learner's progress.
+          codesign -d --entitlements - --xml "$APP" > "$RUNNER_TEMP/entitlements.plist"
+          find "$APP/Contents/Helpers/mcp" -type f \( -name '*.dylib' -o -perm -u+x \) -exec codesign --force --sign - {} \;
+          codesign --force --sign - --entitlements "$RUNNER_TEMP/entitlements.plist" "$APP"
+          codesign --verify --deep --strict "$APP"
+          codesign -d --entitlements - --xml "$APP" | grep -q com.apple.security.app-sandbox
           bash packaging/macos/build_dmg.sh "$CLEAN_VER"
 
       - uses: actions/upload-artifact@v4

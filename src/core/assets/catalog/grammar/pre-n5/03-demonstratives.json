@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:demonstratives",
+    "language": "ja",
+    "level": "pre-N5",
+    "order": 3,
+    "titles": {
+      "en": "これ / それ / あれ (This, That, That over there)",
+      "pt-BR": "これ / それ / あれ (Isto, Isso, Aquilo)",
+      "es": "これ / それ / あれ (Esto, Eso, Aquello)"
+    },
+    "explanations": {
+      "en": "これ is near the speaker, それ is near the listener, and あれ is far from both.",
+      "pt-BR": "これ fica perto de quem fala, それ perto de quem ouve, e あれ longe dos dois.",
+      "es": "これ está cerca de quien habla, それ cerca de quien escucha y あれ lejos de ambos."
+    },
+    "examples": [
+      {
+        "sentence": "それ は かさ です。",
+        "tokens": [
+          {
+            "surface": "それ",
+            "gloss": {
+              "en": "that",
+              "pt-BR": "isso",
+              "es": "eso"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "かさ",
+            "gloss": {
+              "en": "umbrella",
+              "pt-BR": "guarda-chuva",
+              "es": "paraguas"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "That is an umbrella.",
+          "pt-BR": "Isso é um guarda-chuva.",
+          "es": "Eso es un paraguas."
+        }
+      },
+      {
+        "sentence": "あれ は やま です。",
+        "tokens": [
+          {
+            "surface": "あれ",
+            "gloss": {
+              "en": "that over there",
+              "pt-BR": "aquilo",
+              "es": "aquello"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "やま",
+            "gloss": {
+              "en": "mountain",
+              "pt-BR": "montanha",
+              "es": "montaña"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "That over there is a mountain.",
+          "pt-BR": "Aquilo lá é uma montanha.",
+          "es": "Aquello de allá es una montaña."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:demonstratives:drill_1",
+        "prompt": {
+          "en": "___ は やま です。 (far from both)",
+          "pt-BR": "___ は やま です。 (longe dos dois)",
+          "es": "___ は やま です。 (lejos de ambos)"
+        },
+        "options": [
+          "これ",
+          "それ",
+          "あれ"
+        ],
+        "correctOption": "あれ"
+      }
+    ]
+  }
+}

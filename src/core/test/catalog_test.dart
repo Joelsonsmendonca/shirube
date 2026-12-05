@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:shirube_core/shirube_core.dart';
 import 'package:test/test.dart';
 
+import 'support/content.dart';
+
 void main() {
   group('Language- and script-agnostic Kana catalog', () {
     final catalog = JapaneseKanaCatalog.build();
@@ -64,7 +66,7 @@ void main() {
   });
 
   group('Dynamic MiniWordUnlocker (language-agnostic)', () {
-    final words = JapaneseMiniWords.entries;
+    final words = loadTestContent().words;
 
     test('unlocks real words right after the first vowel batch あいうえお', () {
       final unlocked = MiniWordUnlocker.unlockableWords(
@@ -142,12 +144,15 @@ void main() {
   });
 
   group('Zero-beginner offline grammar catalog (Pre-N5 / Early N5)', () {
-    final lessons = JapaneseBeginnerGrammar.lessons;
+    final lessons = loadTestContent().lessons;
 
     test(
-        'provides 10-12 structured offline lessons with trilingual support and FSRS drills',
+        'provides 20 structured offline lessons in order with trilingual support and FSRS drills',
         () {
-      expect(lessons.length, inInclusiveRange(10, 12));
+      expect(lessons.length, 20);
+      expect(lessons.map((l) => l.order),
+          orderedEquals(List<int>.generate(20, (i) => i + 1)));
+      expect(lessons.map((l) => l.id).toSet().length, lessons.length);
 
       final ids = <String>{};
       for (final lesson in lessons) {

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:taberu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たべる",
+      "reading": "taberu",
+      "translations": {
+        "en": "to eat",
+        "pt-BR": "comer",
+        "es": "comer"
+      }
+    },
+    {
+      "id": "ja:word:nomu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "のむ",
+      "reading": "nomu",
+      "translations": {
+        "en": "to drink",
+        "pt-BR": "beber",
+        "es": "beber"
+      }
+    },
+    {
+      "id": "ja:word:miru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みる",
+      "reading": "miru",
+      "translations": {
+        "en": "to see, to watch",
+        "pt-BR": "ver, assistir",
+        "es": "ver"
+      }
+    },
+    {
+      "id": "ja:word:kiku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きく",
+      "reading": "kiku",
+      "translations": {
+        "en": "to listen, to ask",
+        "pt-BR": "ouvir, perguntar",
+        "es": "escuchar, preguntar"
+      }
+    },
+    {
+      "id": "ja:word:yomu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "よむ",
+      "reading": "yomu",
+      "translations": {
+        "en": "to read",
+        "pt-BR": "ler",
+        "es": "leer"
+      }
+    },
+    {
+      "id": "ja:word:kaku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かく",
+      "reading": "kaku",
+      "translations": {
+        "en": "to write",
+        "pt-BR": "escrever",
+        "es": "escribir"
+      }
+    },
+    {
+      "id": "ja:word:hanasu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はなす",
+      "reading": "hanasu",
+      "translations": {
+        "en": "to speak",
+        "pt-BR": "falar",
+        "es": "hablar"
+      }
+    },
+    {
+      "id": "ja:word:iku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いく",
+      "reading": "iku",
+      "translations": {
+        "en": "to go",
+        "pt-BR": "ir",
+        "es": "ir"
+      }
+    },
+    {
+      "id": "ja:word:kuru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くる",
+      "reading": "kuru",
+      "translations": {
+        "en": "to come",
+        "pt-BR": "vir",
+        "es": "venir"
+      }
+    },
+    {
+      "id": "ja:word:kaeru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かえる",
+      "reading": "kaeru",
+      "translations": {
+        "en": "to go back home",
+        "pt-BR": "voltar para casa",
+        "es": "volver a casa"
+      }
+    },
+    {
+      "id": "ja:word:neru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ねる",
+      "reading": "neru",
+      "translations": {
+        "en": "to sleep",
+        "pt-BR": "dormir",
+        "es": "dormir"
+      }
+    },
+    {
+      "id": "ja:word:okiru",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おきる",
+      "reading": "okiru",
+      "translations": {
+        "en": "to wake up",
+        "pt-BR": "acordar",
+        "es": "despertarse"
+      }
+    },
+    {
+      "id": "ja:word:au",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あう",
+      "reading": "au",
+      "translations": {
+        "en": "to meet",
+        "pt-BR": "encontrar alguém",
+        "es": "encontrarse con"
+      }
+    },
+    {
+      "id": "ja:word:kau",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かう",
+      "reading": "kau",
+      "translations": {
+        "en": "to buy",
+        "pt-BR": "comprar",
+        "es": "comprar"
+      }
+    },
+    {
+      "id": "ja:word:aruku",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あるく",
+      "reading": "aruku",
+      "translations": {
+        "en": "to walk",
+        "pt-BR": "andar",
+        "es": "caminar"
+      }
+    },
+    {
+      "id": "ja:word:oyogu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "およぐ",
+      "reading": "oyogu",
+      "translations": {
+        "en": "to swim",
+        "pt-BR": "nadar",
+        "es": "nadar"
+      }
+    },
+    {
+      "id": "ja:word:matsu",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まつ",
+      "reading": "matsu",
+      "translations": {
+        "en": "to wait",
+        "pt-BR": "esperar",
+        "es": "esperar"
+      }
+    }
+  ]
+}

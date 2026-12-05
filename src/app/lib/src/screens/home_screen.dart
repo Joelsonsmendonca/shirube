@@ -6,6 +6,7 @@ import '../theme/shirube_theme.dart';
 import 'confusable_pairs_screen.dart';
 import 'kana_studio_screen.dart';
 import 'review_session_screen.dart';
+import 'study_path_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.controller});
@@ -26,8 +27,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final activeBatch = c.activeBatch;
     final streak = c.streak;
     final reviewsDue = c.dueReviewCount > 0;
-    final batches =
-        c.catalog.batches.where((b) => b.script == _selectedScript).toList();
+    final script = _selectedScript == 'kanji' && !c.kanjiOpen
+        ? 'hiragana'
+        : _selectedScript;
+    final batches = c.catalog.batches.where((b) => b.script == script).toList();
+    final confusables =
+        c.catalog.confusablePairs.where((g) => g.script == script).toList();
 
     return Align(
       alignment: Alignment.topCenter,
@@ -101,6 +106,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             const SizedBox(height: 28),
+            _PathCard(controller: c),
+            const SizedBox(height: 14),
             _ReviewCard(
               controller: c,
               onOpenReview: () => _openReview(context),
@@ -161,6 +168,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
             ),
+            if (c.playlistUrl != null) ...<Widget>[
+              const SizedBox(height: 14),
+              _ListenCard(controller: c),
+            ],
             const SizedBox(height: 28),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -184,8 +195,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       value: 'katakana',
                       label: Text(c.t('home.katakana')),
                     ),
+                    if (c.kanjiOpen)
+                      ButtonSegment<String>(
+                        value: 'kanji',
+                        label: Text(c.t('home.kanji')),
+                      ),
                   ],
-                  selected: <String>{_selectedScript},
+                  selected: <String>{script},
                   onSelectionChanged: (next) {
                     setState(() => _selectedScript = next.first);
                   },
@@ -271,63 +287,63 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-            const SizedBox(height: 28),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Expanded(
-                  child: Text(
-                    c.t('home.confusables'),
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
-                    ),
-                  ),
-                ),
-                OutlinedButton.icon(
-                  onPressed: () => _openConfusableDrill(context),
-                  icon: const Icon(Icons.compare_arrows_rounded, size: 16),
-                  label: Text(c.t('confusable.title')),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            ...c.catalog.confusablePairs
-                .where((g) => g.script == _selectedScript)
-                .map((group) {
-              return Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: palette.sheetSurface,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: palette.hairline),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      group.symbols.join(' / '),
+            if (confusables.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 28),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      c.t('home.confusables'),
                       style: TextStyle(
-                        fontFamily: 'NotoSerifJP',
-                        fontSize: 22,
+                        fontSize: 17,
                         fontWeight: FontWeight.w600,
                         color: palette.inkPrimary,
                       ),
                     ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        group.tipFor(c.uiLocale),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => _openConfusableDrill(context),
+                    icon: const Icon(Icons.compare_arrows_rounded, size: 16),
+                    label: Text(c.t('confusable.title')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              ...confusables.map((group) {
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: palette.sheetSurface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: palette.hairline),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        group.symbols.join(' / '),
                         style: TextStyle(
-                            fontSize: 14, color: palette.inkSecondary),
+                          fontFamily: 'NotoSerifJP',
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: palette.inkPrimary,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Text(
+                          group.tipFor(c.uiLocale),
+                          style: TextStyle(
+                              fontSize: 14, color: palette.inkSecondary),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ],
           ],
         ),
       ),
@@ -459,6 +475,180 @@ class _ReviewCard extends StatelessWidget {
                   child: Text(c.t('home.review_now')),
                 ),
               ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ListenCard extends StatelessWidget {
+  const _ListenCard({required this.controller});
+
+  final AppController controller;
+
+  Future<void> _open(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await controller.openPlaylist();
+    } on DomainError catch (err) {
+      messenger.showSnackBar(
+          SnackBar(content: Text(controller.errorText(err.code))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _open(context),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.headphones_rounded,
+                  size: 22, color: palette.inkSecondary),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      c.t('home.listen_title'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      c.t('home.listen_subtitle'),
+                      style:
+                          TextStyle(fontSize: 14, color: palette.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.open_in_new_rounded,
+                  size: 18, color: palette.inkSecondary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PathCard extends StatelessWidget {
+  const _PathCard({required this.controller});
+
+  final AppController controller;
+
+  String _goalText() {
+    final c = controller;
+    final goal = c.dailyGoal;
+    if (goal.met) return c.t('goal.met');
+    if (!goal.reviewsCleared) {
+      return c.t('goal.reviews', <String, Object>{'count': goal.dueToday});
+    }
+    return c.t('goal.new', <String, Object>{
+      'done': goal.newLearnedToday,
+      'target': goal.newTarget,
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    final path = c.studyPath;
+    final stage = path.current;
+    final met = c.dailyGoal.met;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => StudyPathScreen(controller: c),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      c.t('path.stage_label', <String, Object>{
+                        'index': path.currentIndex + 1,
+                        'count': path.stages.length,
+                        'name': stageName(c, stage.kind),
+                      }),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    if (!stage.comingSoon) ...<Widget>[
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                        value: stage.total == 0 ? 0 : stage.done / stage.total,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.t('path.progress', <String, Object>{
+                          'done': stage.done,
+                          'total': stage.total,
+                        }),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    Row(
+                      children: <Widget>[
+                        Icon(
+                          met
+                              ? Icons.check_circle_rounded
+                              : Icons.flag_outlined,
+                          size: 16,
+                          color: met
+                              ? palette.strokeOverlayMatch
+                              : palette.inkSecondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            _goalText(),
+                            style: TextStyle(
+                                fontSize: 13, color: palette.inkSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Icon(Icons.chevron_right_rounded, color: palette.inkSecondary),
             ],
           ),
         ),

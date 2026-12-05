@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:no_possession",
+    "language": "ja",
+    "level": "pre-N5",
+    "order": 4,
+    "titles": {
+      "en": "Particle の — Possession & Connection",
+      "pt-BR": "Partícula の — Posse e Conexão",
+      "es": "Partícula の — Posesión y Conexión"
+    },
+    "explanations": {
+      "en": "A の B links two nouns so A modifies or owns B (like \"A's B\").",
+      "pt-BR": "A の B conecta dois substantivos: A possui ou qualifica B (como \"B de A\").",
+      "es": "A の B une dos sustantivos: A posee o modifica a B (\"B de A\")."
+    },
+    "examples": [
+      {
+        "sentence": "わたし の ほん です。",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "の",
+            "gloss": {
+              "en": "'s / of",
+              "pt-BR": "de",
+              "es": "de"
+            }
+          },
+          {
+            "surface": "ほん",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is my book.",
+          "pt-BR": "É o meu livro.",
+          "es": "Es mi libro."
+        }
+      },
+      {
+        "sentence": "にほん の さくら です。",
+        "tokens": [
+          {
+            "surface": "にほん",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "の",
+            "gloss": {
+              "en": "of",
+              "pt-BR": "do",
+              "es": "de"
+            }
+          },
+          {
+            "surface": "さくら",
+            "gloss": {
+              "en": "cherry blossom",
+              "pt-BR": "cerejeira",
+              "es": "flor de cerezo"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is Japanese cherry blossom.",
+          "pt-BR": "É cerejeira do Japão.",
+          "es": "Es flor de cerezo de Japón."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:no_possession:drill_1",
+        "prompt": {
+          "en": "わたし ___ かさ です。 (my umbrella)",
+          "pt-BR": "わたし ___ かさ です。 (meu guarda-chuva)",
+          "es": "わたし ___ かさ です。 (mi paraguas)"
+        },
+        "options": [
+          "の",
+          "を",
+          "で"
+        ],
+        "correctOption": "の"
+      }
+    ]
+  }
+}

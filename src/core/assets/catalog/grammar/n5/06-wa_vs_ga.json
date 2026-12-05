@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:wa_vs_ga",
+    "language": "ja",
+    "level": "N5",
+    "order": 6,
+    "titles": {
+      "en": "Topic は vs. Subject が",
+      "pt-BR": "Tópico は vs. Sujeito が",
+      "es": "Tema は vs. Sujeto が"
+    },
+    "explanations": {
+      "en": "は sets the stage (\"as for X\"); が spotlights the exact subject or new information (and pairs with すき, \"like\").",
+      "pt-BR": "は abre o assunto (\"quanto a X\"); が destaca o sujeito exato ou informação nova (e acompanha すき, \"gostar\").",
+      "es": "は introduce el tema (\"en cuanto a X\"); が enfoca el sujeto exacto o información nueva (y acompaña a すき, \"gustar\")."
+    },
+    "examples": [
+      {
+        "sentence": "わたし は すし が すき です。",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "gloss": {
+              "en": "topic",
+              "pt-BR": "tópico",
+              "es": "tema"
+            }
+          },
+          {
+            "surface": "すし",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "querido/gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like sushi.",
+          "pt-BR": "Eu gosto de sushi.",
+          "es": "Me gusta el sushi."
+        }
+      },
+      {
+        "sentence": "そら が あおい です。",
+        "tokens": [
+          {
+            "surface": "そら",
+            "gloss": {
+              "en": "sky",
+              "pt-BR": "céu",
+              "es": "cielo"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "あおい",
+            "gloss": {
+              "en": "blue",
+              "pt-BR": "azul",
+              "es": "azul"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is",
+              "pt-BR": "está/é",
+              "es": "es"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The sky is blue.",
+          "pt-BR": "O céu está azul.",
+          "es": "El cielo es azul."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:wa_vs_ga:drill_1",
+        "prompt": {
+          "en": "わたし は ねこ ___ すき です。",
+          "pt-BR": "わたし は ねこ ___ すき です。",
+          "es": "わたし は ねこ ___ すき です。"
+        },
+        "options": [
+          "が",
+          "を",
+          "へ"
+        ],
+        "correctOption": "が"
+      }
+    ]
+  }
+}

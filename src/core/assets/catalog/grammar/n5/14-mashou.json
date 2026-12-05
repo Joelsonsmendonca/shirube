@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:mashou",
+    "language": "ja",
+    "level": "N5",
+    "order": 14,
+    "titles": {
+      "en": "ましょう / ませんか — Inviting",
+      "pt-BR": "ましょう / ませんか — Convidar",
+      "es": "ましょう / ませんか — Invitar"
+    },
+    "explanations": {
+      "en": "ましょう means \"let's ...\" and ませんか politely invites: \"won't you ...?\"",
+      "pt-BR": "ましょう quer dizer \"vamos ...\" e ませんか faz um convite educado: \"que tal ...?\"",
+      "es": "ましょう significa \"vamos a ...\" y ませんか invita con cortesía: \"¿por qué no ...?\""
+    },
+    "examples": [
+      {
+        "sentence": "こうえん に いきましょう。",
+        "tokens": [
+          {
+            "surface": "こうえん",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "に",
+            "gloss": {
+              "en": "to",
+              "pt-BR": "para",
+              "es": "a"
+            }
+          },
+          {
+            "surface": "いきましょう",
+            "gloss": {
+              "en": "let's go",
+              "pt-BR": "vamos",
+              "es": "vamos"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Let's go to the park.",
+          "pt-BR": "Vamos ao parque.",
+          "es": "Vamos al parque."
+        }
+      },
+      {
+        "sentence": "えいが を みませんか。",
+        "tokens": [
+          {
+            "surface": "えいが",
+            "gloss": {
+              "en": "movie",
+              "pt-BR": "filme",
+              "es": "película"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "みませんか",
+            "gloss": {
+              "en": "won't you watch?",
+              "pt-BR": "que tal assistir?",
+              "es": "¿por qué no vemos?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Would you like to watch a movie?",
+          "pt-BR": "Que tal assistir a um filme?",
+          "es": "¿Vemos una película?"
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:mashou:drill_1",
+        "prompt": {
+          "en": "ごはん を たべ___。 (let's eat)",
+          "pt-BR": "ごはん を たべ___。 (vamos comer)",
+          "es": "ごはん を たべ___。 (vamos a comer)"
+        },
+        "options": [
+          "ましょう",
+          "たい",
+          "ました"
+        ],
+        "correctOption": "ましょう"
+      }
+    ]
+  }
+}

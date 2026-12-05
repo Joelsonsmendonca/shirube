@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:ie",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いえ",
+      "reading": "ie",
+      "translations": {
+        "en": "house",
+        "pt-BR": "casa",
+        "es": "casa"
+      }
+    },
+    {
+      "id": "ja:word:eki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "えき",
+      "reading": "eki",
+      "translations": {
+        "en": "station",
+        "pt-BR": "estação",
+        "es": "estación"
+      }
+    },
+    {
+      "id": "ja:word:nihon",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "にほん",
+      "reading": "nihon",
+      "translations": {
+        "en": "Japan",
+        "pt-BR": "Japão",
+        "es": "Japón"
+      }
+    },
+    {
+      "id": "ja:word:uchi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うち",
+      "reading": "uchi",
+      "translations": {
+        "en": "home",
+        "pt-BR": "casa (lar)",
+        "es": "casa (hogar)"
+      }
+    },
+    {
+      "id": "ja:word:heya",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "へや",
+      "reading": "heya",
+      "translations": {
+        "en": "room",
+        "pt-BR": "quarto",
+        "es": "habitación"
+      }
+    },
+    {
+      "id": "ja:word:mado",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まど",
+      "reading": "mado",
+      "translations": {
+        "en": "window",
+        "pt-BR": "janela",
+        "es": "ventana"
+      }
+    },
+    {
+      "id": "ja:word:mise",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みせ",
+      "reading": "mise",
+      "translations": {
+        "en": "shop",
+        "pt-BR": "loja",
+        "es": "tienda"
+      }
+    },
+    {
+      "id": "ja:word:machi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "まち",
+      "reading": "machi",
+      "translations": {
+        "en": "town",
+        "pt-BR": "cidade",
+        "es": "ciudad"
+      }
+    },
+    {
+      "id": "ja:word:kuni",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くに",
+      "reading": "kuni",
+      "translations": {
+        "en": "country",
+        "pt-BR": "país",
+        "es": "país"
+      }
+    },
+    {
+      "id": "ja:word:michi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "みち",
+      "reading": "michi",
+      "translations": {
+        "en": "road, way",
+        "pt-BR": "caminho, rua",
+        "es": "camino, calle"
+      }
+    },
+    {
+      "id": "ja:word:ue",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うえ",
+      "reading": "ue",
+      "translations": {
+        "en": "up / above",
+        "pt-BR": "cima",
+        "es": "arriba"
+      }
+    },
+    {
+      "id": "ja:word:hoteru",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ホテル",
+      "reading": "hoteru",
+      "translations": {
+        "en": "hotel",
+        "pt-BR": "hotel",
+        "es": "hotel"
+      }
+    },
+    {
+      "id": "ja:word:toire",
+      "language": "ja",
+      "script": "katakana",
+      "text": "トイレ",
+      "reading": "toire",
+      "translations": {
+        "en": "toilet",
+        "pt-BR": "banheiro",
+        "es": "baño"
+      }
+    },
+    {
+      "id": "ja:word:doa",
+      "language": "ja",
+      "script": "katakana",
+      "text": "ドア",
+      "reading": "doa",
+      "translations": {
+        "en": "door",
+        "pt-BR": "porta",
+        "es": "puerta"
+      }
+    }
+  ]
+}

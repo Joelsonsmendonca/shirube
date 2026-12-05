@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:tai",
+    "language": "ja",
+    "level": "N5",
+    "order": 13,
+    "titles": {
+      "en": "たい — Wanting to do",
+      "pt-BR": "たい — Querer fazer",
+      "es": "たい — Querer hacer"
+    },
+    "explanations": {
+      "en": "Replace ます with たい to say what you want to do: たべます becomes たべたい (\"I want to eat\").",
+      "pt-BR": "Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい (\"quero comer\").",
+      "es": "Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい (\"quiero comer\")."
+    },
+    "examples": [
+      {
+        "sentence": "にほん に いきたい です。",
+        "tokens": [
+          {
+            "surface": "にほん",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "に",
+            "gloss": {
+              "en": "to",
+              "pt-BR": "para",
+              "es": "a"
+            }
+          },
+          {
+            "surface": "いきたい",
+            "gloss": {
+              "en": "want to go",
+              "pt-BR": "quero ir",
+              "es": "quiero ir"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I want to go to Japan.",
+          "pt-BR": "Eu quero ir ao Japão.",
+          "es": "Quiero ir a Japón."
+        }
+      },
+      {
+        "sentence": "みず を のみたい です。",
+        "tokens": [
+          {
+            "surface": "みず",
+            "gloss": {
+              "en": "water",
+              "pt-BR": "água",
+              "es": "agua"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "のみたい",
+            "gloss": {
+              "en": "want to drink",
+              "pt-BR": "quero beber",
+              "es": "quiero beber"
+            }
+          },
+          {
+            "surface": "です",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I want to drink water.",
+          "pt-BR": "Quero beber água.",
+          "es": "Quiero beber agua."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:tai:drill_1",
+        "prompt": {
+          "en": "すし を たべ___ です。",
+          "pt-BR": "すし を たべ___ です。",
+          "es": "すし を たべ___ です。"
+        },
+        "options": [
+          "たい",
+          "ます",
+          "ました"
+        ],
+        "correctOption": "たい"
+      }
+    ]
+  }
+}

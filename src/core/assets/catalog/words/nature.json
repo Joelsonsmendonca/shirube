@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:yama",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やま",
+      "reading": "yama",
+      "translations": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      }
+    },
+    {
+      "id": "ja:word:ike",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いけ",
+      "reading": "ike",
+      "translations": {
+        "en": "pond",
+        "pt-BR": "lago",
+        "es": "estanque"
+      }
+    },
+    {
+      "id": "ja:word:sora",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "そら",
+      "reading": "sora",
+      "translations": {
+        "en": "sky",
+        "pt-BR": "céu",
+        "es": "cielo"
+      }
+    },
+    {
+      "id": "ja:word:hana",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "はな",
+      "reading": "hana",
+      "translations": {
+        "en": "flower",
+        "pt-BR": "flor",
+        "es": "flor"
+      }
+    },
+    {
+      "id": "ja:word:hoshi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ほし",
+      "reading": "hoshi",
+      "translations": {
+        "en": "star",
+        "pt-BR": "estrela",
+        "es": "estrella"
+      }
+    },
+    {
+      "id": "ja:word:tsuki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "つき",
+      "reading": "tsuki",
+      "translations": {
+        "en": "moon",
+        "pt-BR": "lua",
+        "es": "luna"
+      }
+    },
+    {
+      "id": "ja:word:yuki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ゆき",
+      "reading": "yuki",
+      "translations": {
+        "en": "snow",
+        "pt-BR": "neve",
+        "es": "nieve"
+      }
+    },
+    {
+      "id": "ja:word:sakura",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さくら",
+      "reading": "sakura",
+      "translations": {
+        "en": "cherry blossom",
+        "pt-BR": "cerejeira",
+        "es": "flor de cerezo"
+      }
+    },
+    {
+      "id": "ja:word:mori",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "もり",
+      "reading": "mori",
+      "translations": {
+        "en": "forest",
+        "pt-BR": "floresta",
+        "es": "bosque"
+      }
+    },
+    {
+      "id": "ja:word:kawa",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かわ",
+      "reading": "kawa",
+      "translations": {
+        "en": "river",
+        "pt-BR": "rio",
+        "es": "río"
+      }
+    },
+    {
+      "id": "ja:word:umi",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "うみ",
+      "reading": "umi",
+      "translations": {
+        "en": "sea",
+        "pt-BR": "mar",
+        "es": "mar"
+      }
+    },
+    {
+      "id": "ja:word:shima",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "しま",
+      "reading": "shima",
+      "translations": {
+        "en": "island",
+        "pt-BR": "ilha",
+        "es": "isla"
+      }
+    },
+    {
+      "id": "ja:word:ame",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あめ",
+      "reading": "ame",
+      "translations": {
+        "en": "rain",
+        "pt-BR": "chuva",
+        "es": "lluvia"
+      }
+    },
+    {
+      "id": "ja:word:kaze",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "かぜ",
+      "reading": "kaze",
+      "translations": {
+        "en": "wind",
+        "pt-BR": "vento",
+        "es": "viento"
+      }
+    },
+    {
+      "id": "ja:word:kumo",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "くも",
+      "reading": "kumo",
+      "translations": {
+        "en": "cloud",
+        "pt-BR": "nuvem",
+        "es": "nube"
+      }
+    }
+  ]
+}

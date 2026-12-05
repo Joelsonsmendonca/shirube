@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:tsu_counter",
+    "language": "ja",
+    "level": "N5",
+    "order": 18,
+    "titles": {
+      "en": "ひとつ, ふたつ — Counting things",
+      "pt-BR": "ひとつ, ふたつ — Contar coisas",
+      "es": "ひとつ, ふたつ — Contar cosas"
+    },
+    "explanations": {
+      "en": "For everyday objects, count with ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). The number goes right before the verb.",
+      "pt-BR": "Para objetos do dia a dia, conte com ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). O número vem logo antes do verbo.",
+      "es": "Para objetos cotidianos, cuenta con ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5). El número va justo antes del verbo."
+    },
+    "examples": [
+      {
+        "sentence": "りんご を ふたつ かいました。",
+        "tokens": [
+          {
+            "surface": "りんご",
+            "gloss": {
+              "en": "apple",
+              "pt-BR": "maçã",
+              "es": "manzana"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "ふたつ",
+            "gloss": {
+              "en": "two (things)",
+              "pt-BR": "duas (coisas)",
+              "es": "dos (cosas)"
+            }
+          },
+          {
+            "surface": "かいました",
+            "gloss": {
+              "en": "bought",
+              "pt-BR": "comprei",
+              "es": "compré"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I bought two apples.",
+          "pt-BR": "Comprei duas maçãs.",
+          "es": "Compré dos manzanas."
+        }
+      },
+      {
+        "sentence": "たまご が ひとつ あります。",
+        "tokens": [
+          {
+            "surface": "たまご",
+            "gloss": {
+              "en": "egg",
+              "pt-BR": "ovo",
+              "es": "huevo"
+            }
+          },
+          {
+            "surface": "が",
+            "gloss": {
+              "en": "subject",
+              "pt-BR": "sujeito",
+              "es": "sujeto"
+            }
+          },
+          {
+            "surface": "ひとつ",
+            "gloss": {
+              "en": "one (thing)",
+              "pt-BR": "um (coisa)",
+              "es": "uno (cosa)"
+            }
+          },
+          {
+            "surface": "あります",
+            "gloss": {
+              "en": "there is",
+              "pt-BR": "tem",
+              "es": "hay"
+            }
+          }
+        ],
+        "translations": {
+          "en": "There is one egg.",
+          "pt-BR": "Tem um ovo.",
+          "es": "Hay un huevo."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:tsu_counter:drill_1",
+        "prompt": {
+          "en": "みかん を ___ ください。 (2)",
+          "pt-BR": "みかん を ___ ください。 (2)",
+          "es": "みかん を ___ ください。 (2)"
+        },
+        "options": [
+          "ふたつ",
+          "ひとつ",
+          "いつつ"
+        ],
+        "correctOption": "ふたつ"
+      }
+    ]
+  }
+}

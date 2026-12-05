@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:te_kudasai",
+    "language": "ja",
+    "level": "N5",
+    "order": 19,
+    "titles": {
+      "en": "て ください — Asking politely",
+      "pt-BR": "て ください — Pedir com educação",
+      "es": "て ください — Pedir con cortesía"
+    },
+    "explanations": {
+      "en": "A verb in the て form plus ください politely asks someone to do it: みて ください (\"please look\").",
+      "pt-BR": "Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください (\"olhe, por favor\").",
+      "es": "Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください (\"mira, por favor\")."
+    },
+    "examples": [
+      {
+        "sentence": "ここ に なまえ を かいて ください。",
+        "tokens": [
+          {
+            "surface": "ここ",
+            "gloss": {
+              "en": "here",
+              "pt-BR": "aqui",
+              "es": "aquí"
+            }
+          },
+          {
+            "surface": "に",
+            "gloss": {
+              "en": "to",
+              "pt-BR": "para",
+              "es": "a"
+            }
+          },
+          {
+            "surface": "なまえ",
+            "gloss": {
+              "en": "name",
+              "pt-BR": "nome",
+              "es": "nombre"
+            }
+          },
+          {
+            "surface": "を",
+            "gloss": {
+              "en": "object",
+              "pt-BR": "objeto",
+              "es": "objeto"
+            }
+          },
+          {
+            "surface": "かいて",
+            "gloss": {
+              "en": "write (て form)",
+              "pt-BR": "escreva (forma て)",
+              "es": "escribe (forma て)"
+            }
+          },
+          {
+            "surface": "ください",
+            "gloss": {
+              "en": "please",
+              "pt-BR": "por favor",
+              "es": "por favor"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please write your name here.",
+          "pt-BR": "Escreva seu nome aqui, por favor.",
+          "es": "Escribe tu nombre aquí, por favor."
+        }
+      },
+      {
+        "sentence": "もう いちど いって ください。",
+        "tokens": [
+          {
+            "surface": "もう いちど",
+            "gloss": {
+              "en": "once more",
+              "pt-BR": "mais uma vez",
+              "es": "una vez más"
+            }
+          },
+          {
+            "surface": "いって",
+            "gloss": {
+              "en": "say (て form)",
+              "pt-BR": "diga (forma て)",
+              "es": "di (forma て)"
+            }
+          },
+          {
+            "surface": "ください",
+            "gloss": {
+              "en": "please",
+              "pt-BR": "por favor",
+              "es": "por favor"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please say it once more.",
+          "pt-BR": "Diga mais uma vez, por favor.",
+          "es": "Dilo una vez más, por favor."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:te_kudasai:drill_1",
+        "prompt": {
+          "en": "これ を み___ ください。",
+          "pt-BR": "これ を み___ ください。",
+          "es": "これ を み___ ください。"
+        },
+        "options": [
+          "て",
+          "た",
+          "ます"
+        ],
+        "correctOption": "て"
+      }
+    ]
+  }
+}

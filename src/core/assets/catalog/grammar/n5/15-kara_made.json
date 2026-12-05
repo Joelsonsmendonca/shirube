@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "lesson": {
+    "id": "ja:grammar:kara_made",
+    "language": "ja",
+    "level": "N5",
+    "order": 15,
+    "titles": {
+      "en": "から / まで — From ... to ...",
+      "pt-BR": "から / まで — De ... até ...",
+      "es": "から / まで — Desde ... hasta ..."
+    },
+    "explanations": {
+      "en": "から marks where or when something starts, まで where or when it ends.",
+      "pt-BR": "から marca onde ou quando algo começa, e まで onde ou quando termina.",
+      "es": "から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina."
+    },
+    "examples": [
+      {
+        "sentence": "うち から えき まで あるきます。",
+        "tokens": [
+          {
+            "surface": "うち",
+            "gloss": {
+              "en": "home",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "から",
+            "gloss": {
+              "en": "from",
+              "pt-BR": "de",
+              "es": "desde"
+            }
+          },
+          {
+            "surface": "えき",
+            "gloss": {
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
+            }
+          },
+          {
+            "surface": "まで",
+            "gloss": {
+              "en": "to, until",
+              "pt-BR": "até",
+              "es": "hasta"
+            }
+          },
+          {
+            "surface": "あるきます",
+            "gloss": {
+              "en": "walk",
+              "pt-BR": "ando",
+              "es": "camino"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I walk from home to the station.",
+          "pt-BR": "Eu ando de casa até a estação.",
+          "es": "Camino de casa a la estación."
+        }
+      },
+      {
+        "sentence": "げつようび から きんようび まで はたらきます。",
+        "tokens": [
+          {
+            "surface": "げつようび",
+            "gloss": {
+              "en": "Monday",
+              "pt-BR": "segunda-feira",
+              "es": "lunes"
+            }
+          },
+          {
+            "surface": "から",
+            "gloss": {
+              "en": "from",
+              "pt-BR": "de",
+              "es": "desde"
+            }
+          },
+          {
+            "surface": "きんようび",
+            "gloss": {
+              "en": "Friday",
+              "pt-BR": "sexta-feira",
+              "es": "viernes"
+            }
+          },
+          {
+            "surface": "まで",
+            "gloss": {
+              "en": "to, until",
+              "pt-BR": "até",
+              "es": "hasta"
+            }
+          },
+          {
+            "surface": "はたらきます",
+            "gloss": {
+              "en": "work",
+              "pt-BR": "trabalho",
+              "es": "trabajo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I work from Monday to Friday.",
+          "pt-BR": "Eu trabalho de segunda a sexta.",
+          "es": "Trabajo de lunes a viernes."
+        }
+      }
+    ],
+    "drills": [
+      {
+        "srsItemId": "ja:grammar:kara_made:drill_1",
+        "prompt": {
+          "en": "くじ ___ ごじ まで べんきょう します。",
+          "pt-BR": "くじ ___ ごじ まで べんきょう します。",
+          "es": "くじ ___ ごじ まで べんきょう します。"
+        },
+        "options": [
+          "から",
+          "まで",
+          "を"
+        ],
+        "correctOption": "から"
+      }
+    ]
+  }
+}

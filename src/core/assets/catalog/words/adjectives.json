@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "words": [
+    {
+      "id": "ja:word:ookii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おおきい",
+      "reading": "ookii",
+      "translations": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      }
+    },
+    {
+      "id": "ja:word:chiisai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ちいさい",
+      "reading": "chiisai",
+      "translations": {
+        "en": "small",
+        "pt-BR": "pequeno",
+        "es": "pequeño"
+      }
+    },
+    {
+      "id": "ja:word:atsui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あつい",
+      "reading": "atsui",
+      "translations": {
+        "en": "hot",
+        "pt-BR": "quente",
+        "es": "caliente"
+      }
+    },
+    {
+      "id": "ja:word:samui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "さむい",
+      "reading": "samui",
+      "translations": {
+        "en": "cold (weather)",
+        "pt-BR": "frio (tempo)",
+        "es": "frío (clima)"
+      }
+    },
+    {
+      "id": "ja:word:takai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "たかい",
+      "reading": "takai",
+      "translations": {
+        "en": "expensive, tall",
+        "pt-BR": "caro, alto",
+        "es": "caro, alto"
+      }
+    },
+    {
+      "id": "ja:word:yasui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "やすい",
+      "reading": "yasui",
+      "translations": {
+        "en": "cheap",
+        "pt-BR": "barato",
+        "es": "barato"
+      }
+    },
+    {
+      "id": "ja:word:oishii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "おいしい",
+      "reading": "oishii",
+      "translations": {
+        "en": "delicious",
+        "pt-BR": "gostoso",
+        "es": "delicioso"
+      }
+    },
+    {
+      "id": "ja:word:ii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "いい",
+      "reading": "ii",
+      "translations": {
+        "en": "good",
+        "pt-BR": "bom",
+        "es": "bueno"
+      }
+    },
+    {
+      "id": "ja:word:atarashii",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "あたらしい",
+      "reading": "atarashii",
+      "translations": {
+        "en": "new",
+        "pt-BR": "novo",
+        "es": "nuevo"
+      }
+    },
+    {
+      "id": "ja:word:furui",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "ふるい",
+      "reading": "furui",
+      "translations": {
+        "en": "old (things)",
+        "pt-BR": "velho (coisas)",
+        "es": "viejo (cosas)"
+      }
+    },
+    {
+      "id": "ja:word:suki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "すき",
+      "reading": "suki",
+      "translations": {
+        "en": "liked, favorite",
+        "pt-BR": "de que se gosta",
+        "es": "que gusta"
+      }
+    },
+    {
+      "id": "ja:word:kirai",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "きらい",
+      "reading": "kirai",
+      "translations": {
+        "en": "disliked",
+        "pt-BR": "de que não se gosta",
+        "es": "que no gusta"
+      }
+    },
+    {
+      "id": "ja:word:genki",
+      "language": "ja",
+      "script": "hiragana",
+      "text": "げんき",
+      "reading": "genki",
+      "translations": {
+        "en": "well, energetic",
+        "pt-BR": "bem, animado",
+        "es": "bien, con energía"
+      }
+    }
+  ]
+}

@@ -6,9 +6,11 @@ import 'package:shirube_app/src/services/local_sync_service.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_core/shirube_core.dart';
+import 'support/test_content.dart';
 
 Future<AppController> _makeController(DateTime now) async {
   final c = AppController(
+    content: testContent(),
     store: MemoryLocalStore(),
     audio: NoopAudioService(),
     reminders: NoopReminderService(),
