@@ -527,6 +527,9 @@ class AppController extends ChangeNotifier {
   Future<UpdateCheckResult> checkForUpdateDetails() =>
       _updater.checkWithManifest();
 
+  Future<ReleaseNotes?> releaseNotesFor(String version) =>
+      _updater.fetchReleaseNotes(version);
+
   Future<bool> downloadAndInstallUpdate(
     ReleaseAsset asset, {
     void Function(int received, int total)? onProgress,

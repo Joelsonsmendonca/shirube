@@ -159,10 +159,28 @@ jobs:
     needs: [linux, windows, macos, android]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/release-notes
+
       - uses: actions/download-artifact@v4
         with:
           path: release-artifacts
           merge-multiple: true
+
+      # Published as its own asset, never inside latest.json: installed 0.1.0
+      # clients reject unknown manifest fields and would stop updating.
+      - name: Attach release notes shown before installing
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          CLEAN_VER="${VERSION#v}"
+          NOTES="docs/release-notes/${CLEAN_VER}.json"
+          if [ ! -f "$NOTES" ]; then
+            echo "::error::$NOTES is missing; write the pt-BR, en and es notes before releasing."
+            exit 1
+          fi
+          cp "$NOTES" release-artifacts/notes.json
 
       - name: Generate SHA-256 latest.json manifest
         env:

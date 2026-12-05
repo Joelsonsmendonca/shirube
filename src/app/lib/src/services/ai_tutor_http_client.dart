@@ -250,6 +250,8 @@ class ServerlessUpdateService {
     this.manifestUrl =
         'https://github.com/Joelsonsmendonca/shirube/releases/latest/download/latest.json',
     this.currentVersion = appVersion,
+    this.releaseDownloadBase =
+        'https://github.com/Joelsonsmendonca/shirube/releases/download',
     this.downloadIdleTimeout = const Duration(seconds: 15),
     http.Client? httpClient,
   }) : _client = httpClient ?? http.Client();
@@ -259,6 +261,7 @@ class ServerlessUpdateService {
 
   final String manifestUrl;
   final String currentVersion;
+  final String releaseDownloadBase;
 
   /// Measured between chunks, not over the whole download: a fixed total limit
   /// cut off large installers on slow but working connections.
@@ -304,6 +307,30 @@ class ServerlessUpdateService {
       latestVersion: manifest.version,
       notesUrl: manifest.notesUrl,
     );
+  }
+
+  /// Returns null when the notes cannot be shown (offline, slow, missing or
+  /// invalid): the approved fallback is the install dialog with the version
+  /// alone, so none of these may block installing.
+  Future<ReleaseNotes?> fetchReleaseNotes(String version) async {
+    try {
+      final resp = await _client
+          .get(Uri.parse('$releaseDownloadBase/v$version/notes.json'))
+          .timeout(AutoUpdateManifest.defaultCheckTimeout);
+      if (resp.statusCode != 200) return null;
+      return ReleaseNotes.parseJson(utf8.decode(resp.bodyBytes),
+          expectedVersion: version);
+    } on TimeoutException {
+      return null;
+    } on SocketException {
+      return null;
+    } on http.ClientException {
+      return null;
+    } on FormatException {
+      return null;
+    } on DomainError {
+      return null;
+    }
   }
 
   Future<Uint8List> downloadVerifiedBytes(

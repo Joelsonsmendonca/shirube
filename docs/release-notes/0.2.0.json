@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "notes": {
+    "pt-BR": [
+      "A revisão FSRS agora fica sempre na tela inicial, com o que há para hoje ou quando é a próxima.",
+      "O app avisa sozinho quando sai uma versão nova (no máximo 1 vez por dia) e mostra estas novidades antes de instalar.",
+      "Download da atualização com barra de progresso; só desiste depois de 15 s sem receber dados.",
+      "No Linux, a atualização troca o app e o reabre sozinha quando instalado pelo .tar.gz.",
+      "Erros de backup, atualização, Anki, Tutor IA e sincronização aparecem com mensagens claras, não mais como códigos."
+    ],
+    "en": [
+      "The FSRS review now always sits on the home screen, with what is due today or when the next one comes.",
+      "The app tells you when a new version is out (at most once a day) and shows these notes before installing.",
+      "Update download with a progress bar; it only gives up after 15 s without receiving data.",
+      "On Linux, the update swaps the app and reopens it by itself when installed from the .tar.gz.",
+      "Backup, update, Anki, AI tutor and sync errors now show clear messages instead of codes."
+    ],
+    "es": [
+      "El repaso FSRS ahora está siempre en la pantalla de inicio, con lo que toca hoy o cuándo es el próximo.",
+      "La app avisa sola cuando sale una versión nueva (como máximo 1 vez al día) y muestra estas novedades antes de instalar.",
+      "Descarga de la actualización con barra de progreso; solo se rinde tras 15 s sin recibir datos.",
+      "En Linux, la actualización reemplaza la app y la vuelve a abrir sola cuando se instaló desde el .tar.gz.",
+      "Los errores de copia, actualización, Anki, tutor IA y sincronización muestran mensajes claros en vez de códigos."
+    ]
+  }
+}

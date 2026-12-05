@@ -5,12 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shirube_app/src/app.dart';
+import 'package:shirube_app/src/screens/settings_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
 import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_core/shirube_core.dart';
+
+final _notes = jsonEncode(<String, Object?>{
+  'version': '0.9.0',
+  'notes': <String, Object?>{
+    'en': <String>['Review always visible.'],
+    'pt-BR': <String>['Revisão sempre visível.'],
+  },
+});
 
 final _manifest = jsonEncode(<String, Object?>{
   'version': '0.9.0',
@@ -35,12 +44,16 @@ final _manifest = jsonEncode(<String, Object?>{
 void main() {
   late MemoryLocalStore store;
   late int requests;
+  late int notesRequests;
+  late int downloads;
   late bool online;
   late DateTime now;
 
   setUp(() {
     store = MemoryLocalStore();
     requests = 0;
+    notesRequests = 0;
+    downloads = 0;
     online = true;
     now = DateTime(2026, 12, 5, 9, 0);
   });
@@ -54,7 +67,15 @@ void main() {
       clock: () => now,
       updater: ServerlessUpdateService(
         currentVersion: '0.1.0',
-        httpClient: MockClient((_) async {
+        httpClient: MockClient((req) async {
+          if (req.url.path.endsWith('/notes.json')) {
+            notesRequests++;
+            return http.Response.bytes(utf8.encode(_notes), 200);
+          }
+          if (req.url.path.endsWith('.bin')) {
+            downloads++;
+            return http.Response('', 404);
+          }
           requests++;
           if (!online) throw http.ClientException('offline');
           return http.Response(_manifest, 200);
@@ -113,7 +134,24 @@ void main() {
     await tester.tap(find.text('Ver'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Instalar 0.9.0'), 300,
-        scrollable: find.byType(Scrollable).first);
+        scrollable: find
+            .descendant(
+                of: find.byType(SettingsScreen),
+                matching: find.byType(Scrollable))
+            .first);
+    await tester.pumpAndSettle();
+    expect(find.text('Instalar 0.9.0'), findsOneWidget);
+
+    await tester.tap(find.text('Instalar 0.9.0'));
+    await tester.pumpAndSettle();
+    expect(notesRequests, 1);
+    expect(find.text('Novidades da versão 0.9.0'), findsOneWidget);
+    expect(find.text('Revisão sempre visível.'), findsOneWidget);
+
+    await tester.tap(find.text('Agora não'));
+    await tester.pumpAndSettle();
+    expect(find.text('Novidades da versão 0.9.0'), findsNothing);
+    expect(downloads, 0);
     expect(find.text('Instalar 0.9.0'), findsOneWidget);
   });
 }

@@ -215,14 +215,67 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<bool> _confirmInstall(String version, ReleaseNotes? notes) async {
+    final c = widget.controller;
+    final lines = notes?.linesFor(c.uiLocale) ?? const <String>[];
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(lines.isEmpty
+            ? c.t(
+                'update.install_confirm', <String, Object>{'version': version})
+            : c.t('update.whats_new', <String, Object>{'version': version})),
+        content: lines.isEmpty
+            ? null
+            : SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    for (final line in lines)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            const Text('・'),
+                            Expanded(child: Text(line)),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(c.t('update.not_now')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(c.t('update.install')),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
   Future<void> _installVerifiedUpdate() async {
     final c = widget.controller;
-    final asset = _availableUpdate?.evaluation.asset;
-    if (asset == null) return;
-    setState(() {
-      _updateBusy = true;
-      _downloadProgress = 0;
-    });
+    final update = _availableUpdate;
+    final asset = update?.evaluation.asset;
+    if (update == null || asset == null) return;
+    setState(() => _updateBusy = true);
+    final notes = await c.releaseNotesFor(update.latestVersion);
+    if (!mounted) return;
+    final confirmed = await _confirmInstall(update.latestVersion, notes);
+    if (!mounted) return;
+    if (!confirmed) {
+      setState(() => _updateBusy = false);
+      return;
+    }
+    setState(() => _downloadProgress = 0);
     _showMessage(c.t('update.downloading'));
     try {
       await c.downloadAndInstallUpdate(
