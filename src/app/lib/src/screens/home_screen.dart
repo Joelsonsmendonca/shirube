@@ -25,6 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final palette = context.palette;
     final activeBatch = c.activeBatch;
     final streak = c.streak;
+    final reviewsDue = c.dueReviewCount > 0;
     final batches =
         c.catalog.batches.where((b) => b.script == _selectedScript).toList();
 
@@ -100,6 +101,12 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             const SizedBox(height: 28),
+            _ReviewCard(
+              controller: c,
+              onOpenReview: () => _openReview(context),
+              onOpenBatch: () => _openBatch(context, activeBatch),
+            ),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
@@ -117,12 +124,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontWeight: FontWeight.w600,
                       color: palette.inkPrimary,
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    c.t('study.due_summary',
-                        <String, Object>{'count': c.dueReviewCount}),
-                    style: TextStyle(fontSize: 14, color: palette.inkSecondary),
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -150,45 +151,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     }).toList(),
                   ),
                   const SizedBox(height: 20),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: <Widget>[
-                      if (c.dueReviewCount > 0) ...<Widget>[
-                        FilledButton.icon(
-                          onPressed: () => _openReview(context),
-                          icon: const Icon(Icons.replay_rounded, size: 18),
-                          label: Text(
-                            c.t('review.start_now',
-                                <String, Object>{'count': c.dueReviewCount}),
-                          ),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () => _openBatch(context, activeBatch),
-                          icon: const Icon(Icons.brush_rounded, size: 18),
-                          label: Text(
-                            c.batchProgress.completedBatchIds.isEmpty
-                                ? c.t('study.start_session')
-                                : c.t('study.continue_batch'),
-                          ),
-                        ),
-                      ] else ...<Widget>[
-                        FilledButton.icon(
-                          onPressed: () => _openBatch(context, activeBatch),
-                          icon: const Icon(Icons.brush_rounded, size: 18),
-                          label: Text(
-                            c.batchProgress.completedBatchIds.isEmpty
-                                ? c.t('study.start_session')
-                                : c.t('study.continue_batch'),
-                          ),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () => _openReview(context),
-                          icon: const Icon(Icons.replay_rounded, size: 18),
-                          label: Text(c.t('review.title')),
-                        ),
-                      ],
-                    ],
+                  _BatchButton(
+                    primary: !reviewsDue,
+                    label: c.batchProgress.completedBatchIds.isEmpty
+                        ? c.t('study.start_session')
+                        : c.t('study.continue_batch'),
+                    onPressed: () => _openBatch(context, activeBatch),
                   ),
                 ],
               ),
@@ -387,6 +355,113 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => ConfusablePairsScreen(controller: widget.controller),
+      ),
+    );
+  }
+}
+
+class _BatchButton extends StatelessWidget {
+  const _BatchButton({
+    required this.primary,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final bool primary;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = const Icon(Icons.brush_rounded, size: 18);
+    return primary
+        ? FilledButton.icon(
+            onPressed: onPressed, icon: icon, label: Text(label))
+        : OutlinedButton.icon(
+            onPressed: onPressed, icon: icon, label: Text(label));
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({
+    required this.controller,
+    required this.onOpenReview,
+    required this.onOpenBatch,
+  });
+
+  final AppController controller;
+  final VoidCallback onOpenReview;
+  final VoidCallback onOpenBatch;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    final forecast = c.reviewForecast;
+    final notStarted = forecast.dueToday == 0 && forecast.nextDate == null;
+
+    final String message;
+    if (forecast.dueToday > 0) {
+      message = c.t('home.review_due_today',
+          <String, Object>{'count': forecast.dueToday});
+    } else if (notStarted) {
+      message = c.t('home.review_not_started');
+    } else if (forecast.daysUntilNext == 1) {
+      message = c.t('home.review_next_tomorrow',
+          <String, Object>{'count': forecast.nextCount});
+    } else {
+      message = c.t('home.review_next_in_days', <String, Object>{
+        'days': forecast.daysUntilNext!,
+        'count': forecast.nextCount,
+      });
+    }
+
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: notStarted ? onOpenBatch : onOpenReview,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Icon(Icons.replay_rounded, size: 22, color: palette.inkSecondary),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      c.t('review.title'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      message,
+                      style:
+                          TextStyle(fontSize: 14, color: palette.inkSecondary),
+                    ),
+                  ],
+                ),
+              ),
+              if (forecast.dueToday > 0) ...<Widget>[
+                const SizedBox(width: 12),
+                FilledButton(
+                  onPressed: onOpenReview,
+                  child: Text(c.t('home.review_now')),
+                ),
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }

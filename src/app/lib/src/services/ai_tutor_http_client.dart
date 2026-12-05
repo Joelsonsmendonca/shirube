@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../app_version.dart';
+import 'linux_self_update.dart';
 
 abstract interface class SecureVault {
   Future<String?> readApiKey();
@@ -243,12 +245,17 @@ class UpdateCheckResult {
   bool get updateAvailable => evaluation.updateAvailable;
 }
 
+enum UpdateInstallOutcome { installerOpened, folderOpened, relaunching }
+
 /// Serverless GitHub Releases update checker with 5s timeout, SHA-256 verification, and installer launch.
 class ServerlessUpdateService {
   ServerlessUpdateService({
     this.manifestUrl =
         'https://github.com/Joelsonsmendonca/shirube/releases/latest/download/latest.json',
     this.currentVersion = appVersion,
+    this.releaseDownloadBase =
+        'https://github.com/Joelsonsmendonca/shirube/releases/download',
+    this.downloadIdleTimeout = const Duration(seconds: 15),
     http.Client? httpClient,
   }) : _client = httpClient ?? http.Client();
 
@@ -257,108 +264,185 @@ class ServerlessUpdateService {
 
   final String manifestUrl;
   final String currentVersion;
+  final String releaseDownloadBase;
+
+  /// Measured between chunks, not over the whole download: a fixed total limit
+  /// cut off large installers on slow but working connections.
+  final Duration downloadIdleTimeout;
   final http.Client _client;
 
-  Future<AutoUpdateEvaluation?> checkQuietly() async {
-    final detailed = await checkWithManifest();
-    return detailed?.evaluation;
-  }
-
-  Future<UpdateCheckResult?> checkWithManifest() async {
+  Future<UpdateCheckResult?> checkQuietly() async {
     try {
-      final resp = await _client
-          .get(Uri.parse(manifestUrl))
-          .timeout(AutoUpdateManifest.defaultCheckTimeout);
-      if (resp.statusCode != 200) {
-        return null;
-      }
-      final manifest = AutoUpdateManifest.parseJson(resp.body);
-      final eval = AutoUpdateEvaluator.evaluate(
-        currentVersion: currentVersion,
-        manifest: manifest,
-        platformKey: _currentPlatformKey(),
-        osVersion: 35,
-      );
-      return UpdateCheckResult(
-        evaluation: eval,
-        latestVersion: manifest.version,
-        notesUrl: manifest.notesUrl,
-      );
-    } on Object {
-      // Airplane mode or unreachable GitHub never blocks offline usage.
+      return await checkWithManifest();
+    } on DomainError {
+      // The automatic check must never interrupt study offline; the manual
+      // button calls checkWithManifest and shows the error instead.
       return null;
     }
   }
 
-  /// Downloads the release asset into temp storage and enforces SHA-256 verification before install.
-  Future<String> downloadAndVerify(ReleaseAsset asset) async {
-    if (kIsWeb) {
-      throw const DomainError('UPDATE_WEB_UNSUPPORTED');
+  Future<UpdateCheckResult> checkWithManifest() async {
+    final http.Response resp;
+    try {
+      resp = await _client
+          .get(Uri.parse(manifestUrl))
+          .timeout(AutoUpdateManifest.defaultCheckTimeout);
+    } on SocketException {
+      throw const DomainError('UPDATE_OFFLINE');
+    } on http.ClientException {
+      throw const DomainError('UPDATE_OFFLINE');
+    } on TimeoutException {
+      throw const DomainError('UPDATE_CHECK_FAILED');
     }
-    final tempRoot = await getTemporaryDirectory();
-    final updatesDir = Directory(p.join(tempRoot.path, 'shirube_updates'));
-    await updatesDir.create(recursive: true);
+    if (resp.statusCode != 200) {
+      throw DomainError(
+          'UPDATE_CHECK_FAILED', <String, Object?>{'status': resp.statusCode});
+    }
+    final manifest = AutoUpdateManifest.parseJson(resp.body);
+    final eval = AutoUpdateEvaluator.evaluate(
+      currentVersion: currentVersion,
+      manifest: manifest,
+      platformKey: await _platformKeyFor(manifest),
+      osVersion: 35,
+    );
+    return UpdateCheckResult(
+      evaluation: eval,
+      latestVersion: manifest.version,
+      notesUrl: manifest.notesUrl,
+    );
+  }
 
-    final fileName = Uri.parse(asset.url).pathSegments.isNotEmpty
-        ? Uri.parse(asset.url).pathSegments.last
-        : 'shirube-update.bin';
-    final targetFile = File(p.join(updatesDir.path, fileName));
-
+  /// Returns null when the notes cannot be shown (offline, slow, missing or
+  /// invalid): the approved fallback is the install dialog with the version
+  /// alone, so none of these may block installing.
+  Future<ReleaseNotes?> fetchReleaseNotes(String version) async {
     try {
       final resp = await _client
-          .get(Uri.parse(asset.url))
-          .timeout(const Duration(seconds: 45));
+          .get(Uri.parse('$releaseDownloadBase/v$version/notes.json'))
+          .timeout(AutoUpdateManifest.defaultCheckTimeout);
+      if (resp.statusCode != 200) return null;
+      return ReleaseNotes.parseJson(utf8.decode(resp.bodyBytes),
+          expectedVersion: version);
+    } on TimeoutException {
+      return null;
+    } on SocketException {
+      return null;
+    } on http.ClientException {
+      return null;
+    } on FormatException {
+      return null;
+    } on DomainError {
+      return null;
+    }
+  }
+
+  Future<Uint8List> downloadVerifiedBytes(
+    ReleaseAsset asset, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    try {
+      final resp = await _client
+          .send(http.Request('GET', Uri.parse(asset.url)))
+          .timeout(downloadIdleTimeout);
       if (resp.statusCode != 200) {
-        throw const DomainError('UPDATE_DOWNLOAD_FAILED');
+        throw DomainError('UPDATE_DOWNLOAD_FAILED',
+            <String, Object?>{'status': resp.statusCode});
       }
-      final bytes = resp.bodyBytes;
+      final buffer = BytesBuilder(copy: false);
+      await for (final chunk in resp.stream.timeout(downloadIdleTimeout)) {
+        buffer.add(chunk);
+        onProgress?.call(buffer.length, asset.sizeBytes);
+      }
+      final bytes = buffer.takeBytes();
       if (!AutoUpdateEvaluator.verifyDownloadedBytes(
         bytes: bytes,
         expectedAsset: asset,
       )) {
-        if (await targetFile.exists()) {
-          await targetFile.delete();
-        }
         throw const DomainError('UPDATE_HASH_MISMATCH');
       }
-      await targetFile.writeAsBytes(bytes, flush: true);
-      return targetFile.path;
-    } on DomainError {
-      rethrow;
+      return bytes;
     } on TimeoutException {
       throw const DomainError('UPDATE_DOWNLOAD_TIMEOUT');
     } on SocketException {
       throw const DomainError('UPDATE_OFFLINE');
+    } on http.ClientException {
+      throw const DomainError('UPDATE_OFFLINE');
     }
   }
 
-  Future<bool> launchVerifiedInstaller(String verifiedFilePath) async {
-    if (kIsWeb) return false;
+  /// Nothing is written until the SHA-256 matches, so an interrupted or
+  /// tampered download never leaves an installer on disk.
+  Future<String> downloadAndVerify(
+    ReleaseAsset asset, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    if (kIsWeb) {
+      throw const DomainError('UPDATE_WEB_UNSUPPORTED');
+    }
+    final bytes = await downloadVerifiedBytes(asset, onProgress: onProgress);
+    final tempRoot = await getTemporaryDirectory();
+    final updatesDir = Directory(p.join(tempRoot.path, 'shirube_updates'));
+    await updatesDir.create(recursive: true);
+    final fileName = Uri.parse(asset.url).pathSegments.isNotEmpty
+        ? Uri.parse(asset.url).pathSegments.last
+        : 'shirube-update.bin';
+    final targetFile = File(p.join(updatesDir.path, fileName));
+    await targetFile.writeAsBytes(bytes, flush: true);
+    return targetFile.path;
+  }
+
+  Future<UpdateInstallOutcome> launchVerifiedInstaller(
+      String verifiedFilePath) async {
+    if (kIsWeb) throw const DomainError('UPDATE_WEB_UNSUPPORTED');
     if (Platform.isAndroid) {
       try {
         final ok = await _platformChannel.invokeMethod<bool>(
           'installApk',
           <String, Object?>{'filePath': verifiedFilePath},
         );
-        return ok ?? false;
-      } on Object {
-        return false;
+        if (ok != true) throw const DomainError('UPDATE_INSTALL_FAILED');
+        return UpdateInstallOutcome.installerOpened;
+      } on PlatformException catch (err) {
+        throw DomainError(err.code.startsWith('UPDATE_')
+            ? err.code
+            : 'UPDATE_INSTALL_FAILED');
       }
     }
     if (Platform.isLinux) {
+      if (verifiedFilePath.endsWith('.tar.gz')) {
+        final exe = await LinuxSelfUpdate.forRunningApp()
+            .swapFromTarball(verifiedFilePath);
+        await Process.start(exe, const <String>[],
+            mode: ProcessStartMode.detached);
+        return UpdateInstallOutcome.relaunching;
+      }
       await Process.start('xdg-open', <String>[p.dirname(verifiedFilePath)]);
-      return true;
+      return UpdateInstallOutcome.folderOpened;
     }
     if (Platform.isMacOS) {
       await Process.start('open', <String>[verifiedFilePath]);
-      return true;
+      return UpdateInstallOutcome.installerOpened;
     }
     if (Platform.isWindows) {
       await Process.start('explorer', <String>[verifiedFilePath]);
-      return true;
+      return UpdateInstallOutcome.installerOpened;
     }
-    return false;
+    throw const DomainError('UPDATE_OS_UNSUPPORTED');
   }
+
+  /// The .deb installs into root-owned /opt and keeps the "linux-x64" asset;
+  /// only a user-owned .tar.gz install can be swapped in place.
+  static Future<String> _platformKeyFor(AutoUpdateManifest manifest) async {
+    final key = _currentPlatformKey();
+    if (key == 'linux-x64' &&
+        manifest.assets.containsKey(linuxTarballKey) &&
+        await LinuxSelfUpdate.forRunningApp().canSwap()) {
+      return linuxTarballKey;
+    }
+    return key;
+  }
+
+  static const String linuxTarballKey = 'linux-x64-tarball';
 
   static String _currentPlatformKey() {
     if (kIsWeb) return 'web';

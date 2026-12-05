@@ -77,12 +77,9 @@ const Map<String, String> ptBrBundle = <String, String>{
   'backup.export_success': 'Backup exportado com sucesso.',
   'backup.import_success': 'Backup restaurado com segurança.',
   'update.available': 'A versão {version} está disponível para instalar.',
-  'update.checksum_failed':
-      'A verificação do arquivo falhou. Download descartado.',
   'ai.ask_tutor': 'Perguntar ao Tutor IA',
   'ai.question_hint': 'Tire uma dúvida sobre esta lição ou partícula',
   'ai.send': 'Perguntar',
-  'ai.timeout': 'O tutor IA demorou demais para responder. Tente novamente.',
   'mnemonic.edit_title': 'Mnemônico pessoal',
   'mnemonic.edit_hint':
       'Escreva sua própria dica visual para lembrar este caractere',
@@ -101,6 +98,13 @@ const Map<String, String> ptBrBundle = <String, String>{
   'sync.bt_refresh': 'Listar pareados',
   'sync.now': 'Sincronizar agora',
   'sync.success': 'Sincronizado com sucesso ({reviews} revisões no total).',
+  'home.review_due_today': 'Para revisar hoje: {count}',
+  'home.review_next_tomorrow': 'Tudo em dia. Próxima revisão amanhã: {count}',
+  'home.review_next_in_days':
+      'Tudo em dia. Próxima revisão em {days} dias: {count}',
+  'home.review_not_started':
+      'Aprenda o primeiro lote para começar as revisões.',
+  'home.review_now': 'Revisar agora',
   'review.title': 'Revisão FSRS',
   'review.start_now': 'Revisar pendentes ({count})',
   'review.all_caught_up': 'Tudo em dia hoje',
@@ -125,9 +129,15 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Enviadas {added} notas novas ao Anki ({skipped} já existiam).',
   'anki.tsv_saved': 'Arquivo .tsv do Anki exportado com sucesso.',
   'anki.nothing_new': 'Todos os itens aprendidos já foram enviados ao Anki.',
-  'anki.unavailable_fallback':
-      'Anki não encontrado ({code}). Você pode exportar o arquivo .tsv como alternativa.',
   'update.downloading': 'Baixando e validando SHA-256…',
+  'update.download_progress': 'Baixando: {percent}%',
+  'update.view': 'Ver',
+  'update.whats_new': 'Novidades da versão {version}',
+  'update.install_confirm': 'Instalar a versão {version}?',
+  'update.install': 'Instalar',
+  'update.not_now': 'Agora não',
+  'update.folder_opened':
+      'Atualização baixada e verificada. Abri a pasta: instale o arquivo por lá, porque o Shirube foi instalado pelo .deb.',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abrindo instalador…',
   'error.generic': 'Ocorreu um erro ({code}).',
@@ -167,4 +177,78 @@ const Map<String, String> ptBrBundle = <String, String>{
       'O Shirube precisa da permissão de dispositivos próximos para usar o Bluetooth. Libere nas configurações do sistema.',
   'error.SYNC_BT_DISABLED':
       'O Bluetooth está desligado. Ligue e tente de novo.',
+  'error.BACKUP_CORRUPT_JSON':
+      'O arquivo de backup está corrompido ou não é um backup do Shirube. Seu progresso não foi alterado.',
+  'error.BACKUP_INVALID_FIELD':
+      'O backup tem um campo inválido. Seu progresso não foi alterado.',
+  'error.BACKUP_UNKNOWN_FIELD':
+      'O backup tem um campo desconhecido. Seu progresso não foi alterado.',
+  'error.BACKUP_UNSUPPORTED_VERSION':
+      'Este backup veio de uma versão mais nova do Shirube. Atualize o app e tente de novo.',
+  'error.UPDATE_CHECK_FAILED':
+      'Não foi possível verificar atualizações agora. Tente de novo mais tarde.',
+  'error.UPDATE_OFFLINE':
+      'Sem internet para verificar atualizações. Tente de novo quando estiver conectado.',
+  'error.UPDATE_DOWNLOAD_TIMEOUT':
+      'O download parou de responder. Verifique a internet e tente de novo.',
+  'error.UPDATE_DOWNLOAD_FAILED':
+      'Não foi possível baixar a atualização. Tente de novo mais tarde.',
+  'error.UPDATE_HASH_MISMATCH':
+      'O arquivo baixado não confere com o publicado (SHA-256) e foi descartado. Nada foi instalado.',
+  'error.UPDATE_MANIFEST_INVALID_JSON':
+      'As informações da nova versão vieram ilegíveis. Tente de novo mais tarde.',
+  'error.UPDATE_MANIFEST_INVALID_FIELD':
+      'As informações da nova versão têm um campo inválido. Tente de novo mais tarde.',
+  'error.UPDATE_MANIFEST_UNKNOWN_FIELD':
+      'As informações da nova versão têm um campo desconhecido. Baixe a versão nova pelo site do GitHub.',
+  'error.UPDATE_INVALID_VERSION':
+      'O número da nova versão é inválido. Tente de novo mais tarde.',
+  'error.UPDATE_PLATFORM_ASSET_MISSING':
+      'A nova versão ainda não tem instalador para este sistema.',
+  'error.UPDATE_OS_UNSUPPORTED':
+      'A nova versão precisa de um sistema operacional mais novo que o deste aparelho.',
+  'error.UPDATE_FILE_MISSING':
+      'O instalador baixado sumiu antes de abrir. Tente atualizar de novo.',
+  'error.UPDATE_INSTALL_FAILED':
+      'Não foi possível abrir o instalador. Permita instalar apps do Shirube nas configurações do aparelho e tente de novo.',
+  'error.UPDATE_WEB_UNSUPPORTED':
+      'Na versão web, o Shirube se atualiza sozinho ao recarregar a página.',
+  'error.ANKI_CONNECT_UNREACHABLE':
+      'O Anki não respondeu. Abra o Anki no computador com o complemento AnkiConnect e tente de novo.',
+  'error.ANKI_CONNECT_INVALID_RESPONSE':
+      'O AnkiConnect respondeu algo inesperado. Atualize o complemento e tente de novo.',
+  'error.ANKI_CONNECT_ERROR':
+      'O Anki recusou o envio. Confira se o Anki está aberto e sem janelas de diálogo.',
+  'error.ANKI_PLATFORM_UNSUPPORTED':
+      'O envio direto ao Anki não funciona neste sistema. Exporte o arquivo .tsv.',
+  'error.ANKI_DROID_NOT_INSTALLED':
+      'O AnkiDroid não está instalado. Instale pela loja ou exporte o arquivo .tsv.',
+  'error.ANKI_DROID_PERMISSION_DENIED':
+      'O Shirube não tem permissão para usar o AnkiDroid. Toque em enviar de novo e aceite o pedido.',
+  'error.ANKI_DROID_UNAVAILABLE':
+      'O AnkiDroid não respondeu. Abra o AnkiDroid uma vez e tente de novo.',
+  'error.ANKI_DROID_FAILED':
+      'O AnkiDroid não aceitou os cartões. Tente de novo.',
+  'error.ANKI_DROID_EXPORT_FAILED':
+      'O AnkiDroid não aceitou os cartões. Tente de novo.',
+  'error.ANKI_DROID_DECK_ERROR':
+      'Não foi possível criar o baralho Shirube no AnkiDroid. Abra o AnkiDroid e tente de novo.',
+  'error.ANKI_DROID_MODEL_ERROR':
+      'Não foi possível criar o tipo de nota Shirube no AnkiDroid. Abra o AnkiDroid e tente de novo.',
+  'error.AI_TIMEOUT':
+      'O tutor IA demorou demais para responder. Tente novamente.',
+  'error.AI_OFFLINE':
+      'Sem internet para falar com o tutor IA. Tente de novo quando estiver conectado.',
+  'error.AI_API_KEY_MISSING':
+      'Falta a chave de API do tutor IA. Coloque a chave em Ajustes.',
+  'error.AI_EMPTY_QUESTION': 'Escreva uma pergunta antes de enviar.',
+  'error.AI_TUTOR_DISABLED': 'O tutor IA está desligado. Ligue em Ajustes.',
+  'error.AI_HTTP_ERROR':
+      'O serviço de IA recusou o pedido. Confira a chave e o modelo em Ajustes.',
+  'error.AI_RESPONSE_INVALID_JSON':
+      'O tutor IA respondeu num formato ilegível. Tente de novo.',
+  'error.AI_RESPONSE_INVALID_FIELD':
+      'O tutor IA respondeu com um campo inválido. Tente de novo.',
+  'error.AI_RESPONSE_UNKNOWN_FIELD':
+      'O tutor IA respondeu com um campo desconhecido. Tente de novo.',
 };

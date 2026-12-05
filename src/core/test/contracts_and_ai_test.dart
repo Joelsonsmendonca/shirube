@@ -250,4 +250,33 @@ void main() {
       );
     });
   });
+
+  test('a manifest with the new Linux tarball key still updates .deb clients',
+      () {
+    Map<String, Object?> asset(String file) => <String, Object?>{
+          'url':
+              'https://github.com/example/shirube/releases/download/v0.2.0/$file',
+          'sha256': Sha256.hexOfBytes(utf8.encode(file)),
+          'sizeBytes': 10,
+          'minOsVersion': 0,
+        };
+    final manifest = AutoUpdateManifest.parseJson(jsonEncode(<String, Object?>{
+      'version': '0.2.0',
+      'publishedAtUtc': '2026-12-05T06:00:00.000Z',
+      'notesUrl': 'https://github.com/example/shirube/releases/tag/v0.2.0',
+      'assets': <String, Object?>{
+        'linux-x64': asset('shirube_0.2.0_amd64.deb'),
+        'linux-x64-tarball': asset('shirube-0.2.0-linux-x64.tar.gz'),
+      },
+    }));
+    for (final key in <String>['linux-x64', 'linux-x64-tarball']) {
+      final check = AutoUpdateEvaluator.evaluate(
+        currentVersion: '0.1.0',
+        manifest: manifest,
+        platformKey: key,
+        osVersion: 0,
+      );
+      expect(check.updateAvailable, isTrue, reason: key);
+    }
+  });
 }

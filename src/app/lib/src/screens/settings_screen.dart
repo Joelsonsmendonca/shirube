@@ -34,6 +34,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _ankiBusy = false;
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
+  double? _downloadProgress;
   bool _useBluetoothSync = false;
   List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
   String? _selectedBtAddress;
@@ -41,6 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
+    _availableUpdate = widget.controller.launchDetectedUpdate;
     final cfg = widget.controller.aiConfig;
     _aiProvider = cfg.provider;
     _endpointCtrl = TextEditingController(text: cfg.endpointUrl);
@@ -91,10 +93,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } on DomainError catch (err) {
       _showMessage(c.errorText(err.code));
     } on FormatException {
-      _showMessage(
-        c.t('error.generic',
-            const <String, Object>{'code': 'BACKUP_CORRUPT_JSON'}),
-      );
+      _showMessage(c.errorText('BACKUP_CORRUPT_JSON'));
     }
   }
 
@@ -167,9 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         }),
       );
     } on DomainError catch (err) {
-      _showMessage(
-        c.t('anki.unavailable_fallback', <String, Object>{'code': err.code}),
-      );
+      _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _ankiBusy = false);
     }
@@ -194,12 +191,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     try {
       final result = await c.checkForUpdateDetails();
       if (!mounted) return;
-      if (result != null && result.updateAvailable) {
+      final incompatibility = result.evaluation.incompatibilityCode;
+      if (result.updateAvailable) {
         setState(() => _availableUpdate = result);
         _showMessage(
           c.t('update.available',
               <String, Object>{'version': result.latestVersion}),
         );
+      } else if (incompatibility != null) {
+        setState(() => _availableUpdate = null);
+        _showMessage(c.errorText(incompatibility));
       } else {
         setState(() => _availableUpdate = null);
         _showMessage(
@@ -207,28 +208,96 @@ class _SettingsScreenState extends State<SettingsScreen> {
               <String, Object>{'version': c.currentVersion}),
         );
       }
+    } on DomainError catch (err) {
+      if (mounted) _showMessage(c.errorText(err.code));
     } finally {
       if (mounted) setState(() => _updateBusy = false);
     }
   }
 
+  Future<bool> _confirmInstall(String version, ReleaseNotes? notes) async {
+    final c = widget.controller;
+    final lines = notes?.linesFor(c.uiLocale) ?? const <String>[];
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(lines.isEmpty
+            ? c.t(
+                'update.install_confirm', <String, Object>{'version': version})
+            : c.t('update.whats_new', <String, Object>{'version': version})),
+        content: lines.isEmpty
+            ? null
+            : SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    for (final line in lines)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            const Text('・'),
+                            Expanded(child: Text(line)),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(c.t('update.not_now')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(c.t('update.install')),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
   Future<void> _installVerifiedUpdate() async {
     final c = widget.controller;
-    final asset = _availableUpdate?.evaluation.asset;
-    if (asset == null) return;
+    final update = _availableUpdate;
+    final asset = update?.evaluation.asset;
+    if (update == null || asset == null) return;
     setState(() => _updateBusy = true);
+    final notes = await c.releaseNotesFor(update.latestVersion);
+    if (!mounted) return;
+    final confirmed = await _confirmInstall(update.latestVersion, notes);
+    if (!mounted) return;
+    if (!confirmed) {
+      setState(() => _updateBusy = false);
+      return;
+    }
+    setState(() => _downloadProgress = 0);
     _showMessage(c.t('update.downloading'));
     try {
-      await c.downloadAndInstallUpdate(asset);
-      _showMessage(c.t('update.verified_ready'));
+      final outcome = await c.downloadAndInstallUpdate(
+        asset,
+        onProgress: (received, total) {
+          if (mounted) {
+            setState(() => _downloadProgress = (received / total).clamp(0, 1));
+          }
+        },
+      );
+      _showMessage(outcome == UpdateInstallOutcome.folderOpened
+          ? c.t('update.folder_opened')
+          : c.t('update.verified_ready'));
     } on DomainError catch (err) {
-      if (err.code == 'UPDATE_HASH_MISMATCH') {
-        _showMessage(c.t('update.checksum_failed'));
-      } else {
-        _showMessage(c.errorText(err.code));
-      }
+      _showMessage(c.errorText(err.code));
     } finally {
-      if (mounted) setState(() => _updateBusy = false);
+      if (mounted) {
+        setState(() {
+          _updateBusy = false;
+          _downloadProgress = null;
+        });
+      }
     }
   }
 
@@ -581,26 +650,45 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.update_section'),
-              child: Wrap(
-                spacing: 10,
-                runSpacing: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: _updateBusy ? null : _checkUpdates,
-                    icon: const Icon(Icons.system_update_rounded, size: 18),
-                    label: Text(c.t('settings.update_check')),
-                  ),
-                  if (_availableUpdate != null &&
-                      _availableUpdate!.updateAvailable)
-                    FilledButton.icon(
-                      onPressed: _updateBusy ? null : _installVerifiedUpdate,
-                      icon: const Icon(Icons.verified_user_rounded, size: 18),
-                      label: Text(
-                        c.t('update.install_now', <String, Object>{
-                          'version': _availableUpdate!.latestVersion,
-                        }),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      OutlinedButton.icon(
+                        onPressed: _updateBusy ? null : _checkUpdates,
+                        icon: const Icon(Icons.system_update_rounded, size: 18),
+                        label: Text(c.t('settings.update_check')),
                       ),
+                      if (_availableUpdate != null &&
+                          _availableUpdate!.updateAvailable)
+                        FilledButton.icon(
+                          onPressed:
+                              _updateBusy ? null : _installVerifiedUpdate,
+                          icon:
+                              const Icon(Icons.verified_user_rounded, size: 18),
+                          label: Text(
+                            c.t('update.install_now', <String, Object>{
+                              'version': _availableUpdate!.latestVersion,
+                            }),
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (_downloadProgress != null) ...<Widget>[
+                    const SizedBox(height: 14),
+                    LinearProgressIndicator(value: _downloadProgress),
+                    const SizedBox(height: 6),
+                    Text(
+                      c.t('update.download_progress', <String, Object>{
+                        'percent': (_downloadProgress! * 100).floor(),
+                      }),
+                      style:
+                          TextStyle(fontSize: 12, color: palette.inkSecondary),
                     ),
+                  ],
                 ],
               ),
             ),
