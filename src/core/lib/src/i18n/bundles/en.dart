@@ -61,6 +61,7 @@ const Map<String, String> enBundle = <String, String>{
   'settings.backup_export': 'Export JSON backup',
   'settings.backup_import': 'Import JSON backup',
   'settings.update_section': 'App updates',
+  'settings.installed_version': 'v{version}',
   'settings.update_check': 'Check GitHub Releases',
   'settings.update_up_to_date': 'You are on the latest version ({version}).',
   'settings.ai_section': 'Optional AI Tutor (BYOK)',

@@ -61,6 +61,7 @@ const Map<String, String> esBundle = <String, String>{
   'settings.backup_export': 'Exportar copia JSON',
   'settings.backup_import': 'Importar copia JSON',
   'settings.update_section': 'Actualizaciones de la app',
+  'settings.installed_version': 'v{version}',
   'settings.update_check': 'Comprobar GitHub Releases',
   'settings.update_up_to_date': 'Ya tienes la última versión ({version}).',
   'settings.ai_section': 'Tutor IA opcional (BYOK)',

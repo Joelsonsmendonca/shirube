@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../app_version.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/local_sync_service.dart';
 import '../state/app_controller.dart';
@@ -675,6 +676,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              c.t('settings.installed_version',
+                  <String, Object>{'version': appVersion}),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: palette.inkSecondary),
             ),
           ],
         ),
