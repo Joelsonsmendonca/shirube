@@ -115,6 +115,60 @@ void main() {
     });
 
     test(
+        'every backup, update, Anki and AI error a user can hit has its own message',
+        () {
+      const userFacingCodes = <String>[
+        'BACKUP_CORRUPT_JSON',
+        'BACKUP_INVALID_FIELD',
+        'BACKUP_UNKNOWN_FIELD',
+        'BACKUP_UNSUPPORTED_VERSION',
+        'UPDATE_OFFLINE',
+        'UPDATE_CHECK_FAILED',
+        'UPDATE_DOWNLOAD_TIMEOUT',
+        'UPDATE_DOWNLOAD_FAILED',
+        'UPDATE_HASH_MISMATCH',
+        'UPDATE_MANIFEST_INVALID_JSON',
+        'UPDATE_MANIFEST_INVALID_FIELD',
+        'UPDATE_MANIFEST_UNKNOWN_FIELD',
+        'UPDATE_INVALID_VERSION',
+        'UPDATE_PLATFORM_ASSET_MISSING',
+        'UPDATE_OS_UNSUPPORTED',
+        'UPDATE_FILE_MISSING',
+        'UPDATE_INSTALL_FAILED',
+        'UPDATE_WEB_UNSUPPORTED',
+        'ANKI_CONNECT_UNREACHABLE',
+        'ANKI_CONNECT_INVALID_RESPONSE',
+        'ANKI_CONNECT_ERROR',
+        'ANKI_PLATFORM_UNSUPPORTED',
+        'ANKI_DROID_NOT_INSTALLED',
+        'ANKI_DROID_PERMISSION_DENIED',
+        'ANKI_DROID_UNAVAILABLE',
+        'ANKI_DROID_FAILED',
+        'ANKI_DROID_EXPORT_FAILED',
+        'ANKI_DROID_DECK_ERROR',
+        'ANKI_DROID_MODEL_ERROR',
+        'AI_TIMEOUT',
+        'AI_OFFLINE',
+        'AI_API_KEY_MISSING',
+        'AI_EMPTY_QUESTION',
+        'AI_TUTOR_DISABLED',
+        'AI_HTTP_ERROR',
+        'AI_RESPONSE_INVALID_JSON',
+        'AI_RESPONSE_INVALID_FIELD',
+        'AI_RESPONSE_UNKNOWN_FIELD',
+      ];
+      final registry = LocaleRegistry.withBuiltInLocales();
+      for (final locale in <String>['pt-BR', 'en', 'es']) {
+        for (final code in userFacingCodes) {
+          expect(registry.allBundles[locale], contains('error.$code'),
+              reason: '$locale is missing error.$code');
+          expect(registry.errorMessage(locale, code), isNot(contains(code)),
+              reason: '$locale error.$code must render without params');
+        }
+      }
+    });
+
+    test(
         'every sync error a user can hit has its own message in every built-in locale',
         () {
       const userFacingSyncCodes = <String>[

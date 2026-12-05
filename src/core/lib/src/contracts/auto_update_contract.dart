@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:meta/meta.dart';
 
 import '../errors/domain_error.dart';
+import '../srs/civil_date.dart';
 import 'sha256.dart';
 
 @immutable
@@ -223,5 +224,15 @@ class AutoUpdateEvaluator {
       if (pa[i] != pb[i]) return pa[i].compareTo(pb[i]);
     }
     return 0;
+  }
+}
+
+class AutoUpdateCheckSchedule {
+  /// Compares local civil dates only: a clock moved back must not trigger a
+  /// second check, so a stored date later than today counts as already checked.
+  static bool isDue(
+      {required CivilDate? lastCheckedOn, required CivilDate today}) {
+    if (lastCheckedOn == null) return true;
+    return lastCheckedOn.compareTo(today) < 0;
   }
 }

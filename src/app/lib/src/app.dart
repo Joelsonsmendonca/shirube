@@ -19,8 +19,29 @@ class ShirubeApp extends StatefulWidget {
 
 class _ShirubeAppState extends State<ShirubeApp> {
   final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
+  final GlobalKey<ScaffoldMessengerState> _messengerKey =
+      GlobalKey<ScaffoldMessengerState>();
   int _tabIndex = 0;
   bool _checkedInitialRoute = false;
+  bool _announcedUpdate = false;
+
+  void _announceLaunchUpdate() {
+    final c = widget.controller;
+    final update = c.launchDetectedUpdate;
+    if (_announcedUpdate || update == null) return;
+    _announcedUpdate = true;
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(c.t('update.available',
+            <String, Object>{'version': update.latestVersion})),
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: c.t('update.view'),
+          onPressed: () => setState(() => _tabIndex = 3),
+        ),
+      ),
+    );
+  }
 
   void _checkWidgetDeepLink() {
     if (_checkedInitialRoute || !widget.controller.isLoaded) return;
@@ -46,6 +67,10 @@ class _ShirubeAppState extends State<ShirubeApp> {
           WidgetsBinding.instance
               .addPostFrameCallback((_) => _checkWidgetDeepLink());
         }
+        if (c.launchDetectedUpdate != null && !_announcedUpdate) {
+          WidgetsBinding.instance
+              .addPostFrameCallback((_) => _announceLaunchUpdate());
+        }
         final lightThemeId = c.themeId == ShirubeThemeId.light
             ? ShirubeThemeId.light
             : ShirubeThemeId.washi;
@@ -55,6 +80,7 @@ class _ShirubeAppState extends State<ShirubeApp> {
 
         return MaterialApp(
           navigatorKey: _navKey,
+          scaffoldMessengerKey: _messengerKey,
           title: 'Shirube',
           debugShowCheckedModeBanner: false,
           theme: c.followSystemTheme
