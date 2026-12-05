@@ -199,6 +199,7 @@ jobs:
 
           mapping = {
               "linux-x64": (f"shirube_{ver}_amd64.deb", 0),
+              "linux-x64-tarball": (f"shirube-{ver}-linux-x64.tar.gz", 0),
               "windows-x64": (f"Shirube-Setup-{ver}-x64.exe", 10),
               "macos-universal": (f"Shirube-{ver}-macos.dmg", 13),
               "android-arm64": (f"shirube-{ver}-android-arm64.apk", 23),

@@ -133,6 +133,8 @@ const Map<String, String> enBundle = <String, String>{
   'update.install_confirm': 'Install version {version}?',
   'update.install': 'Install',
   'update.not_now': 'Not now',
+  'update.folder_opened':
+      'Update downloaded and verified. I opened its folder: install the file from there, because Shirube was installed from the .deb.',
   'update.install_now': 'Install {version}',
   'update.verified_ready': 'Verified SHA-256 cleanly. Launching installer…',
   'error.generic': 'Something went wrong ({code}).',

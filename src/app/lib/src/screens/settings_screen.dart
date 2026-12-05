@@ -278,7 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => _downloadProgress = 0);
     _showMessage(c.t('update.downloading'));
     try {
-      await c.downloadAndInstallUpdate(
+      final outcome = await c.downloadAndInstallUpdate(
         asset,
         onProgress: (received, total) {
           if (mounted) {
@@ -286,7 +286,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           }
         },
       );
-      _showMessage(c.t('update.verified_ready'));
+      _showMessage(outcome == UpdateInstallOutcome.folderOpened
+          ? c.t('update.folder_opened')
+          : c.t('update.verified_ready'));
     } on DomainError catch (err) {
       _showMessage(c.errorText(err.code));
     } finally {

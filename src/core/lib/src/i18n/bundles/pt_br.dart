@@ -136,6 +136,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'update.install_confirm': 'Instalar a versão {version}?',
   'update.install': 'Instalar',
   'update.not_now': 'Agora não',
+  'update.folder_opened':
+      'Atualização baixada e verificada. Abri a pasta: instale o arquivo por lá, porque o Shirube foi instalado pelo .deb.',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abrindo instalador…',
   'error.generic': 'Ocorreu um erro ({code}).',

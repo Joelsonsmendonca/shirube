@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../app_version.dart';
+import 'linux_self_update.dart';
 
 abstract interface class SecureVault {
   Future<String?> readApiKey();
@@ -244,6 +245,8 @@ class UpdateCheckResult {
   bool get updateAvailable => evaluation.updateAvailable;
 }
 
+enum UpdateInstallOutcome { installerOpened, folderOpened, relaunching }
+
 /// Serverless GitHub Releases update checker with 5s timeout, SHA-256 verification, and installer launch.
 class ServerlessUpdateService {
   ServerlessUpdateService({
@@ -299,7 +302,7 @@ class ServerlessUpdateService {
     final eval = AutoUpdateEvaluator.evaluate(
       currentVersion: currentVersion,
       manifest: manifest,
-      platformKey: _currentPlatformKey(),
+      platformKey: await _platformKeyFor(manifest),
       osVersion: 35,
     );
     return UpdateCheckResult(
@@ -388,33 +391,58 @@ class ServerlessUpdateService {
     return targetFile.path;
   }
 
-  Future<bool> launchVerifiedInstaller(String verifiedFilePath) async {
-    if (kIsWeb) return false;
+  Future<UpdateInstallOutcome> launchVerifiedInstaller(
+      String verifiedFilePath) async {
+    if (kIsWeb) throw const DomainError('UPDATE_WEB_UNSUPPORTED');
     if (Platform.isAndroid) {
       try {
         final ok = await _platformChannel.invokeMethod<bool>(
           'installApk',
           <String, Object?>{'filePath': verifiedFilePath},
         );
-        return ok ?? false;
-      } on Object {
-        return false;
+        if (ok != true) throw const DomainError('UPDATE_INSTALL_FAILED');
+        return UpdateInstallOutcome.installerOpened;
+      } on PlatformException catch (err) {
+        throw DomainError(err.code.startsWith('UPDATE_')
+            ? err.code
+            : 'UPDATE_INSTALL_FAILED');
       }
     }
     if (Platform.isLinux) {
+      if (verifiedFilePath.endsWith('.tar.gz')) {
+        final exe = await LinuxSelfUpdate.forRunningApp()
+            .swapFromTarball(verifiedFilePath);
+        await Process.start(exe, const <String>[],
+            mode: ProcessStartMode.detached);
+        return UpdateInstallOutcome.relaunching;
+      }
       await Process.start('xdg-open', <String>[p.dirname(verifiedFilePath)]);
-      return true;
+      return UpdateInstallOutcome.folderOpened;
     }
     if (Platform.isMacOS) {
       await Process.start('open', <String>[verifiedFilePath]);
-      return true;
+      return UpdateInstallOutcome.installerOpened;
     }
     if (Platform.isWindows) {
       await Process.start('explorer', <String>[verifiedFilePath]);
-      return true;
+      return UpdateInstallOutcome.installerOpened;
     }
-    return false;
+    throw const DomainError('UPDATE_OS_UNSUPPORTED');
   }
+
+  /// The .deb installs into root-owned /opt and keeps the "linux-x64" asset;
+  /// only a user-owned .tar.gz install can be swapped in place.
+  static Future<String> _platformKeyFor(AutoUpdateManifest manifest) async {
+    final key = _currentPlatformKey();
+    if (key == 'linux-x64' &&
+        manifest.assets.containsKey(linuxTarballKey) &&
+        await LinuxSelfUpdate.forRunningApp().canSwap()) {
+      return linuxTarballKey;
+    }
+    return key;
+  }
+
+  static const String linuxTarballKey = 'linux-x64-tarball';
 
   static String _currentPlatformKey() {
     if (kIsWeb) return 'web';

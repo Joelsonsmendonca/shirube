@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shirube_core/shirube_core.dart';
@@ -530,13 +532,20 @@ class AppController extends ChangeNotifier {
   Future<ReleaseNotes?> releaseNotesFor(String version) =>
       _updater.fetchReleaseNotes(version);
 
-  Future<bool> downloadAndInstallUpdate(
+  Future<UpdateInstallOutcome> downloadAndInstallUpdate(
     ReleaseAsset asset, {
     void Function(int received, int total)? onProgress,
   }) async {
     final verifiedPath =
         await _updater.downloadAndVerify(asset, onProgress: onProgress);
-    return _updater.launchVerifiedInstaller(verifiedPath);
+    final outcome = await _updater.launchVerifiedInstaller(verifiedPath);
+    if (outcome == UpdateInstallOutcome.relaunching) {
+      // The new process is already starting from the swapped folder; the sync
+      // host would otherwise keep its port and Bluetooth channel busy.
+      await stopLocalSyncHost();
+      exit(0);
+    }
+    return outcome;
   }
 
   Future<AnkiBridgeResult> exportPendingToAnki() async {

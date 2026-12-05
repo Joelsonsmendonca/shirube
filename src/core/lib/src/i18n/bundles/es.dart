@@ -136,6 +136,8 @@ const Map<String, String> esBundle = <String, String>{
   'update.install_confirm': '¿Instalar la versión {version}?',
   'update.install': 'Instalar',
   'update.not_now': 'Ahora no',
+  'update.folder_opened':
+      'Actualización descargada y verificada. Abrí la carpeta: instala el archivo desde ahí, porque Shirube se instaló desde el .deb.',
   'update.install_now': 'Instalar {version}',
   'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
   'error.generic': 'Ocurrió un error ({code}).',
