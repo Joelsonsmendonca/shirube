@@ -166,6 +166,80 @@ class AppController extends ChangeNotifier {
 
   int get dueReviewCount => dueStudyItems.length;
 
+  static const int batchSize = 5;
+  static const int wordsStageTarget = 30;
+
+  int _batchesPerDay = 1;
+  int get batchesPerDay => _batchesPerDay;
+
+  Future<void> setBatchesPerDay(int value) async {
+    _batchesPerDay = value.clamp(1, 3);
+    await _store.savePref('batchesPerDay', _batchesPerDay.toString());
+    await _syncReminders();
+    notifyListeners();
+  }
+
+  Set<String> get _answeredRightIds => <String>{
+        for (final r in _reviews)
+          if (r.rating != FsrsRating.again) r.itemId,
+      };
+
+  Set<String> get readWordIds {
+    final right = _answeredRightIds;
+    return <String>{
+      for (final w in JapaneseMiniWords.entries)
+        if (right.contains(w.id)) w.id,
+    };
+  }
+
+  Future<void> markWordRead(String wordId) =>
+      recordReview(itemId: wordId, rating: FsrsRating.good);
+
+  late final KanaCoverage _kanaCoverage =
+      KanaCoverage(catalog.items.map((i) => i.symbol));
+
+  List<GrammarLessonStatus> get grammarStatuses => GrammarProgress.compute(
+        lessons: JapaneseBeginnerGrammar.lessons,
+        coverage: _kanaCoverage,
+        knownSymbols: knownSymbols,
+        reviews: _reviews,
+      );
+
+  DailyGoal get dailyGoal {
+    final ids = <String>{for (final i in catalog.items) i.id};
+    final learned = learnedStudyItems.length;
+    return DailyGoal.compute(
+      reviews: _reviews,
+      studyItemIds: ids,
+      dueToday: dueReviewCount,
+      today: todayLocal,
+      batchesPerDay: _batchesPerDay,
+      batchSize: batchSize,
+      remainingNewItems: ids.length - learned,
+    );
+  }
+
+  StudyPath get studyPath {
+    (int, int) scriptProgress(String script) {
+      final total = catalog.items.where((i) => i.script == script).length;
+      final done = learnedStudyItems.where((i) => i.script == script).length;
+      return (done, total);
+    }
+
+    final wordsTotal = JapaneseMiniWords.entries.length;
+    final grammar = grammarStatuses;
+    return StudyPath.compute(
+      hiragana: scriptProgress('hiragana'),
+      katakana: scriptProgress('katakana'),
+      words: (
+        readWordIds.length,
+        wordsTotal < wordsStageTarget ? wordsTotal : wordsStageTarget,
+      ),
+      grammar: (grammar.where((g) => g.completed).length, grammar.length),
+      kanji: scriptProgress('kanji'),
+    );
+  }
+
   ReviewForecast get reviewForecast {
     final known = <String>{for (final item in catalog.items) item.id};
     return ReviewForecast.compute(
@@ -305,6 +379,7 @@ class AppController extends ChangeNotifier {
     _exportedAnkiIds = state.exportedAnkiIds;
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
+    _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
@@ -436,7 +511,7 @@ class AppController extends ChangeNotifier {
         minute: _reminderMinute,
         activeWeekdays: const <int>{1, 2, 3, 4, 5, 6, 7},
       ),
-      completedToday: streak.completedToday,
+      completedToday: dailyGoal.met,
       title: t('reminder.title'),
       body: t('reminder.body', <String, Object>{'count': dueReviewCount}),
       lastCompletedDate: streak.lastActiveDate,

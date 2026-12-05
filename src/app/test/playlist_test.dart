@@ -1,5 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_app/src/app.dart';
+import 'package:shirube_app/src/screens/home_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
 import 'package:shirube_app/src/services/external_link_service.dart';
@@ -74,7 +76,11 @@ void main() {
 
     await c.setPlaylist('https://www.youtube.com/playlist?list=$id');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Ouvir japonês'));
+    await tester.scrollUntilVisible(find.text('Ouvir japonês'), 200,
+        scrollable: find
+            .descendant(
+                of: find.byType(HomeScreen), matching: find.byType(Scrollable))
+            .first);
     await tester.tap(find.text('Ouvir japonês'));
     await tester.pumpAndSettle();
     expect(links.opened, <String>['https://www.youtube.com/playlist?list=$id']);

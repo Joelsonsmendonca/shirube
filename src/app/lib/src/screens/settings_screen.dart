@@ -536,6 +536,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 14),
             _SectionCard(
+              title: c.t('settings.goal_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    c.t('settings.goal_caption'),
+                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 10),
+                  SegmentedButton<int>(
+                    showSelectedIcon: false,
+                    segments: const <ButtonSegment<int>>[
+                      ButtonSegment<int>(value: 1, label: Text('1')),
+                      ButtonSegment<int>(value: 2, label: Text('2')),
+                      ButtonSegment<int>(value: 3, label: Text('3')),
+                    ],
+                    selected: <int>{c.batchesPerDay},
+                    onSelectionChanged: (v) => c.setBatchesPerDay(v.first),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
               title: c.t('settings.playlist_section'),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

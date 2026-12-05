@@ -37,7 +37,41 @@ class _GrammarScreenState extends State<GrammarScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            ...JapaneseBeginnerGrammar.lessons.map((lesson) {
+            ...c.grammarStatuses.map((status) {
+              final lesson = status.lesson;
+              if (!status.unlocked) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: palette.sheetSurface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: palette.hairline),
+                    ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 6),
+                      leading: Icon(Icons.lock_outline_rounded,
+                          color: palette.inkSecondary),
+                      title: Text(
+                        lesson.titleFor(c.uiLocale),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: palette.inkSecondary,
+                        ),
+                      ),
+                      subtitle: Text(
+                        c.t('grammar.locked_missing', <String, Object>{
+                          'kana': status.missingKana.join(' '),
+                        }),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ),
+                  ),
+                );
+              }
               return Padding(
                 padding: const EdgeInsets.only(bottom: 14),
                 child: Material(
@@ -61,8 +95,14 @@ class _GrammarScreenState extends State<GrammarScreen> {
                         color: palette.inkPrimary,
                       ),
                     ),
+                    leading: status.completed
+                        ? Icon(Icons.check_circle_rounded,
+                            color: palette.strokeOverlayMatch)
+                        : null,
                     subtitle: Text(
-                      lesson.level,
+                      status.completed
+                          ? c.t('grammar.completed')
+                          : lesson.level,
                       style:
                           TextStyle(fontSize: 12, color: palette.inkSecondary),
                     ),

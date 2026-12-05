@@ -6,6 +6,7 @@ import '../theme/shirube_theme.dart';
 import 'confusable_pairs_screen.dart';
 import 'kana_studio_screen.dart';
 import 'review_session_screen.dart';
+import 'study_path_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.controller});
@@ -101,6 +102,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
             const SizedBox(height: 28),
+            _PathCard(controller: c),
+            const SizedBox(height: 14),
             _ReviewCard(
               controller: c,
               onOpenReview: () => _openReview(context),
@@ -529,6 +532,114 @@ class _ListenCard extends StatelessWidget {
               ),
               Icon(Icons.open_in_new_rounded,
                   size: 18, color: palette.inkSecondary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PathCard extends StatelessWidget {
+  const _PathCard({required this.controller});
+
+  final AppController controller;
+
+  String _goalText() {
+    final c = controller;
+    final goal = c.dailyGoal;
+    if (goal.met) return c.t('goal.met');
+    if (!goal.reviewsCleared) {
+      return c.t('goal.reviews', <String, Object>{'count': goal.dueToday});
+    }
+    return c.t('goal.new', <String, Object>{
+      'done': goal.newLearnedToday,
+      'target': goal.newTarget,
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final palette = context.palette;
+    final path = c.studyPath;
+    final stage = path.current;
+    final met = c.dailyGoal.met;
+    return Material(
+      color: palette.sheetSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: palette.hairline),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => StudyPathScreen(controller: c),
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      c.t('path.stage_label', <String, Object>{
+                        'index': path.currentIndex + 1,
+                        'count': path.stages.length,
+                        'name': stageName(c, stage.kind),
+                      }),
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                    if (!stage.comingSoon) ...<Widget>[
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                        value: stage.total == 0 ? 0 : stage.done / stage.total,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.t('path.progress', <String, Object>{
+                          'done': stage.done,
+                          'total': stage.total,
+                        }),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    Row(
+                      children: <Widget>[
+                        Icon(
+                          met
+                              ? Icons.check_circle_rounded
+                              : Icons.flag_outlined,
+                          size: 16,
+                          color: met
+                              ? palette.strokeOverlayMatch
+                              : palette.inkSecondary,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            _goalText(),
+                            style: TextStyle(
+                                fontSize: 13, color: palette.inkSecondary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Icon(Icons.chevron_right_rounded, color: palette.inkSecondary),
             ],
           ),
         ),

@@ -26,6 +26,7 @@ class PersistedAppState {
     this.exportedAnkiIds = const <String>{},
     this.lastUpdateCheckOn,
     this.playlistUrl,
+    this.batchesPerDay,
   });
 
   final String uiLocale;
@@ -44,6 +45,7 @@ class PersistedAppState {
   final Set<String> exportedAnkiIds;
   final String? lastUpdateCheckOn;
   final String? playlistUrl;
+  final int? batchesPerDay;
 }
 
 abstract interface class LocalStore {
@@ -89,6 +91,7 @@ class MemoryLocalStore implements LocalStore {
       exportedAnkiIds: Set<String>.from(_exportedAnkiIds),
       lastUpdateCheckOn: _prefs['lastUpdateCheckOn'],
       playlistUrl: _prefs['playlistUrl'],
+      batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
     );
   }
 
@@ -330,6 +333,7 @@ class SqliteLocalStore implements LocalStore {
       exportedAnkiIds: exportedAnkiIds,
       lastUpdateCheckOn: prefs['lastUpdateCheckOn'],
       playlistUrl: prefs['playlistUrl'],
+      batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
     );
   }
 
