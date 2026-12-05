@@ -111,10 +111,21 @@ jobs:
         with:
           channel: stable
 
+      - name: Decode persistent Android release keystore
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shirube-release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/shirube-release.jks" >> "$GITHUB_ENV"
+
       - name: Build Android APK
         working-directory: src/app
         env:
           VERSION: ${{ inputs.version || github.ref_name }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           CLEAN_VER="${VERSION#v}"
           flutter pub get
