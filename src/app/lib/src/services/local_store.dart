@@ -33,7 +33,7 @@ class PersistedAppState {
   final int reminderMinute;
   final Set<String> unlockedBatchIds;
   final Set<String> completedBatchIds;
-  final Map<String, Map<String, String>> customMnemonics;
+  final List<CustomMnemonicEntry> customMnemonics;
   final List<ReviewEvent> reviews;
   final String aiProvider;
   final String aiEndpoint;
@@ -44,8 +44,10 @@ abstract interface class LocalStore {
   Future<PersistedAppState> loadState();
   Future<void> appendReview(ReviewEvent event);
   Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry);
   Future<void> savePref(String key, String value);
   Future<void> replaceFromBackup(ShirubeBackup backup);
+  Future<void> applyMergedSync(LocalSyncPayload merged);
 }
 
 class MemoryLocalStore implements LocalStore {
@@ -53,7 +55,8 @@ class MemoryLocalStore implements LocalStore {
   final Map<String, ReviewEvent> _reviews = <String, ReviewEvent>{};
   Set<String> _unlocked = <String>{'ja:hiragana:row_a'};
   Set<String> _completed = <String>{};
-  Map<String, Map<String, String>> _mnemonics = <String, Map<String, String>>{};
+  final Map<String, CustomMnemonicEntry> _mnemonics =
+      <String, CustomMnemonicEntry>{};
 
   @override
   Future<PersistedAppState> loadState() async {
@@ -66,7 +69,7 @@ class MemoryLocalStore implements LocalStore {
       reminderMinute: int.tryParse(_prefs['reminderMinute'] ?? '') ?? 0,
       unlockedBatchIds: Set<String>.from(_unlocked),
       completedBatchIds: Set<String>.from(_completed),
-      customMnemonics: Map<String, Map<String, String>>.from(_mnemonics),
+      customMnemonics: _mnemonics.values.toList(),
       reviews: _reviews.values.toList(),
       aiProvider: _prefs['aiProvider'] ?? 'none',
       aiEndpoint: _prefs['aiEndpoint'] ?? '',
@@ -87,6 +90,11 @@ class MemoryLocalStore implements LocalStore {
   }
 
   @override
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry) async {
+    _mnemonics['${entry.itemId}|${entry.locale}'] = entry;
+  }
+
+  @override
   Future<void> savePref(String key, String value) async {
     _prefs[key] = value;
   }
@@ -101,11 +109,30 @@ class MemoryLocalStore implements LocalStore {
     if (_unlocked.isEmpty) {
       _unlocked.add('ja:hiragana:row_a');
     }
-    _mnemonics = backup.customMnemonics.map(
-      (k, v) =>
-          MapEntry<String, Map<String, String>>(k, Map<String, String>.from(v)),
-    );
+    _mnemonics.clear();
+    for (final entry in backup.customMnemonics.entries) {
+      for (final loc in entry.value.entries) {
+        _mnemonics['${entry.key}|${loc.key}'] = CustomMnemonicEntry(
+          itemId: entry.key,
+          locale: loc.key,
+          text: loc.value,
+          updatedAtUtc: backup.exportedAtUtc,
+        );
+      }
+    }
     _prefs['uiLocale'] = backup.uiLocale;
+  }
+
+  @override
+  Future<void> applyMergedSync(LocalSyncPayload merged) async {
+    for (final review in merged.reviews) {
+      _reviews.putIfAbsent(review.reviewId, () => review);
+    }
+    _unlocked = <String>{..._unlocked, ...merged.unlockedBatchIds};
+    _completed = <String>{..._completed, ...merged.completedBatchIds};
+    for (final m in merged.customMnemonics) {
+      _mnemonics['${m.itemId}|${m.locale}'] = m;
+    }
   }
 }
 
@@ -114,7 +141,7 @@ class SqliteLocalStore implements LocalStore {
 
   final Database _db;
 
-  static Future<LocalStore> open() async {
+  static Future<LocalStore> open({String? overridePath}) async {
     if (kIsWeb) {
       return MemoryLocalStore();
     }
@@ -123,14 +150,19 @@ class SqliteLocalStore implements LocalStore {
       databaseFactory = databaseFactoryFfi;
     }
 
-    final dir = await getApplicationSupportDirectory();
-    await dir.create(recursive: true);
-    final dbPath = p.join(dir.path, 'shirube.db');
+    final String dbPath;
+    if (overridePath != null) {
+      dbPath = overridePath;
+    } else {
+      final dir = await getApplicationSupportDirectory();
+      await dir.create(recursive: true);
+      dbPath = p.join(dir.path, 'shirube.db');
+    }
 
     final db = await databaseFactory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
         onCreate: (database, version) async {
           await database.execute('''
             CREATE TABLE reviews (
@@ -153,6 +185,7 @@ class SqliteLocalStore implements LocalStore {
               item_id TEXT NOT NULL,
               locale TEXT NOT NULL,
               text TEXT NOT NULL,
+              updated_at_utc TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.000Z',
               PRIMARY KEY (item_id, locale)
             )
           ''');
@@ -166,6 +199,14 @@ class SqliteLocalStore implements LocalStore {
             'batch_id': 'ja:hiragana:row_a',
             'completed': 0,
           });
+        },
+        // Forward-only zero-data-loss migration from schema v1 -> v2.
+        onUpgrade: (database, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            await database.execute(
+              "ALTER TABLE custom_mnemonics ADD COLUMN updated_at_utc TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.000Z'",
+            );
+          }
         },
       ),
     );
@@ -195,12 +236,20 @@ class SqliteLocalStore implements LocalStore {
     }
 
     final mnemonicRows = await _db.query('custom_mnemonics');
-    final mnemonics = <String, Map<String, String>>{};
+    final mnemonics = <CustomMnemonicEntry>[];
     for (final row in mnemonicRows) {
-      final itemId = row['item_id']! as String;
-      final locale = row['locale']! as String;
-      final text = row['text']! as String;
-      mnemonics.putIfAbsent(itemId, () => <String, String>{})[locale] = text;
+      final updatedRaw = row['updated_at_utc'] as String?;
+      final updatedAt =
+          (updatedRaw != null ? DateTime.tryParse(updatedRaw) : null) ??
+              DateTime.utc(1970, 1, 1);
+      mnemonics.add(
+        CustomMnemonicEntry(
+          itemId: row['item_id']! as String,
+          locale: row['locale']! as String,
+          text: row['text']! as String,
+          updatedAtUtc: updatedAt.toUtc(),
+        ),
+      );
     }
 
     final reviewRows = await _db.query('reviews');
@@ -270,6 +319,20 @@ class SqliteLocalStore implements LocalStore {
   }
 
   @override
+  Future<void> saveCustomMnemonic(CustomMnemonicEntry entry) async {
+    await _db.insert(
+      'custom_mnemonics',
+      <String, Object?>{
+        'item_id': entry.itemId,
+        'locale': entry.locale,
+        'text': entry.text,
+        'updated_at_utc': entry.updatedAtUtc.toUtc().toIso8601String(),
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
   Future<void> savePref(String key, String value) async {
     await _db.insert(
       'prefs',
@@ -280,7 +343,6 @@ class SqliteLocalStore implements LocalStore {
 
   @override
   Future<void> replaceFromBackup(ShirubeBackup backup) async {
-    // Runs atomically only after BackupCodec.decode has validated the entire payload.
     await _db.transaction((txn) async {
       await txn.delete('reviews');
       for (final event in backup.reviews) {
@@ -319,6 +381,7 @@ class SqliteLocalStore implements LocalStore {
               'item_id': entry.key,
               'locale': localeEntry.key,
               'text': localeEntry.value,
+              'updated_at_utc': backup.exportedAtUtc.toUtc().toIso8601String(),
             },
             conflictAlgorithm: ConflictAlgorithm.replace,
           );
@@ -332,9 +395,56 @@ class SqliteLocalStore implements LocalStore {
       );
     });
   }
+
+  @override
+  Future<void> applyMergedSync(LocalSyncPayload merged) async {
+    await _db.transaction((txn) async {
+      for (final event in merged.reviews) {
+        await txn.insert(
+          'reviews',
+          <String, Object?>{
+            'review_id': event.reviewId,
+            'item_id': event.itemId,
+            'rating': event.rating.value,
+            'local_date': event.localDate.toIsoDate(),
+            'recorded_at_utc': event.recordedAtUtc.toUtc().toIso8601String(),
+            'device_id': event.deviceId,
+          },
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      final completed = merged.completedBatchIds.toSet();
+      for (final batchId in <String>{
+        ...merged.unlockedBatchIds,
+        ...completed
+      }) {
+        await txn.insert(
+          'batch_progress',
+          <String, Object?>{
+            'batch_id': batchId,
+            'completed': completed.contains(batchId) ? 1 : 0,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+
+      for (final m in merged.customMnemonics) {
+        await txn.insert(
+          'custom_mnemonics',
+          <String, Object?>{
+            'item_id': m.itemId,
+            'locale': m.locale,
+            'text': m.text,
+            'updated_at_utc': m.updatedAtUtc.toUtc().toIso8601String(),
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
 }
 
-/// Helper kept here so tests can verify UTF-8 JSON export cleanly.
 String encodePrettyBackup(ShirubeBackup backup) {
   final raw = BackupCodec.encode(backup);
   final decoded = jsonDecode(raw);

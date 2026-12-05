@@ -4,6 +4,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/mnemonic_visual_overlay.dart';
 
 enum _StudioStep {
   mnemonic,
@@ -37,6 +38,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   List<List<StrokePoint>> _freehandStrokes = <List<StrokePoint>>[];
   String? _strokeFeedbackKey;
   bool _ghostHintVisible = false;
+  bool _visualCueVisible = true;
   FreehandComparison? _freehandComparison;
   bool _isDrawing = false;
 
@@ -152,6 +154,40 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     }
   }
 
+  Future<void> _editPersonalMnemonic() async {
+    final c = widget.controller;
+    final ctrl = TextEditingController(text: c.mnemonicForItem(_currentItem));
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('${c.t('mnemonic.edit_title')} (${_currentItem.symbol})'),
+        content: TextField(
+          controller: ctrl,
+          maxLines: 3,
+          decoration: InputDecoration(
+            hintText: c.t('mnemonic.edit_hint'),
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(c.t('mnemonic.save')),
+          ),
+        ],
+      ),
+    );
+    if (saved == true && ctrl.text.trim().isNotEmpty) {
+      await c.saveCustomMnemonic(itemId: _currentItem.id, text: ctrl.text);
+      if (mounted) setState(() {});
+    }
+    ctrl.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
@@ -243,30 +279,71 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: <Widget>[
-                                  Text(
-                                    _currentItem.symbol,
-                                    style: TextStyle(
-                                      fontFamily: 'NotoSerifJP',
-                                      fontSize: 108,
-                                      height: 1.05,
-                                      color: palette.inkPrimary,
-                                    ),
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: <Widget>[
+                                      if (_visualCueVisible)
+                                        MnemonicVisualOverlay(
+                                          symbol: _currentItem.symbol,
+                                          size: 138,
+                                        ),
+                                      Text(
+                                        _currentItem.symbol,
+                                        style: TextStyle(
+                                          fontFamily: 'NotoSerifJP',
+                                          fontSize: 102,
+                                          height: 1.05,
+                                          color: palette.inkPrimary,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 10),
-                                  Text(
-                                    _currentItem.reading,
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w600,
-                                      color: palette.accentIndigo,
-                                    ),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: <Widget>[
+                                      Text(
+                                        _currentItem.reading,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w600,
+                                          color: palette.accentIndigo,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        tooltip: c.t('mnemonic.visual_cue'),
+                                        onPressed: () => setState(
+                                          () => _visualCueVisible =
+                                              !_visualCueVisible,
+                                        ),
+                                        icon: Icon(
+                                          _visualCueVisible
+                                              ? Icons.visibility_rounded
+                                              : Icons.visibility_off_outlined,
+                                          size: 18,
+                                          color: palette.inkSecondary,
+                                        ),
+                                      ),
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        tooltip: c.t('mnemonic.edit_title'),
+                                        onPressed: _editPersonalMnemonic,
+                                        icon: Icon(
+                                          Icons.edit_note_rounded,
+                                          size: 20,
+                                          color: palette.inkSecondary,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 10),
+                                  const SizedBox(height: 6),
                                   Text(
-                                    _currentItem.mnemonicFor(c.uiLocale),
+                                    c.mnemonicForItem(_currentItem),
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 13.5,
                                       height: 1.4,
                                       color: palette.inkSecondary,
                                     ),

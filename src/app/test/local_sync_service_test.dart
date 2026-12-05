@@ -1,0 +1,70 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
+import 'package:shirube_app/src/services/audio_service.dart';
+import 'package:shirube_app/src/services/local_store.dart';
+import 'package:shirube_app/src/services/notification_service.dart';
+import 'package:shirube_app/src/state/app_controller.dart';
+import 'package:shirube_core/shirube_core.dart';
+
+Future<AppController> _makeController(DateTime now) async {
+  final c = AppController(
+    store: MemoryLocalStore(),
+    audio: NoopAudioService(),
+    reminders: NoopReminderService(),
+    vault: MemorySecureVault(),
+    clock: () => now,
+  );
+  await c.initialize();
+  return c;
+}
+
+void main() {
+  test(
+      'syncs reviews, batches, and custom mnemonics bidirectionally over real loopback HTTP with PIN guard',
+      () async {
+    final phone = await _makeController(DateTime(2026, 12, 5, 9, 0));
+    final pc = await _makeController(DateTime(2026, 12, 5, 9, 30));
+    addTearDown(phone.dispose);
+    addTearDown(pc.dispose);
+
+    // Phone studies hiragana 'a' and writes a personal mnemonic for 'o'
+    await phone.recordReview(itemId: 'ja:hiragana:a', rating: FsrsRating.good);
+    await phone.saveCustomMnemonic(
+      itemId: 'ja:hiragana:o',
+      text: 'Meu taco de golfe batendo na bola O',
+    );
+
+    // PC studies hiragana 'i' and completes row_a
+    await pc.recordReview(itemId: 'ja:hiragana:i', rating: FsrsRating.hard);
+    await pc.markBatchCompleted(pc.activeBatch);
+
+    // Host on ephemeral port 0
+    final hostInfo = await pc.startLocalSyncHost(port: 0);
+    final hostAddress = '127.0.0.1:${hostInfo.port}';
+
+    // Wrong PIN is rejected
+    await expectLater(
+      phone.syncWithHttpHost(hostAddress: hostAddress, pin: '000000'),
+      throwsA(
+          isA<DomainError>().having((e) => e.code, 'code', 'SYNC_PIN_INVALID')),
+    );
+
+    // Valid PIN merges both sides cleanly
+    final total = await phone.syncWithHttpHost(
+      hostAddress: hostAddress,
+      pin: hostInfo.pin,
+    );
+    await pc.stopLocalSyncHost();
+
+    expect(total, equals(2));
+    expect(phone.totalReviewsCount, equals(2));
+    expect(pc.totalReviewsCount, equals(2));
+
+    // Both devices now have the personal mnemonic from phone and completed batch from PC
+    final itemO =
+        phone.catalog.items.firstWhere((i) => i.id == 'ja:hiragana:o');
+    expect(pc.mnemonicForItem(itemO),
+        equals('Meu taco de golfe batendo na bola O'));
+    expect(phone.batchProgress.isCompleted('ja:hiragana:row_a'), isTrue);
+  });
+}

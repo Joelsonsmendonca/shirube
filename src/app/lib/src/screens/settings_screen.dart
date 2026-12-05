@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../services/local_sync_service.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 
@@ -23,6 +24,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   late final TextEditingController _modelCtrl;
   final TextEditingController _apiKeyCtrl = TextEditingController();
 
+  final TextEditingController _syncAddrCtrl =
+      TextEditingController(text: '127.0.0.1:${LocalSyncPayload.defaultPort}');
+  final TextEditingController _syncPinCtrl = TextEditingController();
+  bool _syncBusy = false;
+  bool _useBluetoothSync = false;
+  List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
+  String? _selectedBtAddress;
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +46,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     _endpointCtrl.dispose();
     _modelCtrl.dispose();
     _apiKeyCtrl.dispose();
+    _syncAddrCtrl.dispose();
+    _syncPinCtrl.dispose();
     super.dispose();
   }
 
@@ -81,6 +92,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _toggleHost() async {
+    final c = widget.controller;
+    if (c.syncHostInfo != null) {
+      await c.stopLocalSyncHost();
+      return;
+    }
+    try {
+      await c.startLocalSyncHost();
+    } on DomainError catch (err) {
+      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+    }
+  }
+
+  Future<void> _refreshBluetoothDevices() async {
+    final list = await widget.controller.listPairedBluetoothDevices();
+    if (!mounted) return;
+    setState(() {
+      _pairedDevices = list;
+      if (list.isNotEmpty && _selectedBtAddress == null) {
+        _selectedBtAddress = list.first.address;
+      }
+    });
+  }
+
+  Future<void> _runLocalSync() async {
+    final c = widget.controller;
+    setState(() => _syncBusy = true);
+    try {
+      final int totalReviews;
+      if (_useBluetoothSync) {
+        final addr = _selectedBtAddress ?? '';
+        if (addr.isEmpty) {
+          throw const DomainError('SYNC_BT_UNREACHABLE');
+        }
+        totalReviews = await c.syncViaBluetooth(
+          deviceAddress: addr,
+          pin: _syncPinCtrl.text,
+        );
+      } else {
+        totalReviews = await c.syncWithHttpHost(
+          hostAddress: _syncAddrCtrl.text,
+          pin: _syncPinCtrl.text,
+        );
+      }
+      _showMessage(
+          c.t('sync.success', <String, Object>{'reviews': totalReviews}));
+    } on DomainError catch (err) {
+      _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+    } finally {
+      if (mounted) setState(() => _syncBusy = false);
+    }
+  }
+
   Future<void> _checkUpdates() async {
     final c = widget.controller;
     final result = await c.checkForUpdates();
@@ -101,6 +165,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final palette = context.palette;
     final formattedTime =
         '${c.reminderHour.toString().padLeft(2, '0')}:${c.reminderMinute.toString().padLeft(2, '0')}';
+    final hostInfo = c.syncHostInfo;
 
     return Align(
       alignment: Alignment.topCenter,
@@ -118,6 +183,166 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 20),
+            _SectionCard(
+              title: c.t('sync.section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _toggleHost,
+                          icon: Icon(
+                            hostInfo == null
+                                ? Icons.wifi_tethering_rounded
+                                : Icons.stop_rounded,
+                            size: 18,
+                          ),
+                          label: Text(
+                            hostInfo == null
+                                ? c.t('sync.host_start')
+                                : c.t('sync.host_stop'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (hostInfo != null) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: palette.elevatedSurface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: palette.accentIndigo),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          SelectableText(
+                            c.t('sync.host_ready', <String, Object>{
+                              'address': hostInfo.primaryAddress,
+                              'pin': hostInfo.pin,
+                            }),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: palette.inkPrimary,
+                            ),
+                          ),
+                          if (hostInfo.bluetoothActive) ...<Widget>[
+                            const SizedBox(height: 4),
+                            Text(
+                              c.t('sync.bt_host_ready',
+                                  <String, Object>{'pin': hostInfo.pin}),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: palette.strokeOverlayMatch),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
+                  SegmentedButton<bool>(
+                    showSelectedIcon: false,
+                    segments: <ButtonSegment<bool>>[
+                      const ButtonSegment<bool>(
+                        value: false,
+                        label: Text('Wi-Fi / USB'),
+                      ),
+                      ButtonSegment<bool>(
+                        value: true,
+                        label: Text(c.t('sync.bt_tab')),
+                      ),
+                    ],
+                    selected: <bool>{_useBluetoothSync},
+                    onSelectionChanged: (sel) {
+                      setState(() => _useBluetoothSync = sel.first);
+                      if (sel.first) {
+                        _refreshBluetoothDevices();
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 10),
+                  if (!_useBluetoothSync) ...<Widget>[
+                    TextField(
+                      controller: _syncAddrCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('sync.client_address'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () {
+                          _syncAddrCtrl.text =
+                              '127.0.0.1:${LocalSyncPayload.defaultPort}';
+                        },
+                        icon: const Icon(Icons.usb_rounded, size: 16),
+                        label: Text(c.t('sync.usb_preset')),
+                      ),
+                    ),
+                  ] else ...<Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: _selectedBtAddress,
+                            decoration: InputDecoration(
+                              labelText: c.t('sync.bt_paired_device'),
+                              border: const OutlineInputBorder(),
+                            ),
+                            items: _pairedDevices
+                                .map(
+                                  (d) => DropdownMenuItem<String>(
+                                    value: d.address,
+                                    child: Text('${d.name} (${d.address})'),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => _selectedBtAddress = v),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: _refreshBluetoothDevices,
+                          child: Text(c.t('sync.bt_refresh')),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: TextField(
+                          controller: _syncPinCtrl,
+                          keyboardType: TextInputType.number,
+                          maxLength: 6,
+                          decoration: InputDecoration(
+                            labelText: c.t('sync.client_pin'),
+                            counterText: '',
+                            border: const OutlineInputBorder(),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      FilledButton.icon(
+                        onPressed: _syncBusy ? null : _runLocalSync,
+                        icon: const Icon(Icons.sync_rounded, size: 18),
+                        label: Text(c.t('sync.now')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.language'),
               child: SegmentedButton<String>(

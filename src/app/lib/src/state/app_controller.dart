@@ -5,6 +5,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/audio_service.dart';
 import '../services/local_store.dart';
+import '../services/local_sync_service.dart';
 import '../services/notification_service.dart';
 import '../theme/shirube_theme.dart';
 
@@ -15,12 +16,14 @@ class AppController extends ChangeNotifier {
     required ReminderService reminders,
     required SecureVault vault,
     ServerlessUpdateService? updater,
+    LocalSyncService? localSync,
     DateTime Function()? clock,
   })  : _store = store,
         _audio = audio,
         _reminders = reminders,
         _vault = vault,
         _updater = updater ?? ServerlessUpdateService(),
+        _localSync = localSync ?? LocalSyncService(),
         _clock = clock ?? DateTime.now,
         catalog = JapaneseKanaCatalog.build(),
         locales = LocaleRegistry.withBuiltInLocales();
@@ -30,6 +33,7 @@ class AppController extends ChangeNotifier {
   final ReminderService _reminders;
   final SecureVault _vault;
   final ServerlessUpdateService _updater;
+  final LocalSyncService _localSync;
   final DateTime Function() _clock;
 
   final StudyCatalog catalog;
@@ -53,10 +57,10 @@ class AppController extends ChangeNotifier {
   );
   List<ReviewEvent> _reviews = const <ReviewEvent>[];
   Map<String, FsrsCard> _cards = const <String, FsrsCard>{};
-  Map<String, Map<String, String>> _customMnemonics =
-      const <String, Map<String, String>>{};
+  List<CustomMnemonicEntry> _customMnemonics = const <CustomMnemonicEntry>[];
 
   AiTutorConfig _aiConfig = const AiTutorConfig.disabled();
+  LocalSyncHostInfo? _syncHostInfo;
 
   bool get isLoaded => _loaded;
   String get uiLocale => _uiLocale;
@@ -70,12 +74,49 @@ class AppController extends ChangeNotifier {
   BatchProgress get batchProgress => _batchProgress;
   AiTutorConfig get aiConfig => _aiConfig;
   String get currentVersion => _updater.currentVersion;
+  LocalSyncHostInfo? get syncHostInfo => _syncHostInfo;
+  int get totalReviewsCount => _reviews.length;
 
   CivilDate get todayLocal => CivilDate.fromLocalDateTime(_clock());
 
   String t(String key,
           [Map<String, Object> params = const <String, Object>{}]) =>
       locales.t(_uiLocale, key, params);
+
+  /// Returns user's personal custom mnemonic if present for this item/locale, else built-in.
+  String mnemonicForItem(StudyItem item) {
+    final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
+    for (final entry in _customMnemonics) {
+      if (entry.itemId == item.id &&
+          LocaleRegistry.normalizeLocaleTag(entry.locale) == normLocale) {
+        return entry.text;
+      }
+    }
+    return item.mnemonicFor(_uiLocale);
+  }
+
+  Future<void> saveCustomMnemonic({
+    required String itemId,
+    required String text,
+  }) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    final entry = CustomMnemonicEntry(
+      itemId: itemId,
+      locale: _uiLocale,
+      text: trimmed,
+      updatedAtUtc: _clock().toUtc(),
+    );
+    await _store.saveCustomMnemonic(entry);
+    final updated = <CustomMnemonicEntry>[
+      for (final existing in _customMnemonics)
+        if (!(existing.itemId == itemId && existing.locale == _uiLocale))
+          existing,
+      entry,
+    ];
+    _customMnemonics = updated;
+    notifyListeners();
+  }
 
   StreakSummary get streak => StreakCalculator.compute(
         reviewDates: _reviews.map((r) => r.localDate),
@@ -93,7 +134,6 @@ class AppController extends ChangeNotifier {
     return due;
   }
 
-  /// Symbols learned from completed batches or reviewed at least once in FSRS.
   Set<String> get knownSymbols {
     final symbols = <String>{};
     final itemsById = <String, StudyItem>{
@@ -298,20 +338,89 @@ class AppController extends ChangeNotifier {
         decision.action == ReminderAction.permissionDenied;
   }
 
+  LocalSyncPayload buildLocalSyncPayload() {
+    return LocalSyncPayload(
+      protocolVersion: LocalSyncPayload.currentProtocolVersion,
+      deviceId: defaultTargetPlatform.name,
+      sentAtUtc: _clock().toUtc(),
+      unlockedBatchIds: _batchProgress.unlockedBatchIds.toList(),
+      completedBatchIds: _batchProgress.completedBatchIds.toList(),
+      reviews: _reviews,
+      customMnemonics: _customMnemonics,
+    );
+  }
+
+  Future<void> applyLocalSyncPayload(LocalSyncPayload merged) async {
+    await _store.applyMergedSync(merged);
+    await initialize();
+  }
+
+  Future<LocalSyncHostInfo> startLocalSyncHost({
+    int port = LocalSyncPayload.defaultPort,
+  }) async {
+    final info = await _localSync.startHost(
+      readLocalPayload: buildLocalSyncPayload,
+      onMerged: applyLocalSyncPayload,
+      port: port,
+    );
+    _syncHostInfo = info;
+    notifyListeners();
+    return info;
+  }
+
+  Future<void> stopLocalSyncHost() async {
+    await _localSync.stopHost();
+    _syncHostInfo = null;
+    notifyListeners();
+  }
+
+  Future<int> syncWithHttpHost({
+    required String hostAddress,
+    required String pin,
+  }) async {
+    final merged = await _localSync.syncWithHttpHost(
+      hostAddress: hostAddress,
+      pin: pin,
+      localPayload: buildLocalSyncPayload(),
+    );
+    await applyLocalSyncPayload(merged);
+    return _reviews.length;
+  }
+
+  Future<List<PairedBluetoothDevice>> listPairedBluetoothDevices() =>
+      _localSync.listPairedBluetoothDevices();
+
+  Future<int> syncViaBluetooth({
+    required String deviceAddress,
+    required String pin,
+  }) async {
+    final merged = await _localSync.syncViaBluetooth(
+      deviceAddress: deviceAddress,
+      pin: pin,
+      localPayload: buildLocalSyncPayload(),
+    );
+    await applyLocalSyncPayload(merged);
+    return _reviews.length;
+  }
+
   String exportBackupJson() {
+    final mnemonicsMap = <String, Map<String, String>>{};
+    for (final m in _customMnemonics) {
+      mnemonicsMap.putIfAbsent(m.itemId, () => <String, String>{})[m.locale] =
+          m.text;
+    }
     final backup = ShirubeBackup(
       schemaVersion: ShirubeBackup.currentSchemaVersion,
       exportedAtUtc: _clock().toUtc(),
       uiLocale: _uiLocale,
       unlockedBatchIds: _batchProgress.unlockedBatchIds.toList(),
-      customMnemonics: _customMnemonics,
+      customMnemonics: mnemonicsMap,
       reviews: _reviews,
     );
     return encodePrettyBackup(backup);
   }
 
   Future<void> importBackupJson(String rawJson) async {
-    // Throws DomainError before touching SQLite if invalid/corrupt/future version.
     final validated = BackupCodec.decode(rawJson);
     await _store.replaceFromBackup(validated);
     await initialize();
@@ -360,6 +469,7 @@ class AppController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _localSync.stopHost();
     _audio.dispose();
     super.dispose();
   }
