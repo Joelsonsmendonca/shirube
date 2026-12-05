@@ -161,15 +161,23 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  StreakSummary get streak => StreakCalculator.compute(
-        reviewDates: _reviews.map((r) => r.localDate),
+  /// Rebuilt on each read: the review log, completed batches and the local
+  /// day can all change between two frames.
+  LearnerProgress get progress => LearnerProgress(
+        catalog: catalog,
+        content: content,
+        completedBatchIds: _batchProgress.completedBatchIds,
+        reviews: _reviews,
+        cards: _cards,
         today: todayLocal,
+        batchesPerDay: _batchesPerDay,
       );
 
-  int get dueReviewCount => dueStudyItems.length;
+  StreakSummary get streak => progress.streak;
 
-  static const int batchSize = 5;
-  static const int wordsStageTarget = 30;
+  int get dueReviewCount => progress.dueItems.length;
+
+  static const int batchSize = LearnerProgress.batchSize;
 
   int _batchesPerDay = 1;
   int get batchesPerDay => _batchesPerDay;
@@ -181,66 +189,16 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Set<String> get _answeredRightIds => <String>{
-        for (final r in _reviews)
-          if (r.rating != FsrsRating.again) r.itemId,
-      };
-
-  Set<String> get readWordIds {
-    final right = _answeredRightIds;
-    return <String>{
-      for (final w in content.words)
-        if (right.contains(w.id)) w.id,
-    };
-  }
+  Set<String> get readWordIds => progress.readWordIds;
 
   Future<void> markWordRead(String wordId) =>
       recordReview(itemId: wordId, rating: FsrsRating.good);
 
-  late final KanaCoverage _kanaCoverage =
-      KanaCoverage(catalog.items.map((i) => i.symbol));
+  List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
 
-  List<GrammarLessonStatus> get grammarStatuses => GrammarProgress.compute(
-        lessons: content.lessons,
-        coverage: _kanaCoverage,
-        knownSymbols: knownSymbols,
-        reviews: _reviews,
-      );
+  DailyGoal get dailyGoal => progress.dailyGoal;
 
-  DailyGoal get dailyGoal {
-    final ids = <String>{for (final i in catalog.items) i.id};
-    final learned = learnedStudyItems.length;
-    return DailyGoal.compute(
-      reviews: _reviews,
-      studyItemIds: ids,
-      dueToday: dueReviewCount,
-      today: todayLocal,
-      batchesPerDay: _batchesPerDay,
-      batchSize: batchSize,
-      remainingNewItems: ids.length - learned,
-    );
-  }
-
-  StudyPath get studyPath {
-    (int, int) scriptProgress(String script) {
-      final total = catalog.items.where((i) => i.script == script).length;
-      final done = learnedStudyItems.where((i) => i.script == script).length;
-      return (done, total);
-    }
-
-    final wordsTotal = content.words.length;
-    final grammar = grammarStatuses;
-    return StudyPath.compute(
-      hiragana: scriptProgress('hiragana'),
-      katakana: scriptProgress('katakana'),
-      words: (
-        readWordIds.length,
-        wordsTotal < wordsStageTarget ? wordsTotal : wordsStageTarget,
-      ),
-      grammar: (grammar.where((g) => g.completed).length, grammar.length),
-      kanji: scriptProgress('kanji'),
-    );
-  }
+  StudyPath get studyPath => progress.studyPath;
 
   ReviewForecast get reviewForecast {
     final known = <String>{for (final item in catalog.items) item.id};
@@ -250,38 +208,9 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  List<StudyItem> get dueStudyItems {
-    final today = todayLocal;
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
-    final dueCards = _cards.values
-        .where((c) => c.dueDate <= today && itemsById.containsKey(c.itemId))
-        .toList()
-      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
-    return dueCards.map((c) => itemsById[c.itemId]!).toList();
-  }
+  List<StudyItem> get dueStudyItems => progress.dueItems;
 
-  List<StudyItem> get learnedStudyItems {
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
-    final learnedIds = <String>{};
-    for (final batch in catalog.batches) {
-      if (_batchProgress.isCompleted(batch.id)) {
-        learnedIds.addAll(batch.itemIds);
-      }
-    }
-    for (final card in _cards.values) {
-      if (card.reps > 0) {
-        learnedIds.add(card.itemId);
-      }
-    }
-    return learnedIds
-        .map((id) => itemsById[id])
-        .whereType<StudyItem>()
-        .toList();
-  }
+  List<StudyItem> get learnedStudyItems => progress.learnedItems;
 
   Map<String, String> _customMnemonicMapForLocale() {
     final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
@@ -310,43 +239,11 @@ class AppController extends ChangeNotifier {
   int get totalExportableAnkiCount =>
       learnedStudyItems.length + unlockedMiniWords.length;
 
-  Set<String> get knownSymbols {
-    final symbols = <String>{};
-    final itemsById = <String, StudyItem>{
-      for (final item in catalog.items) item.id: item,
-    };
+  Set<String> get knownSymbols => progress.knownSymbols;
 
-    for (final batch in catalog.batches) {
-      if (_batchProgress.isCompleted(batch.id)) {
-        for (final itemId in batch.itemIds) {
-          final item = itemsById[itemId];
-          if (item != null) symbols.add(item.symbol);
-        }
-      }
-    }
-    for (final card in _cards.values) {
-      if (card.reps > 0) {
-        final item = itemsById[card.itemId];
-        if (item != null) symbols.add(item.symbol);
-      }
-    }
-    return symbols;
-  }
+  List<WordEntry> get unlockedMiniWords => progress.unlockedWords;
 
-  List<WordEntry> get unlockedMiniWords => MiniWordUnlocker.unlockableWords(
-        words: content.words,
-        knownSymbols: knownSymbols,
-      );
-
-  List<String> get weakItemIds {
-    final sorted = _cards.values.toList()
-      ..sort((a, b) {
-        final lapseCmp = b.lapses.compareTo(a.lapses);
-        if (lapseCmp != 0) return lapseCmp;
-        return b.difficulty.compareTo(a.difficulty);
-      });
-    return sorted.take(10).map((c) => c.itemId).toList();
-  }
+  List<String> get weakItemIds => progress.weakItemIds;
 
   StudyBatch get activeBatch {
     for (final batch in catalog.batches) {
@@ -425,8 +322,7 @@ class AppController extends ChangeNotifier {
       ? _audio.playKanjiId(item.id)
       : _audio.playKanaReading(item.reading);
 
-  bool get kanjiOpen => studyPath.stages
-      .any((s) => s.kind == StudyStageKind.kanji && s.available);
+  bool get kanjiOpen => progress.kanjiOpen;
 
   void setStylusOnly(bool value) {
     if (_stylusOnly == value) return;

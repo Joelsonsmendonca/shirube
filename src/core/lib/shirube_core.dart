@@ -3,6 +3,7 @@ export 'src/catalog/confusable_drill.dart';
 export 'src/catalog/grammar_progress.dart';
 export 'src/catalog/kana_catalog.dart';
 export 'src/catalog/kana_coverage.dart';
+export 'src/catalog/learner_progress.dart';
 export 'src/catalog/mini_words.dart';
 export 'src/catalog/models.dart';
 export 'src/catalog/study_content.dart';
