@@ -37,22 +37,14 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: palette.hankoSeal,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Text(
-                    '標',
-                    style: TextStyle(
-                      fontFamily: 'NotoSerifJP',
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset(
+                    'assets/images/shirube_logo.png',
+                    width: 44,
+                    height: 44,
+                    fit: BoxFit.cover,
+                    semanticLabel: 'Shirube',
                   ),
                 ),
                 const SizedBox(width: 14),

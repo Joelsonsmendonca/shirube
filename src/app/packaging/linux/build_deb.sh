@@ -19,15 +19,18 @@ mkdir -p "$PKG_ROOT/DEBIAN"
 mkdir -p "$PKG_ROOT/opt/shirube"
 mkdir -p "$PKG_ROOT/usr/local/bin"
 mkdir -p "$PKG_ROOT/usr/share/applications"
+mkdir -p "$PKG_ROOT/usr/share/icons/hicolor/512x512/apps"
 
 cp -a "$BUNDLE_DIR/." "$PKG_ROOT/opt/shirube/"
 ln -sf "/opt/shirube/shirube_app" "$PKG_ROOT/usr/local/bin/shirube"
+cp "packaging/linux/shirube.png" "$PKG_ROOT/usr/share/icons/hicolor/512x512/apps/shirube.png"
 
 cat > "$PKG_ROOT/usr/share/applications/shirube.desktop" << 'EOF'
 [Desktop Entry]
 Name=Shirube
 Comment=Local-first Japanese writing and recall companion
 Exec=/opt/shirube/shirube_app
+Icon=shirube
 Terminal=false
 Type=Application
 Categories=Education;Languages;

@@ -33,6 +33,7 @@ flutter:
   assets:
     - assets/kanjivg/
     - assets/audio/
+    - assets/images/
   fonts:
     - family: NotoSansJP
       fonts:
