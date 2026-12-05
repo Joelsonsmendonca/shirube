@@ -12,6 +12,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
@@ -27,10 +28,13 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 class MainActivity : FlutterActivity() {
+    private val logTag = "ShirubeBtSync"
     private val channelName = "org.shirube.shirube_app/bluetooth_sync"
+    private val permissionReqCode = 9001
     private val executor = Executors.newCachedThreadPool()
     private val mainHandler = Handler(Looper.getMainLooper())
     private var serverSocket: BluetoothServerSocket? = null
+    private var pendingPermissionAction: ((Boolean) -> Unit)? = null
     @Volatile private var hosting = false
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -64,37 +68,59 @@ class MainActivity : FlutterActivity() {
         return manager?.adapter
     }
 
-    private fun ensureBluetoothPermission(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
+    private fun withBluetoothPermission(onDecision: (Boolean) -> Unit) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            onDecision(true)
+            return
+        }
         val granted = ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.BLUETOOTH_CONNECT
         ) == PackageManager.PERMISSION_GRANTED
-        if (!granted) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
-                9001
-            )
+        if (granted) {
+            onDecision(true)
+            return
         }
-        return granted
+        pendingPermissionAction?.invoke(false)
+        pendingPermissionAction = onDecision
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
+            permissionReqCode
+        )
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == permissionReqCode) {
+            val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
+            val action = pendingPermissionAction
+            pendingPermissionAction = null
+            action?.invoke(granted)
+        }
     }
 
     @SuppressLint("MissingPermission")
     private fun handleListPaired(result: MethodChannel.Result) {
-        if (!ensureBluetoothPermission()) {
-            result.success(emptyList<Map<String, String>>())
-            return
+        withBluetoothPermission { granted ->
+            if (!granted) {
+                result.success(emptyList<Map<String, String>>())
+                return@withBluetoothPermission
+            }
+            val adapter = bluetoothAdapter()
+            if (adapter == null || !adapter.isEnabled) {
+                result.success(emptyList<Map<String, String>>())
+                return@withBluetoothPermission
+            }
+            val list = adapter.bondedDevices.map { dev ->
+                mapOf("name" to (dev.name ?: dev.address), "address" to dev.address)
+            }
+            result.success(list)
         }
-        val adapter = bluetoothAdapter()
-        if (adapter == null || !adapter.isEnabled) {
-            result.success(emptyList<Map<String, String>>())
-            return
-        }
-        val list = adapter.bondedDevices.map { dev ->
-            mapOf("name" to (dev.name ?: dev.address), "address" to dev.address)
-        }
-        result.success(list)
     }
 
     @SuppressLint("MissingPermission")
@@ -103,37 +129,41 @@ class MainActivity : FlutterActivity() {
         uuidStr: String,
         result: MethodChannel.Result
     ) {
-        if (!ensureBluetoothPermission()) {
-            result.success(false)
-            return
-        }
-        val adapter = bluetoothAdapter()
-        if (adapter == null || !adapter.isEnabled) {
-            result.success(false)
-            return
-        }
-        stopServer()
-        try {
-            val server = adapter.listenUsingRfcommWithServiceRecord(
-                "ShirubeSync",
-                UUID.fromString(uuidStr)
-            )
-            serverSocket = server
-            hosting = true
-            result.success(true)
+        withBluetoothPermission { granted ->
+            if (!granted) {
+                result.success(false)
+                return@withBluetoothPermission
+            }
+            val adapter = bluetoothAdapter()
+            if (adapter == null || !adapter.isEnabled) {
+                result.success(false)
+                return@withBluetoothPermission
+            }
+            stopServer()
+            try {
+                val server = adapter.listenUsingRfcommWithServiceRecord(
+                    "ShirubeSync",
+                    UUID.fromString(uuidStr)
+                )
+                serverSocket = server
+                hosting = true
+                result.success(true)
 
-            executor.execute {
-                while (hosting) {
-                    try {
-                        val socket = server.accept()
-                        handleIncomingSocket(channel, socket)
-                    } catch (_: Exception) {
-                        if (!hosting) break
+                executor.execute {
+                    while (hosting) {
+                        try {
+                            val socket = server.accept()
+                            handleIncomingSocket(channel, socket)
+                        } catch (e: Exception) {
+                            if (!hosting) break
+                            Log.w(logTag, "BT host accept/exchange error: ${e.javaClass.simpleName}: ${e.message}")
+                        }
                     }
                 }
+            } catch (e: Exception) {
+                Log.w(logTag, "BT host start failed: ${e.javaClass.simpleName}: ${e.message}")
+                result.success(false)
             }
-        } catch (_: Exception) {
-            result.success(false)
         }
     }
 
@@ -185,40 +215,43 @@ class MainActivity : FlutterActivity() {
         envelope: String,
         result: MethodChannel.Result
     ) {
-        if (!ensureBluetoothPermission()) {
-            result.error("SYNC_BT_PERMISSION_DENIED", null, null)
-            return
-        }
-        val adapter = bluetoothAdapter()
-        if (adapter == null || !adapter.isEnabled) {
-            result.error("SYNC_BT_DISABLED", null, null)
-            return
-        }
+        withBluetoothPermission { granted ->
+            if (!granted) {
+                result.error("SYNC_BT_PERMISSION_DENIED", null, null)
+                return@withBluetoothPermission
+            }
+            val adapter = bluetoothAdapter()
+            if (adapter == null || !adapter.isEnabled) {
+                result.error("SYNC_BT_DISABLED", null, null)
+                return@withBluetoothPermission
+            }
 
-        executor.execute {
-            try {
-                val device: BluetoothDevice = adapter.getRemoteDevice(address)
-                val socket = connectWithFallback(device, UUID.fromString(uuidStr), rfcommChannel)
-                socket.use { s ->
-                    val outBytes = envelope.toByteArray(StandardCharsets.UTF_8)
-                    val output = DataOutputStream(s.outputStream)
-                    val input = DataInputStream(s.inputStream)
-                    output.writeInt(outBytes.size)
-                    output.write(outBytes)
-                    output.flush()
+            executor.execute {
+                try {
+                    val device: BluetoothDevice = adapter.getRemoteDevice(address)
+                    val socket = connectWithFallback(device, UUID.fromString(uuidStr), rfcommChannel)
+                    socket.use { s ->
+                        val outBytes = envelope.toByteArray(StandardCharsets.UTF_8)
+                        val output = DataOutputStream(s.outputStream)
+                        val input = DataInputStream(s.inputStream)
+                        output.writeInt(outBytes.size)
+                        output.write(outBytes)
+                        output.flush()
 
-                    val length = input.readInt()
-                    if (length <= 0 || length > 20 * 1024 * 1024) {
-                        mainHandler.post { result.error("SYNC_CORRUPT_JSON", null, null) }
-                        return@execute
+                        val length = input.readInt()
+                        if (length <= 0 || length > 20 * 1024 * 1024) {
+                            mainHandler.post { result.error("SYNC_CORRUPT_JSON", null, null) }
+                            return@execute
+                        }
+                        val respBytes = ByteArray(length)
+                        input.readFully(respBytes)
+                        val response = String(respBytes, StandardCharsets.UTF_8)
+                        mainHandler.post { result.success(response) }
                     }
-                    val respBytes = ByteArray(length)
-                    input.readFully(respBytes)
-                    val response = String(respBytes, StandardCharsets.UTF_8)
-                    mainHandler.post { result.success(response) }
+                } catch (e: Exception) {
+                    Log.w(logTag, "BT client sync failed: ${e.javaClass.simpleName}: ${e.message}")
+                    mainHandler.post { result.error("SYNC_BT_UNREACHABLE", null, null) }
                 }
-            } catch (_: Exception) {
-                mainHandler.post { result.error("SYNC_BT_UNREACHABLE", null, null) }
             }
         }
     }

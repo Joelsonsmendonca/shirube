@@ -20,12 +20,14 @@ class LocalSyncHostInfo {
     required this.port,
     required this.pin,
     required this.bluetoothActive,
+    this.usbTunnelActive = false,
   });
 
   final List<String> addresses;
   final int port;
   final String pin;
   final bool bluetoothActive;
+  final bool usbTunnelActive;
 
   String get primaryAddress =>
       addresses.isEmpty ? '127.0.0.1:$port' : '${addresses.first}:$port';
@@ -92,12 +94,17 @@ class LocalSyncService {
       unawaited(stopHost());
     });
 
+    final usbTunnelActive = (!Platform.isAndroid && !Platform.isIOS)
+        ? await _trySetupAdbReverse(server.port)
+        : false;
+
     final ips = await _discoverLanIpv4Addresses();
     return LocalSyncHostInfo(
       addresses: ips,
       port: server.port,
       pin: guard.pin,
       bluetoothActive: btActive,
+      usbTunnelActive: usbTunnelActive,
     );
   }
 
@@ -266,18 +273,19 @@ class LocalSyncService {
     }
 
     if (Platform.isLinux) {
-      // Connects directly via kernel AF_BLUETOOTH / BTPROTO_RFCOMM (no tethering).
-      final script = '''
-import json, socket, struct, sys
+      // Connects directly via BlueZ D-Bus ProfileManager1 (resolves Android's dynamic SDP
+      // RFCOMM channel with zero root/tethering), falling back to raw AF_BLUETOOTH channel 9.
+      final script = r'''
+import os, socket, struct, sys, threading
 
-addr = sys.argv[1]
-channel = int(sys.argv[2])
+addr = sys.argv[1].upper()
+uuid = sys.argv[2]
+fallback_channel = int(sys.argv[3])
 payload = sys.stdin.read().encode("utf-8")
 
-sock = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
-sock.settimeout(10.0)
-try:
-    sock.connect((addr, channel))
+
+def exchange_on_sock(sock):
+    sock.settimeout(10.0)
     sock.sendall(struct.pack("!I", len(payload)) + payload)
     header = b""
     while len(header) < 4:
@@ -286,7 +294,7 @@ try:
             raise RuntimeError("EOF")
         header += chunk
     length = struct.unpack("!I", header)[0]
-    if length > 20 * 1024 * 1024:
+    if length <= 0 or length > 20 * 1024 * 1024:
         raise RuntimeError("TOO_LARGE")
     data = bytearray()
     while len(data) < length:
@@ -294,7 +302,87 @@ try:
         if not chunk:
             raise RuntimeError("EOF")
         data.extend(chunk)
-    sys.stdout.write(data.decode("utf-8"))
+    return data.decode("utf-8")
+
+
+try:
+    import dbus, dbus.service, dbus.mainloop.glib
+    from gi.repository import GLib
+
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SystemBus()
+    loop = GLib.MainLoop()
+    result = {"text": None, "err": None}
+
+    class ClientProfile(dbus.service.Object):
+        @dbus.service.method("org.bluez.Profile1", in_signature="", out_signature="")
+        def Release(self):
+            pass
+
+        @dbus.service.method("org.bluez.Profile1", in_signature="oha{sv}", out_signature="")
+        def NewConnection(self, path, fd, properties):
+            raw_fd = fd.take()
+            def worker():
+                sock = socket.fromfd(raw_fd, socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+                os.close(raw_fd)
+                try:
+                    result["text"] = exchange_on_sock(sock)
+                except Exception as exc:
+                    result["err"] = str(exc)
+                finally:
+                    sock.close()
+                    GLib.idle_add(loop.quit)
+            threading.Thread(target=worker, daemon=True).start()
+
+        @dbus.service.method("org.bluez.Profile1", in_signature="o", out_signature="")
+        def RequestDisconnection(self, path):
+            pass
+
+    obj_path = f"/org/shirube/bt_client_{os.getpid()}"
+    profile = ClientProfile(bus, obj_path)
+    mgr = dbus.Interface(bus.get_object("org.bluez", "/org/bluez"), "org.bluez.ProfileManager1")
+    mgr.RegisterProfile(obj_path, uuid, {"Name": "ShirubeSyncClient", "Role": "client"})
+
+    om = dbus.Interface(bus.get_object("org.bluez", "/"), "org.freedesktop.DBus.ObjectManager")
+    dev_path = None
+    for path, ifaces in om.GetManagedObjects().items():
+        dev = ifaces.get("org.bluez.Device1")
+        if dev and str(dev.get("Address", "")).upper() == addr:
+            dev_path = path
+            break
+
+    if dev_path is None:
+        mgr.UnregisterProfile(obj_path)
+        sys.exit(3)
+
+    def do_connect():
+        try:
+            dev_iface = dbus.Interface(bus.get_object("org.bluez", dev_path), "org.bluez.Device1")
+            dev_iface.ConnectProfile(uuid, timeout=10)
+        except Exception as exc:
+            if result["text"] is None:
+                result["err"] = str(exc)
+                GLib.idle_add(loop.quit)
+
+    threading.Thread(target=do_connect, daemon=True).start()
+    GLib.timeout_add_seconds(11, loop.quit)
+    loop.run()
+    try:
+        mgr.UnregisterProfile(obj_path)
+    except Exception:
+        pass
+
+    if result["text"]:
+        sys.stdout.write(result["text"])
+        sys.exit(0)
+except Exception:
+    pass
+
+sock = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+try:
+    sock.settimeout(10.0)
+    sock.connect((addr, fallback_channel))
+    sys.stdout.write(exchange_on_sock(sock))
 finally:
     sock.close()
 ''';
@@ -305,16 +393,17 @@ finally:
             '-c',
             script,
             deviceAddress.trim(),
-            '$_linuxBtRfcommChannel'
+            LocalSyncPayload.bluetoothSppUuid,
+            '$_linuxBtRfcommChannel',
           ],
         );
         proc.stdin.write(envelope);
         await proc.stdin.close();
         final stdoutStr =
             await proc.stdout.transform(utf8.decoder).join().timeout(
-                  const Duration(seconds: 12),
+                  const Duration(seconds: 14),
                 );
-        final exit = await proc.exitCode.timeout(const Duration(seconds: 12));
+        final exit = await proc.exitCode.timeout(const Duration(seconds: 14));
         if (exit != 0 || stdoutStr.trim().isEmpty) {
           throw const DomainError('SYNC_BT_UNREACHABLE');
         }
@@ -387,47 +476,37 @@ finally:
     required LocalSyncPayload Function() readLocalPayload,
     required Future<void> Function(LocalSyncPayload merged) onMerged,
   }) async {
-    // Bridges incoming direct RFCOMM frames on channel 9 to the local loopback HTTP endpoint
-    // so both transports share the exact same PinGuard and atomic merge handler.
+    // Registers the Shirube SPP UUID via BlueZ D-Bus ProfileManager1 (unprivileged SDP
+    // advertising so Android connects using standard createRfcommSocketToServiceRecord)
+    // and bridges incoming frames to the loopback HTTP endpoint so both transports share
+    // the exact same PinGuard and atomic merge handler. Falls back to raw RFCOMM ch 9.
     final port = _httpServer?.port;
     if (port == null) return false;
-    final bridgeScript = '''
-import json, socket, struct, sys, urllib.request, urllib.error
+    final bridgeScript = r'''
+import json, os, signal, socket, struct, sys, threading, urllib.request, urllib.error
 
 bt_channel = int(sys.argv[1])
 http_port = int(sys.argv[2])
+uuid = sys.argv[3]
 
-server = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
-server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-try:
-    server.bind(("00:00:00:00:00:00", bt_channel))
-    server.listen(2)
-except OSError:
-    sys.exit(2)
 
-sys.stdout.write("READY\\n")
-sys.stdout.flush()
-
-while True:
-    client, _ = server.accept()
+def handle_client_sock(client):
     client.settimeout(10.0)
     try:
         header = b""
         while len(header) < 4:
             chunk = client.recv(4 - len(header))
             if not chunk:
-                break
+                return
             header += chunk
-        if len(header) < 4:
-            continue
         length = struct.unpack("!I", header)[0]
-        if length > 20 * 1024 * 1024:
-            continue
+        if length <= 0 or length > 20 * 1024 * 1024:
+            return
         data = bytearray()
         while len(data) < length:
             chunk = client.recv(min(65536, length - len(data)))
             if not chunk:
-                break
+                return
             data.extend(chunk)
         env = json.loads(data.decode("utf-8"))
         pin = str(env.get("pin", ""))
@@ -450,19 +529,89 @@ while True:
         pass
     finally:
         client.close()
+
+
+try:
+    import dbus, dbus.service, dbus.mainloop.glib
+    from gi.repository import GLib
+
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SystemBus()
+    loop = GLib.MainLoop()
+
+    class ServerProfile(dbus.service.Object):
+        @dbus.service.method("org.bluez.Profile1", in_signature="", out_signature="")
+        def Release(self):
+            GLib.idle_add(loop.quit)
+
+        @dbus.service.method("org.bluez.Profile1", in_signature="oha{sv}", out_signature="")
+        def NewConnection(self, path, fd, properties):
+            raw_fd = fd.take()
+            def worker():
+                sock = socket.fromfd(raw_fd, socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+                os.close(raw_fd)
+                handle_client_sock(sock)
+            threading.Thread(target=worker, daemon=True).start()
+
+        @dbus.service.method("org.bluez.Profile1", in_signature="o", out_signature="")
+        def RequestDisconnection(self, path):
+            pass
+
+    obj_path = f"/org/shirube/bt_host_{os.getpid()}"
+    profile = ServerProfile(bus, obj_path)
+    mgr = dbus.Interface(bus.get_object("org.bluez", "/org/bluez"), "org.bluez.ProfileManager1")
+    mgr.RegisterProfile(obj_path, uuid, {"Name": "ShirubeSync", "Role": "server"})
+
+    def stop_handler(*_args):
+        try:
+            mgr.UnregisterProfile(obj_path)
+        except Exception:
+            pass
+        GLib.idle_add(loop.quit)
+
+    signal.signal(signal.SIGTERM, stop_handler)
+    signal.signal(signal.SIGINT, stop_handler)
+
+    sys.stdout.write("READY\n")
+    sys.stdout.flush()
+    loop.run()
+    sys.exit(0)
+except Exception:
+    pass
+
+server = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+try:
+    server.bind(("00:00:00:00:00:00", bt_channel))
+    server.listen(2)
+except OSError:
+    sys.exit(2)
+
+sys.stdout.write("READY\n")
+sys.stdout.flush()
+
+while True:
+    client, _ = server.accept()
+    threading.Thread(target=handle_client_sock, args=(client,), daemon=True).start()
 ''';
 
     try {
       final proc = await Process.start(
         'python3',
-        <String>['-c', bridgeScript, '$_linuxBtRfcommChannel', '$port'],
+        <String>[
+          '-c',
+          bridgeScript,
+          '$_linuxBtRfcommChannel',
+          '$port',
+          LocalSyncPayload.bluetoothSppUuid,
+        ],
       );
       _linuxBtHostProc = proc;
       final firstLine = await proc.stdout
           .transform(utf8.decoder)
           .transform(const LineSplitter())
           .first
-          .timeout(const Duration(seconds: 2));
+          .timeout(const Duration(seconds: 3));
       return firstLine.trim() == 'READY';
     } on Object {
       _linuxBtHostProc?.kill();
@@ -551,8 +700,78 @@ while True:
     }
   }
 
+  Future<bool> _trySetupAdbReverse(int port) async {
+    final home = Platform.environment['HOME'] ?? '';
+    final candidates = <String>[
+      'adb',
+      if (home.isNotEmpty) '$home/.local/share/android-sdk/platform-tools/adb',
+      if (home.isNotEmpty) '$home/Android/Sdk/platform-tools/adb',
+    ];
+    for (final bin in candidates) {
+      if (bin != 'adb' && !File(bin).existsSync()) continue;
+      try {
+        final result = await Process.run(
+          bin,
+          <String>['reverse', 'tcp:$port', 'tcp:$port'],
+        ).timeout(const Duration(seconds: 3));
+        if (result.exitCode == 0) {
+          return true;
+        }
+      } on Object {
+        // Best-effort: adb may not be installed or no Android device may be connected.
+      }
+    }
+    return false;
+  }
+
+  /// Ranks LAN IPv4 addresses so physical NICs (en*/eth*/wl*) precede Docker/VPN bridges.
+  static List<String> rankLanAddresses(
+    List<({String ifaceName, String address})> candidates,
+  ) {
+    bool isVirtual(String iface) {
+      final lower = iface.toLowerCase();
+      const prefixes = <String>[
+        'docker',
+        'br-',
+        'veth',
+        'virbr',
+        'podman',
+        'cni',
+        'flannel',
+        'lxc',
+        'tailscale',
+        'wg',
+        'tun',
+        'tap',
+        'utun',
+        'vboxnet',
+        'vmnet',
+      ];
+      return prefixes.any(lower.startsWith);
+    }
+
+    int score(({String ifaceName, String address}) entry) {
+      if (isVirtual(entry.ifaceName)) return 100;
+      if (entry.address.startsWith('192.168.')) return 0;
+      if (entry.address.startsWith('10.')) return 1;
+      if (entry.address.startsWith('172.')) return 2;
+      return 10;
+    }
+
+    final sorted = List<({String ifaceName, String address})>.from(candidates)
+      ..sort((a, b) => score(a).compareTo(score(b)));
+    final seen = <String>{};
+    final result = <String>[];
+    for (final item in sorted) {
+      if (seen.add(item.address)) {
+        result.add(item.address);
+      }
+    }
+    return result;
+  }
+
   Future<List<String>> _discoverLanIpv4Addresses() async {
-    final ips = <String>[];
+    final raw = <({String ifaceName, String address})>[];
     try {
       final interfaces = await NetworkInterface.list(
         type: InternetAddressType.IPv4,
@@ -561,13 +780,14 @@ while True:
       for (final iface in interfaces) {
         for (final addr in iface.addresses) {
           if (!addr.isLoopback) {
-            ips.add(addr.address);
+            raw.add((ifaceName: iface.name, address: addr.address));
           }
         }
       }
     } on Object {
       // Fallback to loopback for USB adb reverse.
     }
+    final ips = rankLanAddresses(raw);
     if (ips.isEmpty) {
       ips.add('127.0.0.1');
     }

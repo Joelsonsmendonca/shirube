@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
 import 'package:shirube_app/src/services/local_store.dart';
+import 'package:shirube_app/src/services/local_sync_service.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_core/shirube_core.dart';
@@ -66,5 +67,19 @@ void main() {
     expect(pc.mnemonicForItem(itemO),
         equals('Meu taco de golfe batendo na bola O'));
     expect(phone.batchProgress.isCompleted('ja:hiragana:row_a'), isTrue);
+  });
+
+  test(
+      'rankLanAddresses prioritizes physical LAN NICs over docker/bridge interfaces',
+      () {
+    final ranked = LocalSyncService.rankLanAddresses(
+      const <({String ifaceName, String address})>[
+        (ifaceName: 'docker0', address: '172.17.0.1'),
+        (ifaceName: 'br-da676086ad99', address: '172.20.0.1'),
+        (ifaceName: 'eno1', address: '192.168.0.15'),
+        (ifaceName: 'tailscale0', address: '100.64.0.1'),
+      ],
+    );
+    expect(ranked.first, equals('192.168.0.15'));
   });
 }
