@@ -35,7 +35,7 @@ void main() {
     );
     expect(
       findCatalogDir(
-        executable: p.join(contents, 'Resources', 'mcp', 'bin', 'shirube_mcp'),
+        executable: p.join(contents, 'Helpers', 'mcp', 'bin', 'shirube_mcp'),
         script: noScript,
       ),
       p.join(contents, 'Frameworks', 'App.framework', 'Resources', tail),

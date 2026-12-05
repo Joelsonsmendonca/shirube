@@ -31,7 +31,7 @@ void main() {
     );
   });
 
-  test('macOS looks inside the app Resources folder', () {
+  test('macOS looks inside the app Helpers folder', () {
     expect(
       McpCommand.build(
         os: 'macos',
@@ -39,7 +39,7 @@ void main() {
         dbPath: '/Users/ana/Library/Containers/x/shirube.db',
         exists: (_) => true,
       ),
-      '"/Applications/Shirube.app/Contents/Resources/mcp/bin/shirube_mcp" --db "/Users/ana/Library/Containers/x/shirube.db"',
+      '"/Applications/Shirube.app/Contents/Helpers/mcp/bin/shirube_mcp" --db "/Users/ana/Library/Containers/x/shirube.db"',
     );
   });
 

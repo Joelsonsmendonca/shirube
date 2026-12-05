@@ -3,7 +3,7 @@
 # Usage: bash packaging/linux/build_deb.sh <version>
 set -euo pipefail
 
-VERSION="${1:-0.2.0}"
+VERSION="${1:-0.3.1}"
 BUNDLE_DIR="build/linux/x64/release/bundle"
 OUT_DIR="dist/linux"
 PKG_ROOT="$(mktemp -d)"

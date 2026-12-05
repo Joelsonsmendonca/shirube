@@ -1,0 +1,26 @@
+{
+  "version": "0.3.1",
+  "notes": {
+    "pt-BR": [
+      "Trilha de estudo no topo da tela inicial: Hiragana, Katakana, palavras, gramática e kanji, com a meta do dia (1, 2 ou 3 lotes em Ajustes).",
+      "Fixe a sua playlist do YouTube em Ajustes e abra com um toque em \"Ouvir japonês\".",
+      "195 palavras do dia a dia (eram 26) e 20 lições de gramática (eram 10), liberadas conforme você aprende os kanas.",
+      "Os 80 kanji do 1º ano, em lotes de 5, abertos depois do hiragana e do katakana: significado, leituras, palavra de exemplo, áudio e traço guiado.",
+      "No PC, um servidor MCP local deixa o Claude, o Codex ou o Antigravity verem o seu progresso (só leitura) e montarem a aula do dia. O comando está em Ajustes."
+    ],
+    "en": [
+      "A study path on top of the home screen: Hiragana, Katakana, words, grammar and kanji, with a daily goal (1, 2 or 3 batches in Settings).",
+      "Pin your own YouTube playlist in Settings and open it with one tap on \"Listen to Japanese\".",
+      "195 everyday words (up from 26) and 20 grammar lessons (up from 10), unlocked as you learn the kana.",
+      "The 80 first-grade kanji, in batches of 5, open after hiragana and katakana: meaning, readings, an example word, audio and guided strokes.",
+      "On a computer, a local MCP server lets Claude, Codex or Antigravity see your progress (read-only) and build the lesson of the day. The command is in Settings."
+    ],
+    "es": [
+      "Una ruta de estudio arriba en la pantalla de inicio: Hiragana, Katakana, palabras, gramática y kanji, con una meta diaria (1, 2 o 3 lotes en Ajustes).",
+      "Fija tu propia lista de YouTube en Ajustes y ábrela con un toque en \"Escuchar japonés\".",
+      "195 palabras cotidianas (antes 26) y 20 lecciones de gramática (antes 10), que se desbloquean a medida que aprendes los kana.",
+      "Los 80 kanji de primer grado, en lotes de 5, se abren tras el hiragana y el katakana: significado, lecturas, una palabra de ejemplo, audio y trazo guiado.",
+      "En el ordenador, un servidor MCP local permite que Claude, Codex o Antigravity vean tu progreso (solo lectura) y preparen la clase del día. El comando está en Ajustes."
+    ]
+  }
+}

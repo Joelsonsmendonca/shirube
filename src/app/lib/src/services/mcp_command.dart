@@ -23,7 +23,7 @@ class McpCommand {
         program = path.join(appDir, 'mcp', 'bin', 'shirube_mcp.exe');
       case 'macos':
         program = path.normalize(
-            path.join(appDir, '..', 'Resources', 'mcp', 'bin', 'shirube_mcp'));
+            path.join(appDir, '..', 'Helpers', 'mcp', 'bin', 'shirube_mcp'));
       default:
         return null;
     }

@@ -35,7 +35,7 @@ String? findCatalogDir({String? executable, Uri? script}) {
   final candidates = <String>[
     // Linux bundle and Windows Release folder: <app>/mcp/bin.
     p.join(exeDir, '..', '..', 'data', tail),
-    // macOS: Shirube.app/Contents/Resources/mcp/bin.
+    // macOS: Shirube.app/Contents/Helpers/mcp/bin, where signed helper code goes.
     p.join(
       exeDir,
       '..',
