@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 14,
     "titles": {
-      "en": "ましょう / ませんか — Inviting",
-      "pt-BR": "ましょう / ませんか — Convidar",
-      "es": "ましょう / ませんか — Invitar"
+      "en": "ましょう and ませんか: inviting",
+      "pt-BR": "ましょう e ませんか: convidar",
+      "es": "ましょう y ませんか: invitar"
     },
     "steps": [
       {
         "body": {
-          "en": "ましょう means \"let's ...\" and ませんか politely invites: \"won't you ...?\"",
-          "pt-BR": "ましょう quer dizer \"vamos ...\" e ませんか faz um convite educado: \"que tal ...?\"",
-          "es": "ましょう significa \"vamos a ...\" y ませんか invita con cortesía: \"¿por qué no ...?\""
-        }
+          "en": "Swap ます for ましょう to say let's. いきましょう is let's go.",
+          "pt-BR": "Troque ます por ましょう para dizer vamos. いきましょう é vamos.",
+          "es": "Cambia ます por ましょう para decir vamos. いきましょう es vamos."
+        },
+        "pattern": "いきます → いきましょう"
+      },
+      {
+        "body": {
+          "en": "ませんか makes a gentler invitation, like how about watching. Word for word it is won't you watch, which is how a kind invitation sounds in Japanese.",
+          "pt-BR": "ませんか faz um convite com mais cuidado, como que tal ver. Ao pé da letra é não vai ver, e é assim que o convite soa gentil em japonês.",
+          "es": "ませんか hace una invitación más cuidadosa, como qué tal ver. Al pie de la letra es no vas a ver, y así suena amable en japonés."
+        },
+        "pattern": "みませんか"
+      },
+      {
+        "body": {
+          "en": "In English we say let's eat; in Japanese the let's is inside the verb: たべましょう. To accept a ませんか, answer with ましょう.",
+          "pt-BR": "Em português dizemos vamos comer; em japonês o vamos já está no verbo: たべましょう. Para aceitar um ませんか, responda com ましょう.",
+          "es": "En español decimos vamos a comer; en japonés el vamos ya está en el verbo: たべましょう. Para aceptar un ませんか, responde con ましょう."
+        },
+        "pattern": "たべましょう"
+      },
+      {
+        "body": {
+          "en": "Common mistake: thinking ませんか is a real negative question. It is just a kind invitation.",
+          "pt-BR": "Erro comum: achar que ませんか é uma pergunta negativa de verdade. É só um convite gentil.",
+          "es": "Error común: pensar que ませんか es una pregunta negativa de verdad. Es solo una invitación amable."
+        },
+        "pattern": "ませんか ＝ convite"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "こうえん",
+            "reading": "kouen",
             "gloss": {
               "en": "park",
               "pt-BR": "parque",
@@ -35,18 +61,20 @@
           },
           {
             "surface": "に",
+            "reading": "ni",
             "gloss": {
-              "en": "to",
-              "pt-BR": "para",
-              "es": "a"
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
             }
           },
           {
             "surface": "いきましょう",
+            "reading": "ikimashou",
             "gloss": {
               "en": "let's go",
-              "pt-BR": "vamos",
-              "es": "vamos"
+              "pt-BR": "vamos (ir)",
+              "es": "vamos (ir)"
             }
           }
         ],
@@ -62,6 +90,7 @@
         "tokens": [
           {
             "surface": "えいが",
+            "reading": "eiga",
             "gloss": {
               "en": "movie",
               "pt-BR": "filme",
@@ -70,25 +99,103 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "みませんか",
+            "reading": "mimasen ka",
             "gloss": {
               "en": "won't you watch?",
-              "pt-BR": "que tal assistir?",
-              "es": "¿por qué no vemos?"
+              "pt-BR": "que tal ver?",
+              "es": "¿qué tal ver?"
             }
           }
         ],
         "translations": {
-          "en": "Would you like to watch a movie?",
+          "en": "How about watching a movie?",
           "pt-BR": "Que tal assistir a um filme?",
-          "es": "¿Vemos una película?"
+          "es": "¿Qué tal ver una película?"
+        }
+      },
+      {
+        "sentence": "ごはん を たべましょう。",
+        "audio": "mashou_3",
+        "tokens": [
+          {
+            "surface": "ごはん",
+            "reading": "gohan",
+            "gloss": {
+              "en": "meal",
+              "pt-BR": "refeição",
+              "es": "comida"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべましょう",
+            "reading": "tabemashou",
+            "gloss": {
+              "en": "let's eat",
+              "pt-BR": "vamos comer",
+              "es": "comamos"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Let's eat.",
+          "pt-BR": "Vamos comer.",
+          "es": "Vamos a comer."
+        }
+      },
+      {
+        "sentence": "すし を たべませんか。",
+        "audio": "mashou_4",
+        "tokens": [
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべませんか",
+            "reading": "tabemasen ka",
+            "gloss": {
+              "en": "won't you eat?",
+              "pt-BR": "que tal comer?",
+              "es": "¿qué tal comer?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "How about eating sushi?",
+          "pt-BR": "Que tal comer sushi?",
+          "es": "¿Qué tal comer sushi?"
         }
       }
     ],
@@ -97,17 +204,174 @@
         "type": "choose",
         "srsItemId": "ja:grammar:mashou:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: let's eat.",
+          "pt-BR": "Complete: vamos comer.",
+          "es": "Completa: vamos a comer."
         },
-        "sentence": "ごはん を たべ＿。 (let's eat)",
+        "sentence": "ごはん を たべ＿。",
         "options": [
           "ましょう",
           "たい",
           "ました"
         ],
-        "answer": "ましょう"
+        "answer": "ましょう",
+        "why": {
+          "en": "ましょう in place of ます is let's.",
+          "pt-BR": "ましょう no lugar de ます é vamos.",
+          "es": "ましょう en lugar de ます es vamos."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashou:drill_2",
+        "prompt": {
+          "en": "Make the invitation: how about watching a movie?",
+          "pt-BR": "Faça o convite: que tal assistir a um filme?",
+          "es": "Haz la invitación: ¿qué tal ver una película?"
+        },
+        "sentence": "えいが を ＿。",
+        "options": [
+          "みませんか",
+          "みました",
+          "みます"
+        ],
+        "answer": "みませんか",
+        "why": {
+          "en": "ませんか makes the kind invitation.",
+          "pt-BR": "ませんか faz o convite gentil.",
+          "es": "ませんか hace la invitación amable."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashou:drill_3",
+        "prompt": {
+          "en": "Someone invited you. How do you accept?",
+          "pt-BR": "Alguém convidou você. Como aceitar?",
+          "es": "Alguien te invitó. ¿Cómo aceptas?"
+        },
+        "sentence": "えいが を みませんか。",
+        "options": [
+          "みましょう。",
+          "みませんでした。"
+        ],
+        "answer": "みましょう。",
+        "why": {
+          "en": "To accept a ませんか, answer with ましょう: let's.",
+          "pt-BR": "Para aceitar um ませんか, responda com ましょう: vamos.",
+          "es": "Para aceptar un ませんか, responde con ましょう: vamos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashou:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "こうえん に いきましょう。",
+        "options": [
+          {
+            "en": "Let's go to the park.",
+            "pt-BR": "Vamos ao parque.",
+            "es": "Vamos al parque."
+          },
+          {
+            "en": "I went to the park.",
+            "pt-BR": "Fui ao parque.",
+            "es": "Fui al parque."
+          },
+          {
+            "en": "I want to go to the park.",
+            "pt-BR": "Quero ir ao parque.",
+            "es": "Quiero ir al parque."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "いきましょう is let's go.",
+          "pt-BR": "いきましょう é vamos.",
+          "es": "いきましょう es vamos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashou:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "すし を たべませんか。",
+        "audio": "mashou_4",
+        "options": [
+          {
+            "en": "How about eating sushi?",
+            "pt-BR": "Que tal comer sushi?",
+            "es": "¿Qué tal comer sushi?"
+          },
+          {
+            "en": "I do not eat sushi.",
+            "pt-BR": "Eu não como sushi.",
+            "es": "No como sushi."
+          },
+          {
+            "en": "I ate sushi.",
+            "pt-BR": "Comi sushi.",
+            "es": "Comí sushi."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "ませんか at the end is an invitation, not a no.",
+          "pt-BR": "ませんか no fim é um convite, não um não.",
+          "es": "ませんか al final es una invitación, no un no."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashou:build_1",
+        "prompt": {
+          "en": "Build the sentence: Let's eat.",
+          "pt-BR": "Monte a frase: Vamos comer.",
+          "es": "Arma la frase: Vamos a comer."
+        },
+        "blocks": [
+          "ごはん",
+          "を",
+          "たべましょう"
+        ],
+        "extra": [
+          "たい"
+        ],
+        "why": {
+          "en": "ごはん を, then たべましょう.",
+          "pt-BR": "ごはん を, depois たべましょう.",
+          "es": "ごはん を, después たべましょう."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashou:build_2",
+        "prompt": {
+          "en": "Build the sentence: How about watching a movie?",
+          "pt-BR": "Monte a frase: Que tal assistir a um filme?",
+          "es": "Arma la frase: ¿Qué tal ver una película?"
+        },
+        "blocks": [
+          "えいが",
+          "を",
+          "みませんか"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "The movie takes を, and みませんか makes the invitation.",
+          "pt-BR": "O filme leva を, e みませんか faz o convite.",
+          "es": "La película lleva を, y みませんか hace la invitación."
+        }
       }
     ]
   }

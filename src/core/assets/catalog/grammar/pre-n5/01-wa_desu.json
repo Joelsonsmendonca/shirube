@@ -7,17 +7,42 @@
     "level": "pre-N5",
     "order": 1,
     "titles": {
-      "en": "A は B です — Basic Identity",
-      "pt-BR": "A は B です — Frase básica",
-      "es": "A は B です — Identidad básica"
+      "en": "A は B です: saying what something is",
+      "pt-BR": "A は B です: dizer o que algo é",
+      "es": "A は B です: decir qué es algo"
     },
     "steps": [
       {
         "body": {
-          "en": "Use は (pronounced \"wa\") to set the topic and です to state politely what it is.",
-          "pt-BR": "Use は (lido \"wa\") para marcar o tema e です para afirmar educadamente o que ele é.",
-          "es": "Usa は (se lee \"wa\") para marcar el tema y です para afirmar con cortesía qué es."
-        }
+          "en": "This is the most basic Japanese sentence: A is B. は marks who you are talking about and です closes the sentence politely.",
+          "pt-BR": "Esta é a frase mais básica do japonês: A é B. は marca de quem você fala e です fecha a frase com educação.",
+          "es": "Esta es la frase más básica del japonés: A es B. は marca de quién hablas y です cierra la frase con educación."
+        },
+        "pattern": "A は B です"
+      },
+      {
+        "body": {
+          "en": "Here は is a particle, so it reads wa, not ha. It comes right after the topic.",
+          "pt-BR": "Aqui は é partícula, então se lê wa, não ha. Ela vem logo depois do assunto.",
+          "es": "Aquí は es partícula, así que se lee wa, no ha. Va justo después del tema."
+        },
+        "pattern": "は ＝ wa"
+      },
+      {
+        "body": {
+          "en": "In English: I am a student. In Japanese the order is I, wa, student, desu, and です does the job of am.",
+          "pt-BR": "Em português: eu sou estudante. Em japonês a ordem é eu, wa, estudante, desu, e o です faz o papel do sou.",
+          "es": "En español: soy estudiante. En japonés el orden es yo, wa, estudiante, desu, y です hace el papel de soy."
+        },
+        "pattern": "わたし は がくせい です"
+      },
+      {
+        "body": {
+          "en": "When it is clear who you mean, the first part drops: がくせい です already means I am a student. Common mistake: leaving out です, which sounds blunt.",
+          "pt-BR": "Quando está claro de quem se fala, a primeira parte some: がくせい です já quer dizer sou estudante. Erro comum: esquecer o です, o que soa brusco.",
+          "es": "Cuando está claro de quién hablas, la primera parte se omite: がくせい です ya quiere decir soy estudiante. Error común: olvidar です, que suena brusco."
+        },
+        "pattern": "がくせい です"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "わたし",
+            "reading": "watashi",
             "gloss": {
               "en": "I",
               "pt-BR": "eu",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "がくせい",
+            "reading": "gakusei",
             "gloss": {
               "en": "student",
               "pt-BR": "estudante",
@@ -51,10 +79,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "am/is",
-              "pt-BR": "sou/é",
-              "es": "soy/es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -70,22 +99,25 @@
         "tokens": [
           {
             "surface": "これ",
+            "reading": "kore",
             "gloss": {
-              "en": "this",
-              "pt-BR": "isto",
-              "es": "esto"
+              "en": "this (near me)",
+              "pt-BR": "isto (perto de mim)",
+              "es": "esto (cerca de mí)"
             }
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "ねこ",
+            "reading": "neko",
             "gloss": {
               "en": "cat",
               "pt-BR": "gato",
@@ -94,10 +126,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -105,6 +138,82 @@
           "en": "This is a cat.",
           "pt-BR": "Isto é um gato.",
           "es": "Esto es un gato."
+        }
+      },
+      {
+        "sentence": "わたし は せんせい です。",
+        "audio": "wa_desu_3",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am a teacher.",
+          "pt-BR": "Eu sou professor.",
+          "es": "Soy profesor."
+        }
+      },
+      {
+        "sentence": "ねこ です。",
+        "audio": "wa_desu_4",
+        "tokens": [
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is a cat.",
+          "pt-BR": "É um gato.",
+          "es": "Es un gato."
         }
       }
     ],
@@ -123,7 +232,166 @@
           "を",
           "に"
         ],
-        "answer": "は"
+        "answer": "は",
+        "why": {
+          "en": "は marks who the sentence is about: me.",
+          "pt-BR": "は marca de quem a frase fala: eu.",
+          "es": "は marca de quién habla la frase: yo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wa_desu:drill_2",
+        "prompt": {
+          "en": "Pick what completes the sentence.",
+          "pt-BR": "Escolha o que completa a frase.",
+          "es": "Elige lo que completa la frase."
+        },
+        "sentence": "これ は ねこ ＿。",
+        "options": [
+          "です",
+          "を",
+          "の"
+        ],
+        "answer": "です",
+        "why": {
+          "en": "です closes the sentence politely, like is in English.",
+          "pt-BR": "です fecha a frase com educação, como o é do português.",
+          "es": "です cierra la frase con educación, como el es del español."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wa_desu:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わたし は せんせい です。",
+        "options": [
+          {
+            "en": "I am a teacher.",
+            "pt-BR": "Eu sou professor.",
+            "es": "Soy profesor."
+          },
+          {
+            "en": "I have a teacher.",
+            "pt-BR": "Eu tenho um professor.",
+            "es": "Tengo un profesor."
+          },
+          {
+            "en": "You are a teacher.",
+            "pt-BR": "Você é professor.",
+            "es": "Eres profesor."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "わたし is I and せんせい is teacher: I am a teacher.",
+          "pt-BR": "わたし é eu e せんせい é professor: eu sou professor.",
+          "es": "わたし es yo y せんせい es profesor: soy profesor."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wa_desu:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "これ は ねこ です。",
+        "audio": "wa_desu_2",
+        "options": [
+          {
+            "en": "This is a cat.",
+            "pt-BR": "Isto é um gato.",
+            "es": "Esto es un gato."
+          },
+          {
+            "en": "This is a dog.",
+            "pt-BR": "Isto é um cachorro.",
+            "es": "Esto es un perro."
+          },
+          {
+            "en": "I am a cat.",
+            "pt-BR": "Eu sou um gato.",
+            "es": "Soy un gato."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "これ is this and ねこ is cat.",
+          "pt-BR": "これ é isto e ねこ é gato.",
+          "es": "これ es esto y ねこ es gato."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:wa_desu:build_1",
+        "prompt": {
+          "en": "Build the sentence: I am a student.",
+          "pt-BR": "Monte a frase: Eu sou estudante.",
+          "es": "Arma la frase: Soy estudiante."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "がくせい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "The order is I, は, student, です.",
+          "pt-BR": "A ordem é eu, は, estudante, です.",
+          "es": "El orden es yo, は, estudiante, です."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:wa_desu:build_2",
+        "prompt": {
+          "en": "Build the sentence: This is a cat.",
+          "pt-BR": "Monte a frase: Isto é um gato.",
+          "es": "Arma la frase: Esto es un gato."
+        },
+        "blocks": [
+          "これ",
+          "は",
+          "ねこ",
+          "です"
+        ],
+        "extra": [
+          "の"
+        ],
+        "why": {
+          "en": "This comes before は, and です closes the sentence.",
+          "pt-BR": "Isto vem antes de は, e です fecha a frase.",
+          "es": "Esto va antes de は, y です cierra la frase."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wa_desu:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "wa_desu_1",
+        "options": [
+          "わたし は がくせい です。",
+          "わたし は せんせい です。"
+        ],
+        "answer": "わたし は がくせい です。",
+        "why": {
+          "en": "You heard gakusei, student.",
+          "pt-BR": "Você ouviu gakusei, estudante.",
+          "es": "Escuchaste gakusei, estudiante."
+        }
       }
     ]
   }

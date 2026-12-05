@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 11,
     "titles": {
-      "en": "でした — Past of です",
-      "pt-BR": "でした — Passado de です",
-      "es": "でした — Pasado de です"
+      "en": "でした: the past of です",
+      "pt-BR": "でした: o passado de です",
+      "es": "でした: el pasado de です"
     },
     "steps": [
       {
         "body": {
-          "en": "Put です in the past with でした (\"was\"). The polite negative past is じゃありませんでした (\"was not\").",
-          "pt-BR": "Para o passado de です, use でした (\"era, foi\"). O negativo educado no passado é じゃありませんでした (\"não era\").",
-          "es": "Para el pasado de です usa でした (\"era, fue\"). El negativo cortés en pasado es じゃありませんでした (\"no era\")."
-        }
+          "en": "To talk about the past, swap です for でした. やすみ です is it is a day off; やすみ でした, it was a day off.",
+          "pt-BR": "Para falar do passado, troque です por でした. やすみ です é é folga; やすみ でした, foi folga.",
+          "es": "Para hablar del pasado, cambia です por でした. やすみ です es es descanso; やすみ でした, fue descanso."
+        },
+        "pattern": "です → でした"
+      },
+      {
+        "body": {
+          "en": "For the negative past, add でした to the end of じゃありません. やすみ じゃありませんでした is it was not a day off.",
+          "pt-BR": "Para o passado negativo, junte でした ao fim de じゃありません. やすみ じゃありませんでした é não foi folga.",
+          "es": "Para el pasado negativo, añade でした al final de じゃありません. やすみ じゃありませんでした es no fue descanso."
+        },
+        "pattern": "じゃありませんでした"
+      },
+      {
+        "body": {
+          "en": "Time words like きのう, yesterday, come first and often take は. でした does not change with the person: it works for I was, you were and he was.",
+          "pt-BR": "Palavras de tempo como きのう, ontem, vêm no começo e costumam levar は. でした não muda com a pessoa: serve para eu fui, você foi e ele foi.",
+          "es": "Palabras de tiempo como きのう, ayer, van al principio y suelen llevar は. でした no cambia con la persona: sirve para yo fui, tú fuiste y él fue."
+        },
+        "pattern": "きのう は ..."
+      },
+      {
+        "body": {
+          "en": "Common mistake: using でした for something about today. でした is only for what is over.",
+          "pt-BR": "Erro comum: usar でした para algo de hoje. でした é só para o que já passou.",
+          "es": "Error común: usar でした para algo de hoy. でした es solo para lo que ya pasó."
+        },
+        "pattern": "でした ＝ já passou"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "きのう",
+            "reading": "kinou",
             "gloss": {
               "en": "yesterday",
               "pt-BR": "ontem",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "あめ",
+            "reading": "ame",
             "gloss": {
               "en": "rain",
               "pt-BR": "chuva",
@@ -51,60 +79,159 @@
           },
           {
             "surface": "でした",
+            "reading": "deshita",
             "gloss": {
-              "en": "was",
-              "pt-BR": "foi",
-              "es": "fue"
+              "en": "was (polite)",
+              "pt-BR": "era, foi (educado)",
+              "es": "era, fue (educado)"
             }
           }
         ],
         "translations": {
-          "en": "Yesterday was rainy.",
-          "pt-BR": "Ontem foi um dia de chuva.",
-          "es": "Ayer fue un día de lluvia."
+          "en": "It rained yesterday.",
+          "pt-BR": "Ontem choveu.",
+          "es": "Ayer llovió."
         }
       },
       {
-        "sentence": "テスト は かんたん じゃありませんでした。",
+        "sentence": "きのう は やすみ でした。",
         "audio": "deshita_2",
         "tokens": [
           {
-            "surface": "テスト",
+            "surface": "きのう",
+            "reading": "kinou",
             "gloss": {
-              "en": "test",
-              "pt-BR": "prova",
-              "es": "examen"
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
             }
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
-            "surface": "かんたん",
+            "surface": "やすみ",
+            "reading": "yasumi",
             "gloss": {
-              "en": "easy",
-              "pt-BR": "fácil",
-              "es": "fácil"
+              "en": "day off",
+              "pt-BR": "folga",
+              "es": "descanso"
             }
           },
           {
-            "surface": "じゃありませんでした",
+            "surface": "でした",
+            "reading": "deshita",
             "gloss": {
-              "en": "was not",
-              "pt-BR": "não foi",
-              "es": "no fue"
+              "en": "was (polite)",
+              "pt-BR": "era, foi (educado)",
+              "es": "era, fue (educado)"
             }
           }
         ],
         "translations": {
-          "en": "The test was not easy.",
-          "pt-BR": "A prova não foi fácil.",
-          "es": "El examen no fue fácil."
+          "en": "Yesterday was a day off.",
+          "pt-BR": "Ontem foi folga.",
+          "es": "Ayer fue día de descanso."
+        }
+      },
+      {
+        "sentence": "わたし は がくせい でした。",
+        "audio": "deshita_3",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "がくせい",
+            "reading": "gakusei",
+            "gloss": {
+              "en": "student",
+              "pt-BR": "estudante",
+              "es": "estudiante"
+            }
+          },
+          {
+            "surface": "でした",
+            "reading": "deshita",
+            "gloss": {
+              "en": "was (polite)",
+              "pt-BR": "era, foi (educado)",
+              "es": "era, fue (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I was a student.",
+          "pt-BR": "Eu era estudante.",
+          "es": "Yo era estudiante."
+        }
+      },
+      {
+        "sentence": "きのう は やすみ じゃありませんでした。",
+        "audio": "deshita_4",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "やすみ",
+            "reading": "yasumi",
+            "gloss": {
+              "en": "day off",
+              "pt-BR": "folga",
+              "es": "descanso"
+            }
+          },
+          {
+            "surface": "じゃありませんでした",
+            "reading": "ja arimasen deshita",
+            "gloss": {
+              "en": "was not (polite)",
+              "pt-BR": "não era (educado)",
+              "es": "no era (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Yesterday was not a day off.",
+          "pt-BR": "Ontem não foi folga.",
+          "es": "Ayer no fue día de descanso."
         }
       }
     ],
@@ -113,9 +240,9 @@
         "type": "choose",
         "srsItemId": "ja:grammar:deshita:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: yesterday was a day off.",
+          "pt-BR": "Complete: ontem foi folga.",
+          "es": "Completa: ayer fue día de descanso."
         },
         "sentence": "きのう は やすみ ＿。",
         "options": [
@@ -123,7 +250,163 @@
           "です",
           "ます"
         ],
-        "answer": "でした"
+        "answer": "でした",
+        "why": {
+          "en": "きのう is yesterday, so it takes でした.",
+          "pt-BR": "きのう é ontem, então vai でした.",
+          "es": "きのう es ayer, así que va でした."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshita:drill_2",
+        "prompt": {
+          "en": "Put it in the past.",
+          "pt-BR": "Passe para o passado.",
+          "es": "Pásalo al pasado."
+        },
+        "sentence": "わたし は がくせい です。",
+        "options": [
+          "わたし は がくせい でした。",
+          "わたし は がくせい じゃありません。"
+        ],
+        "answer": "わたし は がくせい でした。",
+        "why": {
+          "en": "です becomes でした in the past.",
+          "pt-BR": "です vira でした no passado.",
+          "es": "です pasa a でした en el pasado."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshita:drill_3",
+        "prompt": {
+          "en": "Complete: yesterday was not a day off.",
+          "pt-BR": "Complete: ontem não foi folga.",
+          "es": "Completa: ayer no fue día de descanso."
+        },
+        "sentence": "きのう は やすみ ＿。",
+        "options": [
+          "じゃありませんでした",
+          "じゃありません",
+          "でした"
+        ],
+        "answer": "じゃありませんでした",
+        "why": {
+          "en": "Negative past: じゃありません plus でした.",
+          "pt-BR": "Negativo no passado: じゃありません mais でした.",
+          "es": "Negativo en pasado: じゃありません más でした."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:deshita:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わたし は がくせい でした。",
+        "options": [
+          {
+            "en": "I was a student.",
+            "pt-BR": "Eu era estudante.",
+            "es": "Yo era estudiante."
+          },
+          {
+            "en": "I am a student.",
+            "pt-BR": "Eu sou estudante.",
+            "es": "Soy estudiante."
+          },
+          {
+            "en": "I was not a student.",
+            "pt-BR": "Eu não era estudante.",
+            "es": "Yo no era estudiante."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "でした puts the sentence in the past.",
+          "pt-BR": "でした põe a frase no passado.",
+          "es": "でした pone la frase en pasado."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:deshita:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "きのう は あめ でした。",
+        "audio": "deshita_1",
+        "options": [
+          {
+            "en": "It rained yesterday.",
+            "pt-BR": "Ontem choveu.",
+            "es": "Ayer llovió."
+          },
+          {
+            "en": "It is raining today.",
+            "pt-BR": "Hoje está chovendo.",
+            "es": "Hoy está lloviendo."
+          },
+          {
+            "en": "Yesterday was a day off.",
+            "pt-BR": "Ontem foi folga.",
+            "es": "Ayer fue día de descanso."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "あめ is rain, and でした says it was yesterday.",
+          "pt-BR": "あめ é chuva, e でした diz que foi ontem.",
+          "es": "あめ es lluvia, y でした dice que fue ayer."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:deshita:build_1",
+        "prompt": {
+          "en": "Build the sentence: Yesterday was a day off.",
+          "pt-BR": "Monte a frase: Ontem foi folga.",
+          "es": "Arma la frase: Ayer fue día de descanso."
+        },
+        "blocks": [
+          "きのう",
+          "は",
+          "やすみ",
+          "でした"
+        ],
+        "extra": [
+          "です"
+        ],
+        "why": {
+          "en": "Yesterday takes でした, not です.",
+          "pt-BR": "Ontem leva でした, não です.",
+          "es": "Ayer lleva でした, no です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshita:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "deshita_4",
+        "options": [
+          "きのう は やすみ でした。",
+          "きのう は やすみ じゃありませんでした。"
+        ],
+        "answer": "きのう は やすみ じゃありませんでした。",
+        "why": {
+          "en": "You heard ja arimasen deshita: it was not.",
+          "pt-BR": "Você ouviu ja arimasen deshita: não foi.",
+          "es": "Escuchaste ja arimasen deshita: no fue."
+        }
       }
     ]
   }

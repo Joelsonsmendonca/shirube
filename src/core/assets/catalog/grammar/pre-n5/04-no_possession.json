@@ -7,17 +7,42 @@
     "level": "pre-N5",
     "order": 4,
     "titles": {
-      "en": "Particle の — Possession & Connection",
-      "pt-BR": "Partícula の — Posse e Conexão",
-      "es": "Partícula の — Posesión y Conexión"
+      "en": "の: whose it is",
+      "pt-BR": "の: de quem é",
+      "es": "の: de quién es"
     },
     "steps": [
       {
         "body": {
-          "en": "A の B links two nouns so A modifies or owns B (like \"A's B\").",
-          "pt-BR": "A の B conecta dois substantivos: A possui ou qualifica B (como \"B de A\").",
-          "es": "A の B une dos sustantivos: A posee o modifica a B (\"B de A\")."
-        }
+          "en": "の links two words: A の B is the B of A. わたし の ほん is the book of me, that is, my book.",
+          "pt-BR": "の liga duas palavras: A の B é o B de A. わたし の ほん é o livro de mim, ou seja, meu livro.",
+          "es": "の une dos palabras: A の B es el B de A. わたし の ほん es el libro de mí, o sea, mi libro."
+        },
+        "pattern": "A の B"
+      },
+      {
+        "body": {
+          "en": "With people, の does the job of my, your and his. あなた の かさ is your umbrella.",
+          "pt-BR": "Com pessoas, の faz o papel de meu, seu e dele. あなた の かさ é o seu guarda-chuva.",
+          "es": "Con personas, の hace el papel de mi, tu y su. あなた の かさ es tu paraguas."
+        },
+        "pattern": "あなた の かさ"
+      },
+      {
+        "body": {
+          "en": "The order is like the English teacher's book: owner first, then the thing. せんせい の ほん is the teacher's book.",
+          "pt-BR": "A ordem é o contrário do português: primeiro o dono, depois a coisa. Em português se diz livro do professor; em japonês, せんせい の ほん.",
+          "es": "El orden es al revés del español: primero el dueño, después la cosa. En español se dice libro del profesor; en japonés, せんせい の ほん."
+        },
+        "pattern": "せんせい の ほん"
+      },
+      {
+        "body": {
+          "en": "の also says where something is from. にほん の さくら is a cherry tree from Japan.",
+          "pt-BR": "の também diz de onde algo é. にほん の さくら é cerejeira do Japão.",
+          "es": "の también dice de dónde es algo. にほん の さくら es un cerezo de Japón."
+        },
+        "pattern": "にほん の さくら"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "わたし",
+            "reading": "watashi",
             "gloss": {
               "en": "I",
               "pt-BR": "eu",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "の",
+            "reading": "no",
             "gloss": {
-              "en": "'s / of",
-              "pt-BR": "de",
-              "es": "de"
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
             }
           },
           {
             "surface": "ほん",
+            "reading": "hon",
             "gloss": {
               "en": "book",
               "pt-BR": "livro",
@@ -51,10 +79,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -70,6 +99,7 @@
         "tokens": [
           {
             "surface": "にほん",
+            "reading": "nihon",
             "gloss": {
               "en": "Japan",
               "pt-BR": "Japão",
@@ -78,33 +108,175 @@
           },
           {
             "surface": "の",
+            "reading": "no",
             "gloss": {
-              "en": "of",
-              "pt-BR": "do",
-              "es": "de"
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
             }
           },
           {
             "surface": "さくら",
+            "reading": "sakura",
             "gloss": {
               "en": "cherry blossom",
               "pt-BR": "cerejeira",
-              "es": "flor de cerezo"
+              "es": "cerezo"
             }
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
-          "en": "It is Japanese cherry blossom.",
+          "en": "It is a cherry tree from Japan.",
           "pt-BR": "É cerejeira do Japão.",
-          "es": "Es flor de cerezo de Japón."
+          "es": "Es un cerezo de Japón."
+        }
+      },
+      {
+        "sentence": "これ は せんせい の かさ です。",
+        "audio": "no_possession_3",
+        "tokens": [
+          {
+            "surface": "これ",
+            "reading": "kore",
+            "gloss": {
+              "en": "this (near me)",
+              "pt-BR": "isto (perto de mim)",
+              "es": "esto (cerca de mí)"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
+            }
+          },
+          {
+            "surface": "かさ",
+            "reading": "kasa",
+            "gloss": {
+              "en": "umbrella",
+              "pt-BR": "guarda-chuva",
+              "es": "paraguas"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This is the teacher's umbrella.",
+          "pt-BR": "Este é o guarda-chuva do professor.",
+          "es": "Este es el paraguas del profesor."
+        }
+      },
+      {
+        "sentence": "それ は あなた の ねこ です か。",
+        "audio": "no_possession_4",
+        "tokens": [
+          {
+            "surface": "それ",
+            "reading": "sore",
+            "gloss": {
+              "en": "that (near you)",
+              "pt-BR": "isso (perto de você)",
+              "es": "eso (cerca de ti)"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "あなた",
+            "reading": "anata",
+            "gloss": {
+              "en": "you",
+              "pt-BR": "você",
+              "es": "tú"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two words: of",
+              "pt-BR": "liga duas palavras: de",
+              "es": "une dos palabras: de"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Is that your cat?",
+          "pt-BR": "Esse é o seu gato?",
+          "es": "¿Ese es tu gato?"
         }
       }
     ],
@@ -113,17 +285,178 @@
         "type": "choose",
         "srsItemId": "ja:grammar:no_possession:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: it is my umbrella.",
+          "pt-BR": "Complete: é o meu guarda-chuva.",
+          "es": "Completa: es mi paraguas."
         },
-        "sentence": "わたし ＿ かさ です。 (my umbrella)",
+        "sentence": "わたし ＿ かさ です。",
         "options": [
           "の",
           "を",
           "で"
         ],
-        "answer": "の"
+        "answer": "の",
+        "why": {
+          "en": "わたし の is my.",
+          "pt-BR": "わたし の é meu.",
+          "es": "わたし の es mi."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:no_possession:drill_2",
+        "prompt": {
+          "en": "Complete: the teacher's book.",
+          "pt-BR": "Complete: o livro do professor.",
+          "es": "Completa: el libro del profesor."
+        },
+        "sentence": "せんせい ＿ ほん です。",
+        "options": [
+          "の",
+          "は",
+          "か"
+        ],
+        "answer": "の",
+        "why": {
+          "en": "の links the owner to the thing.",
+          "pt-BR": "の liga o dono à coisa.",
+          "es": "の une al dueño con la cosa."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:no_possession:drill_3",
+        "prompt": {
+          "en": "Which order says the teacher's book?",
+          "pt-BR": "Qual ordem diz o livro do professor?",
+          "es": "¿Qué orden dice el libro del profesor?"
+        },
+        "sentence": "せんせい ＋ ほん",
+        "options": [
+          "せんせい の ほん",
+          "ほん の せんせい"
+        ],
+        "answer": "せんせい の ほん",
+        "why": {
+          "en": "Owner first, then the thing.",
+          "pt-BR": "Primeiro o dono, depois a coisa.",
+          "es": "Primero el dueño, después la cosa."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:no_possession:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "これ は せんせい の かさ です。",
+        "options": [
+          {
+            "en": "This is the teacher's umbrella.",
+            "pt-BR": "Este é o guarda-chuva do professor.",
+            "es": "Este es el paraguas del profesor."
+          },
+          {
+            "en": "The teacher is an umbrella.",
+            "pt-BR": "O professor é um guarda-chuva.",
+            "es": "El profesor es un paraguas."
+          },
+          {
+            "en": "This is the teacher.",
+            "pt-BR": "Este é o professor.",
+            "es": "Este es el profesor."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "せんせい の かさ: the teacher's umbrella.",
+          "pt-BR": "せんせい の かさ: o guarda-chuva do professor.",
+          "es": "せんせい の かさ: el paraguas del profesor."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:no_possession:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "それ は あなた の ねこ です か。",
+        "audio": "no_possession_4",
+        "options": [
+          {
+            "en": "Is that your cat?",
+            "pt-BR": "Esse é o seu gato?",
+            "es": "¿Ese es tu gato?"
+          },
+          {
+            "en": "That is my cat.",
+            "pt-BR": "Esse é o meu gato.",
+            "es": "Ese es mi gato."
+          },
+          {
+            "en": "Are you a cat?",
+            "pt-BR": "Você é um gato?",
+            "es": "¿Eres un gato?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "あなた の is your, and か makes it a question.",
+          "pt-BR": "あなた の é seu, e か faz a pergunta.",
+          "es": "あなた の es tu, y か hace la pregunta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:no_possession:build_1",
+        "prompt": {
+          "en": "Build the sentence: It is my book.",
+          "pt-BR": "Monte a frase: É o meu livro.",
+          "es": "Arma la frase: Es mi libro."
+        },
+        "blocks": [
+          "わたし",
+          "の",
+          "ほん",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "わたし の comes before ほん: my book.",
+          "pt-BR": "わたし の vem antes de ほん: meu livro.",
+          "es": "わたし の va antes de ほん: mi libro."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:no_possession:build_2",
+        "prompt": {
+          "en": "Build the sentence: This is the teacher's umbrella.",
+          "pt-BR": "Monte a frase: Este é o guarda-chuva do professor.",
+          "es": "Arma la frase: Este es el paraguas del profesor."
+        },
+        "blocks": [
+          "これ",
+          "は",
+          "せんせい",
+          "の",
+          "かさ",
+          "です"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "せんせい の かさ is the teacher's umbrella.",
+          "pt-BR": "せんせい の かさ é o guarda-chuva do professor.",
+          "es": "せんせい の かさ es el paraguas del profesor."
+        }
       }
     ]
   }

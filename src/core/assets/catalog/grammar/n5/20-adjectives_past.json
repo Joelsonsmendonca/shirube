@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 20,
     "titles": {
-      "en": "かった / でした — Adjectives in the past",
-      "pt-BR": "かった / でした — Adjetivos no passado",
-      "es": "かった / でした — Adjetivos en pasado"
+      "en": "かった and でした: adjectives in the past",
+      "pt-BR": "かった e でした: adjetivos no passado",
+      "es": "かった y でした: adjetivos en pasado"
     },
     "steps": [
       {
         "body": {
-          "en": "い-adjectives change い to かった for the past: たかい becomes たかかった. な-adjectives use でした: しずか でした.",
-          "pt-BR": "Adjetivos em い trocam い por かった no passado: たかい vira たかかった. Adjetivos em な usam でした: しずか でした.",
-          "es": "Los adjetivos en い cambian い por かった en pasado: たかい pasa a たかかった. Los adjetivos en な usan でした: しずか でした."
-        }
+          "en": "い adjectives swap the final い for かった in the past. さむい is cold; さむかった, it was cold.",
+          "pt-BR": "Adjetivos em い trocam o い final por かった no passado. さむい é frio; さむかった, estava frio.",
+          "es": "Los adjetivos en い cambian la い final por かった en pasado. さむい es frío; さむかった, hacía frío."
+        },
+        "pattern": "さむい → さむかった"
+      },
+      {
+        "body": {
+          "en": "To keep it polite, add です at the end: さむかった です. Common mistake: saying さむい でした.",
+          "pt-BR": "Para ficar educado, junte です no fim: さむかった です. Erro comum: dizer さむい でした.",
+          "es": "Para que sea educado, añade です al final: さむかった です. Error común: decir さむい でした."
+        },
+        "pattern": "さむかった です"
+      },
+      {
+        "body": {
+          "en": "な adjectives use でした, like nouns. しずか でした is it was quiet.",
+          "pt-BR": "Adjetivos em な usam でした, como os nomes. しずか でした é estava tranquilo.",
+          "es": "Los adjetivos en な usan でした, como los nombres. しずか でした es estaba tranquilo."
+        },
+        "pattern": "しずか でした"
+      },
+      {
+        "body": {
+          "en": "In English the past sits in the verb was. In Japanese it lives in the adjective itself: かった already means it was.",
+          "pt-BR": "No português o passado fica no verbo estar. No japonês ele mora no próprio adjetivo: o かった já quer dizer estava.",
+          "es": "En español el pasado está en el verbo estar. En japonés vive en el propio adjetivo: かった ya quiere decir estaba."
+        },
+        "pattern": "かった ＝ estava"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "きのう",
+            "reading": "kinou",
             "gloss": {
               "en": "yesterday",
               "pt-BR": "ontem",
@@ -35,33 +61,36 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "さむかった",
+            "reading": "samukatta",
             "gloss": {
               "en": "was cold",
               "pt-BR": "estava frio",
-              "es": "hizo frío"
+              "es": "hacía frío"
             }
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
           "en": "It was cold yesterday.",
           "pt-BR": "Ontem estava frio.",
-          "es": "Ayer hizo frío."
+          "es": "Ayer hacía frío."
         }
       },
       {
@@ -70,6 +99,7 @@
         "tokens": [
           {
             "surface": "こうえん",
+            "reading": "kouen",
             "gloss": {
               "en": "park",
               "pt-BR": "parque",
@@ -78,14 +108,16 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "しずか",
+            "reading": "shizuka",
             "gloss": {
               "en": "quiet",
               "pt-BR": "tranquilo",
@@ -94,10 +126,11 @@
           },
           {
             "surface": "でした",
+            "reading": "deshita",
             "gloss": {
-              "en": "was",
-              "pt-BR": "estava",
-              "es": "estaba"
+              "en": "was (polite)",
+              "pt-BR": "era, foi (educado)",
+              "es": "era, fue (educado)"
             }
           }
         ],
@@ -106,6 +139,100 @@
           "pt-BR": "O parque estava tranquilo.",
           "es": "El parque estaba tranquilo."
         }
+      },
+      {
+        "sentence": "すし は おいしかった です。",
+        "audio": "adjectives_past_3",
+        "tokens": [
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "おいしかった",
+            "reading": "oishikatta",
+            "gloss": {
+              "en": "was tasty",
+              "pt-BR": "estava gostoso",
+              "es": "estaba rico"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The sushi was tasty.",
+          "pt-BR": "O sushi estava gostoso.",
+          "es": "El sushi estaba rico."
+        }
+      },
+      {
+        "sentence": "ほん は たかかった です。",
+        "audio": "adjectives_past_4",
+        "tokens": [
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "たかかった",
+            "reading": "takakatta",
+            "gloss": {
+              "en": "was expensive",
+              "pt-BR": "estava caro",
+              "es": "estaba caro"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The book was expensive.",
+          "pt-BR": "O livro estava caro.",
+          "es": "El libro estaba caro."
+        }
       }
     ],
     "exercises": [
@@ -113,17 +240,175 @@
         "type": "choose",
         "srsItemId": "ja:grammar:adjectives_past:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete in the past: the sushi was tasty.",
+          "pt-BR": "Complete no passado: o sushi estava gostoso.",
+          "es": "Completa en pasado: el sushi estaba rico."
         },
-        "sentence": "すし は おいし＿ です。 (past)",
+        "sentence": "すし は おいし＿ です。",
         "options": [
           "かった",
           "い",
           "でした"
         ],
-        "answer": "かった"
+        "answer": "かった",
+        "why": {
+          "en": "おいしい is an い adjective: the い becomes かった.",
+          "pt-BR": "おいしい é adjetivo em い: o い vira かった.",
+          "es": "おいしい es adjetivo en い: la い pasa a かった."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:adjectives_past:drill_2",
+        "prompt": {
+          "en": "Put it in the past.",
+          "pt-BR": "Passe para o passado.",
+          "es": "Pásalo al pasado."
+        },
+        "sentence": "こうえん は しずか です。",
+        "options": [
+          "こうえん は しずか でした。",
+          "こうえん は しずか かった です。"
+        ],
+        "answer": "こうえん は しずか でした。",
+        "why": {
+          "en": "しずか is a な adjective, so it uses でした.",
+          "pt-BR": "しずか é adjetivo な, então usa でした.",
+          "es": "しずか es adjetivo な, así que usa でした."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:adjectives_past:drill_3",
+        "prompt": {
+          "en": "Put it in the past.",
+          "pt-BR": "Passe para o passado.",
+          "es": "Pásalo al pasado."
+        },
+        "sentence": "ほん は たかい です。",
+        "options": [
+          "ほん は たかかった です。",
+          "ほん は たかい でした。"
+        ],
+        "answer": "ほん は たかかった です。",
+        "why": {
+          "en": "たかい is an い adjective: たかかった です.",
+          "pt-BR": "たかい é adjetivo em い: たかかった です.",
+          "es": "たかい es adjetivo en い: たかかった です."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:adjectives_past:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "すし は おいしかった です。",
+        "options": [
+          {
+            "en": "The sushi was tasty.",
+            "pt-BR": "O sushi estava gostoso.",
+            "es": "El sushi estaba rico."
+          },
+          {
+            "en": "The sushi is tasty.",
+            "pt-BR": "O sushi é gostoso.",
+            "es": "El sushi es rico."
+          },
+          {
+            "en": "I want to eat sushi.",
+            "pt-BR": "Quero comer sushi.",
+            "es": "Quiero comer sushi."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "かった puts the adjective in the past.",
+          "pt-BR": "かった põe o adjetivo no passado.",
+          "es": "かった pone el adjetivo en pasado."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:adjectives_past:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "きのう は さむかった です。",
+        "audio": "adjectives_past_1",
+        "options": [
+          {
+            "en": "It was cold yesterday.",
+            "pt-BR": "Ontem estava frio.",
+            "es": "Ayer hacía frío."
+          },
+          {
+            "en": "It is cold today.",
+            "pt-BR": "Hoje está frio.",
+            "es": "Hoy hace frío."
+          },
+          {
+            "en": "It was quiet yesterday.",
+            "pt-BR": "Ontem estava tranquilo.",
+            "es": "Ayer estaba tranquilo."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "さむかった is it was cold.",
+          "pt-BR": "さむかった é estava frio.",
+          "es": "さむかった es hacía frío."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:adjectives_past:build_1",
+        "prompt": {
+          "en": "Build the sentence: The park was quiet.",
+          "pt-BR": "Monte a frase: O parque estava tranquilo.",
+          "es": "Arma la frase: El parque estaba tranquilo."
+        },
+        "blocks": [
+          "こうえん",
+          "は",
+          "しずか",
+          "でした"
+        ],
+        "extra": [
+          "かった"
+        ],
+        "why": {
+          "en": "しずか is a な adjective: it ends in でした.",
+          "pt-BR": "しずか é adjetivo な: termina em でした.",
+          "es": "しずか es adjetivo な: termina en でした."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:adjectives_past:build_2",
+        "prompt": {
+          "en": "Build the sentence: It was cold yesterday.",
+          "pt-BR": "Monte a frase: Ontem estava frio.",
+          "es": "Arma la frase: Ayer hacía frío."
+        },
+        "blocks": [
+          "きのう",
+          "は",
+          "さむかった",
+          "です"
+        ],
+        "extra": [
+          "でした"
+        ],
+        "why": {
+          "en": "さむい becomes さむかった, and です closes the sentence.",
+          "pt-BR": "さむい vira さむかった, e です fecha a frase.",
+          "es": "さむい pasa a さむかった, y です cierra la frase."
+        }
       }
     ]
   }

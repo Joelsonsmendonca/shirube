@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 19,
     "titles": {
-      "en": "て ください — Asking politely",
-      "pt-BR": "て ください — Pedir com educação",
-      "es": "て ください — Pedir con cortesía"
+      "en": "て ください: asking politely",
+      "pt-BR": "て ください: pedir com educação",
+      "es": "て ください: pedir con educación"
     },
     "steps": [
       {
         "body": {
-          "en": "A verb in the て form plus ください politely asks someone to do it: みて ください (\"please look\").",
-          "pt-BR": "Verbo na forma て mais ください pede com educação que alguém faça algo: みて ください (\"olhe, por favor\").",
-          "es": "Un verbo en forma て más ください pide con cortesía que alguien lo haga: みて ください (\"mira, por favor\")."
-        }
+          "en": "To ask someone to do something, use the verb in its て form and then ください. みて ください is please look.",
+          "pt-BR": "Para pedir que alguém faça algo, use o verbo na forma て e depois ください. みて ください é olhe, por favor.",
+          "es": "Para pedir que alguien haga algo, usa el verbo en forma て y después ください. みて ください es mira, por favor."
+        },
+        "pattern": "Verbo-て ください"
+      },
+      {
+        "body": {
+          "en": "The て form is another shape of the verb. With みます it is easy: drop ます and add て.",
+          "pt-BR": "A forma て é outro jeito do verbo. Com みます é fácil: tire ます e ponha て.",
+          "es": "La forma て es otra forma del verbo. Con みます es fácil: quita ます y pon て."
+        },
+        "pattern": "みます → みて"
+      },
+      {
+        "body": {
+          "en": "Other verbs change more: かきます becomes かいて, いいます becomes いって and まちます becomes まって. For now, learn each one together with the request.",
+          "pt-BR": "Outros verbos mudam mais: かきます vira かいて, いいます vira いって e まちます vira まって. Por enquanto, aprenda cada um junto com o pedido.",
+          "es": "Otros verbos cambian más: かきます pasa a かいて, いいます a いって y まちます a まって. Por ahora, aprende cada uno junto con el pedido."
+        },
+        "pattern": "かいて　いって　まって"
+      },
+      {
+        "body": {
+          "en": "ください alone also asks for things: みず を ください is water, please. Common mistake: saying みます ください, but the verb has to be in the て form.",
+          "pt-BR": "ください sozinho também pede coisas: みず を ください é água, por favor. Erro comum: dizer みます ください, mas o verbo precisa estar na forma て.",
+          "es": "ください solo también pide cosas: みず を ください es agua, por favor. Error común: decir みます ください, pero el verbo tiene que estar en forma て."
+        },
+        "pattern": "みず を ください"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "ここ",
+            "reading": "koko",
             "gloss": {
               "en": "here",
               "pt-BR": "aqui",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "に",
+            "reading": "ni",
             "gloss": {
-              "en": "to",
-              "pt-BR": "para",
-              "es": "a"
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
             }
           },
           {
             "surface": "なまえ",
+            "reading": "namae",
             "gloss": {
               "en": "name",
               "pt-BR": "nome",
@@ -51,26 +79,29 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "かいて",
+            "reading": "kaite",
             "gloss": {
-              "en": "write (て form)",
-              "pt-BR": "escreva (forma て)",
-              "es": "escribe (forma て)"
+              "en": "write (て form of かきます)",
+              "pt-BR": "escreva (forma て de かきます)",
+              "es": "escribe (forma て de かきます)"
             }
           },
           {
             "surface": "ください",
+            "reading": "kudasai",
             "gloss": {
-              "en": "please",
-              "pt-BR": "por favor",
-              "es": "por favor"
+              "en": "please (a request)",
+              "pt-BR": "por favor (pedido)",
+              "es": "por favor (pedido)"
             }
           }
         ],
@@ -85,27 +116,39 @@
         "audio": "te_kudasai_2",
         "tokens": [
           {
-            "surface": "もう いちど",
+            "surface": "もう",
+            "reading": "mou",
             "gloss": {
-              "en": "once more",
-              "pt-BR": "mais uma vez",
-              "es": "una vez más"
+              "en": "more",
+              "pt-BR": "mais",
+              "es": "más"
+            }
+          },
+          {
+            "surface": "いちど",
+            "reading": "ichido",
+            "gloss": {
+              "en": "once",
+              "pt-BR": "uma vez",
+              "es": "una vez"
             }
           },
           {
             "surface": "いって",
+            "reading": "itte",
             "gloss": {
-              "en": "say (て form)",
-              "pt-BR": "diga (forma て)",
-              "es": "di (forma て)"
+              "en": "say (て form of いいます)",
+              "pt-BR": "diga (forma て de いいます)",
+              "es": "di (forma て de いいます)"
             }
           },
           {
             "surface": "ください",
+            "reading": "kudasai",
             "gloss": {
-              "en": "please",
-              "pt-BR": "por favor",
-              "es": "por favor"
+              "en": "please (a request)",
+              "pt-BR": "por favor (pedido)",
+              "es": "por favor (pedido)"
             }
           }
         ],
@@ -114,6 +157,100 @@
           "pt-BR": "Diga mais uma vez, por favor.",
           "es": "Dilo una vez más, por favor."
         }
+      },
+      {
+        "sentence": "これ を みて ください。",
+        "audio": "te_kudasai_3",
+        "tokens": [
+          {
+            "surface": "これ",
+            "reading": "kore",
+            "gloss": {
+              "en": "this (near me)",
+              "pt-BR": "isto (perto de mim)",
+              "es": "esto (cerca de mí)"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "みて",
+            "reading": "mite",
+            "gloss": {
+              "en": "look (て form of みます)",
+              "pt-BR": "olhe (forma て de みます)",
+              "es": "mira (forma て de みます)"
+            }
+          },
+          {
+            "surface": "ください",
+            "reading": "kudasai",
+            "gloss": {
+              "en": "please (a request)",
+              "pt-BR": "por favor (pedido)",
+              "es": "por favor (pedido)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please look at this.",
+          "pt-BR": "Olhe isto, por favor.",
+          "es": "Mira esto, por favor."
+        }
+      },
+      {
+        "sentence": "ここ で まって ください。",
+        "audio": "te_kudasai_4",
+        "tokens": [
+          {
+            "surface": "ここ",
+            "reading": "koko",
+            "gloss": {
+              "en": "here",
+              "pt-BR": "aqui",
+              "es": "aquí"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks where the action happens",
+              "pt-BR": "marca onde a ação acontece",
+              "es": "marca dónde ocurre la acción"
+            }
+          },
+          {
+            "surface": "まって",
+            "reading": "matte",
+            "gloss": {
+              "en": "wait (て form of まちます)",
+              "pt-BR": "espere (forma て de まちます)",
+              "es": "espera (forma て de まちます)"
+            }
+          },
+          {
+            "surface": "ください",
+            "reading": "kudasai",
+            "gloss": {
+              "en": "please (a request)",
+              "pt-BR": "por favor (pedido)",
+              "es": "por favor (pedido)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please wait here.",
+          "pt-BR": "Espere aqui, por favor.",
+          "es": "Espera aquí, por favor."
+        }
       }
     ],
     "exercises": [
@@ -121,9 +258,9 @@
         "type": "choose",
         "srsItemId": "ja:grammar:te_kudasai:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: please look at this.",
+          "pt-BR": "Complete: olhe isto, por favor.",
+          "es": "Completa: mira esto, por favor."
         },
         "sentence": "これ を み＿ ください。",
         "options": [
@@ -131,7 +268,167 @@
           "た",
           "ます"
         ],
-        "answer": "て"
+        "answer": "て",
+        "why": {
+          "en": "Before ください, the verb takes the て form.",
+          "pt-BR": "Antes de ください, o verbo vai na forma て.",
+          "es": "Antes de ください, el verbo va en forma て."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_kudasai:drill_2",
+        "prompt": {
+          "en": "Complete: please wait here.",
+          "pt-BR": "Complete: espere aqui, por favor.",
+          "es": "Completa: espera aquí, por favor."
+        },
+        "sentence": "ここ で ＿ ください。",
+        "options": [
+          "まって",
+          "まちます",
+          "まちました"
+        ],
+        "answer": "まって",
+        "why": {
+          "en": "まちます becomes まって before ください.",
+          "pt-BR": "まちます vira まって antes de ください.",
+          "es": "まちます pasa a まって antes de ください."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_kudasai:drill_3",
+        "prompt": {
+          "en": "Ask for water.",
+          "pt-BR": "Peça água.",
+          "es": "Pide agua."
+        },
+        "sentence": "みず を ＿。",
+        "options": [
+          "ください",
+          "みます",
+          "いきます"
+        ],
+        "answer": "ください",
+        "why": {
+          "en": "To ask for a thing, ください is enough.",
+          "pt-BR": "Para pedir uma coisa, basta ください.",
+          "es": "Para pedir una cosa, basta ください."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_kudasai:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "もう いちど いって ください。",
+        "options": [
+          {
+            "en": "Please say it once more.",
+            "pt-BR": "Diga mais uma vez, por favor.",
+            "es": "Dilo una vez más, por favor."
+          },
+          {
+            "en": "Go once more.",
+            "pt-BR": "Vá mais uma vez.",
+            "es": "Ve una vez más."
+          },
+          {
+            "en": "I said it once.",
+            "pt-BR": "Eu disse uma vez.",
+            "es": "Lo dije una vez."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "いって ください is please say.",
+          "pt-BR": "いって ください é diga, por favor.",
+          "es": "いって ください es di, por favor."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_kudasai:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "ここ に なまえ を かいて ください。",
+        "audio": "te_kudasai_1",
+        "options": [
+          {
+            "en": "Please write your name here.",
+            "pt-BR": "Escreva seu nome aqui, por favor.",
+            "es": "Escribe tu nombre aquí, por favor."
+          },
+          {
+            "en": "This is my name.",
+            "pt-BR": "Meu nome é este.",
+            "es": "Este es mi nombre."
+          },
+          {
+            "en": "Read the name here.",
+            "pt-BR": "Leia o nome aqui.",
+            "es": "Lee el nombre aquí."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "かいて ください is please write.",
+          "pt-BR": "かいて ください é escreva, por favor.",
+          "es": "かいて ください es escribe, por favor."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_kudasai:build_1",
+        "prompt": {
+          "en": "Build the sentence: Please look at this.",
+          "pt-BR": "Monte a frase: Olhe isto, por favor.",
+          "es": "Arma la frase: Mira esto, por favor."
+        },
+        "blocks": [
+          "これ",
+          "を",
+          "みて",
+          "ください"
+        ],
+        "extra": [
+          "ます"
+        ],
+        "why": {
+          "en": "これ を, then みて and ください.",
+          "pt-BR": "これ を, depois みて e ください.",
+          "es": "これ を, después みて y ください."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_kudasai:build_2",
+        "prompt": {
+          "en": "Build the sentence: Please wait here.",
+          "pt-BR": "Monte a frase: Espere aqui, por favor.",
+          "es": "Arma la frase: Espera aquí, por favor."
+        },
+        "blocks": [
+          "ここ",
+          "で",
+          "まって",
+          "ください"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "Waiting is an action, so here takes で.",
+          "pt-BR": "Esperar é uma ação, então aqui leva で.",
+          "es": "Esperar es una acción, así que aquí lleva で."
+        }
       }
     ]
   }

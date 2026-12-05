@@ -7,42 +7,117 @@
     "level": "pre-N5",
     "order": 3,
     "titles": {
-      "en": "これ / それ / あれ (This, That, That over there)",
-      "pt-BR": "これ / それ / あれ (Isto, Isso, Aquilo)",
-      "es": "これ / それ / あれ (Esto, Eso, Aquello)"
+      "en": "これ, それ, あれ: this, that, that over there",
+      "pt-BR": "これ, それ, あれ: isto, isso, aquilo",
+      "es": "これ, それ, あれ: esto, eso, aquello"
     },
     "steps": [
       {
         "body": {
-          "en": "これ is near the speaker, それ is near the listener, and あれ is far from both.",
-          "pt-BR": "これ fica perto de quem fala, それ perto de quem ouve, e あれ longe dos dois.",
-          "es": "これ está cerca de quien habla, それ cerca de quien escucha y あれ lejos de ambos."
-        }
+          "en": "これ is this, near the speaker. それ is that, near the listener. あれ is that over there, far from both.",
+          "pt-BR": "これ é isto, perto de quem fala. それ é isso, perto de quem ouve. あれ é aquilo, longe dos dois.",
+          "es": "これ es esto, cerca de quien habla. それ es eso, cerca de quien escucha. あれ es aquello, lejos de los dos."
+        },
+        "pattern": "これ　それ　あれ"
+      },
+      {
+        "body": {
+          "en": "They take the place of A in A は B です. これ は ほん です means this is a book.",
+          "pt-BR": "Elas entram no lugar do A da frase A は B です. これ は ほん です quer dizer isto é um livro.",
+          "es": "Ocupan el lugar de A en A は B です. これ は ほん です quiere decir esto es un libro."
+        },
+        "pattern": "これ は ほん です"
+      },
+      {
+        "body": {
+          "en": "English mostly has two, this and that, but Japanese has three. The distance rule is followed strictly.",
+          "pt-BR": "O português também tem três: isto, isso e aquilo. A diferença é que no japonês a regra da distância é seguida à risca.",
+          "es": "El español también tiene tres: esto, eso y aquello. La diferencia es que en japonés la regla de la distancia se sigue al pie de la letra."
+        },
+        "pattern": "isto　isso　aquilo"
+      },
+      {
+        "body": {
+          "en": "Common mistake: using それ for something in your own hand. If it is with you, it is これ.",
+          "pt-BR": "Erro comum: usar それ para algo que está na sua mão. Se está com você, é これ.",
+          "es": "Error común: usar それ para algo que tienes en la mano. Si está contigo, es これ."
+        },
+        "pattern": "これ ＝ comigo"
       }
     ],
     "examples": [
       {
-        "sentence": "それ は かさ です。",
+        "sentence": "これ は ほん です。",
         "audio": "demonstratives_1",
         "tokens": [
           {
-            "surface": "それ",
+            "surface": "これ",
+            "reading": "kore",
             "gloss": {
-              "en": "that",
-              "pt-BR": "isso",
-              "es": "eso"
+              "en": "this (near me)",
+              "pt-BR": "isto (perto de mim)",
+              "es": "esto (cerca de mí)"
             }
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This is a book.",
+          "pt-BR": "Isto é um livro.",
+          "es": "Esto es un libro."
+        }
+      },
+      {
+        "sentence": "それ は かさ です。",
+        "audio": "demonstratives_2",
+        "tokens": [
+          {
+            "surface": "それ",
+            "reading": "sore",
+            "gloss": {
+              "en": "that (near you)",
+              "pt-BR": "isso (perto de você)",
+              "es": "eso (cerca de ti)"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "かさ",
+            "reading": "kasa",
             "gloss": {
               "en": "umbrella",
               "pt-BR": "guarda-chuva",
@@ -51,10 +126,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -66,26 +142,29 @@
       },
       {
         "sentence": "あれ は やま です。",
-        "audio": "demonstratives_2",
+        "audio": "demonstratives_3",
         "tokens": [
           {
             "surface": "あれ",
+            "reading": "are",
             "gloss": {
               "en": "that over there",
-              "pt-BR": "aquilo",
-              "es": "aquello"
+              "pt-BR": "aquilo (longe dos dois)",
+              "es": "aquello (lejos de los dos)"
             }
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "やま",
+            "reading": "yama",
             "gloss": {
               "en": "mountain",
               "pt-BR": "montanha",
@@ -94,17 +173,65 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
           "en": "That over there is a mountain.",
-          "pt-BR": "Aquilo lá é uma montanha.",
-          "es": "Aquello de allá es una montaña."
+          "pt-BR": "Aquilo é uma montanha.",
+          "es": "Aquello es una montaña."
+        }
+      },
+      {
+        "sentence": "あれ は えき です。",
+        "audio": "demonstratives_4",
+        "tokens": [
+          {
+            "surface": "あれ",
+            "reading": "are",
+            "gloss": {
+              "en": "that over there",
+              "pt-BR": "aquilo (longe dos dois)",
+              "es": "aquello (lejos de los dos)"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "えき",
+            "reading": "eki",
+            "gloss": {
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "That over there is the station.",
+          "pt-BR": "Aquilo é a estação.",
+          "es": "Aquello es la estación."
         }
       }
     ],
@@ -113,17 +240,174 @@
         "type": "choose",
         "srsItemId": "ja:grammar:demonstratives:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "The mountain is far from you both. Pick the word.",
+          "pt-BR": "A montanha está longe de vocês dois. Escolha a palavra.",
+          "es": "La montaña está lejos de los dos. Elige la palabra."
         },
-        "sentence": "＿ は やま です。 (far from both)",
+        "sentence": "＿ は やま です。",
         "options": [
           "これ",
           "それ",
           "あれ"
         ],
-        "answer": "あれ"
+        "answer": "あれ",
+        "why": {
+          "en": "Far from both speaker and listener is あれ.",
+          "pt-BR": "Longe de quem fala e de quem ouve é あれ.",
+          "es": "Lejos de quien habla y de quien escucha es あれ."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:demonstratives:drill_2",
+        "prompt": {
+          "en": "The book is in your hand. Pick the word.",
+          "pt-BR": "O livro está na sua mão. Escolha a palavra.",
+          "es": "El libro está en tu mano. Elige la palabra."
+        },
+        "sentence": "＿ は ほん です。",
+        "options": [
+          "これ",
+          "それ",
+          "あれ"
+        ],
+        "answer": "これ",
+        "why": {
+          "en": "Near the speaker is これ.",
+          "pt-BR": "Perto de quem fala é これ.",
+          "es": "Cerca de quien habla es これ."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:demonstratives:drill_3",
+        "prompt": {
+          "en": "The umbrella is with the listener. Pick the word.",
+          "pt-BR": "O guarda-chuva está com quem ouve. Escolha a palavra.",
+          "es": "El paraguas está con quien escucha. Elige la palabra."
+        },
+        "sentence": "＿ は かさ です。",
+        "options": [
+          "これ",
+          "それ",
+          "あれ"
+        ],
+        "answer": "それ",
+        "why": {
+          "en": "Near the listener is それ.",
+          "pt-BR": "Perto de quem ouve é それ.",
+          "es": "Cerca de quien escucha es それ."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:demonstratives:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あれ は えき です。",
+        "options": [
+          {
+            "en": "That over there is the station.",
+            "pt-BR": "Aquilo é a estação.",
+            "es": "Aquello es la estación."
+          },
+          {
+            "en": "This is the station.",
+            "pt-BR": "Isto é a estação.",
+            "es": "Esto es la estación."
+          },
+          {
+            "en": "That is the station.",
+            "pt-BR": "Isso é a estação.",
+            "es": "Eso es la estación."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "あれ points far away: that over there.",
+          "pt-BR": "あれ aponta para longe: aquilo.",
+          "es": "あれ señala lejos: aquello."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:demonstratives:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "それ は かさ です。",
+        "audio": "demonstratives_2",
+        "options": [
+          {
+            "en": "That is an umbrella.",
+            "pt-BR": "Isso é um guarda-chuva.",
+            "es": "Eso es un paraguas."
+          },
+          {
+            "en": "This is a book.",
+            "pt-BR": "Isto é um livro.",
+            "es": "Esto es un libro."
+          },
+          {
+            "en": "That over there is a mountain.",
+            "pt-BR": "Aquilo é uma montanha.",
+            "es": "Aquello es una montaña."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "それ is that and かさ is umbrella.",
+          "pt-BR": "それ é isso e かさ é guarda-chuva.",
+          "es": "それ es eso y かさ es paraguas."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:demonstratives:build_1",
+        "prompt": {
+          "en": "Build the sentence: This is a book.",
+          "pt-BR": "Monte a frase: Isto é um livro.",
+          "es": "Arma la frase: Esto es un libro."
+        },
+        "blocks": [
+          "これ",
+          "は",
+          "ほん",
+          "です"
+        ],
+        "extra": [
+          "あれ"
+        ],
+        "why": {
+          "en": "これ, は, the book and です make the sentence.",
+          "pt-BR": "これ, は, o livro e です fecham a frase.",
+          "es": "これ, は, el libro y です forman la frase."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:demonstratives:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "demonstratives_1",
+        "options": [
+          "これ は ほん です。",
+          "それ は ほん です。"
+        ],
+        "answer": "これ は ほん です。",
+        "why": {
+          "en": "You heard kore, this.",
+          "pt-BR": "Você ouviu kore, isto.",
+          "es": "Escuchaste kore, esto."
+        }
       }
     ]
   }

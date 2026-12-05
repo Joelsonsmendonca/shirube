@@ -7,42 +7,70 @@
     "level": "N5",
     "order": 17,
     "titles": {
-      "en": "なに / だれ / どこ / いつ — Question words",
-      "pt-BR": "なに / だれ / どこ / いつ — Palavras de pergunta",
-      "es": "なに / だれ / どこ / いつ — Palabras de pregunta"
+      "en": "なに, だれ, どこ, いつ: asking",
+      "pt-BR": "なに, だれ, どこ, いつ: perguntar",
+      "es": "なに, だれ, どこ, いつ: preguntar"
     },
     "steps": [
       {
         "body": {
-          "en": "Swap the unknown part for a question word and end with か: なに (what), だれ (who), どこ (where), いつ (when).",
-          "pt-BR": "Troque a parte que você não sabe por uma palavra de pergunta e termine com か: なに (o quê), だれ (quem), どこ (onde), いつ (quando).",
-          "es": "Cambia la parte que no sabes por una palabra de pregunta y termina con か: なに (qué), だれ (quién), どこ (dónde), いつ (cuándo)."
-        }
+          "en": "なに is what, だれ is who, どこ is where and いつ is when. With them you ask what you do not know.",
+          "pt-BR": "なに é o quê, だれ é quem, どこ é onde e いつ é quando. Com elas você pergunta o que não sabe.",
+          "es": "なに es qué, だれ es quién, どこ es dónde y いつ es cuándo. Con ellas preguntas lo que no sabes."
+        },
+        "pattern": "なに　だれ　どこ　いつ"
+      },
+      {
+        "body": {
+          "en": "Put the question word where the answer would be and end with か. The rest of the sentence does not change.",
+          "pt-BR": "Ponha a palavra de pergunta onde estaria a resposta e termine com か. O resto da frase não muda.",
+          "es": "Pon la palabra de pregunta donde estaría la respuesta y termina con か. El resto de la frase no cambia."
+        },
+        "pattern": "えき は どこ です か"
+      },
+      {
+        "body": {
+          "en": "In English the question word moves to the front: where is the station. In Japanese it stays in the middle: えき は どこ です か.",
+          "pt-BR": "Em português a palavra de pergunta vai para o começo: onde fica a estação. Em japonês ela fica no meio: えき は どこ です か.",
+          "es": "En español la palabra de pregunta va al principio: dónde está la estación. En japonés se queda en el medio: えき は どこ です か."
+        },
+        "pattern": "どこ"
+      },
+      {
+        "body": {
+          "en": "Before です, なに becomes なん: あれ は なん です か. Common mistake: saying なに です か.",
+          "pt-BR": "Antes de です, なに vira なん: あれ は なん です か. Erro comum: dizer なに です か.",
+          "es": "Antes de です, なに pasa a なん: あれ は なん です か. Error común: decir なに です か."
+        },
+        "pattern": "なに → なん です か"
       }
     ],
     "examples": [
       {
-        "sentence": "トイレ は どこ です か。",
+        "sentence": "えき は どこ です か。",
         "audio": "question_words_1",
         "tokens": [
           {
-            "surface": "トイレ",
+            "surface": "えき",
+            "reading": "eki",
             "gloss": {
-              "en": "toilet",
-              "pt-BR": "banheiro",
-              "es": "baño"
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
             }
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "どこ",
+            "reading": "doko",
             "gloss": {
               "en": "where",
               "pt-BR": "onde",
@@ -51,25 +79,27 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           },
           {
             "surface": "か",
+            "reading": "ka",
             "gloss": {
-              "en": "question",
-              "pt-BR": "pergunta",
-              "es": "pregunta"
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
             }
           }
         ],
         "translations": {
-          "en": "Where is the toilet?",
-          "pt-BR": "Onde fica o banheiro?",
-          "es": "¿Dónde está el baño?"
+          "en": "Where is the station?",
+          "pt-BR": "Onde fica a estação?",
+          "es": "¿Dónde está la estación?"
         }
       },
       {
@@ -78,14 +108,16 @@
         "tokens": [
           {
             "surface": "あの",
+            "reading": "ano",
             "gloss": {
-              "en": "that",
-              "pt-BR": "aquela",
-              "es": "esa"
+              "en": "that (before a noun)",
+              "pt-BR": "aquele (antes de um nome)",
+              "es": "aquel (antes de un nombre)"
             }
           },
           {
             "surface": "ひと",
+            "reading": "hito",
             "gloss": {
               "en": "person",
               "pt-BR": "pessoa",
@@ -94,14 +126,16 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "だれ",
+            "reading": "dare",
             "gloss": {
               "en": "who",
               "pt-BR": "quem",
@@ -110,25 +144,130 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           },
           {
             "surface": "か",
+            "reading": "ka",
             "gloss": {
-              "en": "question",
-              "pt-BR": "pergunta",
-              "es": "pregunta"
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
             }
           }
         ],
         "translations": {
           "en": "Who is that person?",
           "pt-BR": "Quem é aquela pessoa?",
-          "es": "¿Quién es esa persona?"
+          "es": "¿Quién es aquella persona?"
+        }
+      },
+      {
+        "sentence": "やすみ は いつ です か。",
+        "audio": "question_words_3",
+        "tokens": [
+          {
+            "surface": "やすみ",
+            "reading": "yasumi",
+            "gloss": {
+              "en": "day off",
+              "pt-BR": "folga",
+              "es": "descanso"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "いつ",
+            "reading": "itsu",
+            "gloss": {
+              "en": "when",
+              "pt-BR": "quando",
+              "es": "cuándo"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "When is the day off?",
+          "pt-BR": "Quando é a folga?",
+          "es": "¿Cuándo es el descanso?"
+        }
+      },
+      {
+        "sentence": "なに を たべます か。",
+        "audio": "question_words_4",
+        "tokens": [
+          {
+            "surface": "なに",
+            "reading": "nani",
+            "gloss": {
+              "en": "what",
+              "pt-BR": "o quê",
+              "es": "qué"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべます",
+            "reading": "tabemasu",
+            "gloss": {
+              "en": "to eat (polite)",
+              "pt-BR": "comer (educado)",
+              "es": "comer (educado)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "What will you eat?",
+          "pt-BR": "O que você vai comer?",
+          "es": "¿Qué vas a comer?"
         }
       }
     ],
@@ -137,17 +276,166 @@
         "type": "choose",
         "srsItemId": "ja:grammar:question_words:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: where is the station?",
+          "pt-BR": "Complete: onde fica a estação?",
+          "es": "Completa: ¿dónde está la estación?"
         },
-        "sentence": "えき は ＿ です か。 (where?)",
+        "sentence": "えき は ＿ です か。",
         "options": [
           "どこ",
           "だれ",
           "いつ"
         ],
-        "answer": "どこ"
+        "answer": "どこ",
+        "why": {
+          "en": "どこ is where.",
+          "pt-BR": "どこ é onde.",
+          "es": "どこ es dónde."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:question_words:drill_2",
+        "prompt": {
+          "en": "Complete: who is that person?",
+          "pt-BR": "Complete: quem é aquela pessoa?",
+          "es": "Completa: ¿quién es aquella persona?"
+        },
+        "sentence": "あの ひと は ＿ です か。",
+        "options": [
+          "だれ",
+          "どこ",
+          "なに"
+        ],
+        "answer": "だれ",
+        "why": {
+          "en": "だれ is who.",
+          "pt-BR": "だれ é quem.",
+          "es": "だれ es quién."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:question_words:drill_3",
+        "prompt": {
+          "en": "Complete: what will you eat?",
+          "pt-BR": "Complete: o que você vai comer?",
+          "es": "Completa: ¿qué vas a comer?"
+        },
+        "sentence": "＿ を たべます か。",
+        "options": [
+          "なに",
+          "いつ",
+          "だれ"
+        ],
+        "answer": "なに",
+        "why": {
+          "en": "なに is what.",
+          "pt-BR": "なに é o quê.",
+          "es": "なに es qué."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:question_words:drill_4",
+        "prompt": {
+          "en": "Complete: when is the day off?",
+          "pt-BR": "Complete: quando é a folga?",
+          "es": "Completa: ¿cuándo es el descanso?"
+        },
+        "sentence": "やすみ は ＿ です か。",
+        "options": [
+          "いつ",
+          "どこ",
+          "だれ"
+        ],
+        "answer": "いつ",
+        "why": {
+          "en": "いつ is when.",
+          "pt-BR": "いつ é quando.",
+          "es": "いつ es cuándo."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:question_words:meaning_1",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "あの ひと は だれ です か。",
+        "audio": "question_words_2",
+        "options": [
+          {
+            "en": "Who is that person?",
+            "pt-BR": "Quem é aquela pessoa?",
+            "es": "¿Quién es aquella persona?"
+          },
+          {
+            "en": "Where is that person?",
+            "pt-BR": "Onde está aquela pessoa?",
+            "es": "¿Dónde está aquella persona?"
+          },
+          {
+            "en": "That person is a teacher.",
+            "pt-BR": "Aquela pessoa é professora.",
+            "es": "Aquella persona es profesora."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "だれ is who, and か makes the question.",
+          "pt-BR": "だれ é quem, e か faz a pergunta.",
+          "es": "だれ es quién, y か hace la pregunta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:question_words:build_1",
+        "prompt": {
+          "en": "Build the sentence: Where is the station?",
+          "pt-BR": "Monte a frase: Onde fica a estação?",
+          "es": "Arma la frase: ¿Dónde está la estación?"
+        },
+        "blocks": [
+          "えき",
+          "は",
+          "どこ",
+          "です",
+          "か"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "The station takes は, and どこ sits where the answer would be.",
+          "pt-BR": "A estação leva は, e どこ fica onde estaria a resposta.",
+          "es": "La estación lleva は, y どこ va donde estaría la respuesta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:question_words:build_2",
+        "prompt": {
+          "en": "Build the sentence: What will you eat?",
+          "pt-BR": "Monte a frase: O que você vai comer?",
+          "es": "Arma la frase: ¿Qué vas a comer?"
+        },
+        "blocks": [
+          "なに",
+          "を",
+          "たべます",
+          "か"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "なに takes を, as the food would.",
+          "pt-BR": "なに leva を, como a comida levaria.",
+          "es": "なに lleva を, como lo llevaría la comida."
+        }
       }
     ]
   }

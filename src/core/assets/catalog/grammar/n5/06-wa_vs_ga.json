@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 6,
     "titles": {
-      "en": "Topic は vs. Subject が",
-      "pt-BR": "Tópico は vs. Sujeito が",
-      "es": "Tema は vs. Sujeto が"
+      "en": "は and が: the topic and what you point at",
+      "pt-BR": "は e が: o assunto e o que se aponta",
+      "es": "は y が: el tema y lo que se señala"
     },
     "steps": [
       {
         "body": {
-          "en": "は sets the stage (\"as for X\"); が spotlights the exact subject or new information (and pairs with すき, \"like\").",
-          "pt-BR": "は abre o assunto (\"quanto a X\"); が destaca o sujeito exato ou informação nova (e acompanha すき, \"gostar\").",
-          "es": "は introduce el tema (\"en cuanto a X\"); が enfoca el sujeto exacto o información nueva (y acompaña a すき, \"gustar\")."
-        }
+          "en": "は introduces the topic, like as for me. Everything after it talks about that topic.",
+          "pt-BR": "は apresenta o assunto, como quanto a mim. Tudo o que vem depois fala sobre ele.",
+          "es": "は presenta el tema, como en cuanto a mí. Todo lo que viene después habla de él."
+        },
+        "pattern": "わたし は ..."
+      },
+      {
+        "body": {
+          "en": "が points at who does something or how something is, without opening a topic. Use が to tell something new you just noticed.",
+          "pt-BR": "が aponta quem faz ou como algo está, sem abrir um assunto. Use が para contar algo novo que você acabou de ver.",
+          "es": "が señala quién hace algo o cómo está algo, sin abrir un tema. Usa が para contar algo nuevo que acabas de ver."
+        },
+        "pattern": "そら が あおい です"
+      },
+      {
+        "body": {
+          "en": "With すき (to like), the thing you like takes が. わたし は すし が すき です: as for me, I like sushi.",
+          "pt-BR": "Com すき (gostar), a coisa de que se gosta leva が. わたし は すし が すき です: quanto a mim, gosto de sushi.",
+          "es": "Con すき (gustar), lo que te gusta lleva が. わたし は すし が すき です: en cuanto a mí, me gusta el sushi."
+        },
+        "pattern": "X は Y が すき です"
+      },
+      {
+        "body": {
+          "en": "English has neither, so they are confusing at first. To start: use は to say who you are and が for what you see or like.",
+          "pt-BR": "Em português as duas somem, por isso confundem no começo. Para começar: use は para dizer quem você é e が para o que você vê ou do que gosta.",
+          "es": "En español no existen, por eso confunden al principio. Para empezar: usa は para decir quién eres y が para lo que ves o lo que te gusta."
+        },
+        "pattern": "は ／ が"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "わたし",
+            "reading": "watashi",
             "gloss": {
               "en": "I",
               "pt-BR": "eu",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "は",
+            "reading": "wa",
             "gloss": {
-              "en": "topic",
-              "pt-BR": "tópico",
-              "es": "tema"
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
             }
           },
           {
             "surface": "すし",
+            "reading": "sushi",
             "gloss": {
               "en": "sushi",
               "pt-BR": "sushi",
@@ -51,26 +79,29 @@
           },
           {
             "surface": "が",
+            "reading": "ga",
             "gloss": {
-              "en": "subject",
-              "pt-BR": "sujeito",
-              "es": "sujeto"
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
             }
           },
           {
             "surface": "すき",
+            "reading": "suki",
             "gloss": {
-              "en": "liked",
-              "pt-BR": "querido/gostar",
+              "en": "to like",
+              "pt-BR": "gostar",
               "es": "gustar"
             }
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -86,6 +117,7 @@
         "tokens": [
           {
             "surface": "そら",
+            "reading": "sora",
             "gloss": {
               "en": "sky",
               "pt-BR": "céu",
@@ -94,14 +126,16 @@
           },
           {
             "surface": "が",
+            "reading": "ga",
             "gloss": {
-              "en": "subject",
-              "pt-BR": "sujeito",
-              "es": "sujeto"
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
             }
           },
           {
             "surface": "あおい",
+            "reading": "aoi",
             "gloss": {
               "en": "blue",
               "pt-BR": "azul",
@@ -110,17 +144,112 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "está/é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
           "en": "The sky is blue.",
           "pt-BR": "O céu está azul.",
-          "es": "El cielo es azul."
+          "es": "El cielo está azul."
+        }
+      },
+      {
+        "sentence": "ねこ が すき です。",
+        "audio": "wa_vs_ga_3",
+        "tokens": [
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like cats.",
+          "pt-BR": "Gosto de gatos.",
+          "es": "Me gustan los gatos."
+        }
+      },
+      {
+        "sentence": "わたし は がくせい です。",
+        "audio": "wa_vs_ga_4",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "がくせい",
+            "reading": "gakusei",
+            "gloss": {
+              "en": "student",
+              "pt-BR": "estudante",
+              "es": "estudiante"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am a student.",
+          "pt-BR": "Eu sou estudante.",
+          "es": "Soy estudiante."
         }
       }
     ],
@@ -129,9 +258,9 @@
         "type": "choose",
         "srsItemId": "ja:grammar:wa_vs_ga:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: I like cats.",
+          "pt-BR": "Complete: eu gosto de gatos.",
+          "es": "Completa: me gustan los gatos."
         },
         "sentence": "わたし は ねこ ＿ すき です。",
         "options": [
@@ -139,7 +268,166 @@
           "を",
           "へ"
         ],
-        "answer": "が"
+        "answer": "が",
+        "why": {
+          "en": "With すき, the thing you like takes が.",
+          "pt-BR": "Com すき, a coisa de que se gosta leva が.",
+          "es": "Con すき, lo que te gusta lleva が."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wa_vs_ga:drill_2",
+        "prompt": {
+          "en": "You look up and say: the sky is blue.",
+          "pt-BR": "Você olha para cima e conta: o céu está azul.",
+          "es": "Miras arriba y dices: el cielo está azul."
+        },
+        "sentence": "そら ＿ あおい です。",
+        "options": [
+          "が",
+          "を",
+          "の"
+        ],
+        "answer": "が",
+        "why": {
+          "en": "It is something new you just noticed, so it takes が.",
+          "pt-BR": "É algo novo que você acabou de ver, então vai が.",
+          "es": "Es algo nuevo que acabas de ver, así que va が."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wa_vs_ga:drill_3",
+        "prompt": {
+          "en": "Introduce yourself: I am a student.",
+          "pt-BR": "Apresente-se: eu sou estudante.",
+          "es": "Preséntate: soy estudiante."
+        },
+        "sentence": "わたし ＿ がくせい です。",
+        "options": [
+          "は",
+          "を",
+          "へ"
+        ],
+        "answer": "は",
+        "why": {
+          "en": "To say who you are, the topic takes は.",
+          "pt-BR": "Para dizer quem você é, o assunto leva は.",
+          "es": "Para decir quién eres, el tema lleva は."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wa_vs_ga:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わたし は すし が すき です。",
+        "options": [
+          {
+            "en": "I like sushi.",
+            "pt-BR": "Eu gosto de sushi.",
+            "es": "Me gusta el sushi."
+          },
+          {
+            "en": "Sushi likes me.",
+            "pt-BR": "O sushi gosta de mim.",
+            "es": "Al sushi le gusto yo."
+          },
+          {
+            "en": "I am sushi.",
+            "pt-BR": "Eu sou sushi.",
+            "es": "Soy sushi."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "は marks who likes, and が marks what is liked.",
+          "pt-BR": "は marca quem gosta, e が marca do que se gosta.",
+          "es": "は marca quién gusta, y が marca lo que gusta."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wa_vs_ga:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "そら が あおい です。",
+        "audio": "wa_vs_ga_2",
+        "options": [
+          {
+            "en": "The sky is blue.",
+            "pt-BR": "O céu está azul.",
+            "es": "El cielo está azul."
+          },
+          {
+            "en": "I like the sky.",
+            "pt-BR": "Eu gosto do céu.",
+            "es": "Me gusta el cielo."
+          },
+          {
+            "en": "The sky is big.",
+            "pt-BR": "O céu é grande.",
+            "es": "El cielo es grande."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "そら is sky and あおい is blue.",
+          "pt-BR": "そら é céu e あおい é azul.",
+          "es": "そら es cielo y あおい es azul."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:wa_vs_ga:build_1",
+        "prompt": {
+          "en": "Build the sentence: I like sushi.",
+          "pt-BR": "Monte a frase: Eu gosto de sushi.",
+          "es": "Arma la frase: Me gusta el sushi."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "すし",
+          "が",
+          "すき",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "わたし は, then すし が すき です.",
+          "pt-BR": "わたし は, depois すし が すき です.",
+          "es": "わたし は, después すし が すき です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wa_vs_ga:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "wa_vs_ga_3",
+        "options": [
+          "ねこ が すき です。",
+          "いぬ が すき です。"
+        ],
+        "answer": "ねこ が すき です。",
+        "why": {
+          "en": "You heard neko, cat.",
+          "pt-BR": "Você ouviu neko, gato.",
+          "es": "Escuchaste neko, gato."
+        }
       }
     ]
   }

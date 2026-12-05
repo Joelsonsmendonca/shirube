@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 7,
     "titles": {
-      "en": "Direct Object を + Essential Verbs",
-      "pt-BR": "Objeto Direto を + Verbos Essenciais",
-      "es": "Objeto Directo を + Verbos Esenciales"
+      "en": "を and verbs: eat, drink, read",
+      "pt-BR": "を e os verbos: comer, beber, ler",
+      "es": "を y los verbos: comer, beber, leer"
     },
     "steps": [
       {
         "body": {
-          "en": "Japanese places the verb at the end. Mark the object receiving the action with を (pronounced \"o\").",
-          "pt-BR": "Em japonês o verbo vai no final. Marque o objeto que recebe a ação com を (lido \"o\").",
-          "es": "En japonés el verbo va al final. Marca el objeto de la acción con を (se lee \"o\")."
-        }
+          "en": "を marks what receives the action. すし を たべます is I eat sushi.",
+          "pt-BR": "を marca o que recebe a ação. すし を たべます é como sushi.",
+          "es": "を marca lo que recibe la acción. すし を たべます es como sushi."
+        },
+        "pattern": "すし を たべます"
+      },
+      {
+        "body": {
+          "en": "を reads o, the same as お. It almost only appears as a particle.",
+          "pt-BR": "を se lê o, igual a お. Ele quase só aparece como partícula.",
+          "es": "を se lee o, igual que お. Casi solo aparece como partícula."
+        },
+        "pattern": "を ＝ o"
+      },
+      {
+        "body": {
+          "en": "The verb always goes at the end. In English you say I eat sushi; in Japanese, sushi, o, eat.",
+          "pt-BR": "O verbo vai sempre no fim. Em português se diz eu como sushi; em japonês, sushi, o, como.",
+          "es": "El verbo siempre va al final. En español se dice como sushi; en japonés, sushi, o, como."
+        },
+        "pattern": "... を Verbo"
+      },
+      {
+        "body": {
+          "en": "Polite verbs end in ます. Who eats is left out because it is clear it is you.",
+          "pt-BR": "Os verbos educados terminam em ます. Quem come sumiu da frase porque está claro que é você.",
+          "es": "Los verbos educados terminan en ます. Quien come se omite porque está claro que eres tú."
+        },
+        "pattern": "たべます　のみます　よみます"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "すし",
+            "reading": "sushi",
             "gloss": {
               "en": "sushi",
               "pt-BR": "sushi",
@@ -35,18 +61,20 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "たべます",
+            "reading": "tabemasu",
             "gloss": {
-              "en": "eat",
-              "pt-BR": "como",
-              "es": "como"
+              "en": "to eat (polite)",
+              "pt-BR": "comer (educado)",
+              "es": "comer (educado)"
             }
           }
         ],
@@ -62,6 +90,7 @@
         "tokens": [
           {
             "surface": "みず",
+            "reading": "mizu",
             "gloss": {
               "en": "water",
               "pt-BR": "água",
@@ -70,18 +99,20 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "のみます",
+            "reading": "nomimasu",
             "gloss": {
-              "en": "drink",
-              "pt-BR": "bebo",
-              "es": "bebo"
+              "en": "to drink (polite)",
+              "pt-BR": "beber (educado)",
+              "es": "beber (educado)"
             }
           }
         ],
@@ -90,6 +121,100 @@
           "pt-BR": "Eu bebo água.",
           "es": "Bebo agua."
         }
+      },
+      {
+        "sentence": "ほん を よみます。",
+        "audio": "wo_verbs_3",
+        "tokens": [
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "よみます",
+            "reading": "yomimasu",
+            "gloss": {
+              "en": "to read (polite)",
+              "pt-BR": "ler (educado)",
+              "es": "leer (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I read a book.",
+          "pt-BR": "Eu leio um livro.",
+          "es": "Leo un libro."
+        }
+      },
+      {
+        "sentence": "わたし は えいが を みます。",
+        "audio": "wo_verbs_4",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "えいが",
+            "reading": "eiga",
+            "gloss": {
+              "en": "movie",
+              "pt-BR": "filme",
+              "es": "película"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "みます",
+            "reading": "mimasu",
+            "gloss": {
+              "en": "to see, watch (polite)",
+              "pt-BR": "ver (educado)",
+              "es": "ver (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I watch a movie.",
+          "pt-BR": "Eu assisto a um filme.",
+          "es": "Veo una película."
+        }
       }
     ],
     "exercises": [
@@ -97,9 +222,9 @@
         "type": "choose",
         "srsItemId": "ja:grammar:wo_verbs:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: I eat sushi.",
+          "pt-BR": "Complete: eu como sushi.",
+          "es": "Completa: como sushi."
         },
         "sentence": "すし ＿ たべます。",
         "options": [
@@ -107,7 +232,166 @@
           "の",
           "か"
         ],
-        "answer": "を"
+        "answer": "を",
+        "why": {
+          "en": "を marks what gets eaten.",
+          "pt-BR": "を marca o que se come.",
+          "es": "を marca lo que se come."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wo_verbs:drill_2",
+        "prompt": {
+          "en": "Complete: I drink water.",
+          "pt-BR": "Complete: eu bebo água.",
+          "es": "Completa: bebo agua."
+        },
+        "sentence": "みず を ＿。",
+        "options": [
+          "のみます",
+          "たべます",
+          "よみます"
+        ],
+        "answer": "のみます",
+        "why": {
+          "en": "のみます is to drink.",
+          "pt-BR": "のみます é beber.",
+          "es": "のみます es beber."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:wo_verbs:drill_3",
+        "prompt": {
+          "en": "Which order is right?",
+          "pt-BR": "Qual ordem está certa?",
+          "es": "¿Qué orden es correcto?"
+        },
+        "sentence": "ほん ＋ を ＋ よみます",
+        "options": [
+          "ほん を よみます。",
+          "よみます を ほん。"
+        ],
+        "answer": "ほん を よみます。",
+        "why": {
+          "en": "The verb always goes at the end.",
+          "pt-BR": "O verbo vai sempre no fim.",
+          "es": "El verbo siempre va al final."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wo_verbs:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ほん を よみます。",
+        "options": [
+          {
+            "en": "I read a book.",
+            "pt-BR": "Eu leio um livro.",
+            "es": "Leo un libro."
+          },
+          {
+            "en": "I buy a book.",
+            "pt-BR": "Eu compro um livro.",
+            "es": "Compro un libro."
+          },
+          {
+            "en": "The book reads.",
+            "pt-BR": "O livro lê.",
+            "es": "El libro lee."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "よみます is to read, and を marks the book.",
+          "pt-BR": "よみます é ler, e を marca o livro.",
+          "es": "よみます es leer, y を marca el libro."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:wo_verbs:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "わたし は えいが を みます。",
+        "audio": "wo_verbs_4",
+        "options": [
+          {
+            "en": "I watch a movie.",
+            "pt-BR": "Eu assisto a um filme.",
+            "es": "Veo una película."
+          },
+          {
+            "en": "I am a movie.",
+            "pt-BR": "Eu sou um filme.",
+            "es": "Soy una película."
+          },
+          {
+            "en": "I eat at home.",
+            "pt-BR": "Eu como em casa.",
+            "es": "Como en casa."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "えいが is movie and みます is to watch.",
+          "pt-BR": "えいが é filme e みます é ver.",
+          "es": "えいが es película y みます es ver."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:wo_verbs:build_1",
+        "prompt": {
+          "en": "Build the sentence: I drink water.",
+          "pt-BR": "Monte a frase: Eu bebo água.",
+          "es": "Arma la frase: Bebo agua."
+        },
+        "blocks": [
+          "みず",
+          "を",
+          "のみます"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "みず を, and the verb at the end.",
+          "pt-BR": "みず を, e o verbo no fim.",
+          "es": "みず を, y el verbo al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:wo_verbs:build_2",
+        "prompt": {
+          "en": "Build the sentence: I watch a movie.",
+          "pt-BR": "Monte a frase: Eu assisto a um filme.",
+          "es": "Arma la frase: Veo una película."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "えいが",
+          "を",
+          "みます"
+        ],
+        "extra": [
+          "の"
+        ],
+        "why": {
+          "en": "わたし は, then the movie with を, and the verb at the end.",
+          "pt-BR": "わたし は, depois o filme com を, e o verbo no fim.",
+          "es": "わたし は, después la película con を, y el verbo al final."
+        }
       }
     ]
   }

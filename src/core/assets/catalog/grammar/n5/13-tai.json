@@ -7,17 +7,42 @@
     "level": "N5",
     "order": 13,
     "titles": {
-      "en": "たい — Wanting to do",
-      "pt-BR": "たい — Querer fazer",
-      "es": "たい — Querer hacer"
+      "en": "たい: wanting to do",
+      "pt-BR": "たい: querer fazer",
+      "es": "たい: querer hacer"
     },
     "steps": [
       {
         "body": {
-          "en": "Replace ます with たい to say what you want to do: たべます becomes たべたい (\"I want to eat\").",
-          "pt-BR": "Troque ます por たい para dizer o que você quer fazer: たべます vira たべたい (\"quero comer\").",
-          "es": "Cambia ます por たい para decir lo que quieres hacer: たべます pasa a たべたい (\"quiero comer\")."
-        }
+          "en": "To say you want to do something, swap ます for たい. たべたい is I want to eat.",
+          "pt-BR": "Para dizer que quer fazer algo, troque ます por たい. たべたい é quero comer.",
+          "es": "Para decir que quieres hacer algo, cambia ます por たい. たべたい es quiero comer."
+        },
+        "pattern": "たべます → たべたい"
+      },
+      {
+        "body": {
+          "en": "Add です at the end to keep it polite. すし を たべたい です is I want to eat sushi.",
+          "pt-BR": "Junte です no fim para ficar educado. すし を たべたい です é quero comer sushi.",
+          "es": "Añade です al final para que sea educado. すし を たべたい です es quiero comer sushi."
+        },
+        "pattern": "たべたい です"
+      },
+      {
+        "body": {
+          "en": "たい talks about what you yourself want. To ask someone, put か at the end: のみたい です か.",
+          "pt-BR": "たい fala do que você mesmo quer. Para perguntar a alguém, ponha か no fim: のみたい です か.",
+          "es": "たい habla de lo que tú mismo quieres. Para preguntarle a alguien, pon か al final: のみたい です か."
+        },
+        "pattern": "のみたい です か"
+      },
+      {
+        "body": {
+          "en": "Common mistake: using たい to want a thing, like I want a book. たい always goes with a verb.",
+          "pt-BR": "Erro comum: usar たい para querer uma coisa, como quero um livro. たい vai sempre junto de um verbo.",
+          "es": "Error común: usar たい para querer una cosa, como quiero un libro. たい siempre va con un verbo."
+        },
+        "pattern": "〜たい ＝ quero fazer"
       }
     ],
     "examples": [
@@ -27,6 +52,7 @@
         "tokens": [
           {
             "surface": "にほん",
+            "reading": "nihon",
             "gloss": {
               "en": "Japan",
               "pt-BR": "Japão",
@@ -35,14 +61,16 @@
           },
           {
             "surface": "に",
+            "reading": "ni",
             "gloss": {
-              "en": "to",
-              "pt-BR": "para",
-              "es": "a"
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
             }
           },
           {
             "surface": "いきたい",
+            "reading": "ikitai",
             "gloss": {
               "en": "want to go",
               "pt-BR": "quero ir",
@@ -51,10 +79,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -70,6 +99,7 @@
         "tokens": [
           {
             "surface": "みず",
+            "reading": "mizu",
             "gloss": {
               "en": "water",
               "pt-BR": "água",
@@ -78,14 +108,16 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "のみたい",
+            "reading": "nomitai",
             "gloss": {
               "en": "want to drink",
               "pt-BR": "quero beber",
@@ -94,10 +126,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is (polite)",
-              "pt-BR": "é (educado)",
-              "es": "es (cortés)"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -106,6 +139,100 @@
           "pt-BR": "Quero beber água.",
           "es": "Quiero beber agua."
         }
+      },
+      {
+        "sentence": "すし を たべたい です。",
+        "audio": "tai_3",
+        "tokens": [
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべたい",
+            "reading": "tabetai",
+            "gloss": {
+              "en": "want to eat",
+              "pt-BR": "quero comer",
+              "es": "quiero comer"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I want to eat sushi.",
+          "pt-BR": "Quero comer sushi.",
+          "es": "Quiero comer sushi."
+        }
+      },
+      {
+        "sentence": "ほん を よみたい です。",
+        "audio": "tai_4",
+        "tokens": [
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "よみたい",
+            "reading": "yomitai",
+            "gloss": {
+              "en": "want to read",
+              "pt-BR": "quero ler",
+              "es": "quiero leer"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I want to read a book.",
+          "pt-BR": "Quero ler um livro.",
+          "es": "Quiero leer un libro."
+        }
       }
     ],
     "exercises": [
@@ -113,9 +240,9 @@
         "type": "choose",
         "srsItemId": "ja:grammar:tai:drill_1",
         "prompt": {
-          "en": "Pick what completes the sentence.",
-          "pt-BR": "Escolha o que completa a frase.",
-          "es": "Elige lo que completa la frase."
+          "en": "Complete: I want to eat sushi.",
+          "pt-BR": "Complete: quero comer sushi.",
+          "es": "Completa: quiero comer sushi."
         },
         "sentence": "すし を たべ＿ です。",
         "options": [
@@ -123,7 +250,166 @@
           "ます",
           "ました"
         ],
-        "answer": "たい"
+        "answer": "たい",
+        "why": {
+          "en": "たい in place of ます says I want to.",
+          "pt-BR": "たい no lugar de ます diz quero.",
+          "es": "たい en lugar de ます dice quiero."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tai:drill_2",
+        "prompt": {
+          "en": "Turn it into I want to drink.",
+          "pt-BR": "Transforme em quero beber.",
+          "es": "Conviértelo en quiero beber."
+        },
+        "sentence": "みず を のみます。",
+        "options": [
+          "みず を のみたい です。",
+          "みず を のみました。"
+        ],
+        "answer": "みず を のみたい です。",
+        "why": {
+          "en": "のみます drops ます and gets たい です.",
+          "pt-BR": "のみます perde o ます e ganha たい です.",
+          "es": "のみます pierde ます y gana たい です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tai:drill_3",
+        "prompt": {
+          "en": "Complete: I want to go to Japan.",
+          "pt-BR": "Complete: quero ir ao Japão.",
+          "es": "Completa: quiero ir a Japón."
+        },
+        "sentence": "にほん に ＿ です。",
+        "options": [
+          "いきたい",
+          "いきます",
+          "いきました"
+        ],
+        "answer": "いきたい",
+        "why": {
+          "en": "いきます becomes いきたい: I want to go.",
+          "pt-BR": "いきます vira いきたい: quero ir.",
+          "es": "いきます pasa a いきたい: quiero ir."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tai:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ほん を よみたい です。",
+        "options": [
+          {
+            "en": "I want to read a book.",
+            "pt-BR": "Quero ler um livro.",
+            "es": "Quiero leer un libro."
+          },
+          {
+            "en": "I read a book.",
+            "pt-BR": "Eu li um livro.",
+            "es": "Leí un libro."
+          },
+          {
+            "en": "I want to buy a book.",
+            "pt-BR": "Quero comprar um livro.",
+            "es": "Quiero comprar un libro."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "よみたい is I want to read.",
+          "pt-BR": "よみたい é quero ler.",
+          "es": "よみたい es quiero leer."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tai:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "みず を のみたい です。",
+        "audio": "tai_2",
+        "options": [
+          {
+            "en": "I want to drink water.",
+            "pt-BR": "Quero beber água.",
+            "es": "Quiero beber agua."
+          },
+          {
+            "en": "I drink water.",
+            "pt-BR": "Eu bebo água.",
+            "es": "Bebo agua."
+          },
+          {
+            "en": "I drank water.",
+            "pt-BR": "Eu bebi água.",
+            "es": "Bebí agua."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "のみたい is I want to drink.",
+          "pt-BR": "のみたい é quero beber.",
+          "es": "のみたい es quiero beber."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tai:build_1",
+        "prompt": {
+          "en": "Build the sentence: I want to go to Japan.",
+          "pt-BR": "Monte a frase: Eu quero ir ao Japão.",
+          "es": "Arma la frase: Quiero ir a Japón."
+        },
+        "blocks": [
+          "にほん",
+          "に",
+          "いきたい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "The destination takes に, and いきたい です closes the sentence.",
+          "pt-BR": "O destino leva に, e いきたい です fecha a frase.",
+          "es": "El destino lleva に, y いきたい です cierra la frase."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tai:build_2",
+        "prompt": {
+          "en": "Build the sentence: I want to eat sushi.",
+          "pt-BR": "Monte a frase: Quero comer sushi.",
+          "es": "Arma la frase: Quiero comer sushi."
+        },
+        "blocks": [
+          "すし",
+          "を",
+          "たべたい",
+          "です"
+        ],
+        "extra": [
+          "ました"
+        ],
+        "why": {
+          "en": "すし を, then たべたい and です.",
+          "pt-BR": "すし を, depois たべたい e です.",
+          "es": "すし を, después たべたい y です."
+        }
       }
     ]
   }
