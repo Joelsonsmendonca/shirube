@@ -1,0 +1,32 @@
+{
+  "version": "0.3.2",
+  "notes": {
+    "pt-BR": [
+      "As 20 lições de gramática viraram aulas de verdade: explicação curta em telas, exemplos com áudio (toque numa palavra para ver a leitura e o significado) e exercícios de escolher, entender e montar a frase.",
+      "Cinco aulas novas explicam a escrita: como o japonês funciona, ゛ e ゜, っ pequeno e vogais longas, ゃ ゅ ょ pequenos, e は, へ e を como partículas. Cada uma aparece logo antes da parte da trilha que precisa dela.",
+      "As palavras e as respostas das aulas entram na revisão do dia, no máximo 10 novas de cada por dia. Pelo menos metade da revisão continua sendo escrever. Em Ajustes dá para revisar só escrevendo.",
+      "Cada palavra tem uma frase curta de exemplo com áudio, e a prática de palavras alterna entre ouvir, ler e montar.",
+      "Os cartões com ゛, ゜ e ゃ ゅ ょ mostram de onde vêm (か + ゛ → が) e agora têm traço guiado.",
+      "No fim de cada etapa da trilha abre uma leitura curta com áudio e 3 perguntas.",
+      "Terminar uma aula também cumpre a meta do dia."
+    ],
+    "en": [
+      "The 20 grammar lessons are now real lessons: a short explanation over a few screens, examples with audio (tap a word to see how it reads and what it means) and exercises to choose, understand and build the sentence.",
+      "Five new lessons explain the writing: how Japanese works, ゛ and ゜, small っ and long vowels, small ゃ ゅ ょ, and は, へ and を as particles. Each shows up right before the part of the path that needs it.",
+      "Words and lesson answers join the daily review, at most 10 new of each a day. At least half of the review is still writing. Settings lets you review by writing only.",
+      "Every word has a short example sentence with audio, and word practice switches between listening, reading and building.",
+      "Cards with ゛, ゜ and ゃ ゅ ょ show where they come from (か + ゛ → が) and now have guided strokes.",
+      "A short reading with audio and 3 questions opens at the end of each stage of the path.",
+      "Finishing a lesson also meets the daily goal."
+    ],
+    "es": [
+      "Las 20 lecciones de gramática son ahora clases de verdad: una explicación corta en pocas pantallas, ejemplos con audio (toca una palabra para ver cómo se lee y qué significa) y ejercicios para elegir, entender y armar la frase.",
+      "Cinco clases nuevas explican la escritura: cómo funciona el japonés, ゛ y ゜, la っ pequeña y las vocales largas, ゃ ゅ ょ pequeñas, y は, へ y を como partículas. Cada una aparece justo antes de la parte de la ruta que la necesita.",
+      "Las palabras y las respuestas de las clases entran en el repaso del día, como mucho 10 nuevas de cada tipo al día. Al menos la mitad del repaso sigue siendo escribir. En Ajustes puedes repasar solo escribiendo.",
+      "Cada palabra tiene una frase corta de ejemplo con audio, y la práctica de palabras alterna entre escuchar, leer y armar.",
+      "Las tarjetas con ゛, ゜ y ゃ ゅ ょ muestran de dónde vienen (か + ゛ → が) y ahora tienen trazo guiado.",
+      "Al final de cada etapa de la ruta se abre una lectura corta con audio y 3 preguntas.",
+      "Terminar una clase también cumple la meta del día."
+    ]
+  }
+}
