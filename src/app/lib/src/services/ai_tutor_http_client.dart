@@ -3,8 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 abstract interface class SecureVault {
@@ -224,20 +227,42 @@ class ByokAiTutorHttpClient implements AiTutorClient {
   }
 }
 
-/// Serverless GitHub Releases update checker with 5-second timeout and silent offline failure.
+class UpdateCheckResult {
+  const UpdateCheckResult({
+    required this.evaluation,
+    required this.latestVersion,
+    required this.notesUrl,
+  });
+
+  final AutoUpdateEvaluation evaluation;
+  final String latestVersion;
+  final String notesUrl;
+
+  bool get updateAvailable => evaluation.updateAvailable;
+}
+
+/// Serverless GitHub Releases update checker with 5s timeout, SHA-256 verification, and installer launch.
 class ServerlessUpdateService {
   ServerlessUpdateService({
     this.manifestUrl =
-        'https://github.com/shirube-app/shirube/releases/latest/download/latest.json',
+        'https://github.com/Joelsonsmendonca/shirube/releases/latest/download/latest.json',
     this.currentVersion = '0.1.0',
     http.Client? httpClient,
   }) : _client = httpClient ?? http.Client();
+
+  static const MethodChannel _platformChannel =
+      MethodChannel('org.shirube.shirube_app/platform_bridge');
 
   final String manifestUrl;
   final String currentVersion;
   final http.Client _client;
 
   Future<AutoUpdateEvaluation?> checkQuietly() async {
+    final detailed = await checkWithManifest();
+    return detailed?.evaluation;
+  }
+
+  Future<UpdateCheckResult?> checkWithManifest() async {
     try {
       final resp = await _client
           .get(Uri.parse(manifestUrl))
@@ -246,16 +271,91 @@ class ServerlessUpdateService {
         return null;
       }
       final manifest = AutoUpdateManifest.parseJson(resp.body);
-      return AutoUpdateEvaluator.evaluate(
+      final eval = AutoUpdateEvaluator.evaluate(
         currentVersion: currentVersion,
         manifest: manifest,
         platformKey: _currentPlatformKey(),
         osVersion: 35,
       );
+      return UpdateCheckResult(
+        evaluation: eval,
+        latestVersion: manifest.version,
+        notesUrl: manifest.notesUrl,
+      );
     } on Object {
       // Airplane mode or unreachable GitHub never blocks offline usage.
       return null;
     }
+  }
+
+  /// Downloads the release asset into temp storage and enforces SHA-256 verification before install.
+  Future<String> downloadAndVerify(ReleaseAsset asset) async {
+    if (kIsWeb) {
+      throw const DomainError('UPDATE_WEB_UNSUPPORTED');
+    }
+    final tempRoot = await getTemporaryDirectory();
+    final updatesDir = Directory(p.join(tempRoot.path, 'shirube_updates'));
+    await updatesDir.create(recursive: true);
+
+    final fileName = Uri.parse(asset.url).pathSegments.isNotEmpty
+        ? Uri.parse(asset.url).pathSegments.last
+        : 'shirube-update.bin';
+    final targetFile = File(p.join(updatesDir.path, fileName));
+
+    try {
+      final resp = await _client
+          .get(Uri.parse(asset.url))
+          .timeout(const Duration(seconds: 45));
+      if (resp.statusCode != 200) {
+        throw const DomainError('UPDATE_DOWNLOAD_FAILED');
+      }
+      final bytes = resp.bodyBytes;
+      if (!AutoUpdateEvaluator.verifyDownloadedBytes(
+        bytes: bytes,
+        expectedAsset: asset,
+      )) {
+        if (await targetFile.exists()) {
+          await targetFile.delete();
+        }
+        throw const DomainError('UPDATE_HASH_MISMATCH');
+      }
+      await targetFile.writeAsBytes(bytes, flush: true);
+      return targetFile.path;
+    } on DomainError {
+      rethrow;
+    } on TimeoutException {
+      throw const DomainError('UPDATE_DOWNLOAD_TIMEOUT');
+    } on SocketException {
+      throw const DomainError('UPDATE_OFFLINE');
+    }
+  }
+
+  Future<bool> launchVerifiedInstaller(String verifiedFilePath) async {
+    if (kIsWeb) return false;
+    if (Platform.isAndroid) {
+      try {
+        final ok = await _platformChannel.invokeMethod<bool>(
+          'installApk',
+          <String, Object?>{'filePath': verifiedFilePath},
+        );
+        return ok ?? false;
+      } on Object {
+        return false;
+      }
+    }
+    if (Platform.isLinux) {
+      await Process.start('xdg-open', <String>[p.dirname(verifiedFilePath)]);
+      return true;
+    }
+    if (Platform.isMacOS) {
+      await Process.start('open', <String>[verifiedFilePath]);
+      return true;
+    }
+    if (Platform.isWindows) {
+      await Process.start('explorer', <String>[verifiedFilePath]);
+      return true;
+    }
+    return false;
   }
 
   static String _currentPlatformKey() {

@@ -99,5 +99,36 @@ const Map<String, String> esBundle = <String, String>{
   'sync.bt_refresh': 'Listar emparejados',
   'sync.now': 'Sincronizar ahora',
   'sync.success': 'Sincronizado correctamente ({reviews} repasos en total).',
+  'review.title': 'Repaso FSRS',
+  'review.start_now': 'Repasar pendientes ({count})',
+  'review.all_caught_up': 'Todo al día hoy',
+  'review.all_caught_up_hint':
+      'Sin repasos vencidos ahora. Practica pares confusos o avanza al siguiente lote.',
+  'review.prompt_draw': 'Escribe de memoria: {reading}',
+  'review.progress': '{done}/{total} pendientes',
+  'review.completed': '¡Repaso FSRS de hoy completado!',
+  'confusable.title': 'Práctica de pares confusos',
+  'confusable.subtitle': 'Entrenamiento rápido de 2 min para kanas parecidos',
+  'confusable.prompt': 'Escucha y toca el carácter de "{reading}"',
+  'confusable.correct': '¡Exacto!',
+  'confusable.wrong':
+      'Ese es {chosen} ({chosenReading}). El objetivo era {target}',
+  'confusable.score': 'Ronda terminada: {correct}/{total} aciertos',
+  'confusable.play_again': 'Nueva ronda',
+  'anki.section': 'Exportación a Anki',
+  'anki.ready_summary': '{count} elementos aprendidos listos para Anki',
+  'anki.send_android': 'Enviar a AnkiDroid',
+  'anki.send_desktop': 'Enviar vía AnkiConnect',
+  'anki.export_tsv': 'Exportar archivo .tsv',
+  'anki.sent_success':
+      'Enviadas {added} notas nuevas a Anki ({skipped} ya existían).',
+  'anki.tsv_saved': 'Archivo .tsv de Anki exportado correctamente.',
+  'anki.nothing_new':
+      'Todos los elementos aprendidos ya fueron enviados a Anki.',
+  'anki.unavailable_fallback':
+      'No se encontró Anki ({code}). Puedes exportar un archivo .tsv como alternativa.',
+  'update.downloading': 'Descargando y verificando SHA-256…',
+  'update.install_now': 'Instalar {version}',
+  'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
   'error.generic': 'Ocurrió un error ({code}).',
 };

@@ -1,8 +1,28 @@
-# Shirube (標)
+<p align="center">
+  <img src="docs/site/assets/shirube_logo.png" alt="Shirube Kitsune logo" width="96" />
+</p>
 
-Open-source, local-first Japanese learning companion built as a single native **Flutter** app for **Android** (S Pen), **iOS** (Apple Pencil), **Linux**, **Windows**, **macOS**, and **Web** — backed by a pure **Dart** domain core and an optional **Go** self-hostable sync server.
+<h1 align="center">Shirube (標)</h1>
 
-Shirube is designed to **complement Anki — not replace it**. It solves what flashcard decks alone do poorly: visual mnemonics before drawing, guided KanjiVG stroke-order muscle memory, non-punitive freehand recall with FSRS-5, real mini-words unlocked as soon as you learn each batch, zero-beginner offline grammar, offline daily reminders, native AnkiDroid/AnkiConnect export, optional multi-device sync, and opt-in AI Tutor / local MCP integration.
+<p align="center">
+  <strong>Calm, 100% offline, open-source Japanese writing &amp; FSRS-5 companion to Anki.</strong><br />
+  Built for S Pen, Apple Pencil, Linux, Windows, macOS, and Android.
+</p>
+
+<p align="center">
+  <a href="https://joelsonsmendonca.github.io/shirube/">Website</a> ·
+  <a href="https://github.com/Joelsonsmendonca/shirube/releases/latest">Download Latest Release</a> ·
+  <a href="docs/marketing/launch_kit.md">Launch Kit</a> ·
+  <a href="LICENSE">GPL-3.0 License</a>
+</p>
+
+<p align="center">
+  <img src="docs/site/assets/screen_home.png" alt="Shirube Home" width="210" />
+  <img src="docs/site/assets/screen_mnemonic.png" alt="Shirube Visual Mnemonic" width="210" />
+  <img src="docs/site/assets/screen_tracing.png" alt="Shirube KanjiVG Guided Tracing" width="210" />
+</p>
+
+Shirube is designed to **complement Anki — not replace it**. It solves what flashcard decks alone do poorly: vivid visual mnemonics before drawing, guided KanjiVG stroke-order muscle memory, non-punitive freehand recall with FSRS-5, fast confusable-pairs drills (`ぬ/め`, `シ/ツ`, `ソ/ン`), 128 embedded offline Japanese audio files, real mini-words unlocked as soon as you learn each batch, zero-beginner offline grammar, an Android home-screen widget, native **AnkiDroid / AnkiConnect / TSV** export, and **serverless PC ↔ Phone sync over direct Bluetooth RFCOMM (no tethering), USB cable, or LAN Wi-Fi**.
 
 ## Core Principles
 

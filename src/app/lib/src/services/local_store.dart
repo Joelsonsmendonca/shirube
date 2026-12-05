@@ -23,6 +23,7 @@ class PersistedAppState {
     required this.aiProvider,
     required this.aiEndpoint,
     required this.aiModel,
+    this.exportedAnkiIds = const <String>{},
   });
 
   final String uiLocale;
@@ -38,6 +39,7 @@ class PersistedAppState {
   final String aiProvider;
   final String aiEndpoint;
   final String aiModel;
+  final Set<String> exportedAnkiIds;
 }
 
 abstract interface class LocalStore {
@@ -48,6 +50,11 @@ abstract interface class LocalStore {
   Future<void> savePref(String key, String value);
   Future<void> replaceFromBackup(ShirubeBackup backup);
   Future<void> applyMergedSync(LocalSyncPayload merged);
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  );
 }
 
 class MemoryLocalStore implements LocalStore {
@@ -57,6 +64,7 @@ class MemoryLocalStore implements LocalStore {
   Set<String> _completed = <String>{};
   final Map<String, CustomMnemonicEntry> _mnemonics =
       <String, CustomMnemonicEntry>{};
+  final Set<String> _exportedAnkiIds = <String>{};
 
   @override
   Future<PersistedAppState> loadState() async {
@@ -74,6 +82,7 @@ class MemoryLocalStore implements LocalStore {
       aiProvider: _prefs['aiProvider'] ?? 'none',
       aiEndpoint: _prefs['aiEndpoint'] ?? '',
       aiModel: _prefs['aiModel'] ?? '',
+      exportedAnkiIds: Set<String>.from(_exportedAnkiIds),
     );
   }
 
@@ -134,6 +143,15 @@ class MemoryLocalStore implements LocalStore {
       _mnemonics['${m.itemId}|${m.locale}'] = m;
     }
   }
+
+  @override
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  ) async {
+    _exportedAnkiIds.addAll(itemIds);
+  }
 }
 
 class SqliteLocalStore implements LocalStore {
@@ -162,7 +180,7 @@ class SqliteLocalStore implements LocalStore {
     final db = await databaseFactory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
         onCreate: (database, version) async {
           await database.execute('''
             CREATE TABLE reviews (
@@ -195,17 +213,33 @@ class SqliteLocalStore implements LocalStore {
               value TEXT NOT NULL
             )
           ''');
+          await database.execute('''
+            CREATE TABLE anki_exports (
+              item_id TEXT PRIMARY KEY,
+              exported_at_utc TEXT NOT NULL,
+              target TEXT NOT NULL
+            )
+          ''');
           await database.insert('batch_progress', <String, Object?>{
             'batch_id': 'ja:hiragana:row_a',
             'completed': 0,
           });
         },
-        // Forward-only zero-data-loss migration from schema v1 -> v2.
+        // Forward-only zero-data-loss migrations (v1 -> v2 -> v3).
         onUpgrade: (database, oldVersion, newVersion) async {
           if (oldVersion < 2) {
             await database.execute(
               "ALTER TABLE custom_mnemonics ADD COLUMN updated_at_utc TEXT NOT NULL DEFAULT '1970-01-01T00:00:00.000Z'",
             );
+          }
+          if (oldVersion < 3) {
+            await database.execute('''
+              CREATE TABLE IF NOT EXISTS anki_exports (
+                item_id TEXT PRIMARY KEY,
+                exported_at_utc TEXT NOT NULL,
+                target TEXT NOT NULL
+              )
+            ''');
           }
         },
       ),
@@ -268,6 +302,11 @@ class SqliteLocalStore implements LocalStore {
       );
     }
 
+    final ankiRows = await _db.query('anki_exports');
+    final exportedAnkiIds = <String>{
+      for (final row in ankiRows) row['item_id']! as String,
+    };
+
     return PersistedAppState(
       uiLocale: prefs['uiLocale'] ?? 'pt-BR',
       themeName: prefs['themeName'] ?? 'sumiOled',
@@ -282,6 +321,7 @@ class SqliteLocalStore implements LocalStore {
       aiProvider: prefs['aiProvider'] ?? 'none',
       aiEndpoint: prefs['aiEndpoint'] ?? '',
       aiModel: prefs['aiModel'] ?? '',
+      exportedAnkiIds: exportedAnkiIds,
     );
   }
 
@@ -437,6 +477,29 @@ class SqliteLocalStore implements LocalStore {
             'locale': m.locale,
             'text': m.text,
             'updated_at_utc': m.updatedAtUtc.toUtc().toIso8601String(),
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
+
+  @override
+  Future<void> markAnkiExported(
+    List<String> itemIds,
+    String target,
+    DateTime exportedAtUtc,
+  ) async {
+    if (itemIds.isEmpty) return;
+    final iso = exportedAtUtc.toUtc().toIso8601String();
+    await _db.transaction((txn) async {
+      for (final id in itemIds) {
+        await txn.insert(
+          'anki_exports',
+          <String, Object?>{
+            'item_id': id,
+            'exported_at_utc': iso,
+            'target': target,
           },
           conflictAlgorithm: ConflictAlgorithm.replace,
         );

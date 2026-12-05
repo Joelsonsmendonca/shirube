@@ -3,7 +3,9 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import 'confusable_pairs_screen.dart';
 import 'kana_studio_screen.dart';
+import 'review_session_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.controller});
@@ -23,9 +25,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final palette = context.palette;
     final activeBatch = c.activeBatch;
     final streak = c.streak;
-    final batches = c.catalog.batches
-        .where((b) => b.script == _selectedScript && b.category == 'basic')
-        .toList();
+    final batches =
+        c.catalog.batches.where((b) => b.script == _selectedScript).toList();
 
     return Align(
       alignment: Alignment.topCenter,
@@ -149,14 +150,45 @@ class _HomeScreenState extends State<HomeScreen> {
                     }).toList(),
                   ),
                   const SizedBox(height: 20),
-                  FilledButton.icon(
-                    onPressed: () => _openBatch(context, activeBatch),
-                    icon: const Icon(Icons.brush_rounded, size: 18),
-                    label: Text(
-                      c.batchProgress.completedBatchIds.isEmpty
-                          ? c.t('study.start_session')
-                          : c.t('study.continue_batch'),
-                    ),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      if (c.dueReviewCount > 0) ...<Widget>[
+                        FilledButton.icon(
+                          onPressed: () => _openReview(context),
+                          icon: const Icon(Icons.replay_rounded, size: 18),
+                          label: Text(
+                            c.t('review.start_now',
+                                <String, Object>{'count': c.dueReviewCount}),
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => _openBatch(context, activeBatch),
+                          icon: const Icon(Icons.brush_rounded, size: 18),
+                          label: Text(
+                            c.batchProgress.completedBatchIds.isEmpty
+                                ? c.t('study.start_session')
+                                : c.t('study.continue_batch'),
+                          ),
+                        ),
+                      ] else ...<Widget>[
+                        FilledButton.icon(
+                          onPressed: () => _openBatch(context, activeBatch),
+                          icon: const Icon(Icons.brush_rounded, size: 18),
+                          label: Text(
+                            c.batchProgress.completedBatchIds.isEmpty
+                                ? c.t('study.start_session')
+                                : c.t('study.continue_batch'),
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => _openReview(context),
+                          icon: const Icon(Icons.replay_rounded, size: 18),
+                          label: Text(c.t('review.title')),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
@@ -272,13 +304,25 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             const SizedBox(height: 28),
-            Text(
-              c.t('home.confusables'),
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: palette.inkPrimary,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    c.t('home.confusables'),
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: palette.inkPrimary,
+                    ),
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => _openConfusableDrill(context),
+                  icon: const Icon(Icons.compare_arrows_rounded, size: 16),
+                  label: Text(c.t('confusable.title')),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             ...c.catalog.confusablePairs
@@ -327,6 +371,22 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute<void>(
         builder: (_) =>
             KanaStudioScreen(controller: widget.controller, batch: batch),
+      ),
+    );
+  }
+
+  Future<void> _openReview(BuildContext context) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ReviewSessionScreen(controller: widget.controller),
+      ),
+    );
+  }
+
+  Future<void> _openConfusableDrill(BuildContext context) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ConfusablePairsScreen(controller: widget.controller),
       ),
     );
   }

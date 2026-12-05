@@ -3,10 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../services/ai_tutor_http_client.dart';
+import '../services/anki_bridge_service.dart';
 import '../services/audio_service.dart';
 import '../services/local_store.dart';
 import '../services/local_sync_service.dart';
 import '../services/notification_service.dart';
+import '../services/platform_widget_service.dart';
 import '../theme/shirube_theme.dart';
 
 class AppController extends ChangeNotifier {
@@ -17,6 +19,8 @@ class AppController extends ChangeNotifier {
     required SecureVault vault,
     ServerlessUpdateService? updater,
     LocalSyncService? localSync,
+    AnkiBridgeService? ankiBridge,
+    PlatformWidgetService? widgetService,
     DateTime Function()? clock,
   })  : _store = store,
         _audio = audio,
@@ -24,6 +28,8 @@ class AppController extends ChangeNotifier {
         _vault = vault,
         _updater = updater ?? ServerlessUpdateService(),
         _localSync = localSync ?? LocalSyncService(),
+        _ankiBridge = ankiBridge ?? AnkiBridgeService(),
+        _widgetService = widgetService ?? PlatformWidgetService(),
         _clock = clock ?? DateTime.now,
         catalog = JapaneseKanaCatalog.build(),
         locales = LocaleRegistry.withBuiltInLocales();
@@ -34,6 +40,8 @@ class AppController extends ChangeNotifier {
   final SecureVault _vault;
   final ServerlessUpdateService _updater;
   final LocalSyncService _localSync;
+  final AnkiBridgeService _ankiBridge;
+  final PlatformWidgetService _widgetService;
   final DateTime Function() _clock;
 
   final StudyCatalog catalog;
@@ -58,6 +66,7 @@ class AppController extends ChangeNotifier {
   List<ReviewEvent> _reviews = const <ReviewEvent>[];
   Map<String, FsrsCard> _cards = const <String, FsrsCard>{};
   List<CustomMnemonicEntry> _customMnemonics = const <CustomMnemonicEntry>[];
+  Set<String> _exportedAnkiIds = const <String>{};
 
   AiTutorConfig _aiConfig = const AiTutorConfig.disabled();
   LocalSyncHostInfo? _syncHostInfo;
@@ -123,16 +132,67 @@ class AppController extends ChangeNotifier {
         today: todayLocal,
       );
 
-  int get dueReviewCount {
+  int get dueReviewCount => dueStudyItems.length;
+
+  List<StudyItem> get dueStudyItems {
     final today = todayLocal;
-    var due = 0;
-    for (final card in _cards.values) {
-      if (card.dueDate <= today) {
-        due += 1;
+    final itemsById = <String, StudyItem>{
+      for (final item in catalog.items) item.id: item,
+    };
+    final dueCards = _cards.values
+        .where((c) => c.dueDate <= today && itemsById.containsKey(c.itemId))
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+    return dueCards.map((c) => itemsById[c.itemId]!).toList();
+  }
+
+  List<StudyItem> get learnedStudyItems {
+    final itemsById = <String, StudyItem>{
+      for (final item in catalog.items) item.id: item,
+    };
+    final learnedIds = <String>{};
+    for (final batch in catalog.batches) {
+      if (_batchProgress.isCompleted(batch.id)) {
+        learnedIds.addAll(batch.itemIds);
       }
     }
-    return due;
+    for (final card in _cards.values) {
+      if (card.reps > 0) {
+        learnedIds.add(card.itemId);
+      }
+    }
+    return learnedIds
+        .map((id) => itemsById[id])
+        .whereType<StudyItem>()
+        .toList();
   }
+
+  Map<String, String> _customMnemonicMapForLocale() {
+    final normLocale = LocaleRegistry.normalizeLocaleTag(_uiLocale);
+    return <String, String>{
+      for (final m in _customMnemonics)
+        if (LocaleRegistry.normalizeLocaleTag(m.locale) == normLocale)
+          m.itemId: m.text,
+    };
+  }
+
+  List<AnkiNoteDraft> get pendingAnkiNotes {
+    final itemNotes = AnkiExportCodec.buildNotesForItems(
+      items: learnedStudyItems,
+      locale: _uiLocale,
+      customMnemonics: _customMnemonicMapForLocale(),
+      alreadyExportedIds: _exportedAnkiIds,
+    );
+    final wordNotes = AnkiExportCodec.buildNotesForWords(
+      words: unlockedMiniWords,
+      locale: _uiLocale,
+      alreadyExportedIds: _exportedAnkiIds,
+    );
+    return <AnkiNoteDraft>[...itemNotes, ...wordNotes];
+  }
+
+  int get totalExportableAnkiCount =>
+      learnedStudyItems.length + unlockedMiniWords.length;
 
   Set<String> get knownSymbols {
     final symbols = <String>{};
@@ -202,6 +262,7 @@ class AppController extends ChangeNotifier {
       completedBatchIds: state.completedBatchIds,
     );
     _customMnemonics = state.customMnemonics;
+    _exportedAnkiIds = state.exportedAnkiIds;
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
 
@@ -219,6 +280,7 @@ class AppController extends ChangeNotifier {
     );
 
     _loaded = true;
+    await _syncHomeWidget();
     notifyListeners();
   }
 
@@ -249,6 +311,7 @@ class AppController extends ChangeNotifier {
   Future<void> setLocale(String locale) async {
     _uiLocale = locale;
     await _store.savePref('uiLocale', locale);
+    await _syncHomeWidget();
     notifyListeners();
   }
 
@@ -279,6 +342,7 @@ class AppController extends ChangeNotifier {
     _reviews = SyncReducer.mergeLogs(_reviews, <ReviewEvent>[event]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
     await _syncReminders();
+    await _syncHomeWidget();
     notifyListeners();
   }
 
@@ -294,6 +358,7 @@ class AppController extends ChangeNotifier {
       _batchProgress.completedBatchIds,
     );
     await _syncReminders();
+    await _syncHomeWidget();
     notifyListeners();
   }
 
@@ -427,6 +492,72 @@ class AppController extends ChangeNotifier {
   }
 
   Future<AutoUpdateEvaluation?> checkForUpdates() => _updater.checkQuietly();
+
+  Future<UpdateCheckResult?> checkForUpdateDetails() =>
+      _updater.checkWithManifest();
+
+  Future<bool> downloadAndInstallUpdate(ReleaseAsset asset) async {
+    final verifiedPath = await _updater.downloadAndVerify(asset);
+    return _updater.launchVerifiedInstaller(verifiedPath);
+  }
+
+  Future<AnkiBridgeResult> exportPendingToAnki() async {
+    final pending = pendingAnkiNotes;
+    if (pending.isEmpty) {
+      return const AnkiBridgeResult(
+        addedCount: 0,
+        skippedCount: 0,
+        target: 'none',
+      );
+    }
+    // External bridge / HTTP call runs strictly outside any SQLite transaction.
+    final result = await _ankiBridge.exportNotes(pending);
+    final exportedIds = pending.map((n) => n.itemId).toList();
+    await _store.markAnkiExported(
+      exportedIds,
+      result.target,
+      _clock().toUtc(),
+    );
+    _exportedAnkiIds = <String>{..._exportedAnkiIds, ...exportedIds};
+    notifyListeners();
+    return result;
+  }
+
+  String buildAnkiTsv({bool onlyPending = false}) {
+    final notes = onlyPending
+        ? pendingAnkiNotes
+        : <AnkiNoteDraft>[
+            ...AnkiExportCodec.buildNotesForItems(
+              items: learnedStudyItems,
+              locale: _uiLocale,
+              customMnemonics: _customMnemonicMapForLocale(),
+            ),
+            ...AnkiExportCodec.buildNotesForWords(
+              words: unlockedMiniWords,
+              locale: _uiLocale,
+            ),
+          ];
+    return AnkiExportCodec.encodeTsv(notes);
+  }
+
+  Future<String?> consumeInitialWidgetRoute() =>
+      _widgetService.consumeInitialRoute();
+
+  Future<void> _syncHomeWidget() async {
+    final days = streak.currentDays;
+    final due = dueReviewCount;
+    await _widgetService.updateHomeWidget(
+      streakDays: days,
+      dueCount: due,
+      streakLabel: t('home.streak_days', <String, Object>{'days': days}),
+      dueLabel: due > 0
+          ? t('study.due_summary', <String, Object>{'count': due})
+          : t('review.all_caught_up'),
+      ctaLabel: due > 0
+          ? t('review.start_now', <String, Object>{'count': due})
+          : t('study.start_session'),
+    );
+  }
 
   Future<void> saveAiSettings({
     required AiProviderKind provider,

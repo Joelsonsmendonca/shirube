@@ -1,10 +1,12 @@
 import 'dart:convert';
-import 'dart:typed_data';
+import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../services/ai_tutor_http_client.dart';
 import '../services/local_sync_service.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
@@ -28,6 +30,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       TextEditingController(text: '127.0.0.1:${LocalSyncPayload.defaultPort}');
   final TextEditingController _syncPinCtrl = TextEditingController();
   bool _syncBusy = false;
+  bool _ankiBusy = false;
+  bool _updateBusy = false;
+  UpdateCheckResult? _availableUpdate;
   bool _useBluetoothSync = false;
   List<PairedBluetoothDevice> _pairedDevices = const <PairedBluetoothDevice>[];
   String? _selectedBtAddress;
@@ -145,17 +150,84 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _sendToAnki() async {
+    final c = widget.controller;
+    if (c.pendingAnkiNotes.isEmpty) {
+      _showMessage(c.t('anki.nothing_new'));
+      return;
+    }
+    setState(() => _ankiBusy = true);
+    try {
+      final res = await c.exportPendingToAnki();
+      _showMessage(
+        c.t('anki.sent_success', <String, Object>{
+          'added': res.addedCount,
+          'skipped': res.skippedCount,
+        }),
+      );
+    } on DomainError catch (err) {
+      _showMessage(
+        c.t('anki.unavailable_fallback', <String, Object>{'code': err.code}),
+      );
+    } finally {
+      if (mounted) setState(() => _ankiBusy = false);
+    }
+  }
+
+  Future<void> _exportAnkiTsv() async {
+    final c = widget.controller;
+    final tsv = c.buildAnkiTsv();
+    final savedUri = await FilePicker.saveFile(
+      dialogTitle: c.t('anki.export_tsv'),
+      fileName: 'shirube-anki-${c.todayLocal.toIsoDate()}.tsv',
+      bytes: Uint8List.fromList(utf8.encode(tsv)),
+      mimeType: 'text/tab-separated-values',
+    );
+    if (savedUri == null) return;
+    _showMessage(c.t('anki.tsv_saved'));
+  }
+
   Future<void> _checkUpdates() async {
     final c = widget.controller;
-    final result = await c.checkForUpdates();
-    if (result != null && result.updateAvailable) {
-      _showMessage(
-          c.t('update.available', <String, Object>{'version': 'latest'}));
-    } else {
-      _showMessage(
-        c.t('settings.update_up_to_date',
-            <String, Object>{'version': c.currentVersion}),
-      );
+    setState(() => _updateBusy = true);
+    try {
+      final result = await c.checkForUpdateDetails();
+      if (!mounted) return;
+      if (result != null && result.updateAvailable) {
+        setState(() => _availableUpdate = result);
+        _showMessage(
+          c.t('update.available',
+              <String, Object>{'version': result.latestVersion}),
+        );
+      } else {
+        setState(() => _availableUpdate = null);
+        _showMessage(
+          c.t('settings.update_up_to_date',
+              <String, Object>{'version': c.currentVersion}),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _updateBusy = false);
+    }
+  }
+
+  Future<void> _installVerifiedUpdate() async {
+    final c = widget.controller;
+    final asset = _availableUpdate?.evaluation.asset;
+    if (asset == null) return;
+    setState(() => _updateBusy = true);
+    _showMessage(c.t('update.downloading'));
+    try {
+      await c.downloadAndInstallUpdate(asset);
+      _showMessage(c.t('update.verified_ready'));
+    } on DomainError catch (err) {
+      if (err.code == 'UPDATE_HASH_MISMATCH') {
+        _showMessage(c.t('update.checksum_failed'));
+      } else {
+        _showMessage(c.t('error.generic', <String, Object>{'code': err.code}));
+      }
+    } finally {
+      if (mounted) setState(() => _updateBusy = false);
     }
   }
 
@@ -436,6 +508,43 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 14),
             _SectionCard(
+              title: c.t('anki.section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    c.t('anki.ready_summary', <String, Object>{
+                      'count': c.pendingAnkiNotes.length,
+                    }),
+                    style:
+                        TextStyle(fontSize: 13.5, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      FilledButton.icon(
+                        onPressed: _ankiBusy ? null : _sendToAnki,
+                        icon: const Icon(Icons.layers_rounded, size: 18),
+                        label: Text(
+                          (!kIsWeb && Platform.isAndroid)
+                              ? c.t('anki.send_android')
+                              : c.t('anki.send_desktop'),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _ankiBusy ? null : _exportAnkiTsv,
+                        icon: const Icon(Icons.table_rows_rounded, size: 18),
+                        label: Text(c.t('anki.export_tsv')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
               title: c.t('settings.backup_section'),
               child: Wrap(
                 spacing: 10,
@@ -457,10 +566,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.update_section'),
-              child: OutlinedButton.icon(
-                onPressed: _checkUpdates,
-                icon: const Icon(Icons.system_update_rounded, size: 18),
-                label: Text(c.t('settings.update_check')),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: _updateBusy ? null : _checkUpdates,
+                    icon: const Icon(Icons.system_update_rounded, size: 18),
+                    label: Text(c.t('settings.update_check')),
+                  ),
+                  if (_availableUpdate != null &&
+                      _availableUpdate!.updateAvailable)
+                    FilledButton.icon(
+                      onPressed: _updateBusy ? null : _installVerifiedUpdate,
+                      icon: const Icon(Icons.verified_user_rounded, size: 18),
+                      label: Text(
+                        c.t('update.install_now', <String, Object>{
+                          'version': _availableUpdate!.latestVersion,
+                        }),
+                      ),
+                    ),
+                ],
               ),
             ),
             const SizedBox(height: 14),

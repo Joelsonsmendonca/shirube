@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/grammar_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/mini_words_screen.dart';
+import 'screens/review_session_screen.dart';
 import 'screens/settings_screen.dart';
 import 'state/app_controller.dart';
 import 'theme/shirube_theme.dart';
@@ -17,7 +18,23 @@ class ShirubeApp extends StatefulWidget {
 }
 
 class _ShirubeAppState extends State<ShirubeApp> {
+  final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
   int _tabIndex = 0;
+  bool _checkedInitialRoute = false;
+
+  void _checkWidgetDeepLink() {
+    if (_checkedInitialRoute || !widget.controller.isLoaded) return;
+    _checkedInitialRoute = true;
+    widget.controller.consumeInitialWidgetRoute().then((route) {
+      if (route == 'review' && _navKey.currentState != null) {
+        _navKey.currentState!.push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => ReviewSessionScreen(controller: widget.controller),
+          ),
+        );
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +42,10 @@ class _ShirubeAppState extends State<ShirubeApp> {
     return ListenableBuilder(
       listenable: c,
       builder: (context, _) {
+        if (c.isLoaded && !_checkedInitialRoute) {
+          WidgetsBinding.instance
+              .addPostFrameCallback((_) => _checkWidgetDeepLink());
+        }
         final lightThemeId = c.themeId == ShirubeThemeId.light
             ? ShirubeThemeId.light
             : ShirubeThemeId.washi;
@@ -33,6 +54,7 @@ class _ShirubeAppState extends State<ShirubeApp> {
             : ShirubeThemeId.sumiOled;
 
         return MaterialApp(
+          navigatorKey: _navKey,
           title: 'Shirube',
           debugShowCheckedModeBanner: false,
           theme: c.followSystemTheme

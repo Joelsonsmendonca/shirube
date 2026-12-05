@@ -1,8 +1,10 @@
 export 'src/ai/ai_tutor_contract.dart';
+export 'src/catalog/confusable_drill.dart';
 export 'src/catalog/grammar_catalog.dart';
 export 'src/catalog/kana_catalog.dart';
 export 'src/catalog/mini_words.dart';
 export 'src/catalog/models.dart';
+export 'src/contracts/anki_export_codec.dart';
 export 'src/contracts/auto_update_contract.dart';
 export 'src/contracts/backup_contract.dart';
 export 'src/contracts/local_sync_contract.dart';
