@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:dakuten",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 2,
+    "titles": {
+      "en": "Two ticks and a circle: が and ぱ",
+      "pt-BR": "Risquinhas e bolinha: が e ぱ",
+      "es": "Rayitas y circulito: が y ぱ"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "The two ticks ゛ are called dakuten. They make the sound voiced: ka becomes ga.",
+          "pt-BR": "As duas risquinhas ゛ se chamam dakuten. Elas deixam o som mais forte: ka vira ga.",
+          "es": "Las dos rayitas ゛ se llaman dakuten. Hacen el sonido más fuerte: ka pasa a ga."
+        },
+        "pattern": "か ＋ ゛ ＝ が"
+      },
+      {
+        "body": {
+          "en": "It works on four rows: k becomes g, s becomes z, t becomes d and h becomes b. The kana stays the same and just gets the ticks.",
+          "pt-BR": "Isso vale para quatro linhas: k vira g, s vira z, t vira d e h vira b. O kana continua o mesmo, só ganha as risquinhas.",
+          "es": "Vale para cuatro filas: k pasa a g, s a z, t a d y h a b. El kana sigue igual, solo gana las rayitas."
+        },
+        "pattern": "か→が　さ→ざ　た→だ　は→ば"
+      },
+      {
+        "body": {
+          "en": "The small circle ゜ is called handakuten and only appears on the h row. With it, ha becomes pa.",
+          "pt-BR": "A bolinha ゜ se chama handakuten e só aparece na linha do h. Com ela, ha vira pa.",
+          "es": "El circulito ゜ se llama handakuten y solo aparece en la fila de la h. Con él, ha pasa a pa."
+        },
+        "pattern": "は → ば → ぱ"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "かき　かぎ",
+        "audio": "dakuten_1",
+        "tokens": [
+          {
+            "surface": "かき",
+            "reading": "kaki",
+            "gloss": {
+              "en": "persimmon",
+              "pt-BR": "caqui",
+              "es": "caqui"
+            }
+          },
+          {
+            "surface": "かぎ",
+            "reading": "kagi",
+            "gloss": {
+              "en": "key",
+              "pt-BR": "chave",
+              "es": "llave"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Persimmon and key: only the ticks change the word.",
+          "pt-BR": "Caqui e chave: só as risquinhas mudam a palavra.",
+          "es": "Caqui y llave: solo las rayitas cambian la palabra."
+        }
+      },
+      {
+        "sentence": "ふた　ぶた",
+        "audio": "dakuten_2",
+        "tokens": [
+          {
+            "surface": "ふた",
+            "reading": "futa",
+            "gloss": {
+              "en": "lid",
+              "pt-BR": "tampa",
+              "es": "tapa"
+            }
+          },
+          {
+            "surface": "ぶた",
+            "reading": "buta",
+            "gloss": {
+              "en": "pig",
+              "pt-BR": "porco",
+              "es": "cerdo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Lid and pig: ふ got the ticks and became ぶ.",
+          "pt-BR": "Tampa e porco: ふ ganhou as risquinhas e virou ぶ.",
+          "es": "Tapa y cerdo: ふ ganó las rayitas y pasó a ぶ."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:dakuten:q1",
+        "prompt": {
+          "en": "Which one is か with the ticks?",
+          "pt-BR": "Qual é か com as risquinhas?",
+          "es": "¿Cuál es か con las rayitas?"
+        },
+        "sentence": "か ＋ ゛",
+        "options": [
+          "が",
+          "か",
+          "ぱ"
+        ],
+        "answer": "が",
+        "why": {
+          "en": "The ticks make the sound voiced: ka becomes ga.",
+          "pt-BR": "As risquinhas deixam o som mais forte: ka vira ga.",
+          "es": "Las rayitas hacen el sonido más fuerte: ka pasa a ga."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:dakuten:q2",
+        "prompt": {
+          "en": "Which one is は with the circle?",
+          "pt-BR": "Qual é は com a bolinha?",
+          "es": "¿Cuál es は con el circulito?"
+        },
+        "sentence": "は ＋ ゜",
+        "options": [
+          "ば",
+          "ぱ",
+          "は"
+        ],
+        "answer": "ぱ",
+        "why": {
+          "en": "The circle turns ha into pa; the ticks would make ba.",
+          "pt-BR": "A bolinha transforma ha em pa; as risquinhas fariam ba.",
+          "es": "El circulito convierte ha en pa; las rayitas darían ba."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:dakuten:q3",
+        "prompt": {
+          "en": "Listen and pick the word.",
+          "pt-BR": "Ouça e escolha a palavra.",
+          "es": "Escucha y elige la palabra."
+        },
+        "audio": "dakuten_kagi",
+        "options": [
+          "かき",
+          "かぎ"
+        ],
+        "answer": "かぎ",
+        "why": {
+          "en": "You heard kagi, key: the g comes from the ticks.",
+          "pt-BR": "Você ouviu kagi, chave: o g vem das risquinhas.",
+          "es": "Escuchaste kagi, llave: la g viene de las rayitas."
+        }
+      }
+    ],
+    "before": "ja:hiragana:dakuten_1"
+  }
+}

@@ -11,6 +11,16 @@
         "en": "anime",
         "pt-BR": "anime",
         "es": "anime"
+      },
+      "example": {
+        "sentence": "アニメ を みます。",
+        "reading": "anime o mimasu.",
+        "translations": {
+          "en": "I watch anime.",
+          "pt-BR": "Eu assisto a anime.",
+          "es": "Veo anime."
+        },
+        "audio": "w_anime"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "piano",
         "pt-BR": "piano",
         "es": "piano"
+      },
+      "example": {
+        "sentence": "ピアノ を ひきます。",
+        "reading": "piano o hikimasu.",
+        "translations": {
+          "en": "I play the piano.",
+          "pt-BR": "Eu toco piano.",
+          "es": "Toco el piano."
+        },
+        "audio": "w_piano"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "tennis",
         "pt-BR": "tênis",
         "es": "tenis"
+      },
+      "example": {
+        "sentence": "テニス を します。",
+        "reading": "tenisu o shimasu.",
+        "translations": {
+          "en": "I play tennis.",
+          "pt-BR": "Eu jogo tênis.",
+          "es": "Juego al tenis."
+        },
+        "audio": "w_tenisu"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "golf",
         "pt-BR": "golfe",
         "es": "golf"
+      },
+      "example": {
+        "sentence": "ちち は ゴルフ が すき です。",
+        "reading": "chichi wa gorufu ga suki desu.",
+        "translations": {
+          "en": "My father likes golf.",
+          "pt-BR": "Meu pai gosta de golfe.",
+          "es": "A mi padre le gusta el golf."
+        },
+        "audio": "w_gorufu"
       }
     }
   ]

@@ -11,6 +11,16 @@
         "en": "color",
         "pt-BR": "cor",
         "es": "color"
+      },
+      "example": {
+        "sentence": "すき な いろ は あお です。",
+        "reading": "suki na iro wa ao desu.",
+        "translations": {
+          "en": "My favourite colour is blue.",
+          "pt-BR": "Minha cor favorita é azul.",
+          "es": "Mi color favorito es el azul."
+        },
+        "audio": "w_iro"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "red",
         "pt-BR": "vermelho",
         "es": "rojo"
+      },
+      "example": {
+        "sentence": "あか が すき です。",
+        "reading": "aka ga suki desu.",
+        "translations": {
+          "en": "I like red.",
+          "pt-BR": "Gosto de vermelho.",
+          "es": "Me gusta el rojo."
+        },
+        "audio": "w_aka"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "blue",
         "pt-BR": "azul",
         "es": "azul"
+      },
+      "example": {
+        "sentence": "あお の かさ です。",
+        "reading": "ao no kasa desu.",
+        "translations": {
+          "en": "It is a blue umbrella.",
+          "pt-BR": "É um guarda-chuva azul.",
+          "es": "Es un paraguas azul."
+        },
+        "audio": "w_ao"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "white",
         "pt-BR": "branco",
         "es": "blanco"
+      },
+      "example": {
+        "sentence": "しろ の ねこ です。",
+        "reading": "shiro no neko desu.",
+        "translations": {
+          "en": "It is a white cat.",
+          "pt-BR": "É um gato branco.",
+          "es": "Es un gato blanco."
+        },
+        "audio": "w_shiro"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "black",
         "pt-BR": "preto",
         "es": "negro"
+      },
+      "example": {
+        "sentence": "くろ の くるま です。",
+        "reading": "kuro no kuruma desu.",
+        "translations": {
+          "en": "It is a black car.",
+          "pt-BR": "É um carro preto.",
+          "es": "Es un coche negro."
+        },
+        "audio": "w_kuro"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "yellow",
         "pt-BR": "amarelo",
         "es": "amarillo"
+      },
+      "example": {
+        "sentence": "きいろ の はな です。",
+        "reading": "kiiro no hana desu.",
+        "translations": {
+          "en": "It is a yellow flower.",
+          "pt-BR": "É uma flor amarela.",
+          "es": "Es una flor amarilla."
+        },
+        "audio": "w_kiiro"
       }
     }
   ]

@@ -1,42 +1,76 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:kara_made",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 15,
     "titles": {
-      "en": "から / まで — From ... to ...",
-      "pt-BR": "から / まで — De ... até ...",
-      "es": "から / まで — Desde ... hasta ..."
+      "en": "から and まで: from where to where",
+      "pt-BR": "から e まで: de onde até onde",
+      "es": "から y まで: desde dónde hasta dónde"
     },
-    "explanations": {
-      "en": "から marks where or when something starts, まで where or when it ends.",
-      "pt-BR": "から marca onde ou quando algo começa, e まで onde ou quando termina.",
-      "es": "から marca dónde o cuándo empieza algo, y まで dónde o cuándo termina."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "から marks where or when something starts. うち から is from home.",
+          "pt-BR": "から marca onde ou quando algo começa. うち から é de casa.",
+          "es": "から marca dónde o cuándo empieza algo. うち から es desde casa."
+        },
+        "pattern": "A から"
+      },
+      {
+        "body": {
+          "en": "まで marks where or when it ends. えき まで is to the station.",
+          "pt-BR": "まで marca onde ou quando termina. えき まで é até a estação.",
+          "es": "まで marca dónde o cuándo termina. えき まで es hasta la estación."
+        },
+        "pattern": "B まで"
+      },
+      {
+        "body": {
+          "en": "Together they say from A to B, in the same order as English. It works for places and times: くじ から ごじ まで.",
+          "pt-BR": "Juntos, dizem de A até B, na mesma ordem do português. Funciona para lugares e para horas: くじ から ごじ まで.",
+          "es": "Juntos dicen desde A hasta B, en el mismo orden que en español. Sirve para lugares y horas: くじ から ごじ まで."
+        },
+        "pattern": "A から B まで"
+      },
+      {
+        "body": {
+          "en": "Common mistake: putting から before the word, as in English. In Japanese it comes after: うち から, not から うち.",
+          "pt-BR": "Erro comum: pôr から antes da palavra, como em português. Em japonês ele vem depois: うち から, não から うち.",
+          "es": "Error común: poner から antes de la palabra, como en español. En japonés va después: うち から, no から うち."
+        },
+        "pattern": "うち から"
+      }
+    ],
     "examples": [
       {
         "sentence": "うち から えき まで あるきます。",
+        "audio": "kara_made_1",
         "tokens": [
           {
             "surface": "うち",
+            "reading": "uchi",
             "gloss": {
               "en": "home",
-              "pt-BR": "casa",
-              "es": "casa"
+              "pt-BR": "casa (a minha)",
+              "es": "casa (la mía)"
             }
           },
           {
             "surface": "から",
+            "reading": "kara",
             "gloss": {
-              "en": "from",
-              "pt-BR": "de",
-              "es": "desde"
+              "en": "from (start)",
+              "pt-BR": "de, desde (começo)",
+              "es": "desde (comienzo)"
             }
           },
           {
             "surface": "えき",
+            "reading": "eki",
             "gloss": {
               "en": "station",
               "pt-BR": "estação",
@@ -45,18 +79,20 @@
           },
           {
             "surface": "まで",
+            "reading": "made",
             "gloss": {
-              "en": "to, until",
-              "pt-BR": "até",
-              "es": "hasta"
+              "en": "until, to (end)",
+              "pt-BR": "até (fim)",
+              "es": "hasta (final)"
             }
           },
           {
             "surface": "あるきます",
+            "reading": "arukimasu",
             "gloss": {
-              "en": "walk",
-              "pt-BR": "ando",
-              "es": "camino"
+              "en": "to walk (polite)",
+              "pt-BR": "andar (educado)",
+              "es": "caminar (educado)"
             }
           }
         ],
@@ -67,70 +103,342 @@
         }
       },
       {
-        "sentence": "げつようび から きんようび まで はたらきます。",
+        "sentence": "くじ から ごじ まで べんきょう します。",
+        "audio": "kara_made_2",
         "tokens": [
           {
-            "surface": "げつようび",
+            "surface": "くじ",
+            "reading": "kuji",
             "gloss": {
-              "en": "Monday",
-              "pt-BR": "segunda-feira",
-              "es": "lunes"
+              "en": "nine o'clock",
+              "pt-BR": "nove horas",
+              "es": "las nueve"
             }
           },
           {
             "surface": "から",
+            "reading": "kara",
             "gloss": {
-              "en": "from",
-              "pt-BR": "de",
-              "es": "desde"
+              "en": "from (start)",
+              "pt-BR": "de, desde (começo)",
+              "es": "desde (comienzo)"
             }
           },
           {
-            "surface": "きんようび",
+            "surface": "ごじ",
+            "reading": "goji",
             "gloss": {
-              "en": "Friday",
-              "pt-BR": "sexta-feira",
-              "es": "viernes"
+              "en": "five o'clock",
+              "pt-BR": "cinco horas",
+              "es": "las cinco"
             }
           },
           {
             "surface": "まで",
+            "reading": "made",
             "gloss": {
-              "en": "to, until",
-              "pt-BR": "até",
-              "es": "hasta"
+              "en": "until, to (end)",
+              "pt-BR": "até (fim)",
+              "es": "hasta (final)"
             }
           },
           {
-            "surface": "はたらきます",
+            "surface": "べんきょう",
+            "reading": "benkyou",
             "gloss": {
-              "en": "work",
-              "pt-BR": "trabalho",
-              "es": "trabajo"
+              "en": "study",
+              "pt-BR": "estudo",
+              "es": "estudio"
+            }
+          },
+          {
+            "surface": "します",
+            "reading": "shimasu",
+            "gloss": {
+              "en": "to do (polite)",
+              "pt-BR": "fazer (educado)",
+              "es": "hacer (educado)"
             }
           }
         ],
         "translations": {
-          "en": "I work from Monday to Friday.",
-          "pt-BR": "Eu trabalho de segunda a sexta.",
-          "es": "Trabajo de lunes a viernes."
+          "en": "I study from nine to five.",
+          "pt-BR": "Eu estudo das nove às cinco.",
+          "es": "Estudio de las nueve a las cinco."
+        }
+      },
+      {
+        "sentence": "えき から こうえん まで あるきます。",
+        "audio": "kara_made_3",
+        "tokens": [
+          {
+            "surface": "えき",
+            "reading": "eki",
+            "gloss": {
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
+            }
+          },
+          {
+            "surface": "から",
+            "reading": "kara",
+            "gloss": {
+              "en": "from (start)",
+              "pt-BR": "de, desde (começo)",
+              "es": "desde (comienzo)"
+            }
+          },
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "まで",
+            "reading": "made",
+            "gloss": {
+              "en": "until, to (end)",
+              "pt-BR": "até (fim)",
+              "es": "hasta (final)"
+            }
+          },
+          {
+            "surface": "あるきます",
+            "reading": "arukimasu",
+            "gloss": {
+              "en": "to walk (polite)",
+              "pt-BR": "andar (educado)",
+              "es": "caminar (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I walk from the station to the park.",
+          "pt-BR": "Eu ando da estação até o parque.",
+          "es": "Camino de la estación al parque."
+        }
+      },
+      {
+        "sentence": "がっこう まで いきます。",
+        "audio": "kara_made_4",
+        "tokens": [
+          {
+            "surface": "がっこう",
+            "reading": "gakkou",
+            "gloss": {
+              "en": "school",
+              "pt-BR": "escola",
+              "es": "escuela"
+            }
+          },
+          {
+            "surface": "まで",
+            "reading": "made",
+            "gloss": {
+              "en": "until, to (end)",
+              "pt-BR": "até (fim)",
+              "es": "hasta (final)"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "to go (polite)",
+              "pt-BR": "ir (educado)",
+              "es": "ir (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I go as far as the school.",
+          "pt-BR": "Eu vou até a escola.",
+          "es": "Voy hasta la escuela."
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:kara_made:drill_1",
         "prompt": {
-          "en": "くじ ___ ごじ まで べんきょう します。",
-          "pt-BR": "くじ ___ ごじ まで べんきょう します。",
-          "es": "くじ ___ ごじ まで べんきょう します。"
+          "en": "Complete: I study from nine to five.",
+          "pt-BR": "Complete: estudo das nove às cinco.",
+          "es": "Completa: estudio de las nueve a las cinco."
         },
+        "sentence": "くじ ＿ ごじ まで べんきょう します。",
         "options": [
           "から",
           "まで",
           "を"
         ],
-        "correctOption": "から"
+        "answer": "から",
+        "why": {
+          "en": "から marks the start: nine.",
+          "pt-BR": "から marca o começo: as nove.",
+          "es": "から marca el comienzo: las nueve."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:kara_made:drill_2",
+        "prompt": {
+          "en": "Complete: from the station to the park.",
+          "pt-BR": "Complete: da estação até o parque.",
+          "es": "Completa: de la estación al parque."
+        },
+        "sentence": "えき から こうえん ＿ あるきます。",
+        "options": [
+          "まで",
+          "から",
+          "を"
+        ],
+        "answer": "まで",
+        "why": {
+          "en": "まで marks the end: the park.",
+          "pt-BR": "まで marca o fim: o parque.",
+          "es": "まで marca el final: el parque."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:kara_made:drill_3",
+        "prompt": {
+          "en": "Which one says from home?",
+          "pt-BR": "Qual diz de casa?",
+          "es": "¿Cuál dice desde casa?"
+        },
+        "sentence": "うち ＋ から",
+        "options": [
+          "うち から",
+          "から うち"
+        ],
+        "answer": "うち から",
+        "why": {
+          "en": "から comes after the word.",
+          "pt-BR": "から vem depois da palavra.",
+          "es": "から va después de la palabra."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:kara_made:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "くじ から ごじ まで べんきょう します。",
+        "options": [
+          {
+            "en": "I study from nine to five.",
+            "pt-BR": "Estudo das nove às cinco.",
+            "es": "Estudio de las nueve a las cinco."
+          },
+          {
+            "en": "I study at nine.",
+            "pt-BR": "Estudo às nove.",
+            "es": "Estudio a las nueve."
+          },
+          {
+            "en": "I study from five to nine.",
+            "pt-BR": "Estudo das cinco às nove.",
+            "es": "Estudio de las cinco a las nueve."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "くじ から is from nine, ごじ まで is until five.",
+          "pt-BR": "くじ から é das nove, ごじ まで é até as cinco.",
+          "es": "くじ から es desde las nueve, ごじ まで es hasta las cinco."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:kara_made:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "がっこう まで いきます。",
+        "audio": "kara_made_4",
+        "options": [
+          {
+            "en": "I go as far as the school.",
+            "pt-BR": "Eu vou até a escola.",
+            "es": "Voy hasta la escuela."
+          },
+          {
+            "en": "I leave the school.",
+            "pt-BR": "Eu saio da escola.",
+            "es": "Salgo de la escuela."
+          },
+          {
+            "en": "I study at school.",
+            "pt-BR": "Eu estudo na escola.",
+            "es": "Estudio en la escuela."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "まで is up to.",
+          "pt-BR": "まで é até.",
+          "es": "まで es hasta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:kara_made:build_1",
+        "prompt": {
+          "en": "Build the sentence: I walk from home to the station.",
+          "pt-BR": "Monte a frase: Eu ando de casa até a estação.",
+          "es": "Arma la frase: Camino de casa a la estación."
+        },
+        "blocks": [
+          "うち",
+          "から",
+          "えき",
+          "まで",
+          "あるきます"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "うち から, えき まで, and the verb at the end.",
+          "pt-BR": "うち から, えき まで, e o verbo no fim.",
+          "es": "うち から, えき まで, y el verbo al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:kara_made:build_2",
+        "prompt": {
+          "en": "Build the sentence: I walk from the station to the park.",
+          "pt-BR": "Monte a frase: Eu ando da estação até o parque.",
+          "es": "Arma la frase: Camino de la estación al parque."
+        },
+        "blocks": [
+          "えき",
+          "から",
+          "こうえん",
+          "まで",
+          "あるきます"
+        ],
+        "extra": [
+          "へ"
+        ],
+        "why": {
+          "en": "First where from, with から; then where to, with まで.",
+          "pt-BR": "Primeiro de onde, com から; depois até onde, com まで.",
+          "es": "Primero desde dónde, con から; después hasta dónde, con まで."
+        }
       }
     ]
   }

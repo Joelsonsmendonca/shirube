@@ -41,6 +41,20 @@
     "grammar/n5/19-te_kudasai.json",
     "grammar/n5/20-adjectives_past.json"
   ],
+  "writing": [
+    "writing/01-how_japanese_works.json",
+    "writing/02-dakuten.json",
+    "writing/03-small_tsu_long_vowels.json",
+    "writing/04-yoon.json",
+    "writing/05-particle_readings.json"
+  ],
+  "reading": [
+    "reading/01-my_dog.json",
+    "reading/02-what_i_eat.json",
+    "reading/03-my_family.json",
+    "reading/04-a_sunday.json",
+    "reading/05-a_nice_day.json"
+  ],
   "kanji": [
     "kanji/grade1.json"
   ]

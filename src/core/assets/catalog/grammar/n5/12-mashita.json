@@ -1,26 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:mashita",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 12,
     "titles": {
-      "en": "ました — Past of verbs",
-      "pt-BR": "ました — Passado dos verbos",
-      "es": "ました — Pasado de los verbos"
+      "en": "ました: the past of verbs",
+      "pt-BR": "ました: o passado dos verbos",
+      "es": "ました: el pasado de los verbos"
     },
-    "explanations": {
-      "en": "Change ます to ました for the past (\"did\"), and to ませんでした for the negative past (\"did not\").",
-      "pt-BR": "Troque ます por ました para o passado (\"fiz\") e por ませんでした para o negativo no passado (\"não fiz\").",
-      "es": "Cambia ます por ました para el pasado (\"hice\") y por ませんでした para el negativo en pasado (\"no hice\")."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "For the past, swap ます for ました. たべます is I eat; たべました, I ate.",
+          "pt-BR": "Para o passado, troque ます por ました. たべます é como; たべました, comi.",
+          "es": "Para el pasado, cambia ます por ました. たべます es como; たべました, comí."
+        },
+        "pattern": "ます → ました"
+      },
+      {
+        "body": {
+          "en": "ません is the present negative: たべません, I do not eat. For the past negative, add でした: たべませんでした.",
+          "pt-BR": "ません é o negativo do presente: たべません, não como. Para o passado negativo, junte でした: たべませんでした.",
+          "es": "ません es el negativo del presente: たべません, no como. Para el pasado negativo, añade でした: たべませんでした."
+        },
+        "pattern": "ません　ませんでした"
+      },
+      {
+        "body": {
+          "en": "The verb does not change with the person. たべました works for I ate, you ate and they ate.",
+          "pt-BR": "O verbo não muda com a pessoa, ao contrário do português. たべました serve para eu comi, você comeu e eles comeram.",
+          "es": "El verbo no cambia con la persona, al revés del español. たべました sirve para comí, comiste y comieron."
+        },
+        "pattern": "たべました"
+      },
+      {
+        "body": {
+          "en": "Common mistake: dropping でした and saying たべません about yesterday. That sounds like I do not eat.",
+          "pt-BR": "Erro comum: esquecer o でした e dizer たべません para algo de ontem. Isso soa como não como.",
+          "es": "Error común: olvidar でした y decir たべません sobre ayer. Eso suena a no como."
+        },
+        "pattern": "たべませんでした"
+      }
+    ],
     "examples": [
       {
         "sentence": "きのう すし を たべました。",
+        "audio": "mashita_1",
         "tokens": [
           {
             "surface": "きのう",
+            "reading": "kinou",
             "gloss": {
               "en": "yesterday",
               "pt-BR": "ontem",
@@ -29,6 +61,7 @@
           },
           {
             "surface": "すし",
+            "reading": "sushi",
             "gloss": {
               "en": "sushi",
               "pt-BR": "sushi",
@@ -37,18 +70,20 @@
           },
           {
             "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "object",
-              "pt-BR": "objeto",
-              "es": "objeto"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
             }
           },
           {
             "surface": "たべました",
+            "reading": "tabemashita",
             "gloss": {
-              "en": "ate",
-              "pt-BR": "comi",
-              "es": "comí"
+              "en": "ate (polite)",
+              "pt-BR": "comi (educado)",
+              "es": "comí (educado)"
             }
           }
         ],
@@ -59,54 +94,322 @@
         }
       },
       {
-        "sentence": "けさ なにも たべませんでした。",
+        "sentence": "きのう ほん を よみました。",
+        "audio": "mashita_2",
         "tokens": [
           {
-            "surface": "けさ",
+            "surface": "きのう",
+            "reading": "kinou",
             "gloss": {
-              "en": "this morning",
-              "pt-BR": "hoje de manhã",
-              "es": "esta mañana"
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
             }
           },
           {
-            "surface": "なにも",
+            "surface": "ほん",
+            "reading": "hon",
             "gloss": {
-              "en": "nothing",
-              "pt-BR": "nada",
-              "es": "nada"
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
             }
           },
           {
-            "surface": "たべませんでした",
+            "surface": "を",
+            "reading": "o",
             "gloss": {
-              "en": "did not eat",
-              "pt-BR": "não comi",
-              "es": "no comí"
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "よみました",
+            "reading": "yomimashita",
+            "gloss": {
+              "en": "read, past (polite)",
+              "pt-BR": "li (educado)",
+              "es": "leí (educado)"
             }
           }
         ],
         "translations": {
-          "en": "I did not eat anything this morning.",
-          "pt-BR": "Hoje de manhã eu não comi nada.",
-          "es": "Esta mañana no comí nada."
+          "en": "I read a book yesterday.",
+          "pt-BR": "Ontem eu li um livro.",
+          "es": "Ayer leí un libro."
+        }
+      },
+      {
+        "sentence": "きのう こうえん へ いきました。",
+        "audio": "mashita_3",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction (read e)",
+              "pt-BR": "marca a direção (lido e)",
+              "es": "marca la dirección (se lee e)"
+            }
+          },
+          {
+            "surface": "いきました",
+            "reading": "ikimashita",
+            "gloss": {
+              "en": "went (polite)",
+              "pt-BR": "fui (educado)",
+              "es": "fui (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I went to the park yesterday.",
+          "pt-BR": "Ontem eu fui ao parque.",
+          "es": "Ayer fui al parque."
+        }
+      },
+      {
+        "sentence": "きのう すし を たべませんでした。",
+        "audio": "mashita_4",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべませんでした",
+            "reading": "tabemasen deshita",
+            "gloss": {
+              "en": "did not eat (polite)",
+              "pt-BR": "não comi (educado)",
+              "es": "no comí (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I did not eat sushi yesterday.",
+          "pt-BR": "Ontem eu não comi sushi.",
+          "es": "Ayer no comí sushi."
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:mashita:drill_1",
         "prompt": {
-          "en": "きのう ほん を よみ___。",
-          "pt-BR": "きのう ほん を よみ___。",
-          "es": "きのう ほん を よみ___。"
+          "en": "Complete: I read a book yesterday.",
+          "pt-BR": "Complete: ontem eu li um livro.",
+          "es": "Completa: ayer leí un libro."
         },
+        "sentence": "きのう ほん を よみ＿。",
         "options": [
           "ました",
           "ます",
           "ません"
         ],
-        "correctOption": "ました"
+        "answer": "ました",
+        "why": {
+          "en": "Yesterday calls for the past: ました.",
+          "pt-BR": "Ontem pede o passado: ました.",
+          "es": "Ayer pide el pasado: ました."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashita:drill_2",
+        "prompt": {
+          "en": "Put it in the past.",
+          "pt-BR": "Passe para o passado.",
+          "es": "Pásalo al pasado."
+        },
+        "sentence": "みず を のみます。",
+        "options": [
+          "みず を のみました。",
+          "みず を のみません。"
+        ],
+        "answer": "みず を のみました。",
+        "why": {
+          "en": "ます becomes ました in the past; ません is not.",
+          "pt-BR": "ます vira ました no passado; ません é não.",
+          "es": "ます pasa a ました en el pasado; ません es no."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashita:drill_3",
+        "prompt": {
+          "en": "Complete: I did not eat sushi yesterday.",
+          "pt-BR": "Complete: ontem eu não comi sushi.",
+          "es": "Completa: ayer no comí sushi."
+        },
+        "sentence": "きのう すし を たべ＿。",
+        "options": [
+          "ませんでした",
+          "ません",
+          "ました"
+        ],
+        "answer": "ませんでした",
+        "why": {
+          "en": "Not, in the past: ません plus でした.",
+          "pt-BR": "Não, no passado: ません mais でした.",
+          "es": "No, en pasado: ません más でした."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashita:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "きのう こうえん へ いきました。",
+        "options": [
+          {
+            "en": "I went to the park yesterday.",
+            "pt-BR": "Ontem eu fui ao parque.",
+            "es": "Ayer fui al parque."
+          },
+          {
+            "en": "I will go to the park tomorrow.",
+            "pt-BR": "Amanhã eu vou ao parque.",
+            "es": "Mañana voy al parque."
+          },
+          {
+            "en": "I did not go to the park yesterday.",
+            "pt-BR": "Ontem eu não fui ao parque.",
+            "es": "Ayer no fui al parque."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "いきました is went.",
+          "pt-BR": "いきました é fui.",
+          "es": "いきました es fui."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashita:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "きのう すし を たべませんでした。",
+        "audio": "mashita_4",
+        "options": [
+          {
+            "en": "I did not eat sushi yesterday.",
+            "pt-BR": "Ontem eu não comi sushi.",
+            "es": "Ayer no comí sushi."
+          },
+          {
+            "en": "I ate sushi yesterday.",
+            "pt-BR": "Ontem eu comi sushi.",
+            "es": "Ayer comí sushi."
+          },
+          {
+            "en": "I do not eat sushi.",
+            "pt-BR": "Eu não como sushi.",
+            "es": "No como sushi."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "ませんでした is not, in the past.",
+          "pt-BR": "ませんでした é não, no passado.",
+          "es": "ませんでした es no, en pasado."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashita:build_1",
+        "prompt": {
+          "en": "Build the sentence: I ate sushi yesterday.",
+          "pt-BR": "Monte a frase: Ontem eu comi sushi.",
+          "es": "Arma la frase: Ayer comí sushi."
+        },
+        "blocks": [
+          "きのう",
+          "すし",
+          "を",
+          "たべました"
+        ],
+        "extra": [
+          "ます"
+        ],
+        "why": {
+          "en": "Yesterday, sushi with を, and たべました at the end.",
+          "pt-BR": "Ontem, sushi com を, e たべました no fim.",
+          "es": "Ayer, sushi con を, y たべました al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashita:build_2",
+        "prompt": {
+          "en": "Build the sentence: I read a book yesterday.",
+          "pt-BR": "Monte a frase: Ontem eu li um livro.",
+          "es": "Arma la frase: Ayer leí un libro."
+        },
+        "blocks": [
+          "きのう",
+          "ほん",
+          "を",
+          "よみました"
+        ],
+        "extra": [
+          "で"
+        ],
+        "why": {
+          "en": "The book takes を, and the past verb closes the sentence.",
+          "pt-BR": "O livro leva を, e o verbo no passado fecha a frase.",
+          "es": "El libro lleva を, y el verbo en pasado cierra la frase."
+        }
       }
     ]
   }

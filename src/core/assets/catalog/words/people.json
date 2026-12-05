@@ -11,6 +11,16 @@
         "en": "I, me",
         "pt-BR": "eu",
         "es": "yo"
+      },
+      "example": {
+        "sentence": "わたし も いきます。",
+        "reading": "watashi mo ikimasu.",
+        "translations": {
+          "en": "I am going too.",
+          "pt-BR": "Eu também vou.",
+          "es": "Yo también voy."
+        },
+        "audio": "w_watashi"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "you",
         "pt-BR": "você",
         "es": "tú"
+      },
+      "example": {
+        "sentence": "あなた の なまえ は なん です か。",
+        "reading": "anata no namae wa nan desu ka.",
+        "translations": {
+          "en": "What is your name?",
+          "pt-BR": "Qual é o seu nome?",
+          "es": "¿Cómo te llamas?"
+        },
+        "audio": "w_anata"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "name",
         "pt-BR": "nome",
         "es": "nombre"
+      },
+      "example": {
+        "sentence": "なまえ を かいて ください。",
+        "reading": "namae o kaite kudasai.",
+        "translations": {
+          "en": "Please write your name.",
+          "pt-BR": "Escreva o seu nome, por favor.",
+          "es": "Escribe tu nombre, por favor."
+        },
+        "audio": "w_namae"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "friend",
         "pt-BR": "amigo",
         "es": "amigo"
+      },
+      "example": {
+        "sentence": "ともだち と えいが を みます。",
+        "reading": "tomodachi to eiga o mimasu.",
+        "translations": {
+          "en": "I watch a movie with a friend.",
+          "pt-BR": "Vejo um filme com um amigo.",
+          "es": "Veo una película con un amigo."
+        },
+        "audio": "w_tomodachi"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "family",
         "pt-BR": "família",
         "es": "familia"
+      },
+      "example": {
+        "sentence": "かぞく は よにん です。",
+        "reading": "kazoku wa yonin desu.",
+        "translations": {
+          "en": "There are four of us in my family.",
+          "pt-BR": "Minha família tem quatro pessoas.",
+          "es": "En mi familia somos cuatro."
+        },
+        "audio": "w_kazoku"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "(my) father",
         "pt-BR": "(meu) pai",
         "es": "(mi) padre"
+      },
+      "example": {
+        "sentence": "ちち は いしゃ です。",
+        "reading": "chichi wa isha desu.",
+        "translations": {
+          "en": "My father is a doctor.",
+          "pt-BR": "Meu pai é médico.",
+          "es": "Mi padre es médico."
+        },
+        "audio": "w_chichi"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "(my) mother",
         "pt-BR": "(minha) mãe",
         "es": "(mi) madre"
+      },
+      "example": {
+        "sentence": "はは は せんせい です。",
+        "reading": "haha wa sensei desu.",
+        "translations": {
+          "en": "My mother is a teacher.",
+          "pt-BR": "Minha mãe é professora.",
+          "es": "Mi madre es profesora."
+        },
+        "audio": "w_haha"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "(my) older brother",
         "pt-BR": "(meu) irmão mais velho",
         "es": "(mi) hermano mayor"
+      },
+      "example": {
+        "sentence": "あに は げんき です。",
+        "reading": "ani wa genki desu.",
+        "translations": {
+          "en": "My older brother is well.",
+          "pt-BR": "Meu irmão mais velho está bem.",
+          "es": "Mi hermano mayor está bien."
+        },
+        "audio": "w_ani"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "(my) older sister",
         "pt-BR": "(minha) irmã mais velha",
         "es": "(mi) hermana mayor"
+      },
+      "example": {
+        "sentence": "あね は ピアノ を ひきます。",
+        "reading": "ane wa piano o hikimasu.",
+        "translations": {
+          "en": "My older sister plays the piano.",
+          "pt-BR": "Minha irmã mais velha toca piano.",
+          "es": "Mi hermana mayor toca el piano."
+        },
+        "audio": "w_ane"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "younger brother",
         "pt-BR": "irmão mais novo",
         "es": "hermano menor"
+      },
+      "example": {
+        "sentence": "おとうと は ちいさい です。",
+        "reading": "otouto wa chiisai desu.",
+        "translations": {
+          "en": "My little brother is small.",
+          "pt-BR": "Meu irmão mais novo é pequeno.",
+          "es": "Mi hermano menor es pequeño."
+        },
+        "audio": "w_otouto"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "younger sister",
         "pt-BR": "irmã mais nova",
         "es": "hermana menor"
+      },
+      "example": {
+        "sentence": "いもうと と あそびます。",
+        "reading": "imouto to asobimasu.",
+        "translations": {
+          "en": "I play with my little sister.",
+          "pt-BR": "Eu brinco com minha irmã mais nova.",
+          "es": "Juego con mi hermana menor."
+        },
+        "audio": "w_imouto"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "child",
         "pt-BR": "criança",
         "es": "niño"
+      },
+      "example": {
+        "sentence": "こうえん に こども が います。",
+        "reading": "kouen ni kodomo ga imasu.",
+        "translations": {
+          "en": "There are children in the park.",
+          "pt-BR": "Tem crianças no parque.",
+          "es": "Hay niños en el parque."
+        },
+        "audio": "w_kodomo"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "man",
         "pt-BR": "homem",
         "es": "hombre"
+      },
+      "example": {
+        "sentence": "おとこ の ひと です。",
+        "reading": "otoko no hito desu.",
+        "translations": {
+          "en": "It is a man.",
+          "pt-BR": "É um homem.",
+          "es": "Es un hombre."
+        },
+        "audio": "w_otoko"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "woman",
         "pt-BR": "mulher",
         "es": "mujer"
+      },
+      "example": {
+        "sentence": "おんな の ひと が います。",
+        "reading": "onna no hito ga imasu.",
+        "translations": {
+          "en": "There is a woman there.",
+          "pt-BR": "Tem uma mulher ali.",
+          "es": "Hay una mujer ahí."
+        },
+        "audio": "w_onna"
       }
     },
     {
@@ -179,6 +319,16 @@
         "en": "doctor",
         "pt-BR": "médico",
         "es": "médico"
+      },
+      "example": {
+        "sentence": "いしゃ に いきます。",
+        "reading": "isha ni ikimasu.",
+        "translations": {
+          "en": "I go to the doctor.",
+          "pt-BR": "Vou ao médico.",
+          "es": "Voy al médico."
+        },
+        "audio": "w_isha"
       }
     },
     {
@@ -191,6 +341,16 @@
         "en": "love",
         "pt-BR": "amor",
         "es": "amor"
+      },
+      "example": {
+        "sentence": "あい は たいせつ です。",
+        "reading": "ai wa taisetsu desu.",
+        "translations": {
+          "en": "Love is important.",
+          "pt-BR": "O amor é importante.",
+          "es": "El amor es importante."
+        },
+        "audio": "w_ai"
       }
     }
   ]

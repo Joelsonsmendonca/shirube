@@ -4,7 +4,7 @@ import 'package:shirube_core/shirube_core.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('KanjiVG 0..109 parser against all 172 real Kana and Kanji SVGs', () {
+  group('KanjiVG 0..109 parser against all 228 real Kana and Kanji SVGs', () {
     test(
         'parses every embedded Kana SVG cleanly within 0..109 coordinate bounds',
         () {
@@ -18,7 +18,9 @@ void main() {
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
 
-      expect(svgFiles.length, equals(172));
+      // 92 basic kana, 50 with dakuten or handakuten, 6 small ya/yu/yo and 80
+      // first-grade kanji.
+      expect(svgFiles.length, equals(228));
 
       for (final file in svgFiles) {
         final content = file.readAsStringSync();

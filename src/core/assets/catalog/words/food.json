@@ -11,6 +11,16 @@
         "en": "water",
         "pt-BR": "água",
         "es": "agua"
+      },
+      "example": {
+        "sentence": "みず を のみます。",
+        "reading": "mizu o nomimasu.",
+        "translations": {
+          "en": "I drink water.",
+          "pt-BR": "Eu bebo água.",
+          "es": "Bebo agua."
+        },
+        "audio": "w_mizu"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "green tea",
         "pt-BR": "chá verde",
         "es": "té verde"
+      },
+      "example": {
+        "sentence": "おちゃ を ください。",
+        "reading": "ocha o kudasai.",
+        "translations": {
+          "en": "Green tea, please.",
+          "pt-BR": "Chá verde, por favor.",
+          "es": "Té verde, por favor."
+        },
+        "audio": "w_ocha"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "rice, meal",
         "pt-BR": "arroz, refeição",
         "es": "arroz, comida"
+      },
+      "example": {
+        "sentence": "ごはん を たべます。",
+        "reading": "gohan o tabemasu.",
+        "translations": {
+          "en": "I eat rice.",
+          "pt-BR": "Eu como arroz.",
+          "es": "Como arroz."
+        },
+        "audio": "w_gohan"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "fish",
         "pt-BR": "peixe",
         "es": "pescado"
+      },
+      "example": {
+        "sentence": "さかな が すき です。",
+        "reading": "sakana ga suki desu.",
+        "translations": {
+          "en": "I like fish.",
+          "pt-BR": "Gosto de peixe.",
+          "es": "Me gusta el pescado."
+        },
+        "audio": "w_sakana"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "meat",
         "pt-BR": "carne",
         "es": "carne"
+      },
+      "example": {
+        "sentence": "にく を たべます。",
+        "reading": "niku o tabemasu.",
+        "translations": {
+          "en": "I eat meat.",
+          "pt-BR": "Eu como carne.",
+          "es": "Como carne."
+        },
+        "audio": "w_niku"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "egg",
         "pt-BR": "ovo",
         "es": "huevo"
+      },
+      "example": {
+        "sentence": "たまご が ふたつ あります。",
+        "reading": "tamago ga futatsu arimasu.",
+        "translations": {
+          "en": "There are two eggs.",
+          "pt-BR": "Tem dois ovos.",
+          "es": "Hay dos huevos."
+        },
+        "audio": "w_tamago"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "vegetables",
         "pt-BR": "verduras e legumes",
         "es": "verduras"
+      },
+      "example": {
+        "sentence": "やさい を たべて ください。",
+        "reading": "yasai o tabete kudasai.",
+        "translations": {
+          "en": "Please eat your vegetables.",
+          "pt-BR": "Coma verduras, por favor.",
+          "es": "Come verduras, por favor."
+        },
+        "audio": "w_yasai"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "fruit",
         "pt-BR": "fruta",
         "es": "fruta"
+      },
+      "example": {
+        "sentence": "くだもの が すき です。",
+        "reading": "kudamono ga suki desu.",
+        "translations": {
+          "en": "I like fruit.",
+          "pt-BR": "Gosto de frutas.",
+          "es": "Me gusta la fruta."
+        },
+        "audio": "w_kudamono"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "apple",
         "pt-BR": "maçã",
         "es": "manzana"
+      },
+      "example": {
+        "sentence": "りんご を ひとつ ください。",
+        "reading": "ringo o hitotsu kudasai.",
+        "translations": {
+          "en": "One apple, please.",
+          "pt-BR": "Uma maçã, por favor.",
+          "es": "Una manzana, por favor."
+        },
+        "audio": "w_ringo"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "tangerine",
         "pt-BR": "tangerina",
         "es": "mandarina"
+      },
+      "example": {
+        "sentence": "みかん は あまい です。",
+        "reading": "mikan wa amai desu.",
+        "translations": {
+          "en": "The tangerine is sweet.",
+          "pt-BR": "A tangerina é doce.",
+          "es": "La mandarina es dulce."
+        },
+        "audio": "w_mikan"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "strawberry",
         "pt-BR": "morango",
         "es": "fresa"
+      },
+      "example": {
+        "sentence": "いちご は あかい です。",
+        "reading": "ichigo wa akai desu.",
+        "translations": {
+          "en": "Strawberries are red.",
+          "pt-BR": "O morango é vermelho.",
+          "es": "La fresa es roja."
+        },
+        "audio": "w_ichigo"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "watermelon",
         "pt-BR": "melancia",
         "es": "sandía"
+      },
+      "example": {
+        "sentence": "なつ は すいか を たべます。",
+        "reading": "natsu wa suika o tabemasu.",
+        "translations": {
+          "en": "In summer I eat watermelon.",
+          "pt-BR": "No verão eu como melancia.",
+          "es": "En verano como sandía."
+        },
+        "audio": "w_suika"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "milk",
         "pt-BR": "leite",
         "es": "leche"
+      },
+      "example": {
+        "sentence": "ぎゅうにゅう を のみます。",
+        "reading": "gyuunyuu o nomimasu.",
+        "translations": {
+          "en": "I drink milk.",
+          "pt-BR": "Eu bebo leite.",
+          "es": "Bebo leche."
+        },
+        "audio": "w_gyuunyuu"
       }
     },
     {
@@ -167,6 +297,16 @@
         "en": "sushi",
         "pt-BR": "sushi",
         "es": "sushi"
+      },
+      "example": {
+        "sentence": "すし を たべましょう。",
+        "reading": "sushi o tabemashou.",
+        "translations": {
+          "en": "Let's eat sushi.",
+          "pt-BR": "Vamos comer sushi.",
+          "es": "Vamos a comer sushi."
+        },
+        "audio": "w_sushi"
       }
     },
     {
@@ -179,6 +319,16 @@
         "en": "ice cream",
         "pt-BR": "sorvete",
         "es": "helado"
+      },
+      "example": {
+        "sentence": "アイス が たべたい です。",
+        "reading": "aisu ga tabetai desu.",
+        "translations": {
+          "en": "I want some ice cream.",
+          "pt-BR": "Quero tomar sorvete.",
+          "es": "Quiero un helado."
+        },
+        "audio": "w_aisu"
       }
     },
     {
@@ -191,6 +341,16 @@
         "en": "bread",
         "pt-BR": "pão",
         "es": "pan"
+      },
+      "example": {
+        "sentence": "あさ は パン を たべます。",
+        "reading": "asa wa pan o tabemasu.",
+        "translations": {
+          "en": "In the morning I eat bread.",
+          "pt-BR": "De manhã eu como pão.",
+          "es": "Por la mañana como pan."
+        },
+        "audio": "w_pan"
       }
     },
     {
@@ -203,6 +363,16 @@
         "en": "tomato",
         "pt-BR": "tomate",
         "es": "tomate"
+      },
+      "example": {
+        "sentence": "トマト は あかい です。",
+        "reading": "tomato wa akai desu.",
+        "translations": {
+          "en": "Tomatoes are red.",
+          "pt-BR": "O tomate é vermelho.",
+          "es": "El tomate es rojo."
+        },
+        "audio": "w_tomato"
       }
     },
     {
@@ -215,6 +385,16 @@
         "en": "banana",
         "pt-BR": "banana",
         "es": "plátano"
+      },
+      "example": {
+        "sentence": "バナナ は きいろ です。",
+        "reading": "banana wa kiiro desu.",
+        "translations": {
+          "en": "Bananas are yellow.",
+          "pt-BR": "A banana é amarela.",
+          "es": "El plátano es amarillo."
+        },
+        "audio": "w_banana"
       }
     },
     {
@@ -227,6 +407,16 @@
         "en": "melon",
         "pt-BR": "melão",
         "es": "melón"
+      },
+      "example": {
+        "sentence": "メロン は たかい です。",
+        "reading": "meron wa takai desu.",
+        "translations": {
+          "en": "Melons are expensive.",
+          "pt-BR": "O melão é caro.",
+          "es": "El melón es caro."
+        },
+        "audio": "w_meron"
       }
     },
     {
@@ -239,6 +429,16 @@
         "en": "salad",
         "pt-BR": "salada",
         "es": "ensalada"
+      },
+      "example": {
+        "sentence": "サラダ を ください。",
+        "reading": "sarada o kudasai.",
+        "translations": {
+          "en": "A salad, please.",
+          "pt-BR": "Uma salada, por favor.",
+          "es": "Una ensalada, por favor."
+        },
+        "audio": "w_sarada"
       }
     },
     {
@@ -251,6 +451,16 @@
         "en": "milk",
         "pt-BR": "leite",
         "es": "leche"
+      },
+      "example": {
+        "sentence": "ミルク は しろい です。",
+        "reading": "miruku wa shiroi desu.",
+        "translations": {
+          "en": "Milk is white.",
+          "pt-BR": "O leite é branco.",
+          "es": "La leche es blanca."
+        },
+        "audio": "w_miruku"
       }
     },
     {
@@ -263,6 +473,16 @@
         "en": "lemon",
         "pt-BR": "limão",
         "es": "limón"
+      },
+      "example": {
+        "sentence": "レモン は すっぱい です。",
+        "reading": "remon wa suppai desu.",
+        "translations": {
+          "en": "Lemons are sour.",
+          "pt-BR": "O limão é azedo.",
+          "es": "El limón es ácido."
+        },
+        "audio": "w_remon"
       }
     },
     {
@@ -275,6 +495,16 @@
         "en": "pasta",
         "pt-BR": "macarrão",
         "es": "pasta"
+      },
+      "example": {
+        "sentence": "パスタ を つくります。",
+        "reading": "pasuta o tsukurimasu.",
+        "translations": {
+          "en": "I make pasta.",
+          "pt-BR": "Eu faço macarrão.",
+          "es": "Hago pasta."
+        },
+        "audio": "w_pasuta"
       }
     },
     {
@@ -287,6 +517,16 @@
         "en": "pizza",
         "pt-BR": "pizza",
         "es": "pizza"
+      },
+      "example": {
+        "sentence": "ピザ が すき です。",
+        "reading": "piza ga suki desu.",
+        "translations": {
+          "en": "I like pizza.",
+          "pt-BR": "Gosto de pizza.",
+          "es": "Me gusta la pizza."
+        },
+        "audio": "w_piza"
       }
     },
     {
@@ -299,6 +539,16 @@
         "en": "orange",
         "pt-BR": "laranja",
         "es": "naranja"
+      },
+      "example": {
+        "sentence": "オレンジ を ふたつ かいました。",
+        "reading": "orenji o futatsu kaimashita.",
+        "translations": {
+          "en": "I bought two oranges.",
+          "pt-BR": "Comprei duas laranjas.",
+          "es": "Compré dos naranjas."
+        },
+        "audio": "w_orenji"
       }
     },
     {
@@ -311,6 +561,16 @@
         "en": "wine",
         "pt-BR": "vinho",
         "es": "vino"
+      },
+      "example": {
+        "sentence": "あかい ワイン です。",
+        "reading": "akai wain desu.",
+        "translations": {
+          "en": "It is red wine.",
+          "pt-BR": "É vinho tinto.",
+          "es": "Es vino tinto."
+        },
+        "audio": "w_wain"
       }
     }
   ]

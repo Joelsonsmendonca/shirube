@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:reading:what_i_eat",
+    "language": "ja",
+    "kind": "reading",
+    "level": "pre-n5",
+    "order": 2,
+    "titles": {
+      "en": "What I eat",
+      "pt-BR": "O que eu como",
+      "es": "Lo que como"
+    },
+    "steps": [],
+    "examples": [
+      {
+        "sentence": "あさ は パン を たべます。",
+        "audio": "reading_what_i_eat_1",
+        "tokens": [
+          {
+            "surface": "あさ",
+            "reading": "asa",
+            "gloss": {
+              "en": "morning",
+              "pt-BR": "manhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "パン",
+            "reading": "pan",
+            "gloss": {
+              "en": "bread",
+              "pt-BR": "pão",
+              "es": "pan"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべます",
+            "reading": "tabemasu",
+            "gloss": {
+              "en": "to eat (polite)",
+              "pt-BR": "comer (educado)",
+              "es": "comer (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "In the morning I eat bread.",
+          "pt-BR": "De manhã eu como pão.",
+          "es": "Por la mañana como pan."
+        }
+      },
+      {
+        "sentence": "ミルク も のみます。",
+        "audio": "reading_what_i_eat_2",
+        "tokens": [
+          {
+            "surface": "ミルク",
+            "reading": "miruku",
+            "gloss": {
+              "en": "milk",
+              "pt-BR": "leite",
+              "es": "leche"
+            }
+          },
+          {
+            "surface": "も",
+            "reading": "mo",
+            "gloss": {
+              "en": "too, also",
+              "pt-BR": "também",
+              "es": "también"
+            }
+          },
+          {
+            "surface": "のみます",
+            "reading": "nomimasu",
+            "gloss": {
+              "en": "to drink (polite)",
+              "pt-BR": "beber (educado)",
+              "es": "beber (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I also drink milk.",
+          "pt-BR": "Também bebo leite.",
+          "es": "También bebo leche."
+        }
+      },
+      {
+        "sentence": "ひる は パスタ と サラダ です。",
+        "audio": "reading_what_i_eat_3",
+        "tokens": [
+          {
+            "surface": "ひる",
+            "reading": "hiru",
+            "gloss": {
+              "en": "noon",
+              "pt-BR": "meio-dia",
+              "es": "mediodía"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "パスタ",
+            "reading": "pasuta",
+            "gloss": {
+              "en": "pasta",
+              "pt-BR": "macarrão",
+              "es": "pasta"
+            }
+          },
+          {
+            "surface": "と",
+            "reading": "to",
+            "gloss": {
+              "en": "and (joins things)",
+              "pt-BR": "e (liga coisas)",
+              "es": "y (une cosas)"
+            }
+          },
+          {
+            "surface": "サラダ",
+            "reading": "sarada",
+            "gloss": {
+              "en": "salad",
+              "pt-BR": "salada",
+              "es": "ensalada"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "At noon it is pasta and salad.",
+          "pt-BR": "No almoço é macarrão e salada.",
+          "es": "Al mediodía es pasta y ensalada."
+        }
+      },
+      {
+        "sentence": "よる は ピザ を たべます。",
+        "audio": "reading_what_i_eat_4",
+        "tokens": [
+          {
+            "surface": "よる",
+            "reading": "yoru",
+            "gloss": {
+              "en": "night",
+              "pt-BR": "noite",
+              "es": "noche"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "ピザ",
+            "reading": "piza",
+            "gloss": {
+              "en": "pizza",
+              "pt-BR": "pizza",
+              "es": "pizza"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "たべます",
+            "reading": "tabemasu",
+            "gloss": {
+              "en": "to eat (polite)",
+              "pt-BR": "comer (educado)",
+              "es": "comer (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "At night I eat pizza.",
+          "pt-BR": "À noite eu como pizza.",
+          "es": "Por la noche como pizza."
+        }
+      },
+      {
+        "sentence": "バナナ が いちばん すき です。",
+        "audio": "reading_what_i_eat_5",
+        "tokens": [
+          {
+            "surface": "バナナ",
+            "reading": "banana",
+            "gloss": {
+              "en": "banana",
+              "pt-BR": "banana",
+              "es": "plátano"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いちばん",
+            "reading": "ichiban",
+            "gloss": {
+              "en": "the most",
+              "pt-BR": "mais que tudo",
+              "es": "lo que más"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "to like",
+              "pt-BR": "gostar",
+              "es": "gustar"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like bananas the most.",
+          "pt-BR": "Gosto mais de banana.",
+          "es": "Lo que más me gusta es el plátano."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:what_i_eat:q1",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "あさ は ＿ を たべます。",
+        "options": [
+          "パン",
+          "ピザ",
+          "パスタ"
+        ],
+        "answer": "パン",
+        "why": {
+          "en": "In the morning it is bread, パン.",
+          "pt-BR": "De manhã é pão, パン.",
+          "es": "Por la mañana es pan, パン."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:what_i_eat:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ミルク も のみます。",
+        "audio": "reading_what_i_eat_2",
+        "options": [
+          {
+            "en": "I also drink milk.",
+            "pt-BR": "Também bebo leite.",
+            "es": "También bebo leche."
+          },
+          {
+            "en": "I do not drink milk.",
+            "pt-BR": "Não bebo leite.",
+            "es": "No bebo leche."
+          },
+          {
+            "en": "I also eat bread.",
+            "pt-BR": "Também como pão.",
+            "es": "También como pan."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "ミルク is milk, も is also and のみます is to drink.",
+          "pt-BR": "ミルク é leite, も é também e のみます é beber.",
+          "es": "ミルク es leche, も es también y のみます es beber."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:reading:what_i_eat:q3",
+        "prompt": {
+          "en": "Complete with what the text says.",
+          "pt-BR": "Complete com o que o texto diz.",
+          "es": "Completa con lo que dice el texto."
+        },
+        "sentence": "＿ が いちばん すき です。",
+        "options": [
+          "バナナ",
+          "メロン",
+          "レモン"
+        ],
+        "answer": "バナナ",
+        "why": {
+          "en": "いちばん すき means liked the most: bananas.",
+          "pt-BR": "いちばん すき é do que mais gosta: banana.",
+          "es": "いちばん すき es lo que más le gusta: el plátano."
+        }
+      }
+    ],
+    "after": "katakana"
+  }
+}

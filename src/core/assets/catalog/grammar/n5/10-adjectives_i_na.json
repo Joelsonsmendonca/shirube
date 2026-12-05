@@ -1,34 +1,67 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:adjectives_i_na",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 10,
     "titles": {
-      "en": "-い and -な Adjectives Basics",
-      "pt-BR": "Adjetivos -い e -な (Básico)",
-      "es": "Adjetivos -い y -な (Básico)"
+      "en": "Adjectives with い and with な",
+      "pt-BR": "Adjetivos com い e com な",
+      "es": "Adjetivos con い y con な"
     },
-    "explanations": {
-      "en": "-い adjectives connect directly to nouns (あかい はな) and negate with くない; -な adjectives insert な before nouns (しずか な いえ).",
-      "pt-BR": "Adjetivos -い ligam direto ao substantivo (あかい はな) e negam com くない; adjetivos -な usam な antes do substantivo (しずか な いえ).",
-      "es": "Los adjetivos -い se unen directo al sustantivo (あかい はな) y niegan con くない; los -な usan な antes del sustantivo (しずか な いえ)."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "Adjectives come before the noun, as in English. あかい はな is a red flower.",
+          "pt-BR": "Os adjetivos vêm antes do nome, ao contrário do português. あかい はな é flor vermelha.",
+          "es": "Los adjetivos van antes del nombre, al revés del español. あかい はな es flor roja."
+        },
+        "pattern": "あかい はな"
+      },
+      {
+        "body": {
+          "en": "Many adjectives end in い, like あかい and たかい. They attach straight to the noun.",
+          "pt-BR": "Muitos adjetivos terminam em い, como あかい e たかい. Eles grudam direto no nome.",
+          "es": "Muchos adjetivos terminan en い, como あかい y たかい. Se pegan directo al nombre."
+        },
+        "pattern": "〜い"
+      },
+      {
+        "body": {
+          "en": "Others need な before the noun: しずか な いえ, a quiet house. That is why they are called な adjectives.",
+          "pt-BR": "Outros precisam de な antes do nome: しずか な いえ, casa tranquila. Por isso se chamam adjetivos な.",
+          "es": "Otros necesitan な antes del nombre: しずか な いえ, casa tranquila. Por eso se llaman adjetivos な."
+        },
+        "pattern": "しずか な いえ"
+      },
+      {
+        "body": {
+          "en": "At the end of the sentence, before です, the な drops. Common mistake: saying しずか な です.",
+          "pt-BR": "No fim da frase, antes de です, o な some. Erro comum: dizer しずか な です.",
+          "es": "Al final de la frase, antes de です, el な desaparece. Error común: decir しずか な です."
+        },
+        "pattern": "いえ は しずか です"
+      }
+    ],
     "examples": [
       {
         "sentence": "あかい はな です。",
+        "audio": "adjectives_i_na_1",
         "tokens": [
           {
             "surface": "あかい",
+            "reading": "akai",
             "gloss": {
-              "en": "red (-i)",
-              "pt-BR": "vermelha (-i)",
-              "es": "roja (-i)"
+              "en": "red",
+              "pt-BR": "vermelho",
+              "es": "rojo"
             }
           },
           {
             "surface": "はな",
+            "reading": "hana",
             "gloss": {
               "en": "flower",
               "pt-BR": "flor",
@@ -37,10 +70,11 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
@@ -52,25 +86,29 @@
       },
       {
         "sentence": "しずか な いえ です。",
+        "audio": "adjectives_i_na_2",
         "tokens": [
           {
             "surface": "しずか",
+            "reading": "shizuka",
             "gloss": {
-              "en": "quiet (-na)",
-              "pt-BR": "silenciosa (-na)",
-              "es": "tranquila (-na)"
+              "en": "quiet",
+              "pt-BR": "tranquilo",
+              "es": "tranquilo"
             }
           },
           {
             "surface": "な",
+            "reading": "na",
             "gloss": {
-              "en": "connector",
-              "pt-BR": "conector",
-              "es": "conector"
+              "en": "links a な adjective to a noun",
+              "pt-BR": "liga um adjetivo な ao nome",
+              "es": "une un adjetivo な al nombre"
             }
           },
           {
             "surface": "いえ",
+            "reading": "ie",
             "gloss": {
               "en": "house",
               "pt-BR": "casa",
@@ -79,34 +117,290 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           }
         ],
         "translations": {
           "en": "It is a quiet house.",
-          "pt-BR": "É uma casa silenciosa.",
+          "pt-BR": "É uma casa tranquila.",
           "es": "Es una casa tranquila."
+        }
+      },
+      {
+        "sentence": "そら は あおい です。",
+        "audio": "adjectives_i_na_3",
+        "tokens": [
+          {
+            "surface": "そら",
+            "reading": "sora",
+            "gloss": {
+              "en": "sky",
+              "pt-BR": "céu",
+              "es": "cielo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "あおい",
+            "reading": "aoi",
+            "gloss": {
+              "en": "blue",
+              "pt-BR": "azul",
+              "es": "azul"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The sky is blue.",
+          "pt-BR": "O céu é azul.",
+          "es": "El cielo es azul."
+        }
+      },
+      {
+        "sentence": "こうえん は しずか です。",
+        "audio": "adjectives_i_na_4",
+        "tokens": [
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "しずか",
+            "reading": "shizuka",
+            "gloss": {
+              "en": "quiet",
+              "pt-BR": "tranquilo",
+              "es": "tranquilo"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The park is quiet.",
+          "pt-BR": "O parque é tranquilo.",
+          "es": "El parque es tranquilo."
         }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:adjectives_i_na:drill_1",
         "prompt": {
-          "en": "しずか ___ いえ です。 (quiet house)",
-          "pt-BR": "しずか ___ いえ です。 (casa silenciosa)",
-          "es": "しずか ___ いえ です。 (casa tranquila)"
+          "en": "Complete: a quiet house.",
+          "pt-BR": "Complete: casa tranquila.",
+          "es": "Completa: casa tranquila."
         },
+        "sentence": "しずか ＿ いえ です。",
         "options": [
           "な",
           "を",
           "か"
         ],
-        "correctOption": "な"
+        "answer": "な",
+        "why": {
+          "en": "しずか is a な adjective, so it needs な before the noun.",
+          "pt-BR": "しずか é adjetivo な, então pede な antes do nome.",
+          "es": "しずか es adjetivo な, así que pide な antes del nombre."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:adjectives_i_na:drill_2",
+        "prompt": {
+          "en": "Which one says red flower?",
+          "pt-BR": "Qual diz flor vermelha?",
+          "es": "¿Cuál dice flor roja?"
+        },
+        "sentence": "あかい ＋ はな",
+        "options": [
+          "あかい はな",
+          "あかい な はな",
+          "はな あかい"
+        ],
+        "answer": "あかい はな",
+        "why": {
+          "en": "An い adjective attaches straight to the noun, before it.",
+          "pt-BR": "Adjetivo em い gruda direto no nome, e vem antes dele.",
+          "es": "El adjetivo en い se pega directo al nombre, antes de él."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:adjectives_i_na:drill_3",
+        "prompt": {
+          "en": "Complete: the park is quiet.",
+          "pt-BR": "Complete: o parque é tranquilo.",
+          "es": "Completa: el parque es tranquilo."
+        },
+        "sentence": "こうえん は しずか ＿。",
+        "options": [
+          "です",
+          "な です",
+          "な"
+        ],
+        "answer": "です",
+        "why": {
+          "en": "Before です, the な drops.",
+          "pt-BR": "Antes de です, o な some.",
+          "es": "Antes de です, el な desaparece."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:adjectives_i_na:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "そら は あおい です。",
+        "options": [
+          {
+            "en": "The sky is blue.",
+            "pt-BR": "O céu é azul.",
+            "es": "El cielo es azul."
+          },
+          {
+            "en": "The sky is red.",
+            "pt-BR": "O céu é vermelho.",
+            "es": "El cielo es rojo."
+          },
+          {
+            "en": "The flower is blue.",
+            "pt-BR": "A flor é azul.",
+            "es": "La flor es azul."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "そら is sky and あおい is blue.",
+          "pt-BR": "そら é céu e あおい é azul.",
+          "es": "そら es cielo y あおい es azul."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:adjectives_i_na:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "しずか な いえ です。",
+        "audio": "adjectives_i_na_2",
+        "options": [
+          {
+            "en": "It is a quiet house.",
+            "pt-BR": "É uma casa tranquila.",
+            "es": "Es una casa tranquila."
+          },
+          {
+            "en": "The house is red.",
+            "pt-BR": "A casa é vermelha.",
+            "es": "La casa es roja."
+          },
+          {
+            "en": "It is a quiet flower.",
+            "pt-BR": "É uma flor tranquila.",
+            "es": "Es una flor tranquila."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "しずか is quiet and いえ is house.",
+          "pt-BR": "しずか é tranquilo e いえ é casa.",
+          "es": "しずか es tranquilo y いえ es casa."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:adjectives_i_na:build_1",
+        "prompt": {
+          "en": "Build the sentence: It is a red flower.",
+          "pt-BR": "Monte a frase: É uma flor vermelha.",
+          "es": "Arma la frase: Es una flor roja."
+        },
+        "blocks": [
+          "あかい",
+          "はな",
+          "です"
+        ],
+        "extra": [
+          "な"
+        ],
+        "why": {
+          "en": "あかい attaches straight to はな, without な.",
+          "pt-BR": "あかい gruda direto em はな, sem な.",
+          "es": "あかい se pega directo a はな, sin な."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:adjectives_i_na:build_2",
+        "prompt": {
+          "en": "Build the sentence: It is a quiet house.",
+          "pt-BR": "Monte a frase: É uma casa tranquila.",
+          "es": "Arma la frase: Es una casa tranquila."
+        },
+        "blocks": [
+          "しずか",
+          "な",
+          "いえ",
+          "です"
+        ],
+        "extra": [
+          "は"
+        ],
+        "why": {
+          "en": "しずか な, then the house and です.",
+          "pt-BR": "しずか な, depois a casa e です.",
+          "es": "しずか な, después la casa y です."
+        }
       }
     ]
   }

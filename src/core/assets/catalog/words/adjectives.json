@@ -11,6 +11,16 @@
         "en": "big",
         "pt-BR": "grande",
         "es": "grande"
+      },
+      "example": {
+        "sentence": "おおきい いえ です。",
+        "reading": "ookii ie desu.",
+        "translations": {
+          "en": "It is a big house.",
+          "pt-BR": "É uma casa grande.",
+          "es": "Es una casa grande."
+        },
+        "audio": "w_ookii"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "small",
         "pt-BR": "pequeno",
         "es": "pequeño"
+      },
+      "example": {
+        "sentence": "ちいさい ねこ です。",
+        "reading": "chiisai neko desu.",
+        "translations": {
+          "en": "It is a small cat.",
+          "pt-BR": "É um gato pequeno.",
+          "es": "Es un gato pequeño."
+        },
+        "audio": "w_chiisai"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "hot",
         "pt-BR": "quente",
         "es": "caliente"
+      },
+      "example": {
+        "sentence": "きょう は あつい です。",
+        "reading": "kyou wa atsui desu.",
+        "translations": {
+          "en": "It is hot today.",
+          "pt-BR": "Hoje está quente.",
+          "es": "Hoy hace calor."
+        },
+        "audio": "w_atsui"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "cold (weather)",
         "pt-BR": "frio (tempo)",
         "es": "frío (clima)"
+      },
+      "example": {
+        "sentence": "ふゆ は さむい です。",
+        "reading": "fuyu wa samui desu.",
+        "translations": {
+          "en": "Winter is cold.",
+          "pt-BR": "O inverno é frio.",
+          "es": "El invierno es frío."
+        },
+        "audio": "w_samui"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "expensive, tall",
         "pt-BR": "caro, alto",
         "es": "caro, alto"
+      },
+      "example": {
+        "sentence": "この ほん は たかい です。",
+        "reading": "kono hon wa takai desu.",
+        "translations": {
+          "en": "This book is expensive.",
+          "pt-BR": "Este livro é caro.",
+          "es": "Este libro es caro."
+        },
+        "audio": "w_takai"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "cheap",
         "pt-BR": "barato",
         "es": "barato"
+      },
+      "example": {
+        "sentence": "この ペン は やすい です。",
+        "reading": "kono pen wa yasui desu.",
+        "translations": {
+          "en": "This pen is cheap.",
+          "pt-BR": "Esta caneta é barata.",
+          "es": "Este bolígrafo es barato."
+        },
+        "audio": "w_yasui"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "delicious",
         "pt-BR": "gostoso",
         "es": "delicioso"
+      },
+      "example": {
+        "sentence": "この すし は おいしい です。",
+        "reading": "kono sushi wa oishii desu.",
+        "translations": {
+          "en": "This sushi is tasty.",
+          "pt-BR": "Este sushi é gostoso.",
+          "es": "Este sushi está rico."
+        },
+        "audio": "w_oishii"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "good",
         "pt-BR": "bom",
         "es": "bueno"
+      },
+      "example": {
+        "sentence": "いい てんき です。",
+        "reading": "ii tenki desu.",
+        "translations": {
+          "en": "The weather is nice.",
+          "pt-BR": "O tempo está bom.",
+          "es": "Hace buen tiempo."
+        },
+        "audio": "w_ii"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "new",
         "pt-BR": "novo",
         "es": "nuevo"
+      },
+      "example": {
+        "sentence": "あたらしい くつ です。",
+        "reading": "atarashii kutsu desu.",
+        "translations": {
+          "en": "They are new shoes.",
+          "pt-BR": "São sapatos novos.",
+          "es": "Son zapatos nuevos."
+        },
+        "audio": "w_atarashii"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "old (things)",
         "pt-BR": "velho (coisas)",
         "es": "viejo (cosas)"
+      },
+      "example": {
+        "sentence": "ふるい くるま です。",
+        "reading": "furui kuruma desu.",
+        "translations": {
+          "en": "It is an old car.",
+          "pt-BR": "É um carro velho.",
+          "es": "Es un coche viejo."
+        },
+        "audio": "w_furui"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "liked, favorite",
         "pt-BR": "de que se gosta",
         "es": "que gusta"
+      },
+      "example": {
+        "sentence": "ねこ が すき です。",
+        "reading": "neko ga suki desu.",
+        "translations": {
+          "en": "I like cats.",
+          "pt-BR": "Gosto de gatos.",
+          "es": "Me gustan los gatos."
+        },
+        "audio": "w_suki"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "disliked",
         "pt-BR": "de que não se gosta",
         "es": "que no gusta"
+      },
+      "example": {
+        "sentence": "むし が きらい です。",
+        "reading": "mushi ga kirai desu.",
+        "translations": {
+          "en": "I do not like insects.",
+          "pt-BR": "Não gosto de insetos.",
+          "es": "No me gustan los insectos."
+        },
+        "audio": "w_kirai"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "well, energetic",
         "pt-BR": "bem, animado",
         "es": "bien, con energía"
+      },
+      "example": {
+        "sentence": "わたし は げんき です。",
+        "reading": "watashi wa genki desu.",
+        "translations": {
+          "en": "I am fine.",
+          "pt-BR": "Eu estou bem.",
+          "es": "Estoy bien."
+        },
+        "audio": "w_genki"
       }
     }
   ]

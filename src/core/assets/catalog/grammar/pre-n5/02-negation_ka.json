@@ -1,26 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:negation_ka",
     "language": "ja",
+    "kind": "grammar",
     "level": "pre-N5",
     "order": 2,
     "titles": {
-      "en": "Negation & Questions (じゃありません / か)",
-      "pt-BR": "Negativa e Perguntas (じゃありません / か)",
-      "es": "Negación y Preguntas (じゃありません / か)"
+      "en": "じゃありません and か: saying no and asking",
+      "pt-BR": "じゃありません e か: negar e perguntar",
+      "es": "じゃありません y か: negar y preguntar"
     },
-    "explanations": {
-      "en": "Replace です with じゃありません for polite negation, and add か at the end to ask a yes/no question.",
-      "pt-BR": "Troque です por じゃありません para negar educadamente, e coloque か no fim para transformar em pergunta.",
-      "es": "Cambia です por じゃありません para negar con cortesía y añade か al final para preguntar."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say no, swap です for じゃありません. わたし は せんせい じゃありません means I am not a teacher.",
+          "pt-BR": "Para negar, troque です por じゃありません. わたし は せんせい じゃありません quer dizer eu não sou professor.",
+          "es": "Para negar, cambia です por じゃありません. わたし は せんせい じゃありません quiere decir no soy profesor."
+        },
+        "pattern": "A は B じゃありません"
+      },
+      {
+        "body": {
+          "en": "To ask, put か at the end of the sentence. It works like a spoken question mark.",
+          "pt-BR": "Para perguntar, ponha か no fim da frase. Ele funciona como um ponto de interrogação falado.",
+          "es": "Para preguntar, pon か al final de la frase. Funciona como un signo de interrogación hablado."
+        },
+        "pattern": "A は B です か"
+      },
+      {
+        "body": {
+          "en": "The word order does not change in a question: you only add か at the end. That is why the written sentence does not even need a question mark.",
+          "pt-BR": "A ordem das palavras não muda na pergunta: só entra o か no fim. Por isso a frase escrita nem precisa do ponto de interrogação.",
+          "es": "El orden de las palabras no cambia en la pregunta: solo se añade か al final. Por eso la frase escrita ni necesita el signo de interrogación."
+        },
+        "pattern": "ねこ です か"
+      },
+      {
+        "body": {
+          "en": "To answer, はい (hai) is yes and いいえ (iie) is no. Common mistake: forgetting か and stating instead of asking.",
+          "pt-BR": "Para responder, はい (hai) é sim e いいえ (iie) é não. Erro comum: esquecer o か e afirmar no lugar de perguntar.",
+          "es": "Para responder, はい (hai) es sí y いいえ (iie) es no. Error común: olvidar か y afirmar en lugar de preguntar."
+        },
+        "pattern": "はい　いいえ"
+      }
+    ],
     "examples": [
       {
         "sentence": "ねこ です か。",
+        "audio": "negation_ka_1",
         "tokens": [
           {
             "surface": "ねこ",
+            "reading": "neko",
             "gloss": {
               "en": "cat",
               "pt-BR": "gato",
@@ -29,18 +61,20 @@
           },
           {
             "surface": "です",
+            "reading": "desu",
             "gloss": {
-              "en": "is",
-              "pt-BR": "é",
-              "es": "es"
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
             }
           },
           {
             "surface": "か",
+            "reading": "ka",
             "gloss": {
-              "en": "?",
-              "pt-BR": "?",
-              "es": "?"
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
             }
           }
         ],
@@ -52,9 +86,11 @@
       },
       {
         "sentence": "いぬ じゃありません。",
+        "audio": "negation_ka_2",
         "tokens": [
           {
             "surface": "いぬ",
+            "reading": "inu",
             "gloss": {
               "en": "dog",
               "pt-BR": "cachorro",
@@ -63,10 +99,11 @@
           },
           {
             "surface": "じゃありません",
+            "reading": "ja arimasen",
             "gloss": {
-              "en": "is not",
-              "pt-BR": "não é",
-              "es": "no es"
+              "en": "is not (polite)",
+              "pt-BR": "não é (educado)",
+              "es": "no es (educado)"
             }
           }
         ],
@@ -75,22 +112,287 @@
           "pt-BR": "Não é um cachorro.",
           "es": "No es un perro."
         }
+      },
+      {
+        "sentence": "あなた は がくせい です か。",
+        "audio": "negation_ka_3",
+        "tokens": [
+          {
+            "surface": "あなた",
+            "reading": "anata",
+            "gloss": {
+              "en": "you",
+              "pt-BR": "você",
+              "es": "tú"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "がくせい",
+            "reading": "gakusei",
+            "gloss": {
+              "en": "student",
+              "pt-BR": "estudante",
+              "es": "estudiante"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is, am (polite)",
+              "pt-BR": "é, sou (educado)",
+              "es": "es, soy (educado)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes it a question",
+              "pt-BR": "faz a pergunta",
+              "es": "hace la pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Are you a student?",
+          "pt-BR": "Você é estudante?",
+          "es": "¿Eres estudiante?"
+        }
+      },
+      {
+        "sentence": "わたし は せんせい じゃありません。",
+        "audio": "negation_ka_4",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic (read wa)",
+              "pt-BR": "marca o assunto (lido wa)",
+              "es": "marca el tema (se lee wa)"
+            }
+          },
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "じゃありません",
+            "reading": "ja arimasen",
+            "gloss": {
+              "en": "is not (polite)",
+              "pt-BR": "não é (educado)",
+              "es": "no es (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am not a teacher.",
+          "pt-BR": "Eu não sou professor.",
+          "es": "No soy profesor."
+        }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:negation_ka:drill_1",
         "prompt": {
-          "en": "がくせい です ___。 (Are you a student?)",
-          "pt-BR": "がくせい です ___。 (Você é estudante?)",
-          "es": "がくせい です ___。 (¿Eres estudiante?)"
+          "en": "Complete it to make a question: are you a student?",
+          "pt-BR": "Complete para virar pergunta: você é estudante?",
+          "es": "Completa para que sea pregunta: ¿eres estudiante?"
         },
+        "sentence": "がくせい です ＿。",
         "options": [
           "か",
           "の",
           "も"
         ],
-        "correctOption": "か"
+        "answer": "か",
+        "why": {
+          "en": "か at the end turns the sentence into a question.",
+          "pt-BR": "か no fim transforma a frase em pergunta.",
+          "es": "か al final convierte la frase en pregunta."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:negation_ka:drill_2",
+        "prompt": {
+          "en": "Complete: I am not a student.",
+          "pt-BR": "Complete: eu não sou estudante.",
+          "es": "Completa: no soy estudiante."
+        },
+        "sentence": "わたし は がくせい ＿。",
+        "options": [
+          "じゃありません",
+          "です",
+          "か"
+        ],
+        "answer": "じゃありません",
+        "why": {
+          "en": "To say no, じゃありません takes the place of です.",
+          "pt-BR": "Para negar, じゃありません entra no lugar de です.",
+          "es": "Para negar, じゃありません ocupa el lugar de です."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:negation_ka:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "いぬ じゃありません。",
+        "options": [
+          {
+            "en": "It is not a dog.",
+            "pt-BR": "Não é um cachorro.",
+            "es": "No es un perro."
+          },
+          {
+            "en": "It is a dog.",
+            "pt-BR": "É um cachorro.",
+            "es": "Es un perro."
+          },
+          {
+            "en": "Is it a dog?",
+            "pt-BR": "É um cachorro?",
+            "es": "¿Es un perro?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "じゃありません says no: it is not.",
+          "pt-BR": "じゃありません nega: não é.",
+          "es": "じゃありません niega: no es."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:negation_ka:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "あなた は がくせい です か。",
+        "audio": "negation_ka_3",
+        "options": [
+          {
+            "en": "Are you a student?",
+            "pt-BR": "Você é estudante?",
+            "es": "¿Eres estudiante?"
+          },
+          {
+            "en": "You are a student.",
+            "pt-BR": "Você é estudante.",
+            "es": "Eres estudiante."
+          },
+          {
+            "en": "I am a student.",
+            "pt-BR": "Eu sou estudante.",
+            "es": "Soy estudiante."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The か at the end makes the question.",
+          "pt-BR": "O か no fim faz a pergunta.",
+          "es": "El か al final hace la pregunta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:negation_ka:build_1",
+        "prompt": {
+          "en": "Build the sentence: Are you a student?",
+          "pt-BR": "Monte a frase: Você é estudante?",
+          "es": "Arma la frase: ¿Eres estudiante?"
+        },
+        "blocks": [
+          "あなた",
+          "は",
+          "がくせい",
+          "です",
+          "か"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "The sentence is the same as the statement, with か at the end.",
+          "pt-BR": "A frase é igual à afirmação, com か no fim.",
+          "es": "La frase es igual a la afirmación, con か al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:negation_ka:build_2",
+        "prompt": {
+          "en": "Build the sentence: I am not a teacher.",
+          "pt-BR": "Monte a frase: Eu não sou professor.",
+          "es": "Arma la frase: No soy profesor."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "せんせい",
+          "じゃありません"
+        ],
+        "extra": [
+          "か"
+        ],
+        "why": {
+          "en": "じゃありません goes at the end, where です would be.",
+          "pt-BR": "じゃありません fica no fim, onde estaria です.",
+          "es": "じゃありません va al final, donde estaría です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:negation_ka:listen_1",
+        "prompt": {
+          "en": "Listen and pick the sentence you heard.",
+          "pt-BR": "Ouça e escolha a frase que você ouviu.",
+          "es": "Escucha y elige la frase que oíste."
+        },
+        "audio": "negation_ka_1",
+        "options": [
+          "ねこ です か。",
+          "ねこ です。"
+        ],
+        "answer": "ねこ です か。",
+        "why": {
+          "en": "You heard ka at the end: it is a question.",
+          "pt-BR": "Você ouviu o ka no fim: é uma pergunta.",
+          "es": "Escuchaste ka al final: es una pregunta."
+        }
       }
     ]
   }

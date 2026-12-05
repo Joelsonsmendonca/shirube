@@ -11,6 +11,16 @@
         "en": "umbrella",
         "pt-BR": "guarda-chuva",
         "es": "paraguas"
+      },
+      "example": {
+        "sentence": "これ は わたし の かさ です。",
+        "reading": "kore wa watashi no kasa desu.",
+        "translations": {
+          "en": "This is my umbrella.",
+          "pt-BR": "Este é o meu guarda-chuva.",
+          "es": "Este es mi paraguas."
+        },
+        "audio": "w_kasa"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "clock, watch",
         "pt-BR": "relógio",
         "es": "reloj"
+      },
+      "example": {
+        "sentence": "あたらしい とけい です。",
+        "reading": "atarashii tokei desu.",
+        "translations": {
+          "en": "It is a new watch.",
+          "pt-BR": "É um relógio novo.",
+          "es": "Es un reloj nuevo."
+        },
+        "audio": "w_tokei"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "telephone",
         "pt-BR": "telefone",
         "es": "teléfono"
+      },
+      "example": {
+        "sentence": "でんわ を かけます。",
+        "reading": "denwa o kakemasu.",
+        "translations": {
+          "en": "I make a phone call.",
+          "pt-BR": "Eu faço uma ligação.",
+          "es": "Hago una llamada."
+        },
+        "audio": "w_denwa"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "photo",
         "pt-BR": "foto",
         "es": "foto"
+      },
+      "example": {
+        "sentence": "しゃしん を とります。",
+        "reading": "shashin o torimasu.",
+        "translations": {
+          "en": "I take a photo.",
+          "pt-BR": "Eu tiro uma foto.",
+          "es": "Saco una foto."
+        },
+        "audio": "w_shashin"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "bag",
         "pt-BR": "bolsa",
         "es": "bolso"
+      },
+      "example": {
+        "sentence": "かばん は どこ です か。",
+        "reading": "kaban wa doko desu ka.",
+        "translations": {
+          "en": "Where is the bag?",
+          "pt-BR": "Onde está a bolsa?",
+          "es": "¿Dónde está el bolso?"
+        },
+        "audio": "w_kaban"
       }
     },
     {
@@ -71,6 +121,16 @@
         "en": "money",
         "pt-BR": "dinheiro",
         "es": "dinero"
+      },
+      "example": {
+        "sentence": "おかね が ありません。",
+        "reading": "okane ga arimasen.",
+        "translations": {
+          "en": "I have no money.",
+          "pt-BR": "Não tenho dinheiro.",
+          "es": "No tengo dinero."
+        },
+        "audio": "w_okane"
       }
     },
     {
@@ -83,6 +143,16 @@
         "en": "camera",
         "pt-BR": "câmera",
         "es": "cámara"
+      },
+      "example": {
+        "sentence": "カメラ で しゃしん を とります。",
+        "reading": "kamera de shashin o torimasu.",
+        "translations": {
+          "en": "I take photos with a camera.",
+          "pt-BR": "Tiro fotos com a câmera.",
+          "es": "Saco fotos con la cámara."
+        },
+        "audio": "w_kamera"
       }
     },
     {
@@ -95,6 +165,16 @@
         "en": "pen",
         "pt-BR": "caneta",
         "es": "bolígrafo"
+      },
+      "example": {
+        "sentence": "ペン を かして ください。",
+        "reading": "pen o kashite kudasai.",
+        "translations": {
+          "en": "Please lend me a pen.",
+          "pt-BR": "Me empresta uma caneta, por favor.",
+          "es": "Préstame un bolígrafo, por favor."
+        },
+        "audio": "w_pen"
       }
     },
     {
@@ -107,6 +187,16 @@
         "en": "TV",
         "pt-BR": "televisão",
         "es": "televisión"
+      },
+      "example": {
+        "sentence": "テレビ を みます。",
+        "reading": "terebi o mimasu.",
+        "translations": {
+          "en": "I watch TV.",
+          "pt-BR": "Eu vejo televisão.",
+          "es": "Veo la televisión."
+        },
+        "audio": "w_terebi"
       }
     },
     {
@@ -119,6 +209,16 @@
         "en": "radio",
         "pt-BR": "rádio",
         "es": "radio"
+      },
+      "example": {
+        "sentence": "ラジオ を ききます。",
+        "reading": "rajio o kikimasu.",
+        "translations": {
+          "en": "I listen to the radio.",
+          "pt-BR": "Eu escuto rádio.",
+          "es": "Escucho la radio."
+        },
+        "audio": "w_rajio"
       }
     },
     {
@@ -131,6 +231,16 @@
         "en": "smartphone",
         "pt-BR": "celular",
         "es": "móvil"
+      },
+      "example": {
+        "sentence": "あたらしい スマホ を かいました。",
+        "reading": "atarashii sumaho o kaimashita.",
+        "translations": {
+          "en": "I bought a new smartphone.",
+          "pt-BR": "Comprei um celular novo.",
+          "es": "Compré un móvil nuevo."
+        },
+        "audio": "w_sumaho"
       }
     },
     {
@@ -143,6 +253,16 @@
         "en": "knife",
         "pt-BR": "faca",
         "es": "cuchillo"
+      },
+      "example": {
+        "sentence": "ナイフ で きります。",
+        "reading": "naifu de kirimasu.",
+        "translations": {
+          "en": "I cut with a knife.",
+          "pt-BR": "Eu corto com a faca.",
+          "es": "Corto con el cuchillo."
+        },
+        "audio": "w_naifu"
       }
     },
     {
@@ -155,6 +275,16 @@
         "en": "face mask",
         "pt-BR": "máscara",
         "es": "mascarilla"
+      },
+      "example": {
+        "sentence": "マスク を します。",
+        "reading": "masuku o shimasu.",
+        "translations": {
+          "en": "I wear a mask.",
+          "pt-BR": "Eu uso máscara.",
+          "es": "Me pongo la mascarilla."
+        },
+        "audio": "w_masuku"
       }
     }
   ]

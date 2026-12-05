@@ -9,6 +9,8 @@ class StudyContent {
   const StudyContent({
     required this.words,
     required this.lessons,
+    this.writingLessons = const <GrammarLesson>[],
+    this.readings = const <GrammarLesson>[],
     this.kanji = const <StudyItem>[],
     this.kanjiBatches = const <StudyBatch>[],
   });
@@ -25,23 +27,28 @@ class StudyContent {
       for (final path in index.words)
         ..._inFile(path, files, StudyContentCodec.parseWords),
     ];
-    final lessons = <GrammarLesson>[
-      for (final path in index.grammar)
-        _inFile(path, files, StudyContentCodec.parseGrammarLesson),
-    ]..sort((a, b) => a.order.compareTo(b.order));
+    final lessons = _lessons(index.grammar, files, LessonKind.grammar);
+    final writing = _lessons(index.writing, files, LessonKind.writing);
+    final readings = _lessons(index.reading, files, LessonKind.reading);
     final kanji = <StudyItem>[
       for (final path in index.kanji)
         ..._inFile(path, files, StudyContentCodec.parseKanji),
     ];
 
     _unique(words.map((w) => w.id));
-    _unique(lessons.map((l) => l.id));
+    final all = <GrammarLesson>[...lessons, ...writing, ...readings];
+    _unique(all.map((l) => l.id));
     _unique(lessons.map((l) => 'order ${l.order}'));
-    _unique(lessons.expand((l) => l.drills).map((d) => d.srsItemId));
+    _unique(writing.map((l) => 'writing order ${l.order}'));
+    _unique(readings.map((l) => 'reading after ${l.after!.name}'));
+    _unique(all.expand((l) => l.exercises).map((e) => e.srsItemId));
     _unique(kanji.map((k) => k.id));
     return StudyContent(
       words: List<WordEntry>.unmodifiable(words),
       lessons: List<GrammarLesson>.unmodifiable(lessons),
+      writingLessons: List<GrammarLesson>.unmodifiable(writing),
+      readings: List<GrammarLesson>.unmodifiable(
+          readings..sort((a, b) => a.after!.index.compareTo(b.after!.index))),
       kanji: List<StudyItem>.unmodifiable(kanji),
       kanjiBatches: List<StudyBatch>.unmodifiable(_batchesOf(kanji)),
     );
@@ -52,6 +59,14 @@ class StudyContent {
 
   final List<WordEntry> words;
   final List<GrammarLesson> lessons;
+
+  /// How the script works (the three scripts, dakuten, yoon...), each placed
+  /// right before the batch or lesson that needs it.
+  final List<GrammarLesson> writingLessons;
+
+  /// A short text at the end of each stage of the path, read for its own
+  /// sake: it stays out of the daily goal and the review.
+  final List<GrammarLesson> readings;
   final List<StudyItem> kanji;
   final List<StudyBatch> kanjiBatches;
 
@@ -84,6 +99,21 @@ class StudyContent {
           },
         ),
     ];
+  }
+
+  static List<GrammarLesson> _lessons(
+      List<String> paths, Map<String, String> files, LessonKind kind) {
+    return <GrammarLesson>[
+      for (final path in paths)
+        _inFile(path, files, (raw) {
+          final lesson = StudyContentCodec.parseGrammarLesson(raw);
+          if (lesson.kind != kind) {
+            throw const DomainError('CATALOG_INVALID_FIELD',
+                <String, Object?>{'field': 'lesson.kind'});
+          }
+          return lesson;
+        }),
+    ]..sort((a, b) => a.order.compareTo(b.order));
   }
 
   static T _inFile<T>(

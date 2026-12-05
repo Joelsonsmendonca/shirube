@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:small_tsu_long_vowels",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 3,
+    "titles": {
+      "en": "Small っ and long vowels",
+      "pt-BR": "っ pequeno e vogais longas",
+      "es": "っ pequeña y vocales largas"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "A small っ has no sound of its own. It makes a short pause and doubles the next consonant: ki-t-te.",
+          "pt-BR": "Um っ pequeno não tem som próprio. Ele faz uma pausa curta e dobra a consoante seguinte: ki-t-te.",
+          "es": "Una っ pequeña no tiene sonido propio. Hace una pausa corta y dobla la consonante siguiente: ki-t-te."
+        },
+        "pattern": "きって"
+      },
+      {
+        "body": {
+          "en": "A repeated vowel is said longer. おかあさん is o-kaa-san, with a stretched a.",
+          "pt-BR": "Uma vogal repetida é falada mais longa. おかあさん é o-kaa-san, com o a esticado.",
+          "es": "Una vocal repetida se dice más larga. おかあさん es o-kaa-san, con la a estirada."
+        },
+        "pattern": "おかあさん"
+      },
+      {
+        "body": {
+          "en": "In katakana, the dash ー stretches the vowel before it. コーヒー reads koo-hii, coffee.",
+          "pt-BR": "No katakana, o traço ー estica a vogal de antes. コーヒー se lê koo-hii, café.",
+          "es": "En katakana, la raya ー estira la vocal anterior. コーヒー se lee koo-hii, café."
+        },
+        "pattern": "コーヒー"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "きって",
+        "audio": "small_tsu_long_vowels_1",
+        "tokens": [
+          {
+            "surface": "きって",
+            "reading": "kitte",
+            "gloss": {
+              "en": "stamp",
+              "pt-BR": "selo",
+              "es": "sello"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Stamp: the pause between ki and te comes from っ.",
+          "pt-BR": "Selo: a pausa entre ki e te vem do っ.",
+          "es": "Sello: la pausa entre ki y te viene de っ."
+        }
+      },
+      {
+        "sentence": "おかあさん",
+        "audio": "small_tsu_long_vowels_2",
+        "tokens": [
+          {
+            "surface": "おかあさん",
+            "reading": "okaasan",
+            "gloss": {
+              "en": "mother",
+              "pt-BR": "mãe",
+              "es": "madre"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Mother: the a is said longer.",
+          "pt-BR": "Mãe: o a é falado mais longo.",
+          "es": "Madre: la a se dice más larga."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:small_tsu_long_vowels:q1",
+        "prompt": {
+          "en": "Listen and pick the word.",
+          "pt-BR": "Ouça e escolha a palavra.",
+          "es": "Escucha y elige la palabra."
+        },
+        "audio": "small_tsu_kitte",
+        "options": [
+          "きて",
+          "きって"
+        ],
+        "answer": "きって",
+        "why": {
+          "en": "You heard the pause in kitte, and the small っ is what writes that pause.",
+          "pt-BR": "Você ouviu a pausa de kitte, e é o っ pequeno que escreve essa pausa.",
+          "es": "Escuchaste la pausa de kitte, y la っ pequeña es la que escribe esa pausa."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:small_tsu_long_vowels:q2",
+        "prompt": {
+          "en": "Which part is said longer?",
+          "pt-BR": "Qual parte é falada mais longa?",
+          "es": "¿Qué parte se dice más larga?"
+        },
+        "sentence": "おかあさん",
+        "options": [
+          {
+            "en": "o",
+            "pt-BR": "o",
+            "es": "o"
+          },
+          {
+            "en": "kaa",
+            "pt-BR": "kaa",
+            "es": "kaa"
+          },
+          {
+            "en": "san",
+            "pt-BR": "san",
+            "es": "san"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "あ after か repeats the a, so ka becomes kaa.",
+          "pt-BR": "あ depois de か repete o a, então ka fica kaa.",
+          "es": "あ después de か repite la a, así que ka pasa a kaa."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:small_tsu_long_vowels:q3",
+        "prompt": {
+          "en": "What does the small っ do here?",
+          "pt-BR": "O que o っ pequeno faz aqui?",
+          "es": "¿Qué hace aquí la っ pequeña?"
+        },
+        "sentence": "きって",
+        "options": [
+          {
+            "en": "A short pause before te",
+            "pt-BR": "Uma pausa curta antes de te",
+            "es": "Una pausa corta antes de te"
+          },
+          {
+            "en": "A tsu sound",
+            "pt-BR": "Um som de tsu",
+            "es": "Un sonido tsu"
+          },
+          {
+            "en": "Nothing",
+            "pt-BR": "Nada",
+            "es": "Nada"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The small っ is not read tsu: it becomes a pause.",
+          "pt-BR": "O っ pequeno não se lê tsu: ele vira uma pausa.",
+          "es": "La っ pequeña no se lee tsu: se convierte en una pausa."
+        }
+      }
+    ],
+    "before": "ja:hiragana:dakuten_1",
+    "teaches": [
+      "っ",
+      "ッ",
+      "ー"
+    ]
+  }
+}

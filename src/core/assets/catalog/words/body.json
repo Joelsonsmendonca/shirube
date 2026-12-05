@@ -11,6 +11,16 @@
         "en": "head",
         "pt-BR": "cabeça",
         "es": "cabeza"
+      },
+      "example": {
+        "sentence": "あたま が いたい です。",
+        "reading": "atama ga itai desu.",
+        "translations": {
+          "en": "I have a headache.",
+          "pt-BR": "Estou com dor de cabeça.",
+          "es": "Me duele la cabeza."
+        },
+        "audio": "w_atama"
       }
     },
     {
@@ -23,6 +33,16 @@
         "en": "face",
         "pt-BR": "rosto",
         "es": "cara"
+      },
+      "example": {
+        "sentence": "かお を あらいます。",
+        "reading": "kao o araimasu.",
+        "translations": {
+          "en": "I wash my face.",
+          "pt-BR": "Eu lavo o rosto.",
+          "es": "Me lavo la cara."
+        },
+        "audio": "w_kao"
       }
     },
     {
@@ -35,6 +55,16 @@
         "en": "mouth",
         "pt-BR": "boca",
         "es": "boca"
+      },
+      "example": {
+        "sentence": "くち を あけて ください。",
+        "reading": "kuchi o akete kudasai.",
+        "translations": {
+          "en": "Please open your mouth.",
+          "pt-BR": "Abra a boca, por favor.",
+          "es": "Abre la boca, por favor."
+        },
+        "audio": "w_kuchi"
       }
     },
     {
@@ -47,6 +77,16 @@
         "en": "ear",
         "pt-BR": "orelha",
         "es": "oreja"
+      },
+      "example": {
+        "sentence": "うさぎ の みみ は ながい です。",
+        "reading": "usagi no mimi wa nagai desu.",
+        "translations": {
+          "en": "The rabbit's ears are long.",
+          "pt-BR": "As orelhas do coelho são compridas.",
+          "es": "Las orejas del conejo son largas."
+        },
+        "audio": "w_mimi"
       }
     },
     {
@@ -59,6 +99,16 @@
         "en": "leg, foot",
         "pt-BR": "perna, pé",
         "es": "pierna, pie"
+      },
+      "example": {
+        "sentence": "あし が いたい です。",
+        "reading": "ashi ga itai desu.",
+        "translations": {
+          "en": "My leg hurts.",
+          "pt-BR": "Estou com dor na perna.",
+          "es": "Me duele la pierna."
+        },
+        "audio": "w_ashi"
       }
     }
   ]

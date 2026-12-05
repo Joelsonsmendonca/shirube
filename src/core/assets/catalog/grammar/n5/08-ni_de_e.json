@@ -1,26 +1,58 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lesson": {
     "id": "ja:grammar:ni_de_e",
     "language": "ja",
+    "kind": "grammar",
     "level": "N5",
     "order": 8,
     "titles": {
-      "en": "Place & Movement: に, で, and へ",
-      "pt-BR": "Lugar e Movimento: に, で e へ",
-      "es": "Lugar y Movimiento: に, で y へ"
+      "en": "に, で and へ: where to and where",
+      "pt-BR": "に, で e へ: para onde e onde",
+      "es": "に, で y へ: adónde y dónde"
     },
-    "explanations": {
-      "en": "Use で where an action happens, に for destination/specific time, and へ (pronounced \"e\") for direction.",
-      "pt-BR": "Use で onde uma ação acontece, に para destino/horário exato, e へ (lido \"e\") para direção.",
-      "es": "Usa で donde ocurre una acción, に para destino u hora exacta, y へ (se lee \"e\") para dirección."
-    },
+    "steps": [
+      {
+        "body": {
+          "en": "へ marks the direction and reads e. えき へ いきます is I go to the station.",
+          "pt-BR": "へ marca a direção e se lê e. えき へ いきます é vou para a estação.",
+          "es": "へ marca la dirección y se lee e. えき へ いきます es voy a la estación."
+        },
+        "pattern": "えき へ いきます"
+      },
+      {
+        "body": {
+          "en": "に also marks the destination, almost like へ. It also marks an exact time and where something is.",
+          "pt-BR": "に também marca o destino, quase igual a へ. Ele ainda marca a hora exata e onde algo está.",
+          "es": "に también marca el destino, casi igual que へ. Además marca la hora exacta y dónde está algo."
+        },
+        "pattern": "えき に いきます"
+      },
+      {
+        "body": {
+          "en": "で marks where an action happens. いえ で たべます is I eat at home.",
+          "pt-BR": "で marca onde uma ação acontece. いえ で たべます é como em casa.",
+          "es": "で marca dónde ocurre una acción. いえ で たべます es como en casa."
+        },
+        "pattern": "いえ で たべます"
+      },
+      {
+        "body": {
+          "en": "Common mistake: using に for where you do something. If the sentence has an action like eating or reading, the place takes で.",
+          "pt-BR": "Erro comum: usar に para onde se faz algo. Se a frase tem uma ação como comer ou ler, o lugar leva で.",
+          "es": "Error común: usar に para dónde se hace algo. Si la frase tiene una acción como comer o leer, el lugar lleva で."
+        },
+        "pattern": "で ＝ onde se faz"
+      }
+    ],
     "examples": [
       {
         "sentence": "えき へ いきます。",
+        "audio": "ni_de_e_1",
         "tokens": [
           {
             "surface": "えき",
+            "reading": "eki",
             "gloss": {
               "en": "station",
               "pt-BR": "estação",
@@ -29,32 +61,36 @@
           },
           {
             "surface": "へ",
+            "reading": "e",
             "gloss": {
-              "en": "toward",
-              "pt-BR": "para",
-              "es": "hacia"
+              "en": "marks the direction (read e)",
+              "pt-BR": "marca a direção (lido e)",
+              "es": "marca la dirección (se lee e)"
             }
           },
           {
             "surface": "いきます",
+            "reading": "ikimasu",
             "gloss": {
-              "en": "go",
-              "pt-BR": "vou",
-              "es": "voy"
+              "en": "to go (polite)",
+              "pt-BR": "ir (educado)",
+              "es": "ir (educado)"
             }
           }
         ],
         "translations": {
-          "en": "I go toward the station.",
+          "en": "I go to the station.",
           "pt-BR": "Eu vou para a estação.",
-          "es": "Voy hacia la estación."
+          "es": "Voy a la estación."
         }
       },
       {
         "sentence": "いえ で たべます。",
+        "audio": "ni_de_e_2",
         "tokens": [
           {
             "surface": "いえ",
+            "reading": "ie",
             "gloss": {
               "en": "house",
               "pt-BR": "casa",
@@ -63,18 +99,20 @@
           },
           {
             "surface": "で",
+            "reading": "de",
             "gloss": {
-              "en": "at (action)",
-              "pt-BR": "em (ação)",
-              "es": "en (acción)"
+              "en": "marks where the action happens",
+              "pt-BR": "marca onde a ação acontece",
+              "es": "marca dónde ocurre la acción"
             }
           },
           {
             "surface": "たべます",
+            "reading": "tabemasu",
             "gloss": {
-              "en": "eat",
-              "pt-BR": "como",
-              "es": "como"
+              "en": "to eat (polite)",
+              "pt-BR": "comer (educado)",
+              "es": "comer (educado)"
             }
           }
         ],
@@ -83,22 +121,277 @@
           "pt-BR": "Eu como em casa.",
           "es": "Como en casa."
         }
+      },
+      {
+        "sentence": "がっこう に いきます。",
+        "audio": "ni_de_e_3",
+        "tokens": [
+          {
+            "surface": "がっこう",
+            "reading": "gakkou",
+            "gloss": {
+              "en": "school",
+              "pt-BR": "escola",
+              "es": "escuela"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks a destination, place or time",
+              "pt-BR": "marca destino, lugar ou hora",
+              "es": "marca destino, lugar u hora"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "to go (polite)",
+              "pt-BR": "ir (educado)",
+              "es": "ir (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I go to school.",
+          "pt-BR": "Eu vou à escola.",
+          "es": "Voy a la escuela."
+        }
+      },
+      {
+        "sentence": "こうえん で ほん を よみます。",
+        "audio": "ni_de_e_4",
+        "tokens": [
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks where the action happens",
+              "pt-BR": "marca onde a ação acontece",
+              "es": "marca dónde ocurre la acción"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks what receives the action (read o)",
+              "pt-BR": "marca o que recebe a ação (lido o)",
+              "es": "marca lo que recibe la acción (se lee o)"
+            }
+          },
+          {
+            "surface": "よみます",
+            "reading": "yomimasu",
+            "gloss": {
+              "en": "to read (polite)",
+              "pt-BR": "ler (educado)",
+              "es": "leer (educado)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I read a book in the park.",
+          "pt-BR": "Eu leio um livro no parque.",
+          "es": "Leo un libro en el parque."
+        }
       }
     ],
-    "drills": [
+    "exercises": [
       {
+        "type": "choose",
         "srsItemId": "ja:grammar:ni_de_e:drill_1",
         "prompt": {
-          "en": "いえ ___ すし を たべます。 (at home)",
-          "pt-BR": "いえ ___ すし を たべます。 (em casa)",
-          "es": "いえ ___ すし を たべます。 (en casa)"
+          "en": "Complete: I eat sushi at home.",
+          "pt-BR": "Complete: eu como sushi em casa.",
+          "es": "Completa: como sushi en casa."
         },
+        "sentence": "いえ ＿ すし を たべます。",
         "options": [
           "で",
           "を",
           "か"
         ],
-        "correctOption": "で"
+        "answer": "で",
+        "why": {
+          "en": "Eating is an action, so the place takes で.",
+          "pt-BR": "Comer é uma ação, então o lugar leva で.",
+          "es": "Comer es una acción, así que el lugar lleva で."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ni_de_e:drill_2",
+        "prompt": {
+          "en": "Complete: I go to the station.",
+          "pt-BR": "Complete: vou para a estação.",
+          "es": "Completa: voy a la estación."
+        },
+        "sentence": "えき ＿ いきます。",
+        "options": [
+          "へ",
+          "で",
+          "を"
+        ],
+        "answer": "へ",
+        "why": {
+          "en": "へ marks where you are going.",
+          "pt-BR": "へ marca para onde se vai.",
+          "es": "へ marca adónde se va."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ni_de_e:drill_3",
+        "prompt": {
+          "en": "How is へ read in this sentence?",
+          "pt-BR": "Como se lê o へ desta frase?",
+          "es": "¿Cómo se lee へ en esta frase?"
+        },
+        "sentence": "えき へ いきます。",
+        "options": [
+          "e",
+          "he"
+        ],
+        "answer": "e",
+        "why": {
+          "en": "As a particle, へ reads e.",
+          "pt-BR": "Como partícula, へ se lê e.",
+          "es": "Como partícula, へ se lee e."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ni_de_e:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "こうえん で ほん を よみます。",
+        "options": [
+          {
+            "en": "I read a book in the park.",
+            "pt-BR": "Eu leio um livro no parque.",
+            "es": "Leo un libro en el parque."
+          },
+          {
+            "en": "I go to the park.",
+            "pt-BR": "Eu vou ao parque.",
+            "es": "Voy al parque."
+          },
+          {
+            "en": "I buy a book.",
+            "pt-BR": "Eu compro um livro.",
+            "es": "Compro un libro."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "こうえん で: the park is where the reading happens.",
+          "pt-BR": "こうえん で: no parque é onde a leitura acontece.",
+          "es": "こうえん で: el parque es donde ocurre la lectura."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ni_de_e:meaning_2",
+        "prompt": {
+          "en": "Listen and read. What does the sentence mean?",
+          "pt-BR": "Ouça e leia. O que a frase quer dizer?",
+          "es": "Escucha y lee. ¿Qué quiere decir la frase?"
+        },
+        "sentence": "がっこう に いきます。",
+        "audio": "ni_de_e_3",
+        "options": [
+          {
+            "en": "I go to school.",
+            "pt-BR": "Eu vou à escola.",
+            "es": "Voy a la escuela."
+          },
+          {
+            "en": "I eat at school.",
+            "pt-BR": "Eu como na escola.",
+            "es": "Como en la escuela."
+          },
+          {
+            "en": "I study at home.",
+            "pt-BR": "Eu estudo em casa.",
+            "es": "Estudio en casa."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "に marks the destination, and いきます is to go.",
+          "pt-BR": "に marca o destino, e いきます é ir.",
+          "es": "に marca el destino, y いきます es ir."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ni_de_e:build_1",
+        "prompt": {
+          "en": "Build the sentence: I eat at home.",
+          "pt-BR": "Monte a frase: Eu como em casa.",
+          "es": "Arma la frase: Como en casa."
+        },
+        "blocks": [
+          "いえ",
+          "で",
+          "たべます"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "Eating is an action, so the place takes で.",
+          "pt-BR": "Comer é uma ação, então o lugar leva で.",
+          "es": "Comer es una acción, así que el lugar lleva で."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ni_de_e:build_2",
+        "prompt": {
+          "en": "Build the sentence: I read a book in the park.",
+          "pt-BR": "Monte a frase: Eu leio um livro no parque.",
+          "es": "Arma la frase: Leo un libro en el parque."
+        },
+        "blocks": [
+          "こうえん",
+          "で",
+          "ほん",
+          "を",
+          "よみます"
+        ],
+        "extra": [
+          "へ"
+        ],
+        "why": {
+          "en": "The park takes で, the book takes を, and the verb closes it.",
+          "pt-BR": "O parque leva で, o livro leva を, e o verbo fecha.",
+          "es": "El parque lleva で, el libro lleva を, y el verbo cierra."
+        }
       }
     ]
   }

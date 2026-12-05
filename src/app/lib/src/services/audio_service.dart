@@ -4,6 +4,7 @@ abstract interface class AudioService {
   Future<bool> playKanaReading(String reading);
   Future<bool> playWordId(String wordId);
   Future<bool> playKanjiId(String kanjiId);
+  Future<bool> playSentence(String audioId);
   Future<void> dispose();
 }
 
@@ -16,6 +17,9 @@ class NoopAudioService implements AudioService {
 
   @override
   Future<bool> playKanjiId(String kanjiId) async => true;
+
+  @override
+  Future<bool> playSentence(String audioId) async => true;
 
   @override
   Future<void> dispose() async {}
@@ -42,6 +46,10 @@ class OfflineAudioService implements AudioService {
     final slug = kanjiId.split(':').last.toLowerCase();
     return _playAsset('audio/kanji_$slug.mp3');
   }
+
+  @override
+  Future<bool> playSentence(String audioId) =>
+      _playAsset('audio/sentence_$audioId.mp3');
 
   Future<bool> _playAsset(String assetPath) async {
     try {

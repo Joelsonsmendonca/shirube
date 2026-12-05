@@ -24,3 +24,5 @@ flutter:
     - assets/catalog/grammar/pre-n5/
     - assets/catalog/grammar/n5/
     - assets/catalog/kanji/
+    - assets/catalog/writing/
+    - assets/catalog/reading/
