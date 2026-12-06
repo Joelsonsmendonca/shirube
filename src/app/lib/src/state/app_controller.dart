@@ -115,6 +115,10 @@ class AppController extends ChangeNotifier {
   int get reminderHour => _reminderHour;
   int get reminderMinute => _reminderMinute;
   bool get reminderPermissionDenied => _reminderPermissionDenied;
+
+  static const bool selfUpdateDisabled =
+      bool.fromEnvironment('DISABLE_SELF_UPDATE');
+  bool get selfUpdateEnabled => !selfUpdateDisabled;
   BatchProgress get batchProgress => _batchProgress;
   AiTutorConfig get aiConfig => _aiConfig;
   String get currentVersion => _updater.currentVersion;
@@ -347,6 +351,9 @@ class AppController extends ChangeNotifier {
 
     _loaded = true;
     await _syncHomeWidget();
+    if (_reminderEnabled) {
+      await _syncReminders();
+    }
     notifyListeners();
   }
 
@@ -476,6 +483,11 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> _syncReminders() async {
+    final today = todayLocal;
+    final rolledBackDate =
+        streak.lastActiveDate != null && streak.lastActiveDate! > today
+            ? streak.lastActiveDate
+            : null;
     final decision = await _reminders.syncSchedule(
       preferences: ReminderPreferences(
         enabled: _reminderEnabled,
@@ -486,7 +498,7 @@ class AppController extends ChangeNotifier {
       completedToday: dailyGoal.met,
       title: t('reminder.title'),
       body: t('reminder.body', <String, Object>{'count': dueReviewCount}),
-      lastCompletedDate: streak.lastActiveDate,
+      lastCompletedDate: dailyGoal.met ? today : rolledBackDate,
     );
     _reminderPermissionDenied =
         decision.action == ReminderAction.permissionDenied;
@@ -584,7 +596,7 @@ class AppController extends ChangeNotifier {
   UpdateCheckResult? get launchDetectedUpdate => _launchDetectedUpdate;
 
   Future<void> checkForUpdatesOnLaunch() async {
-    if (kIsWeb) return;
+    if (kIsWeb || selfUpdateDisabled) return;
     final today = todayLocal;
     if (!AutoUpdateCheckSchedule.isDue(
         lastCheckedOn: _lastUpdateCheckOn, today: today)) {

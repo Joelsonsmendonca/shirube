@@ -83,7 +83,46 @@ jobs:
           }
           iscc /DMyAppVersion="$cleanVer" packaging\windows\shirube.iss
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload unsigned Windows installer for SignPath
+        id: upload-unsigned-windows
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-installer-windows
+          path: src/app/dist/windows/*.exe
+
+      - name: Sign Windows installer with SignPath Foundation
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: shirube
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: windows-installer
+          github-artifact-id: ${{ steps.upload-unsigned-windows.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: src/app/dist/windows-signed
+
+      - name: Verify signed Windows installer output
+        if: vars.SIGNPATH_ENABLED == 'true'
+        shell: pwsh
+        run: |
+          $signed = Get-ChildItem -Path src/app/dist/windows-signed -Filter '*.exe' -ErrorAction SilentlyContinue
+          if (-not $signed) {
+            throw 'SignPath signing did not produce a signed .exe; refusing unsigned fallback.'
+          }
+
+      - name: Upload signed Windows installer
+        if: vars.SIGNPATH_ENABLED == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-windows
+          path: src/app/dist/windows-signed/*.exe
+
+      - name: Upload Windows installer (pre-SignPath)
+        if: vars.SIGNPATH_ENABLED != 'true'
+        uses: actions/upload-artifact@v4
         with:
           name: installer-windows
           path: src/app/dist/windows/*

@@ -1,0 +1,4 @@
+- Botão Voltar nas explicações e exemplos da aula, mais revisão rápida da explicação durante os exercícios.
+- Desfazer último traço na escrita livre, revisão e palavras, além de seta de direção no traço guiado.
+- Correção das notificações diárias offline no Android (fuso horário local, receivers e agendamento de 7 dias).
+- Vibração tátil sutil, transições suaves, atalhos de teclado no PC e busca/filtros na aba Palavras.

@@ -110,5 +110,73 @@ void main() {
       expect(decision.cancelTodayPending, isTrue);
       expect(decision.triggerDate, equals(CivilDate(2026, 12, 7)));
     });
+
+    test(
+        'computeUpcoming returns a rolling 7-day window starting from the first eligible day',
+        () {
+      final dates = ReminderScheduler.computeUpcomingDates(
+        preferences: prefs,
+        nowLocal: LocalWallClock(
+          date: CivilDate(2026, 12, 5),
+          hour: 18,
+          minute: 0,
+        ),
+        completedToday: true,
+        permissionGranted: true,
+        count: 7,
+      );
+
+      expect(dates, hasLength(7));
+      expect(dates.first, equals(CivilDate(2026, 12, 6)));
+      expect(dates.last, equals(CivilDate(2026, 12, 12)));
+    });
+
+    test('computeUpcoming skips inactive weekdays across multiple weeks', () {
+      const weekdaysOnly = ReminderPreferences(
+        enabled: true,
+        hour: 9,
+        minute: 0,
+        activeWeekdays: <int>{1, 3, 5}, // Mon, Wed, Fri
+      );
+
+      final dates = ReminderScheduler.computeUpcomingDates(
+        preferences: weekdaysOnly,
+        nowLocal: LocalWallClock(
+          date: CivilDate(2026, 12, 5), // Saturday
+          hour: 8,
+          minute: 0,
+        ),
+        completedToday: false,
+        permissionGranted: true,
+        count: 4,
+      );
+
+      expect(
+        dates,
+        equals(<CivilDate>[
+          CivilDate(2026, 12, 7), // Mon
+          CivilDate(2026, 12, 9), // Wed
+          CivilDate(2026, 12, 11), // Fri
+          CivilDate(2026, 12, 14), // Mon
+        ]),
+      );
+    });
+
+    test('computeUpcoming returns empty list when disabled or denied', () {
+      expect(
+        ReminderScheduler.computeUpcomingDates(
+          preferences: prefs,
+          nowLocal: LocalWallClock(
+            date: CivilDate(2026, 12, 5),
+            hour: 10,
+            minute: 0,
+          ),
+          completedToday: false,
+          permissionGranted: false,
+          count: 7,
+        ),
+        isEmpty,
+      );
+    });
   });
 }

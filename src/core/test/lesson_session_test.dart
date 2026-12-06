@@ -95,4 +95,54 @@ void main() {
       ..next();
     expect(() => s.next(), throwsStateError);
   });
+
+  test('previous walks back through explanations and examples, stopping at 0',
+      () {
+    final s = LessonSession(_lesson());
+    expect(s.canGoBack, isFalse);
+    expect(() => s.previous(), throwsStateError);
+
+    s.next();
+    expect(s.position, 1);
+    expect(s.canGoBack, isTrue);
+    s.next();
+    expect(s.current, isA<ExampleScreen>());
+    expect(s.canGoBack, isTrue);
+
+    s.previous();
+    expect(s.position, 1);
+    expect((s.current as StepScreen).step.bodyFor('en'), 'Two.');
+    s.previous();
+    expect(s.position, 0);
+    expect((s.current as StepScreen).step.bodyFor('en'), 'One.');
+    expect(s.canGoBack, isFalse);
+  });
+
+  test('can go back from the first unanswered exercise to the last example',
+      () {
+    final s = LessonSession(_lesson())
+      ..next()
+      ..next()
+      ..next();
+    expect(s.current, isA<ExerciseScreen>());
+    expect(s.canGoBack, isTrue);
+    s.previous();
+    expect(s.current, isA<ExampleScreen>());
+  });
+
+  test('cannot go back once an exercise is answered or into a prior exercise',
+      () {
+    final s = LessonSession(_lesson())
+      ..next()
+      ..next()
+      ..next();
+    s.answer(correct: true);
+    expect(s.canGoBack, isFalse);
+    expect(() => s.previous(), throwsStateError);
+
+    s.next();
+    expect(s.exerciseId, 'ja:grammar:x:e2');
+    expect(s.canGoBack, isFalse);
+    expect(() => s.previous(), throwsStateError);
+  });
 }

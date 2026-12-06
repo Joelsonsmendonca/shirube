@@ -1,0 +1,23 @@
+{
+  "version": "0.3.3",
+  "notes": {
+    "pt-BR": [
+      "Agora dá para voltar nas telas de explicação e exemplos da aula, além de abrir um resumo rápido da explicação durante qualquer exercício sem perder o progresso.",
+      "No Estúdio de Kana e Kanji dá para voltar entre os passos (escrita livre → traço guiado → mnemônico), desfazer o último traço e seguir a nova seta vermelha de direção no traço guiado.",
+      "Notificações diárias offline corrigidas no Android: agora respeitam o fuso horário local do aparelho, sobrevivem a reinicializações e ficam agendadas por 7 dias.",
+      "Transições suaves, vibração tátil sutil no celular, confirmação ao sair no meio de uma aula ou lote, atalhos de teclado no PC e busca/filtros na aba Palavras."
+    ],
+    "en": [
+      "Step back through lesson explanation and example screens, and open a quick explanation sheet mid-exercise without losing your place.",
+      "Step back in the Kana & Kanji studio (freehand → guided → mnemonic), undo your last stroke, and follow the new red directional arrow on guided strokes.",
+      "Fixed offline daily Android notifications: reminders now fire in your device's local timezone, survive reboots, and stay scheduled across a 7-day rolling window.",
+      "Smooth screen transitions, subtle mobile haptics, leave confirmation mid-lesson/batch, desktop keyboard shortcuts, and search & status filters on the Words tab."
+    ],
+    "es": [
+      "Ahora puedes volver atrás en las pantallas de explicación y ejemplos de cada clase, y abrir un resumen rápido de la explicación durante cualquier ejercicio sin perder tu progreso.",
+      "En el Estudio de Kana y Kanji puedes volver entre pasos (escritura libre → trazo guiado → regla visual), deshacer el último trazo y seguir la nueva flecha roja de dirección en el trazo guiado.",
+      "Notificaciones diarias offline corregidas en Android: ahora respetan la zona horaria local de tu dispositivo, sobreviven a reinicios y se mantienen programadas durante 7 días.",
+      "Transiciones suaves, vibración sutil en móvil, confirmación al salir a mitad de una clase o lote, atajos de teclado en PC y búsqueda con filtros en la pestaña Palabras."
+    ]
+  }
+}

@@ -334,4 +334,21 @@ const Map<String, String> esBundle = <String, String>{
   'words.drill_read': '¿Qué significa esta palabra?',
   'words.drill_build': 'Arma la palabra: {meaning}',
   'words.read_done': 'Ya sabes leer esta palabra',
+  'common.cancel': 'Cancelar',
+  'lesson.back': 'Atrás',
+  'lesson.review_notes': 'Repasar explicación',
+  'lesson.leave_title': '¿Salir de la lección?',
+  'lesson.leave_body':
+      'El progreso de esta lección se reiniciará si sales ahora.',
+  'lesson.stay': 'Seguir estudiando',
+  'study.prev_step': 'Paso anterior',
+  'study.undo_stroke': 'Deshacer trazo',
+  'study.leave_batch_title': '¿Salir de este lote?',
+  'study.leave_batch_body':
+      'Los elementos que ya calificaste están guardados. Puedes volver a este lote cuando quieras.',
+  'words.search_hint': 'Buscar palabras…',
+  'words.filter_all': 'Todas',
+  'words.filter_todo': 'Por practicar',
+  'words.filter_done': 'Hechas',
+  'words.no_matches': 'Ninguna palabra coincide con ese filtro.',
 };

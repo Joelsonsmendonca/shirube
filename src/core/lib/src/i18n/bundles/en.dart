@@ -325,4 +325,21 @@ const Map<String, String> enBundle = <String, String>{
   'words.drill_read': 'What does this word mean?',
   'words.drill_build': 'Build the word: {meaning}',
   'words.read_done': 'You can already read this word',
+  'common.cancel': 'Cancel',
+  'lesson.back': 'Back',
+  'lesson.review_notes': 'Review explanation',
+  'lesson.leave_title': 'Leave lesson?',
+  'lesson.leave_body':
+      'Your progress in this lesson will reset if you leave now.',
+  'lesson.stay': 'Keep studying',
+  'study.prev_step': 'Previous step',
+  'study.undo_stroke': 'Undo stroke',
+  'study.leave_batch_title': 'Leave this batch?',
+  'study.leave_batch_body':
+      'Items you already rated are saved. You can come back to this batch anytime.',
+  'words.search_hint': 'Search words…',
+  'words.filter_all': 'All',
+  'words.filter_todo': 'To practise',
+  'words.filter_done': 'Done',
+  'words.no_matches': 'No words match your filter.',
 };

@@ -1,0 +1,4 @@
+- Botón Atrás en explicaciones y ejemplos de las clases, y repaso rápido de la explicación durante ejercicios.
+- Deshacer último trazo en escritura libre, repaso y palabras, además de flecha de dirección en trazo guiado.
+- Corrección de notificaciones diarias offline en Android (zona horaria local, receivers y ventana de 7 días).
+- Vibración sutil, transiciones suaves, atajos de teclado en PC y búsqueda/filtros en la pestaña Palabras.
