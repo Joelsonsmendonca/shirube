@@ -1,6 +1,6 @@
 name: shirube_mcp
 description: Local read-only MCP server (stdio) that lets an AI agent see the learner's Shirube progress on this computer.
-version: 0.3.3
+version: 0.3.4
 publish_to: none
 
 environment:

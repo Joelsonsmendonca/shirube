@@ -1,0 +1,2 @@
+- El build de Android ahora verifica el checksum SHA-256 de Gradle (preparación para F-Droid).
+- Enlaces a GitHub Sponsors y a la comunidad r/shirube.
