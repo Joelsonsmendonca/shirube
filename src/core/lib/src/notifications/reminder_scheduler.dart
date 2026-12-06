@@ -123,4 +123,38 @@ class ReminderScheduler {
       minute: null,
     );
   }
+
+  /// Returns up to [count] upcoming eligible local civil dates starting at the
+  /// first eligible day from [computeNext], so OS notifications keep firing
+  /// across multiple days even if the user does not reopen the app.
+  static List<CivilDate> computeUpcomingDates({
+    required ReminderPreferences preferences,
+    required LocalWallClock nowLocal,
+    required bool completedToday,
+    required bool permissionGranted,
+    CivilDate? lastCompletedDate,
+    int count = 7,
+  }) {
+    if (count <= 0) return const <CivilDate>[];
+    final first = computeNext(
+      preferences: preferences,
+      nowLocal: nowLocal,
+      completedToday: completedToday,
+      permissionGranted: permissionGranted,
+      lastCompletedDate: lastCompletedDate,
+    );
+    if (first.action != ReminderAction.schedule || first.triggerDate == null) {
+      return const <CivilDate>[];
+    }
+    final dates = <CivilDate>[];
+    var cursor = first.triggerDate!;
+    // Bound search so an invalid activeWeekdays set can never loop indefinitely.
+    for (var steps = 0; steps < count * 7 && dates.length < count; steps++) {
+      if (preferences.activeWeekdays.contains(cursor.weekday)) {
+        dates.add(cursor);
+      }
+      cursor = cursor.addDays(1);
+    }
+    return dates;
+  }
 }
