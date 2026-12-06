@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://joelsonsmendonca.github.io/shirube/">Website</a> ·
   <a href="https://github.com/Joelsonsmendonca/shirube/releases/latest">Download Latest Release</a> ·
+  <a href="https://www.reddit.com/r/shirube">Community (r/shirube)</a> ·
+  <a href="https://github.com/sponsors/Joelsonsmendonca">Sponsor</a> ·
   <a href="LICENSE">GPL-3.0 License</a>
 </p>
 
