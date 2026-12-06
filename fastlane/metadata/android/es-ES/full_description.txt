@@ -1,0 +1,13 @@
+Shirube es una app gratuita, open-source (GPL-3.0) y 100% offline para aprender japonés escribiendo, leyendo y repasando — sin anuncios, sin cuentas en la nube y diseñada como compañera de Anki.
+
+Qué puedes estudiar 100% offline:
+- Los 92 Hiragana y Katakana (incluyendo dakuten, handakuten y ya/yu/yo pequeños) con guías reales de KanjiVG y escritura libre sin penalización.
+- 5 clases de fundamentos de escritura y 20 clases interactivas de gramática con audio offline, toque en cada palabra para ver lectura/significado y ejercicios prácticos.
+- 195 palabras cotidianas con frase de ejemplo, audio y práctica de escuchar, leer y armar.
+- 80 kanji de primer grado con significado, lecturas on/kun, palabra de ejemplo, audio y trazo guiado KanjiVG.
+- Lecturas cortas al final de cada etapa con audio y preguntas de comprensión.
+- Repaso espaciado FSRS-5 en tu zona horaria local, práctica de pares confusos y widget nativo en la pantalla de inicio de Android.
+- Exportación en 1 toque a AnkiDroid o .tsv sin duplicar notas.
+- Sincronización directa móvil ↔ PC por Bluetooth, cable USB o Wi-Fi local, sin nube.
+
+Funciona con el dedo, lápiz óptico (con rechazo de palma automático) o ratón. Disponible en Español, Inglés y Portugués.

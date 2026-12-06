@@ -1,0 +1,4 @@
+- Step back through lesson explanations & examples, or open a quick explanation sheet mid-exercise.
+- Undo last stroke in freehand writing, review, and word drawing; directional arrow on guided strokes.
+- Fixed daily offline Android notifications (local timezone + boot/alarm receivers + 7-day rolling schedule).
+- Subtle haptics, smooth transitions, desktop keyboard shortcuts, and word search & filters.
