@@ -333,4 +333,21 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.drill_read': 'O que esta palavra quer dizer?',
   'words.drill_build': 'Monte a palavra: {meaning}',
   'words.read_done': 'Você já lê esta palavra',
+  'common.cancel': 'Cancelar',
+  'lesson.back': 'Voltar',
+  'lesson.review_notes': 'Rever explicação',
+  'lesson.leave_title': 'Sair da aula?',
+  'lesson.leave_body':
+      'O progresso desta aula será reiniciado se você sair agora.',
+  'lesson.stay': 'Continuar estudando',
+  'study.prev_step': 'Passo anterior',
+  'study.undo_stroke': 'Desfazer traço',
+  'study.leave_batch_title': 'Sair deste lote?',
+  'study.leave_batch_body':
+      'Os itens que você já avaliou estão salvos. Você pode voltar a este lote quando quiser.',
+  'words.search_hint': 'Buscar palavras…',
+  'words.filter_all': 'Todas',
+  'words.filter_todo': 'A praticar',
+  'words.filter_done': 'Feitas',
+  'words.no_matches': 'Nenhuma palavra encontrada para esse filtro.',
 };

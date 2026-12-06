@@ -252,6 +252,54 @@ class _CalligraphyPainter extends CustomPainter {
       Paint()..color = palette.hankoSeal.withValues(alpha: 0.22),
     );
     canvas.drawCircle(start, radius, Paint()..color = palette.hankoSeal);
+
+    // Paint a short directional arrow along the initial stroke tangent so
+    // learners immediately see which way to pull short/ambiguous strokes.
+    StrokePoint? aim;
+    for (var i = 1; i < stroke.points.length; i++) {
+      if (stroke.points.first.distanceTo(stroke.points[i]) >= 5.0) {
+        aim = stroke.points[i];
+        break;
+      }
+    }
+    aim ??= stroke.points.length > 1 ? stroke.points.last : null;
+    if (aim == null) return;
+
+    final dx = (aim.x - stroke.points.first.x) * scale;
+    final dy = (aim.y - stroke.points.first.y) * scale;
+    final len = math.sqrt(dx * dx + dy * dy);
+    if (len < 1.0) return;
+
+    final ux = dx / len;
+    final uy = dy / len;
+    final shaftStart =
+        Offset(start.dx + ux * (radius * 1.5), start.dy + uy * (radius * 1.5));
+    final arrowLen = 15.0 * (side / 260);
+    final tip =
+        Offset(shaftStart.dx + ux * arrowLen, shaftStart.dy + uy * arrowLen);
+
+    final arrowPaint = Paint()
+      ..color = palette.hankoSeal
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = 2.4 * (side / 260);
+
+    canvas.drawLine(shaftStart, tip, arrowPaint);
+
+    final headLen = 5.5 * (side / 260);
+    final angle = math.atan2(uy, ux);
+    const spread = 0.58;
+    final leftWing = Offset(
+      tip.dx - headLen * math.cos(angle - spread),
+      tip.dy - headLen * math.sin(angle - spread),
+    );
+    final rightWing = Offset(
+      tip.dx - headLen * math.cos(angle + spread),
+      tip.dy - headLen * math.sin(angle + spread),
+    );
+    canvas.drawLine(tip, leftWing, arrowPaint);
+    canvas.drawLine(tip, rightWing, arrowPaint);
   }
 
   void _paintPolyline(
