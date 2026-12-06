@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -26,53 +29,269 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   late final LessonSession _session = LessonSession(widget.lesson);
   GrammarToken? _token;
   bool _translated = false;
+  int _direction = 1;
+  String? _playingAudioId;
+  int _audioToken = 0;
 
   AppController get c => widget.controller;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _maybeAutoPlayCurrent();
+    });
+  }
+
+  void _maybeAutoPlayCurrent() {
+    if (_session.finished) return;
+    final screen = _session.current;
+    if (screen is ExampleScreen) {
+      unawaited(_playSentence(screen.example.audio));
+    }
+  }
+
+  Future<void> _playSentence(String audioId) async {
+    final token = ++_audioToken;
+    if (mounted) setState(() => _playingAudioId = audioId);
+    await c.playSentenceAudio(audioId);
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (mounted && _audioToken == token) {
+      setState(() => _playingAudioId = null);
+    }
+  }
+
   Future<void> _answer(bool correct) async {
     final screen = _session.current as ExerciseScreen;
+    if (correct) {
+      unawaited(HapticFeedback.lightImpact());
+    } else {
+      unawaited(HapticFeedback.mediumImpact());
+    }
     setState(() => _session.answer(correct: correct));
     await c.recordLessonAnswer(screen.exercise, correct: correct);
   }
 
-  void _next() => setState(() {
-        _session.next();
-        _token = null;
-        _translated = false;
-      });
+  void _next() {
+    if (_session.finished) return;
+    if (_session.current is ExerciseScreen && _session.answered == null) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _direction = 1;
+      _session.next();
+      _token = null;
+      _translated = false;
+    });
+    _maybeAutoPlayCurrent();
+  }
+
+  void _previous() {
+    if (!_session.canGoBack) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _direction = -1;
+      _session.previous();
+      _token = null;
+      _translated = false;
+    });
+    _maybeAutoPlayCurrent();
+  }
+
+  bool get _shouldConfirmExit => _session.position > 0 && !_session.finished;
+
+  Future<void> _requestExit() async {
+    if (!_shouldConfirmExit) {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(c.t('lesson.leave_title')),
+        content: Text(c.t('lesson.leave_body')),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(c.t('lesson.stay')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(c.t('lesson.exit')),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  Future<void> _openExplanationSheet() async {
+    final palette = context.palette;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: palette.sheetSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.6,
+          minChildSize: 0.35,
+          maxChildSize: 0.88,
+          builder: (_, scrollController) => ListView(
+            controller: scrollController,
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      widget.lesson.titleFor(c.uiLocale),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: c.t('common.cancel'),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon:
+                        Icon(Icons.close_rounded, color: palette.inkSecondary),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              for (final step in widget.lesson.steps) ...<Widget>[
+                if (step.pattern case final pattern?) ...<Widget>[
+                  Text(
+                    pattern,
+                    style: TextStyle(
+                      fontFamily: _jp,
+                      fontSize: 26,
+                      height: 1.3,
+                      color: palette.inkPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                Text(
+                  step.bodyFor(c.uiLocale),
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 1.55,
+                    color: palette.inkPrimary,
+                  ),
+                ),
+                const SizedBox(height: 18),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _replayActiveAudio() {
+    if (_session.finished) return;
+    switch (_session.current) {
+      case ExampleScreen(:final example):
+        unawaited(_playSentence(example.audio));
+      case ExerciseScreen(:final exercise):
+        final audio = switch (exercise) {
+          ChooseExercise(:final audio) => audio,
+          MeaningExercise(:final audio) => audio,
+          BuildExercise() => null,
+        };
+        if (audio != null) unawaited(_playSentence(audio));
+      case StepScreen() || ReadingScreen():
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    return Scaffold(
-      backgroundColor: palette.canvasBackground,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: _session.finished
-                ? _finished(palette)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      _header(palette),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                          child: switch (_session.current) {
-                            StepScreen(:final step) => _step(palette, step),
-                            ExampleScreen(:final example) =>
-                              _example(palette, example),
-                            ReadingScreen(:final examples) =>
-                              _reading(palette, examples),
-                            ExerciseScreen(:final exercise, :final retry) =>
-                              _exercise(palette, exercise, retry),
-                          },
+    final disableAnim = MediaQuery.disableAnimationsOf(context);
+    return PopScope(
+      canPop: !_shouldConfirmExit,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_requestExit());
+      },
+      child: CallbackShortcuts(
+        bindings: <ShortcutActivator, VoidCallback>{
+          const SingleActivator(LogicalKeyboardKey.arrowLeft): _previous,
+          const SingleActivator(LogicalKeyboardKey.arrowRight): _next,
+          const SingleActivator(LogicalKeyboardKey.enter): _next,
+          const SingleActivator(LogicalKeyboardKey.space): _next,
+          const SingleActivator(LogicalKeyboardKey.keyR): _replayActiveAudio,
+        },
+        child: Focus(
+          autofocus: true,
+          child: Scaffold(
+            backgroundColor: palette.canvasBackground,
+            body: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: _session.finished
+                      ? _finished(palette)
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            _header(palette),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                padding:
+                                    const EdgeInsets.fromLTRB(24, 16, 24, 24),
+                                child: AnimatedSwitcher(
+                                  duration: disableAnim
+                                      ? Duration.zero
+                                      : const Duration(milliseconds: 180),
+                                  switchInCurve: Curves.easeOutCubic,
+                                  switchOutCurve: Curves.easeInCubic,
+                                  transitionBuilder: (child, anim) {
+                                    final slide = Tween<Offset>(
+                                      begin: Offset(0.03 * _direction, 0),
+                                      end: Offset.zero,
+                                    ).animate(anim);
+                                    return FadeTransition(
+                                      opacity: anim,
+                                      child: SlideTransition(
+                                        position: slide,
+                                        child: child,
+                                      ),
+                                    );
+                                  },
+                                  child: KeyedSubtree(
+                                    key: ValueKey<int>(_session.position),
+                                    child: switch (_session.current) {
+                                      StepScreen(:final step) =>
+                                        _step(palette, step),
+                                      ExampleScreen(:final example) =>
+                                        _example(palette, example),
+                                      ReadingScreen(:final examples) =>
+                                        _reading(palette, examples),
+                                      ExerciseScreen(
+                                        :final exercise,
+                                        :final retry,
+                                      ) =>
+                                        _exercise(palette, exercise, retry),
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                            _footer(palette),
+                          ],
                         ),
-                      ),
-                      _footer(palette),
-                    ],
-                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -82,6 +301,9 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   Widget _header(ShirubePalette palette) {
     final done = _session.position;
     final total = _session.total;
+    final targetProgress = (done + 1) / total;
+    final showReviewNotes =
+        _session.current is ExerciseScreen && widget.lesson.steps.isNotEmpty;
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
       child: Row(
@@ -89,7 +311,7 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
           IconButton(
             tooltip: c.t('lesson.exit'),
             icon: Icon(Icons.close_rounded, color: palette.inkSecondary),
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: _requestExit,
           ),
           Expanded(
             child: Semantics(
@@ -99,15 +321,27 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
               }),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(2),
-                child: LinearProgressIndicator(
-                  value: (done + 1) / total,
-                  minHeight: 3,
-                  color: palette.inkPrimary,
-                  backgroundColor: palette.hairline,
+                child: TweenAnimationBuilder<double>(
+                  duration: const Duration(milliseconds: 240),
+                  curve: Curves.easeOutCubic,
+                  tween: Tween<double>(end: targetProgress),
+                  builder: (_, value, __) => LinearProgressIndicator(
+                    value: value,
+                    minHeight: 3,
+                    color: palette.inkPrimary,
+                    backgroundColor: palette.hairline,
+                  ),
                 ),
               ),
             ),
           ),
+          if (showReviewNotes)
+            IconButton(
+              tooltip: c.t('lesson.review_notes'),
+              icon: Icon(Icons.menu_book_outlined,
+                  size: 20, color: palette.inkSecondary),
+              onPressed: _openExplanationSheet,
+            ),
           if (c.aiConfig.isEnabled)
             IconButton(
               tooltip: c.t('ai.ask_tutor'),
@@ -144,14 +378,23 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
         ],
       );
 
-  Widget _listen(ShirubePalette palette, String audio) => Align(
-        alignment: Alignment.centerLeft,
-        child: TextButton.icon(
-          onPressed: () => c.playSentenceAudio(audio),
-          icon: const Icon(Icons.volume_up_rounded),
-          label: Text(c.t('lesson.listen')),
+  Widget _listen(ShirubePalette palette, String audio) {
+    final active = _playingAudioId == audio;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        onPressed: () => _playSentence(audio),
+        icon: Icon(
+          active ? Icons.graphic_eq_rounded : Icons.volume_up_rounded,
+          color: active ? palette.accentIndigo : null,
         ),
-      );
+        label: Text(
+          c.t('lesson.listen'),
+          style: active ? TextStyle(color: palette.accentIndigo) : null,
+        ),
+      ),
+    );
+  }
 
   Widget _tokens(ShirubePalette palette, List<GrammarToken> tokens,
           {required double size}) =>
@@ -162,7 +405,10 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
           for (final t in tokens)
             InkWell(
               borderRadius: BorderRadius.circular(6),
-              onTap: () => setState(() => _token = t),
+              onTap: () {
+                unawaited(HapticFeedback.selectionClick());
+                setState(() => _token = t);
+              },
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
@@ -258,9 +504,15 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
                   ),
                   IconButton(
                     tooltip: c.t('lesson.listen'),
-                    onPressed: () => c.playSentenceAudio(e.audio),
-                    icon: Icon(Icons.volume_up_rounded,
-                        color: palette.inkSecondary),
+                    onPressed: () => _playSentence(e.audio),
+                    icon: Icon(
+                      _playingAudioId == e.audio
+                          ? Icons.graphic_eq_rounded
+                          : Icons.volume_up_rounded,
+                      color: _playingAudioId == e.audio
+                          ? palette.accentIndigo
+                          : palette.inkSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -295,6 +547,27 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
     );
   }
 
+  Widget _navButtons(ShirubePalette palette) {
+    final nextBtn = FilledButton(
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+      onPressed: _next,
+      child: Text(c.t('lesson.next')),
+    );
+    if (!_session.canGoBack) return nextBtn;
+    return Row(
+      children: <Widget>[
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+          onPressed: _previous,
+          icon: const Icon(Icons.arrow_back_rounded, size: 18),
+          label: Text(c.t('lesson.back')),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: nextBtn),
+      ],
+    );
+  }
+
   Widget _footer(ShirubePalette palette) {
     final screen = _session.current;
     final answered = _session.answered;
@@ -311,26 +584,25 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
             answered: right,
             onNext: _next,
           ),
-        (ExerciseScreen(), null) => const SizedBox.shrink(),
+        (ExerciseScreen(), null) => _session.canGoBack
+            ? Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: _previous,
+                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                  label: Text(c.t('lesson.back')),
+                ),
+              )
+            : const SizedBox.shrink(),
         (ReadingScreen(), _) => Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               _tokenLine(palette),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52)),
-                onPressed: _next,
-                child: Text(c.t('lesson.next')),
-              ),
+              _navButtons(palette),
             ],
           ),
-        _ => FilledButton(
-            style:
-                FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-            onPressed: _next,
-            child: Text(c.t('lesson.next')),
-          ),
+        _ => _navButtons(palette),
       },
     );
   }

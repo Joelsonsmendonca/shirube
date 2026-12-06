@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -17,7 +20,13 @@ class MiniWordsScreen extends StatefulWidget {
 
 enum _Open { practice, draw }
 
+enum _WordFilter { all, todo, done }
+
 class _MiniWordsScreenState extends State<MiniWordsScreen> {
+  final TextEditingController _searchCtrl = TextEditingController();
+  String _query = '';
+  _WordFilter _filter = _WordFilter.all;
+
   String? _openWordId;
   _Open? _open;
   List<List<StrokePoint>> _strokes = <List<StrokePoint>>[];
@@ -25,6 +34,12 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
   WordDrill? _drill;
   bool? _answered;
   int _drillCount = 0;
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   void _toggle(WordEntry word, _Open open) => setState(() {
         final closing = _openWordId == word.id && _open == open;
@@ -42,6 +57,11 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
       });
 
   Future<void> _answer(WordEntry word, bool correct) async {
+    if (correct) {
+      unawaited(HapticFeedback.lightImpact());
+    } else {
+      unawaited(HapticFeedback.mediumImpact());
+    }
     setState(() => _answered = correct);
     await widget.controller.recordWordAnswer(word, correct: correct);
   }
@@ -55,12 +75,38 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
         }
       });
 
+  void _undoStroke() {
+    if (_strokes.isEmpty) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _strokes = _strokes.sublist(0, _strokes.length - 1);
+    });
+  }
+
+  List<WordEntry> _applyFilters(
+    List<WordEntry> words,
+    Set<String> readIds,
+    String locale,
+  ) {
+    final q = _query.trim().toLowerCase();
+    return words.where((word) {
+      final isDone = readIds.contains(word.id);
+      if (_filter == _WordFilter.done && !isDone) return false;
+      if (_filter == _WordFilter.todo && isDone) return false;
+      if (q.isEmpty) return true;
+      return word.text.toLowerCase().contains(q) ||
+          word.reading.toLowerCase().contains(q) ||
+          word.translationFor(locale).toLowerCase().contains(q);
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
     final readIds = c.readWordIds;
-    final words = c.unlockedMiniWords;
+    final allWords = c.unlockedMiniWords;
+    final words = _applyFilters(allWords, readIds, c.uiLocale);
 
     return Align(
       alignment: Alignment.topCenter,
@@ -81,7 +127,73 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            if (words.isEmpty)
+            if (allWords.length >= 6) ...<Widget>[
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final searchField = TextField(
+                    controller: _searchCtrl,
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: InputDecoration(
+                      hintText: c.t('words.search_hint'),
+                      prefixIcon: const Icon(Icons.search_rounded, size: 18),
+                      suffixIcon: _query.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: c.t('lesson.clear'),
+                              onPressed: () {
+                                _searchCtrl.clear();
+                                setState(() => _query = '');
+                              },
+                              icon: const Icon(Icons.close_rounded, size: 18),
+                            ),
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      border: const OutlineInputBorder(),
+                    ),
+                  );
+                  final filterBar = SegmentedButton<_WordFilter>(
+                    showSelectedIcon: false,
+                    segments: <ButtonSegment<_WordFilter>>[
+                      ButtonSegment<_WordFilter>(
+                        value: _WordFilter.all,
+                        label: Text(c.t('words.filter_all')),
+                      ),
+                      ButtonSegment<_WordFilter>(
+                        value: _WordFilter.todo,
+                        label: Text(c.t('words.filter_todo')),
+                      ),
+                      ButtonSegment<_WordFilter>(
+                        value: _WordFilter.done,
+                        label: Text(c.t('words.filter_done')),
+                      ),
+                    ],
+                    selected: <_WordFilter>{_filter},
+                    onSelectionChanged: (next) =>
+                        setState(() => _filter = next.first),
+                  );
+                  if (constraints.maxWidth >= 560) {
+                    return Row(
+                      children: <Widget>[
+                        Expanded(child: searchField),
+                        const SizedBox(width: 12),
+                        filterBar,
+                      ],
+                    );
+                  }
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      searchField,
+                      const SizedBox(height: 8),
+                      filterBar,
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+            ],
+            if (allWords.isEmpty)
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -91,6 +203,19 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                 ),
                 child: Text(
                   c.t('study.mini_words_empty'),
+                  style: TextStyle(fontSize: 15, color: palette.inkSecondary),
+                ),
+              )
+            else if (words.isEmpty)
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: palette.sheetSurface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: palette.hairline),
+                ),
+                child: Text(
+                  c.t('words.no_matches'),
                   style: TextStyle(fontSize: 15, color: palette.inkSecondary),
                 ),
               )
@@ -253,13 +378,21 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: OutlinedButton(
-                            onPressed: () => setState(
-                                () => _strokes = <List<StrokePoint>>[]),
-                            child: Text(c.t('study.clear_canvas')),
-                          ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: <Widget>[
+                            IconButton.outlined(
+                              tooltip: c.t('study.undo_stroke'),
+                              onPressed: _strokes.isEmpty ? null : _undoStroke,
+                              icon: const Icon(Icons.undo_rounded, size: 18),
+                            ),
+                            const SizedBox(width: 8),
+                            OutlinedButton(
+                              onPressed: () => setState(
+                                  () => _strokes = <List<StrokePoint>>[]),
+                              child: Text(c.t('study.clear_canvas')),
+                            ),
+                          ],
                         ),
                       ],
                     ],

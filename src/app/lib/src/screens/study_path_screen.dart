@@ -140,8 +140,14 @@ class _StageRow extends StatelessWidget {
                 ),
                 if (!stage.comingSoon) ...<Widget>[
                   const SizedBox(height: 8),
-                  LinearProgressIndicator(
-                    value: stage.total == 0 ? 0 : stage.done / stage.total,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(2),
+                    child: LinearProgressIndicator(
+                      value: stage.total == 0 ? 0 : stage.done / stage.total,
+                      minHeight: 4,
+                      color: palette.accentIndigo,
+                      backgroundColor: palette.hairline,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(

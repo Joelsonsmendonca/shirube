@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -71,7 +74,16 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     }
   }
 
+  void _undoStroke() {
+    if (_comparison != null || _strokes.isEmpty) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _strokes = _strokes.sublist(0, _strokes.length - 1);
+    });
+  }
+
   void _compare() {
+    unawaited(HapticFeedback.lightImpact());
     final ref = _glyph?.strokes ?? const <StrokePolyline>[];
     final cmp = _validator.compareFreehand(
       drawnStrokes: _strokes,
@@ -93,6 +105,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
   Future<void> _rate(FsrsRating rating) async {
     final task = _current;
     if (task is! WritingTask) return;
+    unawaited(HapticFeedback.selectionClick());
     await widget.controller.recordReview(itemId: task.item.id, rating: rating);
     if (!mounted) return;
     await _advance();
@@ -100,6 +113,11 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
 
   Future<void> _answer(bool correct) async {
     final c = widget.controller;
+    if (correct) {
+      unawaited(HapticFeedback.lightImpact());
+    } else {
+      unawaited(HapticFeedback.mediumImpact());
+    }
     setState(() => _answered = correct);
     switch (_current) {
       case WordTask(:final word):
@@ -180,86 +198,151 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     }
 
     final task = _current!;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          c.t('review.progress', <String, Object>{
-            'done': _index + 1,
-            'total': _queue.length,
-          }),
-        ),
-        actions: <Widget>[
-          if (task is WritingTask)
-            Padding(
-              padding: const EdgeInsets.only(right: 12),
-              child: OutlinedButton.icon(
-                onPressed: () => c.setStylusOnly(!c.stylusOnly),
-                icon: Icon(
-                  c.stylusOnly ? Icons.edit_rounded : Icons.touch_app_rounded,
-                  size: 16,
-                ),
-                label: Text(
-                  c.stylusOnly
-                      ? c.t('study.stylus_only')
-                      : c.t('study.finger_mode'),
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.enter): () {
+          if (task is WritingTask &&
+              _comparison == null &&
+              _strokes.isNotEmpty) {
+            _compare();
+          } else if (_answered != null) {
+            unawaited(_advance());
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.keyZ, control: true):
+            _undoStroke,
+        const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): _undoStroke,
+        const SingleActivator(LogicalKeyboardKey.keyR): () {
+          switch (task) {
+            case WritingTask(:final item):
+              unawaited(c.playItemAudio(item));
+            case WordTask(:final word):
+              unawaited(c.playWordAudio(word.id));
+            case ExerciseTask():
+              break;
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.digit1): () {
+          if (task is WritingTask && _comparison != null) {
+            unawaited(_rate(FsrsRating.again));
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.digit2): () {
+          if (task is WritingTask && _comparison != null) {
+            unawaited(_rate(FsrsRating.hard));
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.digit3): () {
+          if (task is WritingTask && _comparison != null) {
+            unawaited(_rate(FsrsRating.good));
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.digit4): () {
+          if (task is WritingTask && _comparison != null) {
+            unawaited(_rate(FsrsRating.easy));
+          }
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              c.t('review.progress', <String, Object>{
+                'done': _index + 1,
+                'total': _queue.length,
+              }),
+            ),
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(3),
+              child: TweenAnimationBuilder<double>(
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                tween: Tween<double>(end: (_index + 1) / _queue.length),
+                builder: (_, value, __) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 3,
+                  color: palette.inkPrimary,
+                  backgroundColor: palette.hairline,
                 ),
               ),
             ),
-        ],
-      ),
-      body: switch (task) {
-        WritingTask(:final item) => _writing(c, palette, item),
-        WordTask(:final word) => _exercise(
-            palette,
-            _drill == null
-                ? const SizedBox.shrink()
-                : WordDrillView(
-                    key: ValueKey<int>(_index),
-                    controller: c,
-                    word: word,
-                    drill: _drill!,
-                    answered: _answered,
-                    onAnswer: _answer,
+            actions: <Widget>[
+              if (task is WritingTask)
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: OutlinedButton.icon(
+                    onPressed: () => c.setStylusOnly(!c.stylusOnly),
+                    icon: Icon(
+                      c.stylusOnly
+                          ? Icons.edit_rounded
+                          : Icons.touch_app_rounded,
+                      size: 16,
+                    ),
+                    label: Text(
+                      c.stylusOnly
+                          ? c.t('study.stylus_only')
+                          : c.t('study.finger_mode'),
+                    ),
                   ),
-            _drill == null || _answered == null
-                ? null
-                : WordDrillFeedback(
-                    controller: c,
-                    word: word,
-                    drill: _drill!,
-                    answered: _answered!,
-                    onNext: _advance,
-                  ),
-          ),
-        ExerciseTask(:final lesson, :final exercise) => _exercise(
-            palette,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Text(lesson.titleFor(c.uiLocale),
-                    style:
-                        TextStyle(fontSize: 13, color: palette.inkSecondary)),
-                const SizedBox(height: 8),
-                ExerciseView(
-                  key: ValueKey<int>(_index),
-                  controller: c,
-                  exercise: exercise,
-                  answered: _answered,
-                  onAnswer: _answer,
-                  seed: _index,
                 ),
-              ],
-            ),
-            _answered == null
-                ? null
-                : ExerciseFeedback(
-                    controller: c,
-                    exercise: exercise,
-                    answered: _answered!,
-                    onNext: _advance,
-                  ),
+            ],
           ),
-      },
+          body: switch (task) {
+            WritingTask(:final item) => _writing(c, palette, item),
+            WordTask(:final word) => _exercise(
+                palette,
+                _drill == null
+                    ? const SizedBox.shrink()
+                    : WordDrillView(
+                        key: ValueKey<int>(_index),
+                        controller: c,
+                        word: word,
+                        drill: _drill!,
+                        answered: _answered,
+                        onAnswer: _answer,
+                      ),
+                _drill == null || _answered == null
+                    ? null
+                    : WordDrillFeedback(
+                        controller: c,
+                        word: word,
+                        drill: _drill!,
+                        answered: _answered!,
+                        onNext: _advance,
+                      ),
+              ),
+            ExerciseTask(:final lesson, :final exercise) => _exercise(
+                palette,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(lesson.titleFor(c.uiLocale),
+                        style: TextStyle(
+                            fontSize: 13, color: palette.inkSecondary)),
+                    const SizedBox(height: 8),
+                    ExerciseView(
+                      key: ValueKey<int>(_index),
+                      controller: c,
+                      exercise: exercise,
+                      answered: _answered,
+                      onAnswer: _answer,
+                      seed: _index,
+                    ),
+                  ],
+                ),
+                _answered == null
+                    ? null
+                    : ExerciseFeedback(
+                        controller: c,
+                        exercise: exercise,
+                        answered: _answered!,
+                        onNext: _advance,
+                      ),
+              ),
+          },
+        ),
+      ),
     );
   }
 
@@ -423,13 +506,21 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                     ),
                   ],
                 ),
-              ] else
+              ] else ...<Widget>[
                 Row(
                   children: <Widget>[
-                    OutlinedButton(
-                      onPressed: () => setState(
-                          () => _ghostHintVisible = !_ghostHintVisible),
-                      child: Text(c.t('study.ghost_hint')),
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => setState(
+                            () => _ghostHintVisible = !_ghostHintVisible),
+                        child: Text(c.t('study.ghost_hint')),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton.outlined(
+                      tooltip: c.t('study.undo_stroke'),
+                      onPressed: _strokes.isEmpty ? null : _undoStroke,
+                      icon: const Icon(Icons.undo_rounded, size: 18),
                     ),
                     const SizedBox(width: 8),
                     OutlinedButton(
@@ -437,15 +528,17 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                           setState(() => _strokes = <List<StrokePoint>>[]),
                       child: Text(c.t('study.clear_canvas')),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _strokes.isEmpty ? null : _compare,
-                        child: Text(c.t('study.check_drawing')),
-                      ),
-                    ),
                   ],
                 ),
+                const SizedBox(height: 10),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                  ),
+                  onPressed: _strokes.isEmpty ? null : _compare,
+                  child: Text(c.t('study.check_drawing')),
+                ),
+              ],
             ],
           ),
         ),

@@ -764,51 +764,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.update_section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: <Widget>[
-                      OutlinedButton.icon(
-                        onPressed: _updateBusy ? null : _checkUpdates,
-                        icon: const Icon(Icons.system_update_rounded, size: 18),
-                        label: Text(c.t('settings.update_check')),
-                      ),
-                      if (_availableUpdate != null &&
-                          _availableUpdate!.updateAvailable)
-                        FilledButton.icon(
-                          onPressed:
-                              _updateBusy ? null : _installVerifiedUpdate,
+            if (c.selfUpdateEnabled) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.update_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: <Widget>[
+                        OutlinedButton.icon(
+                          onPressed: _updateBusy ? null : _checkUpdates,
                           icon:
-                              const Icon(Icons.verified_user_rounded, size: 18),
-                          label: Text(
-                            c.t('update.install_now', <String, Object>{
-                              'version': _availableUpdate!.latestVersion,
-                            }),
-                          ),
+                              const Icon(Icons.system_update_rounded, size: 18),
+                          label: Text(c.t('settings.update_check')),
                         ),
-                    ],
-                  ),
-                  if (_downloadProgress != null) ...<Widget>[
-                    const SizedBox(height: 14),
-                    LinearProgressIndicator(value: _downloadProgress),
-                    const SizedBox(height: 6),
-                    Text(
-                      c.t('update.download_progress', <String, Object>{
-                        'percent': (_downloadProgress! * 100).floor(),
-                      }),
-                      style:
-                          TextStyle(fontSize: 12, color: palette.inkSecondary),
+                        if (_availableUpdate != null &&
+                            _availableUpdate!.updateAvailable)
+                          FilledButton.icon(
+                            onPressed:
+                                _updateBusy ? null : _installVerifiedUpdate,
+                            icon: const Icon(Icons.verified_user_rounded,
+                                size: 18),
+                            label: Text(
+                              c.t('update.install_now', <String, Object>{
+                                'version': _availableUpdate!.latestVersion,
+                              }),
+                            ),
+                          ),
+                      ],
                     ),
+                    if (_downloadProgress != null) ...<Widget>[
+                      const SizedBox(height: 14),
+                      LinearProgressIndicator(value: _downloadProgress),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.t('update.download_progress', <String, Object>{
+                          'percent': (_downloadProgress! * 100).floor(),
+                        }),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
+            ],
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.ai_section'),

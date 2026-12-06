@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
@@ -206,7 +208,10 @@ class _ExerciseViewState extends State<ExerciseView> {
                   label: Text(_tiles[i], style: jp(palette.inkPrimary)),
                   onPressed: answered != null
                       ? null
-                      : () => setState(() => _built.remove(i)),
+                      : () {
+                          unawaited(HapticFeedback.selectionClick());
+                          setState(() => _built.remove(i));
+                        },
                 ),
             ],
           ),
@@ -222,7 +227,10 @@ class _ExerciseViewState extends State<ExerciseView> {
                   label: Text(_tiles[i], style: jp(palette.inkPrimary)),
                   onPressed: answered != null
                       ? null
-                      : () => setState(() => _built.add(i)),
+                      : () {
+                          unawaited(HapticFeedback.selectionClick());
+                          setState(() => _built.add(i));
+                        },
                 ),
           ],
         ),

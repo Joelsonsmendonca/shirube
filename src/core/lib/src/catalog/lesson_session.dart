@@ -75,6 +75,14 @@ class LessonSession {
   /// Null until the current exercise is answered.
   bool? get answered => _answered;
 
+  /// True when the learner can step back to an explanation, example, or
+  /// reading screen without undoing an already-answered exercise.
+  bool get canGoBack =>
+      !finished &&
+      _position > 0 &&
+      _answered == null &&
+      _queue[_position - 1] is! ExerciseScreen;
+
   bool answer({required bool correct}) {
     final screen = current;
     if (screen is! ExerciseScreen) {
@@ -85,6 +93,13 @@ class LessonSession {
     if (correct && !screen.retry) _firstTryRight++;
     if (!correct) _queue.add(ExerciseScreen(screen.exercise, retry: true));
     return correct;
+  }
+
+  void previous() {
+    if (!canGoBack) {
+      throw StateError('Cannot go back from this screen.');
+    }
+    _position--;
   }
 
   void next() {

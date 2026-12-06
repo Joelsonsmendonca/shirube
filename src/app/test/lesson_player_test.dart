@@ -113,12 +113,30 @@ void main() {
       expect(
           find.text('Toque numa palavra para ver a leitura e o significado.'),
           findsOneWidget);
+      // Example screen auto-plays sentence audio on arrival.
+      expect(audio.played, <String>['t_1']);
       await tester.tap(find.text('わたし'));
       await tester.pumpAndSettle();
       expect(find.text('わたし (watashi): eu'), findsOneWidget);
       await tester.tap(find.text('Ouvir'));
-      expect(audio.played, <String>['t_1']);
+      await tester.pumpAndSettle();
+      expect(audio.played, <String>['t_1', 't_1']);
+
+      // Can step back to the explanation and return forward.
+      await tester.tap(find.text('Voltar'));
+      await tester.pumpAndSettle();
+      expect(find.text('A は B です'), findsOneWidget);
       await tester.tap(find.text('Continuar'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continuar'));
+      await tester.pumpAndSettle();
+
+      // Can open the quick explanation review sheet during an exercise.
+      expect(find.byTooltip('Rever explicação'), findsOneWidget);
+      await tester.tap(find.byTooltip('Rever explicação'));
+      await tester.pumpAndSettle();
+      expect(find.text('A は B です'), findsOneWidget);
+      await tester.tap(find.byTooltip('Cancelar'));
       await tester.pumpAndSettle();
 
       expect(find.text('Continuar'), findsNothing);
