@@ -1,0 +1,17 @@
+{
+  "version": "0.3.4",
+  "notes": {
+    "pt-BR": [
+      "O build do Android agora confere o checksum SHA-256 do Gradle antes de usar, deixando o app pronto para entrar no F-Droid.",
+      "Novos links para apoiar o projeto no GitHub Sponsors e para a comunidade r/shirube no Reddit."
+    ],
+    "en": [
+      "The Android build now verifies Gradle's SHA-256 checksum before using it, getting the app ready for F-Droid.",
+      "New links to support the project on GitHub Sponsors and to join the r/shirube community on Reddit."
+    ],
+    "es": [
+      "El build de Android ahora verifica el checksum SHA-256 de Gradle antes de usarlo, dejando la app lista para entrar en F-Droid.",
+      "Nuevos enlaces para apoyar el proyecto en GitHub Sponsors y para la comunidad r/shirube en Reddit."
+    ]
+  }
+}
