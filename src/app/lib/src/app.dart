@@ -19,29 +19,8 @@ class ShirubeApp extends StatefulWidget {
 
 class _ShirubeAppState extends State<ShirubeApp> {
   final GlobalKey<NavigatorState> _navKey = GlobalKey<NavigatorState>();
-  final GlobalKey<ScaffoldMessengerState> _messengerKey =
-      GlobalKey<ScaffoldMessengerState>();
   int _tabIndex = 0;
   bool _checkedInitialRoute = false;
-  bool _announcedUpdate = false;
-
-  void _announceLaunchUpdate() {
-    final c = widget.controller;
-    final update = c.launchDetectedUpdate;
-    if (_announcedUpdate || update == null) return;
-    _announcedUpdate = true;
-    _messengerKey.currentState?.showSnackBar(
-      SnackBar(
-        content: Text(c.t('update.available',
-            <String, Object>{'version': update.latestVersion})),
-        duration: const Duration(seconds: 8),
-        action: SnackBarAction(
-          label: c.t('update.view'),
-          onPressed: () => setState(() => _tabIndex = 3),
-        ),
-      ),
-    );
-  }
 
   void _checkWidgetDeepLink() {
     if (_checkedInitialRoute || !widget.controller.isLoaded) return;
@@ -67,10 +46,7 @@ class _ShirubeAppState extends State<ShirubeApp> {
           WidgetsBinding.instance
               .addPostFrameCallback((_) => _checkWidgetDeepLink());
         }
-        if (c.launchDetectedUpdate != null && !_announcedUpdate) {
-          WidgetsBinding.instance
-              .addPostFrameCallback((_) => _announceLaunchUpdate());
-        }
+        final hasUpdate = c.launchDetectedUpdate != null;
         final lightThemeId = c.themeId == ShirubeThemeId.light
             ? ShirubeThemeId.light
             : ShirubeThemeId.washi;
@@ -80,7 +56,6 @@ class _ShirubeAppState extends State<ShirubeApp> {
 
         return MaterialApp(
           navigatorKey: _navKey,
-          scaffoldMessengerKey: _messengerKey,
           title: 'Shirube',
           debugShowCheckedModeBanner: false,
           theme: c.followSystemTheme
@@ -94,7 +69,10 @@ class _ShirubeAppState extends State<ShirubeApp> {
                   builder: (context, constraints) {
                     final useRail = constraints.maxWidth >= 760;
                     final body = switch (_tabIndex) {
-                      0 => HomeScreen(controller: c),
+                      0 => HomeScreen(
+                          controller: c,
+                          onOpenSettings: () => setState(() => _tabIndex = 3),
+                        ),
                       1 => MiniWordsScreen(controller: c),
                       2 => GrammarScreen(controller: c),
                       _ => SettingsScreen(controller: c),
@@ -128,8 +106,14 @@ class _ShirubeAppState extends State<ShirubeApp> {
                                   label: Text(c.t('nav.grammar')),
                                 ),
                                 NavigationRailDestination(
-                                  icon: const Icon(Icons.tune_outlined),
-                                  selectedIcon: const Icon(Icons.tune_rounded),
+                                  icon: Badge(
+                                    isLabelVisible: hasUpdate,
+                                    child: const Icon(Icons.tune_outlined),
+                                  ),
+                                  selectedIcon: Badge(
+                                    isLabelVisible: hasUpdate,
+                                    child: const Icon(Icons.tune_rounded),
+                                  ),
                                   label: Text(c.t('nav.settings')),
                                 ),
                               ],
@@ -164,8 +148,14 @@ class _ShirubeAppState extends State<ShirubeApp> {
                             label: c.t('nav.grammar'),
                           ),
                           NavigationDestination(
-                            icon: const Icon(Icons.tune_outlined),
-                            selectedIcon: const Icon(Icons.tune_rounded),
+                            icon: Badge(
+                              isLabelVisible: hasUpdate,
+                              child: const Icon(Icons.tune_outlined),
+                            ),
+                            selectedIcon: Badge(
+                              isLabelVisible: hasUpdate,
+                              child: const Icon(Icons.tune_rounded),
+                            ),
                             label: c.t('nav.settings'),
                           ),
                         ],

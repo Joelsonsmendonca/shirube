@@ -117,13 +117,41 @@ void main() {
 
     await tester.tap(find.byTooltip('Praticar').first);
     await tester.pumpAndSettle();
+    expect(find.text('Começar exercícios'), findsOneWidget);
+    await tester.tap(find.text('Começar exercícios'));
+    await tester.pumpAndSettle();
     expect(find.text('Ouça e escolha o que a palavra quer dizer.'),
         findsOneWidget);
     final word = c.unlockedMiniWords.first;
-    await tester
-        .tap(find.widgetWithText(OutlinedButton, word.translationFor('pt-BR')));
+    final meaning = word.translationFor('pt-BR');
+    await tester.tap(find.widgetWithText(OutlinedButton, meaning));
     await tester.pumpAndSettle();
     expect(find.text('Certo!'), findsOneWidget);
+    // Word stays pending until the full practice cycle completes.
+    expect(c.readWordIds, isNot(contains(word.id)));
+
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+
+    final morae = WordDrill.morae(word.text);
+    if (morae.length >= 2) {
+      for (final m in morae) {
+        await tester.tap(find.widgetWithText(ActionChip, m).last);
+        await tester.pump();
+      }
+      await tester.tap(find.text('Conferir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continuar'));
+      await tester.pumpAndSettle();
+    }
+
+    final contextOption = find.widgetWithText(OutlinedButton, word.text);
+    if (contextOption.evaluate().isNotEmpty) {
+      await tester.tap(contextOption.first);
+    } else {
+      await tester.tap(find.widgetWithText(OutlinedButton, meaning));
+    }
+    await tester.pumpAndSettle();
     expect(c.readWordIds, contains(word.id));
   });
 }

@@ -1,0 +1,4 @@
+- Redesigned Words tab with tappable kana audio, spoiler-free 4-step word practice, 5-word Quick session, guided multi-kana writing, and fixed filter.
+- Kana Studio Step 1 shows animated KanjiVG handwritten strokes plus a subtle Printed badge on divergent kanas (さ, き, り, ふ, そ).
+- Update notice moved to a dismissible Home banner so it never blocks exercise buttons.
+- Cleaner F-Droid APK (disabled Google dependenciesInfo and removed unused BLUETOOTH_SCAN).

@@ -1,13 +1,11 @@
-import 'dart:async';
-
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
-import '../widgets/calligraphy_canvas.dart';
-import '../widgets/word_drill_view.dart';
+import '../widgets/kana_mora_bar.dart';
+import 'word_practice_screen.dart';
+import 'word_write_screen.dart';
 
 class MiniWordsScreen extends StatefulWidget {
   const MiniWordsScreen({super.key, required this.controller});
@@ -18,69 +16,19 @@ class MiniWordsScreen extends StatefulWidget {
   State<MiniWordsScreen> createState() => _MiniWordsScreenState();
 }
 
-enum _Open { practice, draw }
-
 enum _WordFilter { all, todo, done }
 
 class _MiniWordsScreenState extends State<MiniWordsScreen> {
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
   _WordFilter _filter = _WordFilter.all;
-
-  String? _openWordId;
-  _Open? _open;
-  List<List<StrokePoint>> _strokes = <List<StrokePoint>>[];
-  bool _isDrawing = false;
-  WordDrill? _drill;
-  bool? _answered;
-  int _drillCount = 0;
+  bool _hideStudyHints = false;
+  final Set<String> _revealedWordIds = <String>{};
 
   @override
   void dispose() {
     _searchCtrl.dispose();
     super.dispose();
-  }
-
-  void _toggle(WordEntry word, _Open open) => setState(() {
-        final closing = _openWordId == word.id && _open == open;
-        _openWordId = closing ? null : word.id;
-        _open = closing ? null : open;
-        _strokes = <List<StrokePoint>>[];
-        _answered = null;
-        _drill = open == _Open.practice && !closing
-            ? widget.controller.wordDrill(word)
-            : null;
-        _drillCount++;
-        if (_drill?.kind == WordDrillKind.listen) {
-          widget.controller.playWordAudio(word.id);
-        }
-      });
-
-  Future<void> _answer(WordEntry word, bool correct) async {
-    if (correct) {
-      unawaited(HapticFeedback.lightImpact());
-    } else {
-      unawaited(HapticFeedback.mediumImpact());
-    }
-    setState(() => _answered = correct);
-    await widget.controller.recordWordAnswer(word, correct: correct);
-  }
-
-  void _nextDrill(WordEntry word) => setState(() {
-        _answered = null;
-        _drill = widget.controller.wordDrill(word);
-        _drillCount++;
-        if (_drill!.kind == WordDrillKind.listen) {
-          widget.controller.playWordAudio(word.id);
-        }
-      });
-
-  void _undoStroke() {
-    if (_strokes.isEmpty) return;
-    unawaited(HapticFeedback.selectionClick());
-    setState(() {
-      _strokes = _strokes.sublist(0, _strokes.length - 1);
-    });
   }
 
   List<WordEntry> _applyFilters(
@@ -100,34 +48,167 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
     }).toList();
   }
 
+  Future<void> _openWordPractice(WordEntry word) async {
+    final c = widget.controller;
+    final session = c.createSingleWordSession(word);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => WordPracticeScreen(
+          controller: c,
+          session: session,
+          title: c.t('words.practice_title'),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openQuickSession(List<WordEntry> targets) async {
+    if (targets.isEmpty) return;
+    final c = widget.controller;
+    final session = c.createQuickWordSession(targets);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => WordPracticeScreen(
+          controller: c,
+          session: session,
+          title: c.t('words.quick_session', <String, Object>{
+            'count': session.targetWords.length,
+          }),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openWordWrite(WordEntry word) async {
+    final c = widget.controller;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => WordWriteScreen(controller: c, word: word),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
     final readIds = c.readWordIds;
     final allWords = c.unlockedMiniWords;
+    final todoWords = allWords.where((w) => !readIds.contains(w.id)).toList();
+    final doneCount = allWords.length - todoWords.length;
     final words = _applyFilters(allWords, readIds, c.uiLocale);
+    final quickTargets = todoWords.isNotEmpty ? todoWords : allWords;
+    final quickCount = quickTargets.length.clamp(0, 5);
 
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 880),
         child: ListView(
-          physics: _isDrawing
-              ? const NeverScrollableScrollPhysics()
-              : const ClampingScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
           children: <Widget>[
-            Text(
-              c.t('study.mini_words_title'),
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w600,
-                color: palette.inkPrimary,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        c.t('study.mini_words_title'),
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w600,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                      if (allWords.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 2),
+                        Text(
+                          c.t('words.tap_kana_hint'),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: palette.inkSecondary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (allWords.isNotEmpty) ...<Widget>[
+                  const SizedBox(width: 12),
+                  OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
+                    ),
+                    onPressed: () => setState(() {
+                      _hideStudyHints = !_hideStudyHints;
+                      _revealedWordIds.clear();
+                    }),
+                    icon: Icon(
+                      _hideStudyHints
+                          ? Icons.visibility_rounded
+                          : Icons.visibility_off_outlined,
+                      size: 16,
+                    ),
+                    label: Text(
+                      _hideStudyHints
+                          ? c.t('words.show_study_hints')
+                          : c.t('words.hide_study_hints'),
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                ],
+              ],
             ),
             const SizedBox(height: 16),
-            if (allWords.length >= 6) ...<Widget>[
+            if (allWords.isNotEmpty) ...<Widget>[
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: palette.sheetSurface,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: palette.hairline),
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            c.t('words.quick_session', <String, Object>{
+                              'count': quickCount,
+                            }),
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: palette.inkPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            c.t('words.quick_session_subtitle'),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: palette.inkSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    FilledButton.icon(
+                      onPressed: () => _openQuickSession(quickTargets),
+                      icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                      label: Text(c.t('words.practice')),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final searchField = TextField(
@@ -154,25 +235,47 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                   );
                   final filterBar = SegmentedButton<_WordFilter>(
                     showSelectedIcon: false,
+                    style: SegmentedButton.styleFrom(
+                      textStyle: const TextStyle(fontSize: 12.5),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                    ),
                     segments: <ButtonSegment<_WordFilter>>[
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.all,
-                        label: Text(c.t('words.filter_all')),
+                        label: Text(
+                          c.t('words.filter_all_count',
+                              <String, Object>{'count': allWords.length}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.todo,
-                        label: Text(c.t('words.filter_todo')),
+                        label: Text(
+                          c.t('words.filter_todo_count',
+                              <String, Object>{'count': todoWords.length}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.done,
-                        label: Text(c.t('words.filter_done')),
+                        label: Text(
+                          c.t('words.filter_done_count',
+                              <String, Object>{'count': doneCount}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                     selected: <_WordFilter>{_filter},
                     onSelectionChanged: (next) =>
                         setState(() => _filter = next.first),
                   );
-                  if (constraints.maxWidth >= 560) {
+                  if (constraints.maxWidth >= 620) {
                     return Row(
                       children: <Widget>[
                         Expanded(child: searchField),
@@ -191,7 +294,7 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                   );
                 },
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
             ],
             if (allWords.isEmpty)
               Container(
@@ -221,7 +324,10 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
               )
             else
               ...words.map((word) {
-                final open = _openWordId == word.id ? _open : null;
+                final isDone = readIds.contains(word.id);
+                final hintsHidden =
+                    _hideStudyHints && !_revealedWordIds.contains(word.id);
+
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(16),
@@ -234,166 +340,136 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Text(
-                            word.text,
-                            style: TextStyle(
-                              fontFamily: 'NotoSerifJP',
-                              fontSize: 28,
-                              color: palette.inkPrimary,
-                            ),
-                          ),
-                          const SizedBox(width: 16),
                           Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  word.translationFor(c.uiLocale),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: palette.inkPrimary,
-                                  ),
-                                ),
-                                Text(
-                                  word.reading,
-                                  style: TextStyle(
-                                      fontSize: 13,
-                                      color: palette.inkSecondary),
-                                ),
-                              ],
+                            child: KanaMoraBar(
+                              controller: c,
+                              wordText: word.text,
+                              fontSize: 25,
                             ),
                           ),
+                          const SizedBox(width: 8),
                           IconButton(
+                            tooltip: c.t('lesson.listen'),
                             onPressed: () => c.playWordAudio(word.id),
                             icon: const Icon(Icons.volume_up_rounded),
                           ),
-                          if (readIds.contains(word.id))
+                          if (isDone)
                             Tooltip(
                               message: c.t('words.read_done'),
                               child: Padding(
                                 padding: const EdgeInsets.all(8),
-                                child: Icon(Icons.check_circle_rounded,
-                                    color: palette.strokeOverlayMatch),
+                                child: Icon(
+                                  Icons.check_circle_rounded,
+                                  color: palette.strokeOverlayMatch,
+                                ),
                               ),
                             ),
                           IconButton(
                             tooltip: c.t('words.practice'),
-                            onPressed: () => _toggle(word, _Open.practice),
-                            icon: Icon(open == _Open.practice
-                                ? Icons.close_rounded
-                                : Icons.quiz_outlined),
+                            onPressed: () => _openWordPractice(word),
+                            icon: const Icon(Icons.quiz_outlined),
                           ),
                           IconButton(
                             tooltip: c.t('words.draw'),
-                            onPressed: () => _toggle(word, _Open.draw),
-                            icon: Icon(open == _Open.draw
-                                ? Icons.close_rounded
-                                : Icons.edit_rounded),
+                            onPressed: () => _openWordWrite(word),
+                            icon: const Icon(Icons.edit_rounded),
                           ),
                         ],
                       ),
-                      if (word.example case final example?) ...<Widget>[
-                        const SizedBox(height: 10),
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    example.sentence,
-                                    style: TextStyle(
-                                      fontFamily: 'NotoSerifJP',
-                                      fontSize: 18,
-                                      color: palette.inkPrimary,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    example.reading,
-                                    style: TextStyle(
-                                        fontSize: 13,
-                                        color: palette.inkSecondary),
-                                  ),
-                                  Text(
-                                    example.translationFor(c.uiLocale),
-                                    style: TextStyle(
-                                        fontSize: 13,
-                                        height: 1.4,
-                                        color: palette.inkSecondary),
-                                  ),
-                                ],
+                      const SizedBox(height: 10),
+                      if (hintsHidden)
+                        InkWell(
+                          borderRadius: BorderRadius.circular(8),
+                          onTap: () =>
+                              setState(() => _revealedWordIds.add(word.id)),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: palette.elevatedSurface,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: palette.hairline),
+                            ),
+                            child: Text(
+                              c.t('words.tap_to_reveal'),
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: palette.inkSecondary,
                               ),
                             ),
-                            IconButton(
-                              tooltip: c.t('lesson.listen'),
-                              onPressed: () =>
-                                  c.playSentenceAudio(example.audio),
-                              icon: Icon(Icons.record_voice_over_outlined,
-                                  size: 20, color: palette.inkSecondary),
+                          ),
+                        )
+                      else ...<Widget>[
+                        Row(
+                          children: <Widget>[
+                            Text(
+                              word.translationFor(c.uiLocale),
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: palette.inkPrimary,
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              word.reading,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: palette.inkSecondary,
+                              ),
                             ),
                           ],
                         ),
-                      ],
-                      if (open == _Open.practice && _drill != null) ...<Widget>[
-                        const SizedBox(height: 16),
-                        WordDrillView(
-                          key: ValueKey<int>(_drillCount),
-                          controller: c,
-                          word: word,
-                          drill: _drill!,
-                          answered: _answered,
-                          onAnswer: (right) => _answer(word, right),
-                        ),
-                        if (_answered != null) ...<Widget>[
-                          const SizedBox(height: 16),
-                          WordDrillFeedback(
-                            controller: c,
-                            word: word,
-                            drill: _drill!,
-                            answered: _answered!,
-                            onNext: () => _nextDrill(word),
+                        if (word.example case final example?) ...<Widget>[
+                          const SizedBox(height: 10),
+                          Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Text(
+                                      example.sentence,
+                                      style: TextStyle(
+                                        fontFamily: 'NotoSerifJP',
+                                        fontSize: 17,
+                                        color: palette.inkPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      example.reading,
+                                      style: TextStyle(
+                                        fontSize: 12.5,
+                                        color: palette.inkSecondary,
+                                      ),
+                                    ),
+                                    Text(
+                                      example.translationFor(c.uiLocale),
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        height: 1.4,
+                                        color: palette.inkSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: c.t('lesson.listen'),
+                                onPressed: () =>
+                                    c.playSentenceAudio(example.audio),
+                                icon: Icon(
+                                  Icons.record_voice_over_outlined,
+                                  size: 20,
+                                  color: palette.inkSecondary,
+                                ),
+                              ),
+                            ],
                           ),
                         ],
-                      ],
-                      if (open == _Open.draw) ...<Widget>[
-                        const SizedBox(height: 12),
-                        Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 320),
-                            child: CalligraphyCanvas(
-                              strokesNormalized: _strokes,
-                              onStrokeCompleted: (s) => setState(() =>
-                                  _strokes = <List<StrokePoint>>[
-                                    ..._strokes,
-                                    s
-                                  ]),
-                              stylusOnly: c.stylusOnly,
-                              onStylusDetected: () => c.setStylusOnly(true),
-                              onDrawingChanged: (d) =>
-                                  setState(() => _isDrawing = d),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: <Widget>[
-                            IconButton.outlined(
-                              tooltip: c.t('study.undo_stroke'),
-                              onPressed: _strokes.isEmpty ? null : _undoStroke,
-                              icon: const Icon(Icons.undo_rounded, size: 18),
-                            ),
-                            const SizedBox(width: 8),
-                            OutlinedButton(
-                              onPressed: () => setState(
-                                  () => _strokes = <List<StrokePoint>>[]),
-                              child: Text(c.t('study.clear_canvas')),
-                            ),
-                          ],
-                        ),
                       ],
                     ],
                   ),

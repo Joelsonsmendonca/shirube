@@ -35,10 +35,16 @@ class WordDrillView extends StatelessWidget {
         WordDrillKind.build => c.t('words.drill_build', <String, Object>{
             'meaning': word.translationFor(c.uiLocale),
           }),
+        WordDrillKind.context => c.t('words.drill_context'),
       },
-      onListen: drill.kind == WordDrillKind.read
-          ? null
-          : () => c.playWordAudio(word.id),
+      onListen: switch (drill.kind) {
+        WordDrillKind.read => null,
+        WordDrillKind.context => word.example == null
+            ? null
+            : () => c.playSentenceAudio(word.example!.audio),
+        WordDrillKind.listen || WordDrillKind.build => () =>
+            c.playWordAudio(word.id),
+      },
       hideSentence: drill.kind == WordDrillKind.listen,
     );
   }
@@ -68,7 +74,10 @@ class WordDrillFeedback extends StatelessWidget {
       exercise: drill.exercise,
       answered: answered,
       onNext: onNext,
-      answerText: drill.kind == WordDrillKind.build ? word.text : null,
+      answerText: drill.kind == WordDrillKind.build ||
+              drill.kind == WordDrillKind.context
+          ? word.text
+          : null,
       why: c.t('lesson.word_reading', <String, Object>{
         'surface': word.text,
         'reading': word.reading,

@@ -1,0 +1,26 @@
+{
+  "version": "0.3.5",
+  "notes": {
+    "pt-BR": [
+      "Nova aba Palavras: toque em cada kana para ouvir o som individual, pratique em tela dedicada sem cola (Explorar, Ouvir, Montar com som nos kanas e Completar frase) ou faça uma Sessão rápida de 5 palavras.",
+      "Corrigido o bug do filtro em Palavras: a palavra só muda para Feitas depois que você conclui toda a prática, além de contadores nos filtros, modo Ocultar tradução e escrita guiada sílaba a sílaba.",
+      "Estúdio de Kanas alinhado ao KanjiVG: o primeiro passo agora mostra os mesmos traços manuscritos com animação da ordem dos traços e um selo discreto Impresso nos kanas cuja fonte tipográfica muda (como さ, き, り, ふ e そ).",
+      "O aviso de atualização saiu de cima dos botões de exercício e agora aparece como um banner discreto e fechável no topo da aba Estudar.",
+      "APK Android mais limpo para F-Droid: removido o bloco dependenciesInfo do Google e a permissão BLUETOOTH_SCAN não utilizada."
+    ],
+    "en": [
+      "Redesigned Words tab: tap any kana to hear its individual sound, practise in a spoiler-free full-screen cycle (Explore, Listen, Build with kana audio, and Fill in the sentence), or run a 5-word Quick session.",
+      "Fixed the Words filter bug so words stay in To practise until the full cycle completes, plus live filter counts, a Hide meanings study mode, and guided kana-by-kana handwriting.",
+      "Kana Studio Step 1 now draws the exact KanjiVG handwritten strokes with calm stroke-order animation and a subtle Printed reference badge on kanas whose print form differs (such as さ, き, り, ふ, and そ).",
+      "Moved the update notice off exercise buttons into a dismissible inline banner at the top of the Home tab with a badge on Settings.",
+      "Cleaner Android APK for F-Droid: disabled Google's dependenciesInfo signing block and removed the unused BLUETOOTH_SCAN permission."
+    ],
+    "es": [
+      "Pestaña Palabras renovada: toca cada kana para escuchar su sonido individual, practica en pantalla dedicada sin pistas (Explorar, Escuchar, Armar con sonido en los kanas y Completar frase) o haz una Sesión rápida de 5 palabras.",
+      "Corregido el filtro de Palabras para que cada palabra solo pase a Hechas al terminar todo el ciclo, además de contadores en filtros, modo Ocultar significados y escritura guiada sílaba a sílaba.",
+      "El paso 1 del Estudio de Kanas ahora dibuja los trazos manuscritos de KanjiVG con animación del orden de trazos y un sello discreto Impreso en los kanas cuya forma impresa cambia (como さ, き, り, ふ y そ).",
+      "El aviso de actualización dejó de tapar los botones de ejercicio y ahora aparece como un banner discreto y cerrable arriba de la pestaña Estudiar.",
+      "APK Android más limpio para F-Droid: desactivado el bloque dependenciesInfo de Google y eliminada el permiso BLUETOOTH_SCAN sin uso."
+    ]
+  }
+}

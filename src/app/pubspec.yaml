@@ -1,7 +1,7 @@
 name: shirube_app
 description: Open-source, local-first Japanese learning companion built with Flutter (Android S Pen, iOS Apple Pencil, Linux, Windows, macOS, Web).
 publish_to: none
-version: 0.3.4+6
+version: 0.3.5+7
 
 environment:
   sdk: ">=3.5.0 <4.0.0"

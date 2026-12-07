@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shirube_app/src/app.dart';
 import 'package:shirube_app/src/screens/settings_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
@@ -133,6 +133,8 @@ void main() {
 
     expect(find.text('A versão 0.9.0 está disponível para instalar.'),
         findsOneWidget);
+    // Rendered as an inline Home banner, never a bottom SnackBar covering actions.
+    expect(find.byType(SnackBar), findsNothing);
     await tester.tap(find.text('Ver'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Instalar 0.9.0'), 300,

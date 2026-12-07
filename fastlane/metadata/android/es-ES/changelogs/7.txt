@@ -1,0 +1,4 @@
+- Pestaña Palabras renovada con sonido en cada kana, práctica dedicada sin pistas en 4 pasos, Sesión rápida (5), escritura guiada sílaba a sílaba y filtro corregido.
+- El paso 1 del Estudio de Kanas ahora muestra trazos manuscritos KanjiVG animados + sello Impreso en kanas divergentes (さ, き, り, ふ, そ).
+- Aviso de actualización movido a un banner discreto arriba de Estudiar sin tapar botones.
+- APK más limpio para F-Droid (sin dependenciesInfo de Google ni BLUETOOTH_SCAN).
