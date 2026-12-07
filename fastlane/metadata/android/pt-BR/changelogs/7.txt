@@ -1,0 +1,4 @@
+- Nova aba Palavras com som ao tocar em cada kana, prática dedicada sem cola em 4 etapas, Sessão rápida (5), escrita guiada sílaba a sílaba e filtro corrigido.
+- Etapa 1 do Estúdio de Kanas agora mostra os mesmos traços manuscritos KanjiVG animados + selo Impresso nos kanas que mudam (さ, き, り, ふ, そ).
+- Aviso de atualização movido para um banner discreto no topo de Estudar, sem cobrir botões de exercício.
+- APK mais limpo para F-Droid (sem dependenciesInfo do Google e sem BLUETOOTH_SCAN).

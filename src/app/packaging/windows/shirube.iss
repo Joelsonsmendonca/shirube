@@ -1,6 +1,6 @@
 ; Inno Setup script for native Windows x64 installer (per-user, no admin UAC required).
 #ifndef MyAppVersion
-  #define MyAppVersion "0.3.4"
+  #define MyAppVersion "0.3.5"
 #endif
 
 [Setup]
