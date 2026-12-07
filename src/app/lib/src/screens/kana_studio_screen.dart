@@ -7,6 +7,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
 
 enum _StudioStep {
@@ -42,6 +43,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   String? _strokeFeedbackKey;
   bool _ghostHintVisible = false;
   bool _visualCueVisible = true;
+  int _strokeReplayToken = 0;
   FreehandComparison? _freehandComparison;
   bool _isDrawing = false;
 
@@ -445,7 +447,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                   ? AspectRatio(
                                       aspectRatio: 1,
                                       child: Container(
-                                        padding: const EdgeInsets.all(20),
+                                        padding: const EdgeInsets.all(18),
                                         decoration: BoxDecoration(
                                           color: palette.sheetSurface,
                                           borderRadius:
@@ -453,132 +455,241 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                           border: Border.all(
                                               color: palette.hairline),
                                         ),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
+                                        child: Stack(
                                           children: <Widget>[
-                                            Stack(
-                                              alignment: Alignment.center,
-                                              children: <Widget>[
-                                                if (_visualCueVisible)
-                                                  MnemonicVisualOverlay(
-                                                    symbol: _currentItem.symbol,
-                                                    size: 138,
-                                                  ),
-                                                Text(
-                                                  _currentItem.symbol,
-                                                  style: TextStyle(
-                                                    fontFamily: 'NotoSerifJP',
-                                                    fontSize: 102,
-                                                    height: 1.05,
-                                                    color: palette.inkPrimary,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 6),
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: <Widget>[
-                                                Text(
-                                                  _currentItem.reading,
-                                                  style: TextStyle(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.w600,
-                                                    color: palette.accentIndigo,
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                if (MnemonicVisualOverlay
-                                                    .hasCustomIllustration(
-                                                        _currentItem.symbol))
-                                                  IconButton(
-                                                    visualDensity:
-                                                        VisualDensity.compact,
-                                                    tooltip: c.t(
-                                                        'mnemonic.visual_cue'),
-                                                    onPressed: () => setState(
-                                                      () => _visualCueVisible =
-                                                          !_visualCueVisible,
+                                            if (KanaMoraLookup
+                                                .hasPrintedVariantDifference(
+                                                    _currentItem.symbol))
+                                              Positioned(
+                                                top: 0,
+                                                right: 0,
+                                                child: Tooltip(
+                                                  message: c.t(
+                                                      'study.printed_differs_hint'),
+                                                  child: Container(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 4,
                                                     ),
-                                                    icon: Icon(
-                                                      _visualCueVisible
-                                                          ? Icons
-                                                              .visibility_rounded
-                                                          : Icons
-                                                              .visibility_off_outlined,
-                                                      size: 18,
+                                                    decoration: BoxDecoration(
+                                                      color: palette
+                                                          .elevatedSurface,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              8),
+                                                      border: Border.all(
+                                                        color: palette.hairline,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: <Widget>[
+                                                        Text(
+                                                          c.t('study.printed_form'),
+                                                          style: TextStyle(
+                                                            fontSize: 11,
+                                                            color: palette
+                                                                .inkSecondary,
+                                                          ),
+                                                        ),
+                                                        const SizedBox(
+                                                            width: 6),
+                                                        Text(
+                                                          _currentItem.symbol,
+                                                          style: TextStyle(
+                                                            fontFamily:
+                                                                'NotoSerifJP',
+                                                            fontSize: 20,
+                                                            height: 1.05,
+                                                            color: palette
+                                                                .inkPrimary,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            Positioned.fill(
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
+                                                children: <Widget>[
+                                                  Stack(
+                                                    alignment: Alignment.center,
+                                                    children: <Widget>[
+                                                      if (_visualCueVisible)
+                                                        MnemonicVisualOverlay(
+                                                          symbol: _currentItem
+                                                              .symbol,
+                                                          size: _currentItem
+                                                                      .meaningFor(
+                                                                          c.uiLocale) !=
+                                                                  null
+                                                              ? 104
+                                                              : 134,
+                                                        ),
+                                                      KanjiVgGlyphView(
+                                                        glyph: _glyph,
+                                                        fallbackSymbol:
+                                                            _currentItem.symbol,
+                                                        size: _currentItem
+                                                                    .meaningFor(
+                                                                        c.uiLocale) !=
+                                                                null
+                                                            ? 104
+                                                            : 134,
+                                                        replayToken:
+                                                            _strokeReplayToken,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  const SizedBox(height: 6),
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: <Widget>[
+                                                      Text(
+                                                        _currentItem.reading,
+                                                        style: TextStyle(
+                                                          fontSize: 20,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color: palette
+                                                              .accentIndigo,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(width: 4),
+                                                      if (refStrokes.isNotEmpty)
+                                                        IconButton(
+                                                          visualDensity:
+                                                              VisualDensity
+                                                                  .compact,
+                                                          tooltip: c.t(
+                                                              'study.replay_strokes'),
+                                                          onPressed: () =>
+                                                              setState(() =>
+                                                                  _strokeReplayToken++),
+                                                          icon: Icon(
+                                                            Icons
+                                                                .replay_rounded,
+                                                            size: 18,
+                                                            color: palette
+                                                                .inkSecondary,
+                                                          ),
+                                                        ),
+                                                      if (MnemonicVisualOverlay
+                                                          .hasCustomIllustration(
+                                                              _currentItem
+                                                                  .symbol))
+                                                        IconButton(
+                                                          visualDensity:
+                                                              VisualDensity
+                                                                  .compact,
+                                                          tooltip: c.t(
+                                                              'mnemonic.visual_cue'),
+                                                          onPressed: () =>
+                                                              setState(
+                                                            () => _visualCueVisible =
+                                                                !_visualCueVisible,
+                                                          ),
+                                                          icon: Icon(
+                                                            _visualCueVisible
+                                                                ? Icons
+                                                                    .visibility_rounded
+                                                                : Icons
+                                                                    .visibility_off_outlined,
+                                                            size: 18,
+                                                            color: palette
+                                                                .inkSecondary,
+                                                          ),
+                                                        ),
+                                                      IconButton(
+                                                        visualDensity:
+                                                            VisualDensity
+                                                                .compact,
+                                                        tooltip: c.t(
+                                                            'mnemonic.edit_title'),
+                                                        onPressed:
+                                                            _editPersonalMnemonic,
+                                                        icon: Icon(
+                                                          Icons
+                                                              .edit_note_rounded,
+                                                          size: 20,
+                                                          color: palette
+                                                              .inkSecondary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  if (_currentItem.meaningFor(
+                                                          c.uiLocale)
+                                                      case final meaning?) ...<Widget>[
+                                                    Text(
+                                                      meaning,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color:
+                                                            palette.inkPrimary,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 2),
+                                                    Text(
+                                                      _kanjiReadings(
+                                                          c, _currentItem),
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontSize: 12.5,
+                                                        color: palette
+                                                            .inkSecondary,
+                                                      ),
+                                                    ),
+                                                    if (_currentItem.example
+                                                        case final example?) ...<Widget>[
+                                                      const SizedBox(height: 2),
+                                                      Text(
+                                                        c.t(
+                                                            'kanji.example',
+                                                            <String, Object>{
+                                                              'written': example
+                                                                  .written,
+                                                              'kana':
+                                                                  example.kana,
+                                                              'meaning': example
+                                                                  .meaningFor(c
+                                                                      .uiLocale),
+                                                            }),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                        style: TextStyle(
+                                                          fontSize: 12.5,
+                                                          color: palette
+                                                              .inkSecondary,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ],
+                                                  const SizedBox(height: 6),
+                                                  Text(
+                                                    c.mnemonicForItem(
+                                                        _currentItem),
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                      fontSize: 13.5,
+                                                      height: 1.4,
                                                       color:
                                                           palette.inkSecondary,
                                                     ),
                                                   ),
-                                                IconButton(
-                                                  visualDensity:
-                                                      VisualDensity.compact,
-                                                  tooltip: c
-                                                      .t('mnemonic.edit_title'),
-                                                  onPressed:
-                                                      _editPersonalMnemonic,
-                                                  icon: Icon(
-                                                    Icons.edit_note_rounded,
-                                                    size: 20,
-                                                    color: palette.inkSecondary,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            if (_currentItem
-                                                    .meaningFor(c.uiLocale)
-                                                case final meaning?) ...<Widget>[
-                                              Text(
-                                                meaning,
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: palette.inkPrimary,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 2),
-                                              Text(
-                                                _kanjiReadings(c, _currentItem),
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                  fontSize: 12.5,
-                                                  color: palette.inkSecondary,
-                                                ),
-                                              ),
-                                              if (_currentItem.example
-                                                  case final example?) ...<Widget>[
-                                                const SizedBox(height: 2),
-                                                Text(
-                                                  c.t(
-                                                      'kanji.example',
-                                                      <String, Object>{
-                                                        'written':
-                                                            example.written,
-                                                        'kana': example.kana,
-                                                        'meaning':
-                                                            example.meaningFor(
-                                                                c.uiLocale),
-                                                      }),
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                    fontSize: 12.5,
-                                                    color: palette.inkSecondary,
-                                                  ),
-                                                ),
-                                              ],
-                                            ],
-                                            const SizedBox(height: 6),
-                                            Text(
-                                              c.mnemonicForItem(_currentItem),
-                                              textAlign: TextAlign.center,
-                                              style: TextStyle(
-                                                fontSize: 13.5,
-                                                height: 1.4,
-                                                color: palette.inkSecondary,
+                                                ],
                                               ),
                                             ),
                                           ],

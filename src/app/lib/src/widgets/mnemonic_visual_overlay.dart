@@ -1,10 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shirube_core/shirube_core.dart';
 
 import '../theme/shirube_theme.dart';
 
-/// Restrained calligraphic accent cues drawn quietly around selected Kana in Step 1.
-/// Uses the same minimalist ink-and-seal grammar as い (two subtle accents, zero cartoon clutter);
-/// characters without a clean anatomical cue render nothing so the glyph stays undisturbed.
+/// Restrained calligraphic accent cues drawn quietly in canonical 0..109 KanjiVG
+/// coordinates around selected Kana in Step 1 so cues align directly with the
+/// handwritten strokes the learner is about to trace.
 class MnemonicVisualOverlay extends StatelessWidget {
   const MnemonicVisualOverlay({
     super.key,
@@ -53,13 +54,13 @@ class _MnemonicIllustrationPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
+    final s = size.width / KanjiVgGlyph.coordinateSize;
+    Offset pt(double x, double y) => Offset(x * s, y * s);
 
     final waterStroke = Paint()
       ..color = palette.accentIndigo.withValues(alpha: 0.34)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
+      ..strokeWidth = 2.4 * (size.width / 152)
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
@@ -68,25 +69,24 @@ class _MnemonicIllustrationPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     final hankoStroke = Paint()
-      ..color = palette.hankoSeal.withValues(alpha: 0.45)
+      ..color = palette.hankoSeal.withValues(alpha: 0.42)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.4
+      ..strokeWidth = 2.2 * (size.width / 152)
       ..strokeCap = StrokeCap.round;
 
     switch (symbol) {
       case 'あ':
-        // Quiet highlight around the hidden lowercase cursive "a" loop at the bottom,
-        // plus a crisp serif "a" anchor badge tucked delicately in the bottom-right corner.
+        // Quiet highlight around KanjiVG stroke 3's lowercase "a" loop.
         final aLoop = Path()
-          ..moveTo(w * 0.62, h * 0.50)
-          ..cubicTo(w * 0.24, h * 0.48, w * 0.18, h * 0.84, w * 0.46, h * 0.82)
-          ..cubicTo(w * 0.68, h * 0.80, w * 0.82, h * 0.56, w * 0.60, h * 0.50);
+          ..moveTo(66 * s, 46 * s)
+          ..cubicTo(24 * s, 46 * s, 18 * s, 88 * s, 48 * s, 88 * s)
+          ..cubicTo(74 * s, 88 * s, 88 * s, 60 * s, 66 * s, 46 * s);
         canvas.drawPath(aLoop, waterStroke);
         final tp = TextPainter(
           text: TextSpan(
             text: 'a',
             style: TextStyle(
-              fontSize: w * 0.16,
+              fontSize: 18 * s,
               fontWeight: FontWeight.w700,
               fontStyle: FontStyle.italic,
               color: palette.hankoSeal.withValues(alpha: 0.72),
@@ -94,58 +94,58 @@ class _MnemonicIllustrationPainter extends CustomPainter {
           ),
           textDirection: TextDirection.ltr,
         )..layout();
-        tp.paint(canvas, Offset(w * 0.78, h * 0.74));
+        tp.paint(canvas, pt(84, 78));
       case 'い':
-        // Twin vermilion dots crowning the two strokes + gentle water ripple below.
-        canvas.drawCircle(Offset(w * 0.28, h * 0.26), w * 0.045, hankoFill);
-        canvas.drawCircle(Offset(w * 0.72, h * 0.30), w * 0.045, hankoFill);
+        // Twin vermilion dots crowning KanjiVG stroke starts (21.5, 29.7) & (73, 36.5).
+        canvas.drawCircle(pt(22, 20), 4.6 * s, hankoFill);
+        canvas.drawCircle(pt(73, 27), 4.6 * s, hankoFill);
         final wave = Path()
-          ..moveTo(w * 0.18, h * 0.84)
-          ..quadraticBezierTo(w * 0.50, h * 0.75, w * 0.82, h * 0.84);
+          ..moveTo(18 * s, 91 * s)
+          ..quadraticBezierTo(54 * s, 82 * s, 90 * s, 91 * s);
         canvas.drawPath(wave, waterStroke);
       case 'う':
-        // Subtle vermilion accent dot above the top stroke + faint sideways "U" echo.
-        canvas.drawCircle(Offset(w * 0.50, h * 0.16), w * 0.045, hankoFill);
+        // Subtle vermilion accent above stroke 1 (42, 15.5) + sideways "U" echo.
+        canvas.drawCircle(pt(52, 9), 4.4 * s, hankoFill);
         final uCurve = Path()
-          ..moveTo(w * 0.32, h * 0.44)
-          ..cubicTo(w * 0.76, h * 0.40, w * 0.74, h * 0.80, w * 0.36, h * 0.86);
+          ..moveTo(35 * s, 46 * s)
+          ..cubicTo(82 * s, 42 * s, 80 * s, 86 * s, 40 * s, 94 * s);
         canvas.drawPath(uCurve, waterStroke);
       case 'お':
-        // Minimal red golf ball resting right on the floating right tick + subtle "O" base arc.
-        canvas.drawCircle(Offset(w * 0.80, h * 0.30), w * 0.055, hankoFill);
+        // Minimal red golf ball resting right by stroke 3 (73, 22.1) + "O" base arc.
+        canvas.drawCircle(pt(88, 22), 5.2 * s, hankoFill);
         final oArc = Path()
-          ..moveTo(w * 0.26, h * 0.82)
-          ..quadraticBezierTo(w * 0.52, h * 0.92, w * 0.78, h * 0.80);
+          ..moveTo(26 * s, 88 * s)
+          ..quadraticBezierTo(56 * s, 99 * s, 86 * s, 86 * s);
         canvas.drawPath(oArc, waterStroke);
       case 'く':
-        // Tiny vermilion sound-dot at the beak tip with two delicate sound arcs to the left.
-        canvas.drawCircle(Offset(w * 0.24, h * 0.50), w * 0.04, hankoFill);
+        // Tiny vermilion sound-dot near the left vertex + sound arc.
+        canvas.drawCircle(pt(24, 54), 4.2 * s, hankoFill);
         final wave = Path()
-          ..moveTo(w * 0.16, h * 0.40)
-          ..quadraticBezierTo(w * 0.10, h * 0.50, w * 0.16, h * 0.60);
+          ..moveTo(15 * s, 43 * s)
+          ..quadraticBezierTo(8 * s, 54 * s, 15 * s, 65 * s);
         canvas.drawPath(wave, waterStroke);
       case 'し':
-        // Same quiet water ripple aesthetic beneath the fishing hook curve.
+        // Crown dot above stroke start (39.1, 17.5) + quiet water ripple beneath hook.
+        canvas.drawCircle(pt(39, 10), 4.2 * s, hankoFill);
         final ripple = Path()
-          ..moveTo(w * 0.18, h * 0.82)
-          ..quadraticBezierTo(w * 0.50, h * 0.92, w * 0.82, h * 0.80);
+          ..moveTo(18 * s, 92 * s)
+          ..quadraticBezierTo(54 * s, 101 * s, 90 * s, 90 * s);
         canvas.drawPath(ripple, waterStroke);
-        canvas.drawCircle(Offset(w * 0.36, h * 0.19), w * 0.04, hankoFill);
       case 'つ':
         // Minimal horizontal wave base beneath the rolling tsunami curl.
         final baseWave = Path()
-          ..moveTo(w * 0.16, h * 0.84)
-          ..quadraticBezierTo(w * 0.50, h * 0.75, w * 0.84, h * 0.84);
+          ..moveTo(16 * s, 92 * s)
+          ..quadraticBezierTo(54 * s, 83 * s, 92 * s, 92 * s);
         canvas.drawPath(baseWave, waterStroke);
       case 'の':
         // Thin vermilion ring echoing the circular "No" sign silhouette.
-        canvas.drawCircle(Offset(w * 0.50, h * 0.52), w * 0.36, hankoStroke);
+        canvas.drawCircle(pt(54, 56), 39 * s, hankoStroke);
       case 'ふ':
-        // Minimal Mount Fuji horizon baseline with tiny peak dot at top.
-        canvas.drawCircle(Offset(w * 0.50, h * 0.18), w * 0.04, hankoFill);
+        // Minimal Mount Fuji peak dot above stroke 1 (42.6, 15.6) + horizon baseline.
+        canvas.drawCircle(pt(50, 9), 4.2 * s, hankoFill);
         final horizon = Path()
-          ..moveTo(w * 0.16, h * 0.84)
-          ..lineTo(w * 0.84, h * 0.84);
+          ..moveTo(14 * s, 94 * s)
+          ..lineTo(95 * s, 94 * s);
         canvas.drawPath(horizon, waterStroke);
       default:
         break;

@@ -56,6 +56,7 @@ class AppController extends ChangeNotifier {
   final StudyCatalog catalog;
   final LocaleRegistry locales;
   final FsrsEngine fsrs = FsrsEngine();
+  late final KanaMoraLookup moraLookup = KanaMoraLookup(catalog);
   final Map<String, KanjiVgGlyph> _glyphCache = <String, KanjiVgGlyph>{};
 
   bool _loaded = false;
@@ -231,12 +232,38 @@ class AppController extends ChangeNotifier {
         word,
         variant: _cards[word.id]?.reps ?? 0,
         pool: unlockedMiniWords,
+        fallbackPool: content.words,
+      );
+
+  WordPracticeSession createSingleWordSession(WordEntry word) =>
+      WordPracticeSession.singleWord(
+        word,
+        pool: unlockedMiniWords,
+        fallbackPool: content.words,
+        seed: _cards[word.id]?.reps ?? 0,
+      );
+
+  WordPracticeSession createQuickWordSession(List<WordEntry> targets) =>
+      WordPracticeSession.quickSession(
+        targets,
+        pool: unlockedMiniWords,
+        fallbackPool: content.words,
+        seed: _reviews.length,
       );
 
   Future<void> recordWordAnswer(WordEntry word, {required bool correct}) =>
       recordReview(
           itemId: word.id,
           rating: correct ? FsrsRating.good : FsrsRating.again);
+
+  Future<void> recordWordPracticeCompleted(
+    WordEntry word, {
+    required bool hadMistake,
+  }) =>
+      recordReview(
+        itemId: word.id,
+        rating: hadMistake ? FsrsRating.hard : FsrsRating.good,
+      );
 
   List<GrammarLessonStatus> get grammarStatuses => progress.grammarStatuses;
 
@@ -377,7 +404,20 @@ class AppController extends ChangeNotifier {
     }
   }
 
+  Future<KanjiVgGlyph?> loadGlyphForMora(String mora) async {
+    final item = moraLookup.studyItemForMora(mora);
+    if (item == null) return null;
+    return loadGlyphForItem(item);
+  }
+
   Future<bool> playKanaAudio(String reading) => _audio.playKanaReading(reading);
+
+  Future<bool> playKanaSymbolAudio(String mora) async {
+    final reading = moraLookup.readingForMora(mora);
+    if (reading == null) return false;
+    return _audio.playKanaReading(reading);
+  }
+
   Future<bool> playWordAudio(String wordId) => _audio.playWordId(wordId);
 
   Future<bool> playSentenceAudio(String audioId) =>
@@ -593,7 +633,16 @@ class AppController extends ChangeNotifier {
   }
 
   UpdateCheckResult? _launchDetectedUpdate;
+  bool _launchUpdateDismissed = false;
   UpdateCheckResult? get launchDetectedUpdate => _launchDetectedUpdate;
+  bool get showLaunchUpdateBanner =>
+      _launchDetectedUpdate != null && !_launchUpdateDismissed;
+
+  void dismissLaunchUpdateBanner() {
+    if (_launchUpdateDismissed) return;
+    _launchUpdateDismissed = true;
+    notifyListeners();
+  }
 
   Future<void> checkForUpdatesOnLaunch() async {
     if (kIsWeb || selfUpdateDisabled) return;

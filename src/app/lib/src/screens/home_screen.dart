@@ -10,9 +10,14 @@ import 'review_session_screen.dart';
 import 'study_path_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.controller});
+  const HomeScreen({
+    super.key,
+    required this.controller,
+    this.onOpenSettings,
+  });
 
   final AppController controller;
+  final VoidCallback? onOpenSettings;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -106,7 +111,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
+            if (c.showLaunchUpdateBanner &&
+                c.launchDetectedUpdate != null) ...<Widget>[
+              _UpdateBanner(
+                controller: c,
+                version: c.launchDetectedUpdate!.latestVersion,
+                onView: widget.onOpenSettings,
+                onDismiss: c.dismissLaunchUpdateBanner,
+              ),
+              const SizedBox(height: 14),
+            ],
             _PathCard(controller: c),
             const SizedBox(height: 14),
             _ReviewCard(
@@ -748,6 +763,63 @@ class _LessonCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _UpdateBanner extends StatelessWidget {
+  const _UpdateBanner({
+    required this.controller,
+    required this.version,
+    required this.onView,
+    required this.onDismiss,
+  });
+
+  final AppController controller;
+  final String version;
+  final VoidCallback? onView;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+      decoration: BoxDecoration(
+        color: palette.sheetSurface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: palette.accentIndigo.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(
+            Icons.system_update_alt_rounded,
+            size: 18,
+            color: palette.accentIndigo,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              controller.t('update.available', <String, Object>{
+                'version': version,
+              }),
+              style: TextStyle(fontSize: 13.5, color: palette.inkPrimary),
+            ),
+          ),
+          if (onView != null)
+            TextButton(
+              onPressed: onView,
+              child: Text(controller.t('update.view')),
+            ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: controller.t('update.dismiss'),
+            onPressed: onDismiss,
+            icon: Icon(Icons.close_rounded,
+                size: 18, color: palette.inkSecondary),
+          ),
+        ],
       ),
     );
   }

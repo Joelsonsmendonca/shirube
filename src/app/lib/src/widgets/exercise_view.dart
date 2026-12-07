@@ -210,6 +210,7 @@ class _ExerciseViewState extends State<ExerciseView> {
                       ? null
                       : () {
                           unawaited(HapticFeedback.selectionClick());
+                          unawaited(c.playKanaSymbolAudio(_tiles[i]));
                           setState(() => _built.remove(i));
                         },
                 ),
@@ -229,6 +230,7 @@ class _ExerciseViewState extends State<ExerciseView> {
                       ? null
                       : () {
                           unawaited(HapticFeedback.selectionClick());
+                          unawaited(c.playKanaSymbolAudio(_tiles[i]));
                           setState(() => _built.add(i));
                         },
                 ),
