@@ -139,7 +139,7 @@ class MainActivity : FlutterActivity() {
         pendingPermissionAction = onDecision
         ActivityCompat.requestPermissions(
             this,
-            arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN),
+            arrayOf(Manifest.permission.BLUETOOTH_CONNECT),
             permissionReqCode
         )
     }
