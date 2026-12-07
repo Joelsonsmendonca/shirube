@@ -175,7 +175,8 @@ class _WordWriteScreenState extends State<WordWriteScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          c.t('words.write_title', <String, Object>{'word': widget.word.text}),
+          widget.word.text,
+          style: const TextStyle(fontFamily: 'NotoSerifJP'),
         ),
         actions: <Widget>[
           Padding(

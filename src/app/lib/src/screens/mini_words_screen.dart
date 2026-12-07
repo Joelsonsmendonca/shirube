@@ -135,8 +135,14 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                     ],
                   ),
                 ),
-                if (allWords.isNotEmpty)
+                if (allWords.isNotEmpty) ...<Widget>[
+                  const SizedBox(width: 12),
                   OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
+                    ),
                     onPressed: () => setState(() {
                       _hideStudyHints = !_hideStudyHints;
                       _revealedWordIds.clear();
@@ -151,8 +157,10 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                       _hideStudyHints
                           ? c.t('words.show_study_hints')
                           : c.t('words.hide_study_hints'),
+                      style: const TextStyle(fontSize: 13),
                     ),
                   ),
+                ],
               ],
             ),
             const SizedBox(height: 16),
@@ -227,21 +235,40 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                   );
                   final filterBar = SegmentedButton<_WordFilter>(
                     showSelectedIcon: false,
+                    style: SegmentedButton.styleFrom(
+                      textStyle: const TextStyle(fontSize: 12.5),
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                    ),
                     segments: <ButtonSegment<_WordFilter>>[
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.all,
-                        label: Text(c.t('words.filter_all_count',
-                            <String, Object>{'count': allWords.length})),
+                        label: Text(
+                          c.t('words.filter_all_count',
+                              <String, Object>{'count': allWords.length}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.todo,
-                        label: Text(c.t('words.filter_todo_count',
-                            <String, Object>{'count': todoWords.length})),
+                        label: Text(
+                          c.t('words.filter_todo_count',
+                              <String, Object>{'count': todoWords.length}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       ButtonSegment<_WordFilter>(
                         value: _WordFilter.done,
-                        label: Text(c.t('words.filter_done_count',
-                            <String, Object>{'count': doneCount})),
+                        label: Text(
+                          c.t('words.filter_done_count',
+                              <String, Object>{'count': doneCount}),
+                          maxLines: 1,
+                          softWrap: false,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                     selected: <_WordFilter>{_filter},
