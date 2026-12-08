@@ -435,6 +435,11 @@ const Map<String, String> esBundle = <String, String>{
   'notebook.delete_page': 'Borrar página',
   'notebook.pick_target': 'Elegir kana, kanji o palabra',
   'notebook.no_fsrs_note': 'Práctica libre — no afecta tu calendario FSRS.',
+  'notebook.options': 'Opciones del cuaderno',
+  'notebook.fullscreen': 'Pantalla completa',
+  'notebook.exit_fullscreen': 'Mostrar barra',
+  'notebook.search_hint': 'Buscar kana, kanji, sonido o significado…',
+  'notebook.tap_demo_hint': 'Toca para repetir',
   'placement.title': '¿Ya sabes {script}?',
   'placement.subtitle':
       'Haz una prueba rápida de 10 preguntas o márcalo como conocido para desbloquear Kanji.',

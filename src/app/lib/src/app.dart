@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/grammar_screen.dart';
@@ -58,6 +61,19 @@ class _ShirubeAppState extends State<ShirubeApp> {
           navigatorKey: _navKey,
           title: 'Shirube',
           debugShowCheckedModeBanner: false,
+          // Stylus taps often drift a few pixels on high-DPI OLED screens;
+          // a slightly wider touch slop keeps buttons responsive on the first
+          // S Pen tap without affecting raw-pointer calligraphy drawing.
+          builder: (context, child) {
+            final mq = MediaQuery.of(context);
+            final slop = math.max(mq.gestureSettings.touchSlop ?? 18.0, 28.0);
+            return MediaQuery(
+              data: mq.copyWith(
+                gestureSettings: DeviceGestureSettings(touchSlop: slop),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           theme: c.followSystemTheme
               ? ShirubeTheme.build(lightThemeId)
               : ShirubeTheme.build(c.themeId),

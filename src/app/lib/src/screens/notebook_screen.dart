@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,9 +15,9 @@ enum _NotebookMode { repeat, free }
 
 enum _GuideMode { all, firstOnly, none }
 
-/// Free calligraphy practice notebook (renshuuchou) — zero FSRS pressure,
-/// unlimited repetition squares, optional KanjiVG guides & stroke replay,
-/// and opt-in local page saving.
+/// Full-bleed Japanese practice notebook (renshuuchou / genkouyoushi).
+/// Dedicates nearly 100% of the viewport to handwriting with a single slim,
+/// collapsible 44px toolbar and all configuration tucked in a bottom sheet.
 class PracticeNotebookScreen extends StatefulWidget {
   const PracticeNotebookScreen({
     super.key,
@@ -37,6 +39,7 @@ class PracticeNotebookScreen extends StatefulWidget {
 class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   _NotebookMode _mode = _NotebookMode.repeat;
   _GuideMode _guideMode = _GuideMode.firstOnly;
+  bool _fullscreen = false;
 
   late List<StudyItem> _targetItems;
   late String _targetLabel;
@@ -44,7 +47,8 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   final Map<String, KanjiVgGlyph?> _glyphs = <String, KanjiVgGlyph?>{};
 
   late List<List<List<StrokePoint>>> _boxes;
-  int _activeBoxIndex = 0;
+  final List<int> _boxUndoHistory = <int>[];
+  List<List<StrokePoint>> _freeStrokes = <List<StrokePoint>>[];
   bool _isDrawing = false;
   int _replayToken = 0;
 
@@ -56,7 +60,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
     super.initState();
     _initTarget();
     _boxes = List<List<List<StrokePoint>>>.generate(
-      4,
+      8,
       (_) => <List<StrokePoint>>[],
     );
     _loadGlyphs();
@@ -96,12 +100,16 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
     }
   }
 
-  void _addBoxes() {
+  bool get _hasAnyInk => _mode == _NotebookMode.free
+      ? _freeStrokes.isNotEmpty
+      : _boxes.any((b) => b.isNotEmpty);
+
+  void _addRows() {
     unawaited(HapticFeedback.selectionClick());
     setState(() {
       _boxes.addAll(
         List<List<List<StrokePoint>>>.generate(
-          4,
+          6,
           (_) => <List<StrokePoint>>[],
         ),
       );
@@ -111,43 +119,54 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   void _clearPage() {
     unawaited(HapticFeedback.selectionClick());
     setState(() {
-      _boxes = List<List<List<StrokePoint>>>.generate(
-        _boxes.length,
-        (_) => <List<StrokePoint>>[],
-      );
-      _activeBoxIndex = 0;
+      if (_mode == _NotebookMode.free) {
+        _freeStrokes = <List<StrokePoint>>[];
+      } else {
+        _boxes = List<List<List<StrokePoint>>>.generate(
+          _boxes.length,
+          (_) => <List<StrokePoint>>[],
+        );
+        _boxUndoHistory.clear();
+      }
     });
   }
 
-  void _clearBox(int index) {
-    if (index < 0 || index >= _boxes.length) return;
+  void _undoLastStroke() {
     unawaited(HapticFeedback.selectionClick());
-    setState(() {
-      _boxes[index] = <List<StrokePoint>>[];
-    });
+    if (_mode == _NotebookMode.free) {
+      if (_freeStrokes.isEmpty) return;
+      setState(() {
+        _freeStrokes = _freeStrokes.sublist(0, _freeStrokes.length - 1);
+      });
+      return;
+    }
+    while (_boxUndoHistory.isNotEmpty) {
+      final idx = _boxUndoHistory.removeLast();
+      if (idx >= 0 && idx < _boxes.length && _boxes[idx].isNotEmpty) {
+        setState(() {
+          _boxes[idx] = _boxes[idx].sublist(0, _boxes[idx].length - 1);
+        });
+        return;
+      }
+    }
   }
-
-  void _undoBoxStroke(int index) {
-    if (index < 0 || index >= _boxes.length || _boxes[index].isEmpty) return;
-    unawaited(HapticFeedback.selectionClick());
-    setState(() {
-      _boxes[index] = _boxes[index].sublist(0, _boxes[index].length - 1);
-    });
-  }
-
-  bool get _hasAnyInk => _boxes.any((b) => b.isNotEmpty);
 
   Future<void> _savePage() async {
     if (!_hasAnyInk) return;
     final c = widget.controller;
-    final title =
-        _mode == _NotebookMode.free ? c.t('notebook.mode_free') : _targetLabel;
-    await c.saveNotebookPage(
-      title: title,
-      boxes: _boxes
-          .map((box) => box.map((s) => List<StrokePoint>.of(s)).toList())
-          .toList(),
-    );
+    final title = _mode == _NotebookMode.free
+        ? c.t('notebook.mode_free')
+        : (_activeItem != null
+            ? '${_activeItem!.symbol} (${_activeItem!.reading}) · $_targetLabel'
+            : _targetLabel);
+    final payload = _mode == _NotebookMode.free
+        ? <List<List<StrokePoint>>>[
+            _freeStrokes.map((s) => List<StrokePoint>.of(s)).toList(),
+          ]
+        : _boxes
+            .map((box) => box.map((s) => List<StrokePoint>.of(s)).toList())
+            .toList();
+    await c.saveNotebookPage(title: title, boxes: payload);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(c.t('notebook.saved_toast'))),
@@ -218,19 +237,28 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                             ),
                             onTap: () {
                               setState(() {
-                                _boxes = page.boxes
-                                    .map((b) => b
-                                        .map((s) => List<StrokePoint>.of(s))
-                                        .toList())
-                                    .toList();
-                                if (_boxes.isEmpty) {
-                                  _boxes =
-                                      List<List<List<StrokePoint>>>.generate(
-                                    4,
-                                    (_) => <List<StrokePoint>>[],
-                                  );
+                                if (page.boxes.length == 1 &&
+                                    page.title == c.t('notebook.mode_free')) {
+                                  _mode = _NotebookMode.free;
+                                  _freeStrokes = page.boxes.first
+                                      .map((s) => List<StrokePoint>.of(s))
+                                      .toList();
+                                } else {
+                                  _mode = _NotebookMode.repeat;
+                                  _boxes = page.boxes
+                                      .map((b) => b
+                                          .map((s) => List<StrokePoint>.of(s))
+                                          .toList())
+                                      .toList();
+                                  if (_boxes.isEmpty) {
+                                    _boxes =
+                                        List<List<List<StrokePoint>>>.generate(
+                                      8,
+                                      (_) => <List<StrokePoint>>[],
+                                    );
+                                  }
+                                  _boxUndoHistory.clear();
                                 }
-                                _targetLabel = page.title;
                               });
                               Navigator.of(ctx).pop();
                             },
@@ -252,65 +280,372 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
     );
   }
 
-  Future<void> _pickTarget() async {
+  Future<void> _openCharacterPicker() async {
     final c = widget.controller;
     final palette = context.palette;
+    var tab = _activeItem?.script ?? 'hiragana';
+    if (tab != 'hiragana' && tab != 'katakana' && tab != 'kanji') {
+      tab = 'hiragana';
+    }
+    var query = '';
+
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Text(
-                c.t('notebook.pick_target'),
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: palette.inkPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Flexible(
-                child: ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: c.catalog.batches.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 8),
-                  itemBuilder: (_, idx) {
-                    final batch = c.catalog.batches[idx];
-                    final items = c.itemsForBatch(batch);
-                    return ListTile(
-                      tileColor: palette.sheetSurface,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: palette.hairline),
-                      ),
-                      title: Text(batch.titleFor(c.uiLocale)),
-                      subtitle: Text(
-                        items.map((i) => i.symbol).join('  '),
-                        style: const TextStyle(
-                          fontFamily: 'NotoSerifJP',
-                          fontSize: 16,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final q = query.trim().toLowerCase();
+          final allItems = c.catalog.items;
+          final filteredItems = allItems.where((item) {
+            if (q.isEmpty) return item.script == tab;
+            final meaning = (item.meaningFor(c.uiLocale) ?? '').toLowerCase();
+            return item.symbol.contains(q) ||
+                item.reading.toLowerCase().contains(q) ||
+                meaning.contains(q) ||
+                item.onReadings.any((r) => r.toLowerCase().contains(q)) ||
+                item.kunReadings.any((r) => r.toLowerCase().contains(q));
+          }).toList();
+
+          final filteredWords = c.content.words.where((w) {
+            if (q.isEmpty) return true;
+            return w.text.contains(q) ||
+                w.reading.toLowerCase().contains(q) ||
+                w.translationFor(c.uiLocale).toLowerCase().contains(q);
+          }).toList();
+
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.78,
+            minChildSize: 0.45,
+            maxChildSize: 0.94,
+            builder: (_, scrollCtrl) => SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    TextField(
+                      autofocus: false,
+                      decoration: InputDecoration(
+                        hintText: c.t('notebook.search_hint'),
+                        prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                        isDense: true,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onTap: () {
-                        setState(() {
-                          _mode = _NotebookMode.repeat;
-                          _targetItems = items;
-                          _targetLabel = batch.titleFor(c.uiLocale);
-                          _selectedItemIndex = 0;
-                        });
-                        unawaited(_loadGlyphs());
-                        Navigator.of(ctx).pop();
-                      },
-                    );
-                  },
+                      onChanged: (v) => setSheetState(() => query = v),
+                    ),
+                    const SizedBox(height: 10),
+                    if (q.isEmpty) ...<Widget>[
+                      SegmentedButton<String>(
+                        showSelectedIcon: false,
+                        segments: <ButtonSegment<String>>[
+                          ButtonSegment<String>(
+                            value: 'hiragana',
+                            label: Text(c.t('home.hiragana')),
+                          ),
+                          ButtonSegment<String>(
+                            value: 'katakana',
+                            label: Text(c.t('home.katakana')),
+                          ),
+                          ButtonSegment<String>(
+                            value: 'kanji',
+                            label: Text(c.t('home.kanji')),
+                          ),
+                          ButtonSegment<String>(
+                            value: 'words',
+                            label: Text(c.t('nav.words')),
+                          ),
+                        ],
+                        selected: <String>{tab},
+                        onSelectionChanged: (v) =>
+                            setSheetState(() => tab = v.first),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    if (_targetItems.length > 1 && q.isEmpty) ...<Widget>[
+                      SizedBox(
+                        height: 38,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: _targetItems.length,
+                          separatorBuilder: (_, __) => const SizedBox(width: 6),
+                          itemBuilder: (_, i) => ChoiceChip(
+                            selected: _selectedItemIndex == i,
+                            label: Text(
+                              '${_targetItems[i].symbol} ${_targetItems[i].reading}',
+                              style: const TextStyle(
+                                fontFamily: 'NotoSerifJP',
+                                fontSize: 14,
+                              ),
+                            ),
+                            onSelected: (_) {
+                              setState(() {
+                                _mode = _NotebookMode.repeat;
+                                _selectedItemIndex = i;
+                                _replayToken += 1;
+                              });
+                              unawaited(c.playItemAudio(_targetItems[i]));
+                              Navigator.of(ctx).pop();
+                            },
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    Expanded(
+                      child: (tab == 'words' && q.isEmpty) ||
+                              (q.isNotEmpty && filteredItems.isEmpty)
+                          ? ListView.separated(
+                              controller: scrollCtrl,
+                              itemCount: filteredWords.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 6),
+                              itemBuilder: (_, idx) {
+                                final w = filteredWords[idx];
+                                return ListTile(
+                                  dense: true,
+                                  tileColor: palette.sheetSurface,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                    side: BorderSide(color: palette.hairline),
+                                  ),
+                                  title: Text(
+                                    '${w.text}  (${w.reading})',
+                                    style: const TextStyle(
+                                      fontFamily: 'NotoSerifJP',
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    w.translationFor(c.uiLocale),
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      color: palette.inkSecondary,
+                                    ),
+                                  ),
+                                  onTap: () {
+                                    final moras = WordDrill.morae(w.text);
+                                    final items = moras
+                                        .map(c.moraLookup.studyItemForMora)
+                                        .whereType<StudyItem>()
+                                        .toList();
+                                    if (items.isEmpty) return;
+                                    setState(() {
+                                      _mode = _NotebookMode.repeat;
+                                      _targetItems = items;
+                                      _targetLabel =
+                                          '${w.text} (${w.translationFor(c.uiLocale)})';
+                                      _selectedItemIndex = 0;
+                                      _replayToken += 1;
+                                    });
+                                    unawaited(_loadGlyphs());
+                                    unawaited(c.playWordAudio(w.id));
+                                    Navigator.of(ctx).pop();
+                                  },
+                                );
+                              },
+                            )
+                          : GridView.builder(
+                              controller: scrollCtrl,
+                              gridDelegate:
+                                  const SliverGridDelegateWithMaxCrossAxisExtent(
+                                maxCrossAxisExtent: 76,
+                                mainAxisSpacing: 8,
+                                crossAxisSpacing: 8,
+                                childAspectRatio: 0.92,
+                              ),
+                              itemCount: filteredItems.length,
+                              itemBuilder: (_, idx) {
+                                final item = filteredItems[idx];
+                                final meaning = item.meaningFor(c.uiLocale);
+                                return InkWell(
+                                  borderRadius: BorderRadius.circular(10),
+                                  onTap: () {
+                                    setState(() {
+                                      _mode = _NotebookMode.repeat;
+                                      _targetItems = <StudyItem>[item];
+                                      _targetLabel =
+                                          '${item.symbol} (${item.reading})';
+                                      _selectedItemIndex = 0;
+                                      _replayToken += 1;
+                                    });
+                                    unawaited(_loadGlyphs());
+                                    unawaited(c.playItemAudio(item));
+                                    Navigator.of(ctx).pop();
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: palette.sheetSurface,
+                                      borderRadius: BorderRadius.circular(10),
+                                      border: Border.all(
+                                        color: _activeItem?.id == item.id
+                                            ? palette.accentIndigo
+                                            : palette.hairline,
+                                      ),
+                                    ),
+                                    padding: const EdgeInsets.all(4),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: <Widget>[
+                                        Text(
+                                          item.symbol,
+                                          style: TextStyle(
+                                            fontFamily: 'NotoSerifJP',
+                                            fontSize: 24,
+                                            color: palette.inkPrimary,
+                                          ),
+                                        ),
+                                        Text(
+                                          meaning ?? item.reading,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 10.5,
+                                            color: palette.inkSecondary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                    ),
+                  ],
                 ),
               ),
-            ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openOptionsSheet() async {
+    final c = widget.controller;
+    final palette = context.palette;
+    final activeItem = _activeItem;
+    final activeGlyph = activeItem == null ? null : _glyphs[activeItem.id];
+
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text(
+                  c.t('notebook.options'),
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: palette.inkPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  c.t('notebook.no_fsrs_note'),
+                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
+                ),
+                const SizedBox(height: 14),
+                SegmentedButton<_NotebookMode>(
+                  showSelectedIcon: false,
+                  segments: <ButtonSegment<_NotebookMode>>[
+                    ButtonSegment<_NotebookMode>(
+                      value: _NotebookMode.repeat,
+                      label: Text(c.t('notebook.mode_repeat')),
+                    ),
+                    ButtonSegment<_NotebookMode>(
+                      value: _NotebookMode.free,
+                      label: Text(c.t('notebook.mode_free')),
+                    ),
+                  ],
+                  selected: <_NotebookMode>{_mode},
+                  onSelectionChanged: (v) {
+                    setState(() => _mode = v.first);
+                    setSheetState(() {});
+                  },
+                ),
+                if (_mode == _NotebookMode.repeat) ...<Widget>[
+                  const SizedBox(height: 12),
+                  SegmentedButton<_GuideMode>(
+                    showSelectedIcon: false,
+                    segments: <ButtonSegment<_GuideMode>>[
+                      ButtonSegment<_GuideMode>(
+                        value: _GuideMode.all,
+                        label: Text(c.t('notebook.guide_all')),
+                      ),
+                      ButtonSegment<_GuideMode>(
+                        value: _GuideMode.firstOnly,
+                        label: Text(c.t('notebook.guide_first')),
+                      ),
+                      ButtonSegment<_GuideMode>(
+                        value: _GuideMode.none,
+                        label: Text(c.t('notebook.guide_none')),
+                      ),
+                    ],
+                    selected: <_GuideMode>{_guideMode},
+                    onSelectionChanged: (v) {
+                      setState(() => _guideMode = v.first);
+                      setSheetState(() {});
+                    },
+                  ),
+                ],
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(c.t('study.stylus_only')),
+                  value: c.stylusOnly,
+                  onChanged: (v) {
+                    c.setStylusOnly(v);
+                    setSheetState(() {});
+                  },
+                ),
+                if (activeItem != null && activeGlyph != null)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.play_arrow_rounded),
+                    title: Text(c.t('study.replay_strokes')),
+                    onTap: () {
+                      Navigator.of(ctx).pop();
+                      setState(() => _replayToken += 1);
+                      _showStrokePreview(activeItem, activeGlyph);
+                    },
+                  ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.bookmark_add_outlined),
+                  title: Text(c.t('notebook.save_page')),
+                  enabled: _hasAnyInk,
+                  onTap: _hasAnyInk
+                      ? () {
+                          Navigator.of(ctx).pop();
+                          unawaited(_savePage());
+                        }
+                      : null,
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.bookmarks_outlined),
+                  title: Text(
+                    c.t('notebook.saved_pages',
+                        <String, Object>{'count': c.savedNotebookPages.length}),
+                  ),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+                    unawaited(_openSavedPages());
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -363,308 +698,558 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
       listenable: c,
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(
-            title: Text(c.t('notebook.title')),
-            actions: <Widget>[
-              IconButton(
-                tooltip: c.t('notebook.saved_pages',
-                    <String, Object>{'count': c.savedNotebookPages.length}),
-                onPressed: _openSavedPages,
-                icon: Badge(
-                  isLabelVisible: c.savedNotebookPages.isNotEmpty,
-                  label: Text('${c.savedNotebookPages.length}'),
-                  child: const Icon(Icons.bookmarks_outlined, size: 20),
-                ),
-              ),
-              IconButton(
-                tooltip: c.t('notebook.save_page'),
-                onPressed: _hasAnyInk ? _savePage : null,
-                icon: const Icon(Icons.bookmark_add_outlined, size: 20),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: OutlinedButton.icon(
-                  onPressed: () => c.setStylusOnly(!c.stylusOnly),
-                  icon: Icon(
-                    c.stylusOnly ? Icons.edit_rounded : Icons.touch_app_rounded,
-                    size: 16,
-                  ),
-                  label: Text(
-                    c.stylusOnly
-                        ? c.t('study.stylus_only')
-                        : c.t('study.finger_mode'),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          body: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 860),
-              child: SingleChildScrollView(
-                physics: _isDrawing
-                    ? const NeverScrollableScrollPhysics()
-                    : const ClampingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(18, 12, 18, 32),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          backgroundColor: palette.canvasBackground,
+          body: SafeArea(
+            child: Stack(
+              children: <Widget>[
+                Column(
                   children: <Widget>[
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: <Widget>[
-                        SegmentedButton<_NotebookMode>(
-                          showSelectedIcon: false,
-                          segments: <ButtonSegment<_NotebookMode>>[
-                            ButtonSegment<_NotebookMode>(
-                              value: _NotebookMode.repeat,
-                              label: Text(c.t('notebook.mode_repeat')),
-                            ),
-                            ButtonSegment<_NotebookMode>(
-                              value: _NotebookMode.free,
-                              label: Text(c.t('notebook.mode_free')),
-                            ),
-                          ],
-                          selected: <_NotebookMode>{_mode},
-                          onSelectionChanged: (v) =>
-                              setState(() => _mode = v.first),
-                        ),
-                        Text(
-                          c.t('notebook.no_fsrs_note'),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: palette.inkSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    if (_mode == _NotebookMode.repeat) ...<Widget>[
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: palette.sheetSurface,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: palette.hairline),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: Text(
-                                    _targetLabel,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                      color: palette.inkPrimary,
-                                    ),
-                                  ),
-                                ),
-                                OutlinedButton.icon(
-                                  onPressed: _pickTarget,
-                                  icon: const Icon(Icons.swap_horiz_rounded,
-                                      size: 16),
-                                  label: Text(c.t('notebook.pick_target')),
-                                ),
-                              ],
-                            ),
-                            if (_targetItems.isNotEmpty) ...<Widget>[
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: <Widget>[
-                                  for (var i = 0; i < _targetItems.length; i++)
-                                    ChoiceChip(
-                                      selected: _selectedItemIndex == i,
-                                      label: Text(
-                                        '${_targetItems[i].symbol}  ${_targetItems[i].reading}',
-                                        style: const TextStyle(
-                                          fontFamily: 'NotoSerifJP',
-                                          fontSize: 15,
-                                        ),
-                                      ),
-                                      onSelected: (_) {
-                                        setState(() => _selectedItemIndex = i);
-                                        unawaited(
-                                          c.playItemAudio(_targetItems[i]),
-                                        );
-                                      },
-                                    ),
-                                  if (activeItem != null)
-                                    IconButton.outlined(
-                                      tooltip: c.t('study.replay_audio'),
-                                      onPressed: () =>
-                                          c.playItemAudio(activeItem),
-                                      icon: const Icon(Icons.volume_up_rounded,
-                                          size: 18),
-                                    ),
-                                  if (activeItem != null && activeGlyph != null)
-                                    IconButton.outlined(
-                                      tooltip: c.t('study.replay_strokes'),
-                                      onPressed: () {
-                                        setState(() => _replayToken += 1);
-                                        _showStrokePreview(
-                                            activeItem, activeGlyph);
-                                      },
-                                      icon: const Icon(Icons.play_arrow_rounded,
-                                          size: 18),
-                                    ),
-                                ],
-                              ),
-                            ],
-                            const SizedBox(height: 10),
-                            SegmentedButton<_GuideMode>(
-                              showSelectedIcon: false,
-                              segments: <ButtonSegment<_GuideMode>>[
-                                ButtonSegment<_GuideMode>(
-                                  value: _GuideMode.all,
-                                  label: Text(c.t('notebook.guide_all')),
-                                ),
-                                ButtonSegment<_GuideMode>(
-                                  value: _GuideMode.firstOnly,
-                                  label: Text(c.t('notebook.guide_first')),
-                                ),
-                                ButtonSegment<_GuideMode>(
-                                  value: _GuideMode.none,
-                                  label: Text(c.t('notebook.guide_none')),
-                                ),
-                              ],
-                              selected: <_GuideMode>{_guideMode},
-                              onSelectionChanged: (v) =>
-                                  setState(() => _guideMode = v.first),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        final cols = _mode == _NotebookMode.free
-                            ? (constraints.maxWidth >= 700 ? 2 : 1)
-                            : (constraints.maxWidth >= 700 ? 4 : 2);
-                        const spacing = 12.0;
-                        final boxWidth =
-                            (constraints.maxWidth - (cols - 1) * spacing) /
-                                cols;
-                        return Wrap(
-                          spacing: spacing,
-                          runSpacing: spacing,
-                          children: <Widget>[
-                            for (var i = 0; i < _boxes.length; i++)
-                              SizedBox(
-                                width: boxWidth,
-                                child: Column(
-                                  children: <Widget>[
-                                    CalligraphyCanvas(
-                                      strokesNormalized: _boxes[i],
-                                      onStrokeCompleted: (stroke) {
-                                        setState(() {
-                                          _activeBoxIndex = i;
-                                          _boxes[i] = <List<StrokePoint>>[
-                                            ..._boxes[i],
-                                            stroke,
-                                          ];
-                                        });
-                                      },
-                                      stylusOnly: c.stylusOnly,
-                                      onStylusDetected: () =>
-                                          c.setStylusOnly(true),
-                                      referenceStrokes:
-                                          _mode == _NotebookMode.repeat
-                                              ? refStrokes
-                                              : const <StrokePolyline>[],
-                                      showGhostHint: _mode ==
-                                              _NotebookMode.repeat &&
-                                          (_guideMode == _GuideMode.all ||
-                                              (_guideMode ==
-                                                      _GuideMode.firstOnly &&
-                                                  i == 0)),
-                                      onDrawingChanged: (drawing) => setState(
-                                        () {
-                                          _isDrawing = drawing;
-                                          if (drawing) _activeBoxIndex = i;
-                                        },
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Row(
-                                      mainAxisAlignment: c.leftHanded
-                                          ? MainAxisAlignment.start
-                                          : MainAxisAlignment.end,
-                                      children: <Widget>[
-                                        if (_boxes[i].isNotEmpty) ...<Widget>[
-                                          IconButton(
-                                            visualDensity:
-                                                VisualDensity.compact,
-                                            tooltip: c.t('study.undo_stroke'),
-                                            onPressed: () => _undoBoxStroke(i),
-                                            icon: const Icon(
-                                              Icons.undo_rounded,
-                                              size: 16,
-                                            ),
-                                          ),
-                                          TextButton(
-                                            onPressed: () => _clearBox(i),
-                                            child: Text(
-                                              c.t('notebook.clear_box'),
-                                              style:
-                                                  const TextStyle(fontSize: 12),
-                                            ),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: c.leftHanded
-                          ? WrapAlignment.start
-                          : WrapAlignment.end,
-                      children: <Widget>[
-                        OutlinedButton.icon(
-                          onPressed: _addBoxes,
-                          icon: const Icon(Icons.add_rounded, size: 18),
-                          label: Text(c.t('notebook.add_row')),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: _hasAnyInk ? _clearPage : null,
-                          icon:
-                              const Icon(Icons.delete_sweep_outlined, size: 18),
-                          label: Text(c.t('notebook.clear_page')),
-                        ),
-                        if (_activeBoxIndex >= 0 &&
-                            _activeBoxIndex < _boxes.length &&
-                            _boxes[_activeBoxIndex].isNotEmpty)
-                          OutlinedButton.icon(
-                            onPressed: () => _undoBoxStroke(_activeBoxIndex),
-                            icon: const Icon(Icons.undo_rounded, size: 18),
-                            label: Text(c.t('study.undo_stroke')),
-                          ),
-                      ],
+                    if (!_fullscreen) _buildSlimToolbar(c, palette, activeItem),
+                    Expanded(
+                      child: _mode == _NotebookMode.free
+                          ? _FreeJapaneseSheet(
+                              strokes: _freeStrokes,
+                              stylusOnly: c.stylusOnly,
+                              onStylusDetected: () => c.setStylusOnly(true),
+                              onStrokeCompleted: (stroke) {
+                                setState(() {
+                                  _freeStrokes = <List<StrokePoint>>[
+                                    ..._freeStrokes,
+                                    stroke,
+                                  ];
+                                });
+                              },
+                            )
+                          : _buildRepetitionSheet(c, palette, refStrokes),
                     ),
                   ],
                 ),
-              ),
+                if (_fullscreen)
+                  Positioned(
+                    top: 8,
+                    right: c.leftHanded ? null : 8,
+                    left: c.leftHanded ? 8 : null,
+                    child: Material(
+                      color: palette.sheetSurface.withValues(alpha: 0.86),
+                      shape: CircleBorder(
+                        side: BorderSide(color: palette.hairline),
+                      ),
+                      child: IconButton(
+                        tooltip: c.t('notebook.exit_fullscreen'),
+                        onPressed: () => setState(() => _fullscreen = false),
+                        icon: Icon(
+                          Icons.fullscreen_exit_rounded,
+                          size: 20,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         );
       },
     );
   }
+
+  Widget _buildSlimToolbar(
+    AppController c,
+    ShirubePalette palette,
+    StudyItem? activeItem,
+  ) {
+    final targetPill = InkWell(
+      borderRadius: BorderRadius.circular(999),
+      onTap: _openCharacterPicker,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: palette.sheetSurface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: palette.hairline),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (_mode == _NotebookMode.free)
+              Text(
+                c.t('notebook.mode_free'),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: palette.inkPrimary,
+                ),
+              )
+            else if (activeItem != null) ...<Widget>[
+              Text(
+                activeItem.symbol,
+                style: TextStyle(
+                  fontFamily: 'NotoSerifJP',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: palette.inkPrimary,
+                ),
+              ),
+              const SizedBox(width: 5),
+              Text(
+                activeItem.reading,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: palette.inkSecondary,
+                ),
+              ),
+            ],
+            const SizedBox(width: 2),
+            Icon(
+              Icons.arrow_drop_down_rounded,
+              size: 18,
+              color: palette.inkSecondary,
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final actionButtons = <Widget>[
+      if (_mode == _NotebookMode.repeat && activeItem != null)
+        IconButton(
+          visualDensity: VisualDensity.compact,
+          tooltip: c.t('study.replay_audio'),
+          onPressed: () => c.playItemAudio(activeItem),
+          icon: const Icon(Icons.volume_up_rounded, size: 19),
+        ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: c.t('study.undo_stroke'),
+        onPressed: _hasAnyInk ? _undoLastStroke : null,
+        icon: const Icon(Icons.undo_rounded, size: 19),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: c.t('notebook.clear_page'),
+        onPressed: _hasAnyInk ? _clearPage : null,
+        icon: const Icon(Icons.delete_sweep_outlined, size: 19),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: c.t('notebook.save_page'),
+        onPressed: _hasAnyInk ? _savePage : null,
+        icon: const Icon(Icons.bookmark_add_outlined, size: 19),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: c.t('notebook.fullscreen'),
+        onPressed: () => setState(() => _fullscreen = true),
+        icon: const Icon(Icons.fullscreen_rounded, size: 19),
+      ),
+      IconButton(
+        visualDensity: VisualDensity.compact,
+        tooltip: c.t('notebook.options'),
+        onPressed: _openOptionsSheet,
+        icon: const Icon(Icons.tune_rounded, size: 19),
+      ),
+    ];
+
+    return Container(
+      height: 46,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(
+        color: palette.canvasBackground,
+        border: Border(bottom: BorderSide(color: palette.hairline, width: 0.7)),
+      ),
+      child: Row(
+        children: <Widget>[
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back_rounded, size: 20),
+          ),
+          targetPill,
+          const Spacer(),
+          ...(c.leftHanded ? actionButtons.reversed : actionButtons),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRepetitionSheet(
+    AppController c,
+    ShirubePalette palette,
+    List<StrokePolyline> refStrokes,
+  ) {
+    final activeItem = _activeItem;
+    final activeGlyph = activeItem == null ? null : _glyphs[activeItem.id];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cols = constraints.maxWidth >= 700 ? 4 : 2;
+        final cellWidth = constraints.maxWidth / cols;
+        return SingleChildScrollView(
+          physics: _isDrawing
+              ? const NeverScrollableScrollPhysics()
+              : const ClampingScrollPhysics(),
+          child: Column(
+            children: <Widget>[
+              Wrap(
+                spacing: 0,
+                runSpacing: 0,
+                children: <Widget>[
+                  if (activeItem != null)
+                    _StrokeOrderModelCell(
+                      size: cellWidth,
+                      item: activeItem,
+                      glyph: activeGlyph,
+                      replayToken: _replayToken,
+                      hintLabel: c.t('notebook.tap_demo_hint'),
+                      onTap: () {
+                        setState(() => _replayToken += 1);
+                        unawaited(c.playItemAudio(activeItem));
+                      },
+                    ),
+                  for (var i = 0; i < _boxes.length; i++)
+                    SizedBox(
+                      width: cellWidth,
+                      height: cellWidth,
+                      child: CalligraphyCanvas(
+                        sheetCell: true,
+                        strokesNormalized: _boxes[i],
+                        onStrokeCompleted: (stroke) {
+                          setState(() {
+                            _boxUndoHistory.add(i);
+                            _boxes[i] = <List<StrokePoint>>[
+                              ..._boxes[i],
+                              stroke,
+                            ];
+                          });
+                        },
+                        stylusOnly: c.stylusOnly,
+                        onStylusDetected: () => c.setStylusOnly(true),
+                        referenceStrokes: refStrokes,
+                        showGhostHint: _guideMode == _GuideMode.all ||
+                            (_guideMode == _GuideMode.firstOnly && i == 0),
+                        onDrawingChanged: (drawing) =>
+                            setState(() => _isDrawing = drawing),
+                      ),
+                    ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: TextButton.icon(
+                  onPressed: _addRows,
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(c.t('notebook.add_row')),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// First cell of the repetition sheet: shows animated KanjiVG stroke order
+/// (numbered badges + directional arrows) over the same Japanese practice grid.
+/// Tapping replays the stroke animation and audio.
+class _StrokeOrderModelCell extends StatelessWidget {
+  const _StrokeOrderModelCell({
+    required this.size,
+    required this.item,
+    required this.glyph,
+    required this.replayToken,
+    required this.hintLabel,
+    required this.onTap,
+  });
+
+  final double size;
+  final StudyItem item;
+  final KanjiVgGlyph? glyph;
+  final int replayToken;
+  final String hintLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: palette.sheetSurface,
+          border: Border.all(color: palette.hairline, width: 0.6),
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _CellCrossPainter(color: palette.guideLine),
+              ),
+            ),
+            KanjiVgGlyphView(
+              glyph: glyph,
+              fallbackSymbol: item.symbol,
+              size: size * 0.88,
+              animate: true,
+              replayToken: replayToken,
+              strokeColor: palette.inkPrimary,
+              showStrokeOrder: true,
+            ),
+            Positioned(
+              left: 6,
+              bottom: 4,
+              child: Text(
+                hintLabel,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  color: palette.inkSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CellCrossPainter extends CustomPainter {
+  const _CellCrossPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 0.8;
+    final halfW = size.width / 2;
+    final halfH = size.height / 2;
+    for (var p = 8.0; p < size.height - 8.0; p += 10.0) {
+      canvas.drawLine(
+        Offset(halfW, p),
+        Offset(halfW, math.min(p + 5.0, size.height - 8.0)),
+        paint,
+      );
+    }
+    for (var p = 8.0; p < size.width - 8.0; p += 10.0) {
+      canvas.drawLine(
+        Offset(p, halfH),
+        Offset(math.min(p + 5.0, size.width - 8.0), halfH),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CellCrossPainter oldDelegate) =>
+      oldDelegate.color != color;
+}
+
+/// 100% edge-to-edge continuous Japanese genkouyoushi sheet for free writing.
+class _FreeJapaneseSheet extends StatefulWidget {
+  const _FreeJapaneseSheet({
+    required this.strokes,
+    required this.stylusOnly,
+    required this.onStylusDetected,
+    required this.onStrokeCompleted,
+  });
+
+  final List<List<StrokePoint>> strokes;
+  final bool stylusOnly;
+  final VoidCallback onStylusDetected;
+  final ValueChanged<List<StrokePoint>> onStrokeCompleted;
+
+  @override
+  State<_FreeJapaneseSheet> createState() => _FreeJapaneseSheetState();
+}
+
+class _FreeJapaneseSheetState extends State<_FreeJapaneseSheet> {
+  List<StrokePoint> _active = <StrokePoint>[];
+  int? _pointerId;
+
+  bool _accepts(PointerDeviceKind kind) {
+    if (kind == PointerDeviceKind.stylus ||
+        kind == PointerDeviceKind.invertedStylus) {
+      return true;
+    }
+    if (widget.stylusOnly) return false;
+    return kind == PointerDeviceKind.touch ||
+        kind == PointerDeviceKind.mouse ||
+        kind == PointerDeviceKind.trackpad;
+  }
+
+  double _pressure(PointerEvent e) {
+    final isStylus = e.kind == PointerDeviceKind.stylus ||
+        e.kind == PointerDeviceKind.invertedStylus;
+    if (!isStylus) return 0.5;
+    final range = e.pressureMax - e.pressureMin;
+    if (!range.isFinite || range <= 0) {
+      return e.pressure.isFinite && e.pressure > 0
+          ? e.pressure.clamp(0.0, 1.0).toDouble()
+          : 0.5;
+    }
+    return ((e.pressure - e.pressureMin) / range).clamp(0.0, 1.0).toDouble();
+  }
+
+  StrokePoint _norm(Offset pos, Size size, double pressure) {
+    if (size.width <= 0 || size.height <= 0) return const StrokePoint(0, 0);
+    return StrokePoint.withPressure(
+      (pos.dx / size.width * 1000.0).clamp(0.0, 1000.0),
+      (pos.dy / size.height * 1000.0).clamp(0.0, 1000.0),
+      pressure,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.palette;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = Size(constraints.maxWidth, constraints.maxHeight);
+        return Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: (e) {
+            if (e.kind == PointerDeviceKind.stylus ||
+                e.kind == PointerDeviceKind.invertedStylus) {
+              if (!widget.stylusOnly) widget.onStylusDetected();
+            }
+            if (!_accepts(e.kind) || _pointerId != null) return;
+            _pointerId = e.pointer;
+            setState(() {
+              _active = <StrokePoint>[
+                _norm(e.localPosition, size, _pressure(e)),
+              ];
+            });
+          },
+          onPointerMove: (e) {
+            if (e.pointer != _pointerId) return;
+            final pt = _norm(e.localPosition, size, _pressure(e));
+            if (_active.isNotEmpty && _active.last.distanceTo(pt) < 1.5) return;
+            setState(() => _active = <StrokePoint>[..._active, pt]);
+          },
+          onPointerUp: (e) {
+            if (e.pointer != _pointerId) return;
+            final done = List<StrokePoint>.unmodifiable(_active);
+            _pointerId = null;
+            setState(() => _active = <StrokePoint>[]);
+            if (done.length >= 2) widget.onStrokeCompleted(done);
+          },
+          onPointerCancel: (e) {
+            if (e.pointer != _pointerId) return;
+            _pointerId = null;
+            setState(() => _active = <StrokePoint>[]);
+          },
+          child: CustomPaint(
+            size: size,
+            painter: _GenkouyoushiPainter(
+              palette: palette,
+              strokes: widget.strokes,
+              active: _active,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _GenkouyoushiPainter extends CustomPainter {
+  const _GenkouyoushiPainter({
+    required this.palette,
+    required this.strokes,
+    required this.active,
+  });
+
+  final ShirubePalette palette;
+  final List<List<StrokePoint>> strokes;
+  final List<StrokePoint> active;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Draw authentic Japanese squared notebook grid across 100% of the sheet.
+    final cell = math.max(72.0, math.min(size.width / 4, 110.0));
+    final major = Paint()
+      ..color = palette.hairline
+      ..strokeWidth = 0.8;
+    final minor = Paint()
+      ..color = palette.guideLine.withValues(alpha: 0.45)
+      ..strokeWidth = 0.6;
+
+    for (var x = 0.0; x <= size.width; x += cell) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), major);
+      final mid = x + cell / 2;
+      if (mid < size.width) {
+        _dashedVertical(canvas, mid, size.height, minor);
+      }
+    }
+    for (var y = 0.0; y <= size.height; y += cell) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), major);
+      final mid = y + cell / 2;
+      if (mid < size.height) {
+        _dashedHorizontal(canvas, mid, size.width, minor);
+      }
+    }
+
+    final sx = size.width / 1000.0;
+    final sy = size.height / 1000.0;
+    const baseWidth = 4.2;
+    final paint = Paint()
+      ..color = palette.strokeUser
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = baseWidth;
+
+    void drawStroke(List<StrokePoint> pts) {
+      if (pts.length < 2) return;
+      final varied = pts.any((p) => (p.pressure - 0.5).abs() > 0.04);
+      if (!varied) {
+        final path = Path()..moveTo(pts.first.x * sx, pts.first.y * sy);
+        for (var i = 1; i < pts.length; i++) {
+          path.lineTo(pts[i].x * sx, pts[i].y * sy);
+        }
+        canvas.drawPath(path, paint);
+        return;
+      }
+      final seg = Paint()
+        ..color = palette.strokeUser
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
+      for (var i = 1; i < pts.length; i++) {
+        final a = pts[i - 1];
+        final b = pts[i];
+        seg.strokeWidth =
+            baseWidth * (0.55 + ((a.pressure + b.pressure) * 0.45));
+        canvas.drawLine(
+          Offset(a.x * sx, a.y * sy),
+          Offset(b.x * sx, b.y * sy),
+          seg,
+        );
+      }
+    }
+
+    for (final s in strokes) {
+      drawStroke(s);
+    }
+    drawStroke(active);
+  }
+
+  void _dashedVertical(Canvas c, double x, double h, Paint p) {
+    for (var y = 4.0; y < h; y += 10.0) {
+      c.drawLine(Offset(x, y), Offset(x, math.min(y + 4.0, h)), p);
+    }
+  }
+
+  void _dashedHorizontal(Canvas c, double y, double w, Paint p) {
+    for (var x = 4.0; x < w; x += 10.0) {
+      c.drawLine(Offset(x, y), Offset(math.min(x + 4.0, w), y), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GenkouyoushiPainter oldDelegate) => true;
 }

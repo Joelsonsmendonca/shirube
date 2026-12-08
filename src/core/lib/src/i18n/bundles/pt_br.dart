@@ -433,6 +433,11 @@ const Map<String, String> ptBrBundle = <String, String>{
   'notebook.delete_page': 'Apagar página',
   'notebook.pick_target': 'Escolher kana, kanji ou palavra',
   'notebook.no_fsrs_note': 'Treino livre — não altera sua agenda do FSRS.',
+  'notebook.options': 'Opções do caderno',
+  'notebook.fullscreen': 'Tela cheia',
+  'notebook.exit_fullscreen': 'Mostrar barra',
+  'notebook.search_hint': 'Buscar kana, kanji, som ou significado…',
+  'notebook.tap_demo_hint': 'Toque p/ repetir',
   'placement.title': 'Já sabe {script}?',
   'placement.subtitle':
       'Faça um teste rápido de 10 questões ou marque como conhecido para liberar Kanji agora.',

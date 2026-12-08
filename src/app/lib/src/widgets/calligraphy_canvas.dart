@@ -21,6 +21,7 @@ class CalligraphyCanvas extends StatefulWidget {
     this.showGhostHint = false,
     this.showOverlayComparison = false,
     this.onDrawingChanged,
+    this.sheetCell = false,
   });
 
   final List<List<StrokePoint>> strokesNormalized;
@@ -33,6 +34,9 @@ class CalligraphyCanvas extends StatefulWidget {
   final bool showGhostHint;
   final bool showOverlayComparison;
   final ValueChanged<bool>? onDrawingChanged;
+
+  /// Borderless Japanese practice-sheet cell styling (no rounded card frame).
+  final bool sheetCell;
 
   @override
   State<CalligraphyCanvas> createState() => _CalligraphyCanvasState();
@@ -131,13 +135,19 @@ class _CalligraphyCanvasState extends State<CalligraphyCanvas> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final size = math.min(constraints.maxWidth, constraints.maxHeight);
+          final radius = widget.sheetCell ? 0.0 : 14.0;
           return ClipRRect(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(radius),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: palette.sheetSurface,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: palette.hairline),
+                color: widget.sheetCell
+                    ? palette.canvasBackground
+                    : palette.sheetSurface,
+                borderRadius: BorderRadius.circular(radius),
+                border: Border.all(
+                  color: palette.hairline,
+                  width: widget.sheetCell ? 0.6 : 1.0,
+                ),
               ),
               child: Listener(
                 behavior: HitTestBehavior.opaque,

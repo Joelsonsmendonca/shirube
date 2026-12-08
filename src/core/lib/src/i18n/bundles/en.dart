@@ -423,6 +423,11 @@ const Map<String, String> enBundle = <String, String>{
   'notebook.delete_page': 'Delete page',
   'notebook.pick_target': 'Choose kana, kanji, or word',
   'notebook.no_fsrs_note': 'Free practice — never affects your FSRS schedule.',
+  'notebook.options': 'Notebook options',
+  'notebook.fullscreen': 'Full screen',
+  'notebook.exit_fullscreen': 'Show toolbar',
+  'notebook.search_hint': 'Search kana, kanji, reading, or meaning…',
+  'notebook.tap_demo_hint': 'Tap to replay',
   'placement.title': 'Already know {script}?',
   'placement.subtitle':
       'Take a quick 10-question check or mark it known to unlock Kanji now.',
