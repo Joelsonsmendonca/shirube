@@ -1,0 +1,4 @@
+- Memorización reforzada: revisión D+1, ronda de fijación al final de cada lote, repetición de errores, deshacer nota y Puntos débiles.
+- Nueva Home en ruta sinuosa por unidades y prueba de nivel para desbloquear Kanji.
+- Cuaderno japonés a pantalla completa con búsqueda instantánea, orden de trazos animado y palabras completas.
+- S Pen con presión, controles fijos al primer toque, modo zurdo, audio 0.75x/1.0x y escritura dividida en horizontal.

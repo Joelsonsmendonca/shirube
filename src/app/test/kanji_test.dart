@@ -16,7 +16,7 @@ import 'package:shirube_core/shirube_core.dart';
 import 'support/real_fonts.dart';
 import 'support/test_content.dart';
 
-class _RecordingAudio implements AudioService {
+class _RecordingAudio extends NoopAudioService {
   final List<String> played = <String>[];
 
   @override
@@ -26,19 +26,10 @@ class _RecordingAudio implements AudioService {
   }
 
   @override
-  Future<bool> playWordId(String wordId) async => true;
-
-  @override
-  Future<bool> playSentence(String audioId) async => true;
-
-  @override
   Future<bool> playKanjiId(String kanjiId) async {
     played.add(kanjiId);
     return true;
   }
-
-  @override
-  Future<void> dispose() async {}
 }
 
 void main() {

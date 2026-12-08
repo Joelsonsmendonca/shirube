@@ -64,6 +64,10 @@ class AppController extends ChangeNotifier {
   ShirubeThemeId _themeId = ShirubeThemeId.sumiOled;
   bool _followSystemTheme = false;
   bool _stylusOnly = false;
+  bool _leftHanded = false;
+  bool _audioSlow = false;
+  Set<String> _masteredScripts = const <String>{};
+  List<SavedNotebookPage> _savedNotebookPages = const <SavedNotebookPage>[];
 
   bool _reminderEnabled = false;
   int _reminderHour = 20;
@@ -112,6 +116,12 @@ class AppController extends ChangeNotifier {
   ShirubeThemeId get themeId => _themeId;
   bool get followSystemTheme => _followSystemTheme;
   bool get stylusOnly => _stylusOnly;
+  bool get leftHanded => _leftHanded;
+  bool get audioSlow => _audioSlow;
+  double get audioPlaybackRate => _audioSlow ? 0.75 : 1.0;
+  Set<String> get masteredScripts => _masteredScripts;
+  List<SavedNotebookPage> get savedNotebookPages => _savedNotebookPages;
+  bool isScriptMastered(String script) => _masteredScripts.contains(script);
   bool get reminderEnabled => _reminderEnabled;
   int get reminderHour => _reminderHour;
   int get reminderMinute => _reminderMinute;
@@ -194,6 +204,7 @@ class AppController extends ChangeNotifier {
         today: todayLocal,
         batchesPerDay: _batchesPerDay,
         writingOnly: _writingOnly,
+        masteredScripts: _masteredScripts,
       );
 
   StreakSummary get streak => progress.streak;
@@ -201,6 +212,49 @@ class AppController extends ChangeNotifier {
   int get dueReviewCount => progress.reviewPlan.dueCount;
 
   List<ReviewTask> get reviewTasks => progress.reviewPlan.tasks;
+
+  List<ReviewTask> reviewTasksFor({
+    ReviewCategoryFilter filter = ReviewCategoryFilter.all,
+    bool includeRecognition = false,
+  }) {
+    final p = progress;
+    return ReviewPlan.build(
+      learnedItems: p.learnedItems,
+      cards: _cards,
+      reviews: _reviews,
+      words: content.words,
+      lessons: <GrammarLesson>[...content.lessons, ...content.writingLessons],
+      today: todayLocal,
+      writingOnly: _writingOnly && filter == ReviewCategoryFilter.all,
+      filter: filter,
+      includeRecognition: includeRecognition && !_writingOnly,
+      distractorPool: catalog.items,
+    ).tasks;
+  }
+
+  List<ReviewTask> weakPointReviewTasks({int limit = 8}) {
+    final p = progress;
+    return ReviewPlan.weakPoints(
+      learnedItems: p.learnedItems,
+      cards: _cards,
+      words: content.words,
+      limit: limit,
+    ).tasks;
+  }
+
+  BatchFixationSession createBatchFixationSession(StudyBatch batch) {
+    final batchItems = itemsForBatch(batch);
+    final pool = catalog.items.where((i) => i.script == batch.script).toList();
+    return BatchFixationSession.build(
+      batchItems: batchItems,
+      distractorPool: pool,
+      knownSymbols: knownSymbols,
+      words: content.words,
+    );
+  }
+
+  PlacementQuiz createPlacementQuiz(String script) =>
+      PlacementQuiz.build(catalog: catalog, script: script);
 
   bool _writingOnly = false;
   bool get reviewWritingOnly => _writingOnly;
@@ -359,6 +413,12 @@ class AppController extends ChangeNotifier {
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
     _writingOnly = state.writingOnly;
+    _leftHanded = state.leftHanded;
+    _audioSlow = state.audioSlow;
+    await _audio.setPlaybackRate(audioPlaybackRate);
+    _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
+    _savedNotebookPages =
+        List<SavedNotebookPage>.unmodifiable(state.savedNotebookPages);
     _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
@@ -444,6 +504,67 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setLeftHanded(bool value) async {
+    if (_leftHanded == value) return;
+    _leftHanded = value;
+    await _store.savePref('leftHanded', value.toString());
+    notifyListeners();
+  }
+
+  Future<void> setAudioSlow(bool slow) async {
+    if (_audioSlow == slow) return;
+    _audioSlow = slow;
+    await _audio.setPlaybackRate(audioPlaybackRate);
+    await _store.savePref('audioSlow', slow.toString());
+    notifyListeners();
+  }
+
+  Future<void> markScriptMastered(String script) async {
+    final next = <String>{..._masteredScripts, script};
+    _masteredScripts = Set<String>.unmodifiable(next);
+    await _store.savePref('masteredScripts', next.join(','));
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<void> unmarkScriptMastered(String script) async {
+    final next = <String>{..._masteredScripts}..remove(script);
+    _masteredScripts = Set<String>.unmodifiable(next);
+    await _store.savePref('masteredScripts', next.join(','));
+    await _syncHomeWidget();
+    notifyListeners();
+  }
+
+  Future<SavedNotebookPage> saveNotebookPage({
+    required String title,
+    required List<List<List<StrokePoint>>> boxes,
+  }) async {
+    final page = SavedNotebookPage(
+      id: 'nb-${_clock().toUtc().microsecondsSinceEpoch}',
+      title: title,
+      savedAtUtc: _clock().toUtc(),
+      boxes: boxes,
+    );
+    final updated = <SavedNotebookPage>[page, ..._savedNotebookPages];
+    _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
+    await _store.savePref(
+      'savedNotebookPages',
+      SavedNotebookPage.encodeList(updated),
+    );
+    notifyListeners();
+    return page;
+  }
+
+  Future<void> deleteNotebookPage(String id) async {
+    final updated = _savedNotebookPages.where((page) => page.id != id).toList();
+    _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
+    await _store.savePref(
+      'savedNotebookPages',
+      SavedNotebookPage.encodeList(updated),
+    );
+    notifyListeners();
+  }
+
   Future<void> setLocale(String locale) async {
     _uiLocale = locale;
     await _store.savePref('uiLocale', locale);
@@ -463,7 +584,7 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> recordReview({
+  Future<String> recordReview({
     required String itemId,
     required FsrsRating rating,
   }) async {
@@ -476,6 +597,16 @@ class AppController extends ChangeNotifier {
     );
     await _store.appendReview(event);
     _reviews = SyncReducer.mergeLogs(_reviews, <ReviewEvent>[event]);
+    _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
+    await _syncReminders();
+    await _syncHomeWidget();
+    notifyListeners();
+    return event.reviewId;
+  }
+
+  Future<void> undoReview(String reviewId) async {
+    await _store.deleteReview(reviewId);
+    _reviews = _reviews.where((r) => r.reviewId != reviewId).toList();
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
     await _syncReminders();
     await _syncHomeWidget();

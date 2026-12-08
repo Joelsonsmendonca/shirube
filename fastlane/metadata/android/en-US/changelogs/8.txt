@@ -1,0 +1,4 @@
+- Stronger kana memorization: D+1 first review, shuffled batch fixation round, intra-session mistake requeue, undo rating, and Weak points practice.
+- New winding path Home by units plus placement quiz to unlock Kanji immediately.
+- Full-bleed Japanese Practice Notebook with instant search, animated stroke order, and multi-kana words.
+- Pressure-sensitive S Pen ink, first-tap pinned controls, left-handed flip, 0.75x audio, and split-pane landscape writing.

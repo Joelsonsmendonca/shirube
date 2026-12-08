@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,7 @@ import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
+import 'batch_fixation_screen.dart';
 
 enum _StudioStep {
   mnemonic,
@@ -36,6 +38,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   late final List<StudyItem> _items;
   int _itemIndex = 0;
   _StudioStep _step = _StudioStep.mnemonic;
+  String? _requeueBanner;
 
   KanjiVgGlyph? _glyph;
   List<List<StrokePoint>> _guidedStrokes = <List<StrokePoint>>[];
@@ -207,8 +210,16 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       rating: rating,
     );
 
+    final requeued = rating == FsrsRating.again;
+    if (requeued) {
+      final insertAt = (_itemIndex + 3).clamp(_itemIndex + 1, _items.length);
+      _items.insert(insertAt, _currentItem);
+    }
+
     if (_itemIndex + 1 < _items.length) {
       setState(() {
+        _requeueBanner =
+            requeued ? widget.controller.t('review.requeued') : null;
         _itemIndex += 1;
         _step = _StudioStep.mnemonic;
       });
@@ -217,9 +228,15 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     }
 
     await widget.controller.markBatchCompleted(widget.batch);
-    if (mounted) {
-      Navigator.of(context).pop();
-    }
+    if (!mounted) return;
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => BatchFixationScreen(
+          controller: widget.controller,
+          batch: widget.batch,
+        ),
+      ),
+    );
   }
 
   Future<void> _requestExit() async {
@@ -240,7 +257,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(c.t('nav.home')),
+            child: Text(c.t('study.leave_batch_confirm')),
           ),
         ],
       ),
@@ -286,11 +303,21 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (context, _) => _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
     final refStrokes = _glyph?.strokes ?? const <StrokePolyline>[];
     final guidedComplete = _guidedComplete;
     final disableAnim = MediaQuery.disableAnimationsOf(context);
+    final screenSize = MediaQuery.sizeOf(context);
+    final compactAppBar =
+        screenSize.height < 520 && screenSize.width > screenSize.height;
     final totalSteps = _items.length * 3;
     final currentStep = _itemIndex * 3 + _step.index + 1;
 
@@ -337,6 +364,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
           autofocus: true,
           child: Scaffold(
             appBar: AppBar(
+              toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: _requestExit,
@@ -363,6 +391,10 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 ),
               ),
               actions: <Widget>[
+                TextButton(
+                  onPressed: () => c.setAudioSlow(!c.audioSlow),
+                  child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+                ),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   child: OutlinedButton.icon(
@@ -382,291 +414,851 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 ),
               ],
             ),
-            body: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: SingleChildScrollView(
-                  // Lock parent scrolling while drawing so vertical strokes never drag the page.
-                  physics: _isDrawing
-                      ? const NeverScrollableScrollPhysics()
-                      : const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+            body: SafeArea(
+              top: false,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final isLandscapeCompact = constraints.maxHeight < 500 &&
+                      constraints.maxWidth > constraints.maxHeight;
+                  if (isLandscapeCompact) {
+                    return _buildLandscapeBody(
+                      c: c,
+                      palette: palette,
+                      refStrokes: refStrokes,
+                      guidedComplete: guidedComplete,
+                      disableAnim: disableAnim,
+                      stepTitle: stepTitle,
+                      constraints: constraints,
+                    );
+                  }
+                  return _buildPortraitBody(
+                    c: c,
+                    palette: palette,
+                    refStrokes: refStrokes,
+                    guidedComplete: guidedComplete,
+                    disableAnim: disableAnim,
+                    stepTitle: stepTitle,
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRequeueBanner(ShirubePalette palette) => Container(
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: palette.hankoSeal.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Text(
+          _requeueBanner!,
+          style: TextStyle(fontSize: 12.5, color: palette.inkPrimary),
+        ),
+      );
+
+  Widget _buildStepHeader(
+    AppController c,
+    ShirubePalette palette,
+    String stepTitle,
+  ) =>
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          Expanded(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                if (_step != _StudioStep.mnemonic)
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    tooltip: c.t('study.prev_step'),
+                    onPressed: _goPreviousStep,
+                    icon: Icon(
+                      Icons.arrow_back_rounded,
+                      size: 18,
+                      color: palette.inkSecondary,
+                    ),
+                  ),
+                Flexible(
+                  child: Text(
+                    stepTitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w500,
+                      color: palette.inkSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          TextButton.icon(
+            onPressed: () => c.playItemAudio(_currentItem),
+            icon: const Icon(Icons.volume_up_rounded, size: 18),
+            label: Text(_currentItem.reading),
+          ),
+        ],
+      );
+
+  Widget _buildPrintedVariantBadge(AppController c, ShirubePalette palette) =>
+      Tooltip(
+        message: c.t('study.printed_differs_hint'),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: palette.elevatedSurface,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: palette.hairline),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                c.t('study.printed_form'),
+                style: TextStyle(fontSize: 11, color: palette.inkSecondary),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                _currentItem.symbol,
+                style: TextStyle(
+                  fontFamily: 'NotoSerifJP',
+                  fontSize: 20,
+                  height: 1.05,
+                  color: palette.inkPrimary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _buildWritingCanvas(
+    AppController c,
+    List<StrokePolyline> refStrokes,
+  ) =>
+      _step == _StudioStep.guided
+          ? CalligraphyCanvas(
+              strokesNormalized: _guidedStrokes,
+              onStrokeCompleted: _handleGuidedStroke,
+              stylusOnly: c.stylusOnly,
+              onStylusDetected: () => c.setStylusOnly(true),
+              referenceStrokes: refStrokes,
+              activeGuideStrokeIndex: _guidedStrokes.length < refStrokes.length
+                  ? _guidedStrokes.length
+                  : null,
+              showAllGuides: true,
+              onDrawingChanged: (drawing) =>
+                  setState(() => _isDrawing = drawing),
+            )
+          : CalligraphyCanvas(
+              strokesNormalized: _freehandStrokes,
+              onStrokeCompleted: _handleFreehandStroke,
+              stylusOnly: c.stylusOnly,
+              onStylusDetected: () => c.setStylusOnly(true),
+              referenceStrokes: refStrokes,
+              showGhostHint: _ghostHintVisible,
+              showOverlayComparison: _freehandComparison != null,
+              onDrawingChanged: (drawing) =>
+                  setState(() => _isDrawing = drawing),
+            );
+
+  Widget _buildStrokeProgressRow(
+    AppController c,
+    ShirubePalette palette,
+    List<StrokePolyline> refStrokes,
+  ) =>
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          Text(
+            refStrokes.isEmpty
+                ? ''
+                : c.t('study.stroke_progress', <String, Object>{
+                    'current':
+                        _guidedStrokes.length.clamp(0, refStrokes.length),
+                    'total': refStrokes.length,
+                  }),
+            style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+          ),
+          if (_strokeFeedbackKey != null) ...<Widget>[
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(
+                c.t(_strokeFeedbackKey!),
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: _strokeFeedbackKey == 'stroke.accepted'
+                      ? palette.strokeOverlayMatch
+                      : palette.hankoSeal,
+                ),
+              ),
+            ),
+          ],
+        ],
+      );
+
+  Widget _buildActionFooter(
+    AppController c,
+    ShirubePalette palette,
+    List<StrokePolyline> refStrokes,
+    bool guidedComplete, {
+    required bool includeGuidedStatus,
+  }) {
+    if (_step == _StudioStep.mnemonic) {
+      return Row(
+        children: <Widget>[
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => c.playItemAudio(_currentItem),
+              icon: const Icon(Icons.volume_up_rounded, size: 18),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(c.t('study.replay_audio')),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FilledButton(
+              onPressed: () {
+                unawaited(HapticFeedback.selectionClick());
+                setState(() => _step = _StudioStep.guided);
+              },
+              child: Text(c.t('study.next_step')),
+            ),
+          ),
+        ],
+      );
+    }
+
+    if (_step == _StudioStep.guided) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (includeGuidedStatus) ...<Widget>[
+            _buildStrokeProgressRow(c, palette, refStrokes),
+            const SizedBox(height: 10),
+          ],
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => setState(() {
+                    _guidedStrokes = <List<StrokePoint>>[];
+                    _strokeFeedbackKey = null;
+                  }),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('study.clear_canvas')),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton(
+                  onPressed: guidedComplete
+                      ? () {
+                          unawaited(HapticFeedback.selectionClick());
+                          setState(() {
+                            _step = _StudioStep.freehand;
+                            _strokeFeedbackKey = null;
+                          });
+                        }
+                      : null,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('study.next_step')),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        if (_freehandComparison != null) ...<Widget>[
+          Text(
+            c.t('stroke.similarity', <String, Object>{
+              'percent': (_freehandComparison!.overallSimilarity * 100).round(),
+            }),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: palette.strokeOverlayMatch,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                  ),
+                  onPressed: () => _rateAndAdvance(FsrsRating.again),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.again')),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                  ),
+                  onPressed: () => _rateAndAdvance(FsrsRating.hard),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.hard')),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                  ),
+                  onPressed: () => _rateAndAdvance(FsrsRating.good),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.good')),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ] else ...<Widget>[
+          Row(
+            children: () {
+              final ctrls = <Widget>[
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () =>
+                        setState(() => _ghostHintVisible = !_ghostHintVisible),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(c.t('study.ghost_hint')),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton.outlined(
+                  tooltip: c.t('study.undo_stroke'),
+                  onPressed:
+                      _freehandStrokes.isEmpty ? null : _undoFreehandStroke,
+                  icon: const Icon(Icons.undo_rounded, size: 18),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton(
+                  onPressed: () => setState(() {
+                    _freehandStrokes = <List<StrokePoint>>[];
+                  }),
+                  child: Text(c.t('study.clear_canvas')),
+                ),
+              ];
+              return c.leftHanded ? ctrls.reversed.toList() : ctrls;
+            }(),
+          ),
+          const SizedBox(height: 10),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(44),
+            ),
+            onPressed: _freehandStrokes.isEmpty ? null : _compareFreehand,
+            child: Text(c.t('study.check_drawing')),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildLandscapeBody({
+    required AppController c,
+    required ShirubePalette palette,
+    required List<StrokePolyline> refStrokes,
+    required bool guidedComplete,
+    required bool disableAnim,
+    required String stepTitle,
+    required BoxConstraints constraints,
+  }) {
+    final canvasSide = math
+        .min(constraints.maxHeight - 16, constraints.maxWidth * 0.48)
+        .clamp(160.0, 340.0);
+
+    final visualPane = SizedBox(
+      width: canvasSide,
+      height: canvasSide,
+      child: AnimatedSwitcher(
+        duration:
+            disableAnim ? Duration.zero : const Duration(milliseconds: 180),
+        switchInCurve: Curves.easeOutCubic,
+        child: KeyedSubtree(
+          key: ValueKey<String>('${_currentItem.id}:${_step.name}:land'),
+          child: _step == _StudioStep.mnemonic
+              ? Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: palette.sheetSurface,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: palette.hairline),
+                  ),
+                  child: Stack(
                     children: <Widget>[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              if (_step != _StudioStep.mnemonic)
-                                IconButton(
-                                  visualDensity: VisualDensity.compact,
-                                  tooltip: c.t('study.prev_step'),
-                                  onPressed: _goPreviousStep,
-                                  icon: Icon(
-                                    Icons.arrow_back_rounded,
-                                    size: 18,
-                                    color: palette.inkSecondary,
-                                  ),
-                                ),
-                              Text(
-                                stepTitle,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
+                      if (KanaMoraLookup.hasPrintedVariantDifference(
+                          _currentItem.symbol))
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: _buildPrintedVariantBadge(c, palette),
+                        ),
+                      Center(
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: <Widget>[
+                            if (_visualCueVisible)
+                              MnemonicVisualOverlay(
+                                symbol: _currentItem.symbol,
+                                size: (canvasSide * 0.62).clamp(96.0, 180.0),
+                              ),
+                            KanjiVgGlyphView(
+                              glyph: _glyph,
+                              fallbackSymbol: _currentItem.symbol,
+                              size: (canvasSide * 0.62).clamp(96.0, 180.0),
+                              replayToken: _strokeReplayToken,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            if (refStrokes.isNotEmpty)
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: c.t('study.replay_strokes'),
+                                onPressed: () =>
+                                    setState(() => _strokeReplayToken++),
+                                icon: Icon(
+                                  Icons.replay_rounded,
+                                  size: 18,
                                   color: palette.inkSecondary,
                                 ),
                               ),
-                            ],
+                            if (MnemonicVisualOverlay.hasCustomIllustration(
+                                _currentItem.symbol))
+                              IconButton(
+                                visualDensity: VisualDensity.compact,
+                                tooltip: c.t('mnemonic.visual_cue'),
+                                onPressed: () => setState(
+                                  () => _visualCueVisible = !_visualCueVisible,
+                                ),
+                                icon: Icon(
+                                  _visualCueVisible
+                                      ? Icons.visibility_rounded
+                                      : Icons.visibility_off_outlined,
+                                  size: 18,
+                                  color: palette.inkSecondary,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : _buildWritingCanvas(c, refStrokes),
+        ),
+      ),
+    );
+
+    final controlPane = Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (_requeueBanner != null) _buildRequeueBanner(palette),
+          _buildStepHeader(c, palette, stepTitle),
+          const SizedBox(height: 6),
+          Expanded(
+            child: SingleChildScrollView(
+              child: switch (_step) {
+                _StudioStep.mnemonic => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        children: <Widget>[
+                          Text(
+                            _currentItem.reading,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w600,
+                              color: palette.accentIndigo,
+                            ),
                           ),
-                          TextButton.icon(
-                            onPressed: () => c.playItemAudio(_currentItem),
-                            icon: const Icon(Icons.volume_up_rounded, size: 18),
-                            label: Text(_currentItem.reading),
+                          const SizedBox(width: 6),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: c.t('mnemonic.edit_title'),
+                            onPressed: _editPersonalMnemonic,
+                            icon: Icon(
+                              Icons.edit_note_rounded,
+                              size: 20,
+                              color: palette.inkSecondary,
+                            ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      // One anchored 1:1 spatial frame shared across all 3 steps, sized to fit one screen.
-                      Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                              maxWidth: 340, maxHeight: 340),
-                          child: AnimatedSwitcher(
-                            duration: disableAnim
-                                ? Duration.zero
-                                : const Duration(milliseconds: 180),
-                            switchInCurve: Curves.easeOutCubic,
-                            child: KeyedSubtree(
-                              key: ValueKey<String>(
-                                  '${_currentItem.id}:${_step.name}'),
-                              child: _step == _StudioStep.mnemonic
-                                  ? AspectRatio(
-                                      aspectRatio: 1,
-                                      child: Container(
-                                        padding: const EdgeInsets.all(18),
-                                        decoration: BoxDecoration(
-                                          color: palette.sheetSurface,
-                                          borderRadius:
-                                              BorderRadius.circular(14),
-                                          border: Border.all(
-                                              color: palette.hairline),
-                                        ),
-                                        child: Stack(
-                                          children: <Widget>[
-                                            if (KanaMoraLookup
-                                                .hasPrintedVariantDifference(
-                                                    _currentItem.symbol))
-                                              Positioned(
-                                                top: 0,
-                                                right: 0,
-                                                child: Tooltip(
-                                                  message: c.t(
-                                                      'study.printed_differs_hint'),
-                                                  child: Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                      horizontal: 8,
-                                                      vertical: 4,
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      color: palette
-                                                          .elevatedSurface,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8),
-                                                      border: Border.all(
-                                                        color: palette.hairline,
-                                                      ),
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisSize:
-                                                          MainAxisSize.min,
+                      if (_currentItem.meaningFor(c.uiLocale)
+                          case final meaning?) ...<Widget>[
+                        Text(
+                          meaning,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: palette.inkPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _kanjiReadings(c, _currentItem),
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: palette.inkSecondary,
+                          ),
+                        ),
+                        if (_currentItem.example
+                            case final example?) ...<Widget>[
+                          const SizedBox(height: 2),
+                          Text(
+                            c.t('kanji.example', <String, Object>{
+                              'written': example.written,
+                              'kana': example.kana,
+                              'meaning': example.meaningFor(c.uiLocale),
+                            }),
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: palette.inkSecondary,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 6),
+                      ],
+                      Text(
+                        c.mnemonicForItem(_currentItem),
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          height: 1.4,
+                          color: palette.inkSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                _StudioStep.guided => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      _buildStrokeProgressRow(c, palette, refStrokes),
+                      if (_currentItem.meaningFor(c.uiLocale)
+                          case final meaning?) ...<Widget>[
+                        const SizedBox(height: 8),
+                        Text(
+                          meaning,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: palette.inkPrimary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                _StudioStep.freehand => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (_currentItem.meaningFor(c.uiLocale)
+                          case final meaning?)
+                        Text(
+                          meaning,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: palette.inkPrimary,
+                          ),
+                        ),
+                      if (_freehandComparison != null) ...<Widget>[
+                        const SizedBox(height: 6),
+                        Text(
+                          c.mnemonicForItem(_currentItem),
+                          style: TextStyle(
+                            fontSize: 13,
+                            height: 1.35,
+                            color: palette.inkSecondary,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          _buildActionFooter(
+            c,
+            palette,
+            refStrokes,
+            guidedComplete,
+            includeGuidedStatus: false,
+          ),
+        ],
+      ),
+    );
+
+    // Place the canvas on the writing-hand side so the palm never hits controls
+    // and the opposite thumb can effortlessly tap Next / Clear / Audio.
+    final panes = c.leftHanded
+        ? <Widget>[visualPane, const SizedBox(width: 18), controlPane]
+        : <Widget>[controlPane, const SizedBox(width: 18), visualPane];
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 860),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: panes,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPortraitBody({
+    required AppController c,
+    required ShirubePalette palette,
+    required List<StrokePolyline> refStrokes,
+    required bool guidedComplete,
+    required bool disableAnim,
+    required String stepTitle,
+  }) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Expanded(
+              child: SingleChildScrollView(
+                // Lock parent scrolling while drawing so vertical strokes never drag the page.
+                physics: _isDrawing
+                    ? const NeverScrollableScrollPhysics()
+                    : const ClampingScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    if (_requeueBanner != null) _buildRequeueBanner(palette),
+                    _buildStepHeader(c, palette, stepTitle),
+                    const SizedBox(height: 10),
+                    // One anchored 1:1 spatial frame shared across all 3 steps, sized to fit one screen.
+                    Center(
+                      child: ConstrainedBox(
+                        constraints:
+                            const BoxConstraints(maxWidth: 340, maxHeight: 340),
+                        child: AnimatedSwitcher(
+                          duration: disableAnim
+                              ? Duration.zero
+                              : const Duration(milliseconds: 180),
+                          switchInCurve: Curves.easeOutCubic,
+                          child: KeyedSubtree(
+                            key: ValueKey<String>(
+                                '${_currentItem.id}:${_step.name}'),
+                            child: _step == _StudioStep.mnemonic
+                                ? AspectRatio(
+                                    aspectRatio: 1,
+                                    child: Container(
+                                      padding: const EdgeInsets.all(18),
+                                      decoration: BoxDecoration(
+                                        color: palette.sheetSurface,
+                                        borderRadius: BorderRadius.circular(14),
+                                        border:
+                                            Border.all(color: palette.hairline),
+                                      ),
+                                      child: Stack(
+                                        children: <Widget>[
+                                          if (KanaMoraLookup
+                                              .hasPrintedVariantDifference(
+                                                  _currentItem.symbol))
+                                            Positioned(
+                                              top: 0,
+                                              right: 0,
+                                              child: _buildPrintedVariantBadge(
+                                                  c, palette),
+                                            ),
+                                          Positioned.fill(
+                                            child: Center(
+                                              child: SingleChildScrollView(
+                                                child: Column(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  children: <Widget>[
+                                                    Stack(
+                                                      alignment:
+                                                          Alignment.center,
                                                       children: <Widget>[
-                                                        Text(
-                                                          c.t('study.printed_form'),
-                                                          style: TextStyle(
-                                                            fontSize: 11,
-                                                            color: palette
-                                                                .inkSecondary,
+                                                        if (_visualCueVisible)
+                                                          MnemonicVisualOverlay(
+                                                            symbol: _currentItem
+                                                                .symbol,
+                                                            size: _currentItem
+                                                                        .meaningFor(
+                                                                            c.uiLocale) !=
+                                                                    null
+                                                                ? 96
+                                                                : 118,
                                                           ),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 6),
-                                                        Text(
-                                                          _currentItem.symbol,
-                                                          style: TextStyle(
-                                                            fontFamily:
-                                                                'NotoSerifJP',
-                                                            fontSize: 20,
-                                                            height: 1.05,
-                                                            color: palette
-                                                                .inkPrimary,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            Positioned.fill(
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: <Widget>[
-                                                  Stack(
-                                                    alignment: Alignment.center,
-                                                    children: <Widget>[
-                                                      if (_visualCueVisible)
-                                                        MnemonicVisualOverlay(
-                                                          symbol: _currentItem
-                                                              .symbol,
+                                                        KanjiVgGlyphView(
+                                                          glyph: _glyph,
+                                                          fallbackSymbol:
+                                                              _currentItem
+                                                                  .symbol,
                                                           size: _currentItem
                                                                       .meaningFor(
                                                                           c.uiLocale) !=
                                                                   null
-                                                              ? 104
-                                                              : 134,
+                                                              ? 96
+                                                              : 118,
+                                                          replayToken:
+                                                              _strokeReplayToken,
                                                         ),
-                                                      KanjiVgGlyphView(
-                                                        glyph: _glyph,
-                                                        fallbackSymbol:
-                                                            _currentItem.symbol,
-                                                        size: _currentItem
-                                                                    .meaningFor(
-                                                                        c.uiLocale) !=
-                                                                null
-                                                            ? 104
-                                                            : 134,
-                                                        replayToken:
-                                                            _strokeReplayToken,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  const SizedBox(height: 6),
-                                                  Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
-                                                    children: <Widget>[
+                                                      ],
+                                                    ),
+                                                    const SizedBox(height: 6),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
+                                                      children: <Widget>[
+                                                        Text(
+                                                          _currentItem.reading,
+                                                          style: TextStyle(
+                                                            fontSize: 20,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            color: palette
+                                                                .accentIndigo,
+                                                          ),
+                                                        ),
+                                                        const SizedBox(
+                                                            width: 4),
+                                                        if (refStrokes
+                                                            .isNotEmpty)
+                                                          IconButton(
+                                                            visualDensity:
+                                                                VisualDensity
+                                                                    .compact,
+                                                            tooltip: c.t(
+                                                                'study.replay_strokes'),
+                                                            onPressed: () =>
+                                                                setState(() =>
+                                                                    _strokeReplayToken++),
+                                                            icon: Icon(
+                                                              Icons
+                                                                  .replay_rounded,
+                                                              size: 18,
+                                                              color: palette
+                                                                  .inkSecondary,
+                                                            ),
+                                                          ),
+                                                        if (MnemonicVisualOverlay
+                                                            .hasCustomIllustration(
+                                                                _currentItem
+                                                                    .symbol))
+                                                          IconButton(
+                                                            visualDensity:
+                                                                VisualDensity
+                                                                    .compact,
+                                                            tooltip: c.t(
+                                                                'mnemonic.visual_cue'),
+                                                            onPressed: () =>
+                                                                setState(
+                                                              () => _visualCueVisible =
+                                                                  !_visualCueVisible,
+                                                            ),
+                                                            icon: Icon(
+                                                              _visualCueVisible
+                                                                  ? Icons
+                                                                      .visibility_rounded
+                                                                  : Icons
+                                                                      .visibility_off_outlined,
+                                                              size: 18,
+                                                              color: palette
+                                                                  .inkSecondary,
+                                                            ),
+                                                          ),
+                                                        IconButton(
+                                                          visualDensity:
+                                                              VisualDensity
+                                                                  .compact,
+                                                          tooltip: c.t(
+                                                              'mnemonic.edit_title'),
+                                                          onPressed:
+                                                              _editPersonalMnemonic,
+                                                          icon: Icon(
+                                                            Icons
+                                                                .edit_note_rounded,
+                                                            size: 20,
+                                                            color: palette
+                                                                .inkSecondary,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    if (_currentItem.meaningFor(
+                                                            c.uiLocale)
+                                                        case final meaning?) ...<Widget>[
                                                       Text(
-                                                        _currentItem.reading,
+                                                        meaning,
+                                                        textAlign:
+                                                            TextAlign.center,
                                                         style: TextStyle(
-                                                          fontSize: 20,
+                                                          fontSize: 15,
                                                           fontWeight:
                                                               FontWeight.w600,
                                                           color: palette
-                                                              .accentIndigo,
+                                                              .inkPrimary,
                                                         ),
                                                       ),
-                                                      const SizedBox(width: 4),
-                                                      if (refStrokes.isNotEmpty)
-                                                        IconButton(
-                                                          visualDensity:
-                                                              VisualDensity
-                                                                  .compact,
-                                                          tooltip: c.t(
-                                                              'study.replay_strokes'),
-                                                          onPressed: () =>
-                                                              setState(() =>
-                                                                  _strokeReplayToken++),
-                                                          icon: Icon(
-                                                            Icons
-                                                                .replay_rounded,
-                                                            size: 18,
-                                                            color: palette
-                                                                .inkSecondary,
-                                                          ),
-                                                        ),
-                                                      if (MnemonicVisualOverlay
-                                                          .hasCustomIllustration(
-                                                              _currentItem
-                                                                  .symbol))
-                                                        IconButton(
-                                                          visualDensity:
-                                                              VisualDensity
-                                                                  .compact,
-                                                          tooltip: c.t(
-                                                              'mnemonic.visual_cue'),
-                                                          onPressed: () =>
-                                                              setState(
-                                                            () => _visualCueVisible =
-                                                                !_visualCueVisible,
-                                                          ),
-                                                          icon: Icon(
-                                                            _visualCueVisible
-                                                                ? Icons
-                                                                    .visibility_rounded
-                                                                : Icons
-                                                                    .visibility_off_outlined,
-                                                            size: 18,
-                                                            color: palette
-                                                                .inkSecondary,
-                                                          ),
-                                                        ),
-                                                      IconButton(
-                                                        visualDensity:
-                                                            VisualDensity
-                                                                .compact,
-                                                        tooltip: c.t(
-                                                            'mnemonic.edit_title'),
-                                                        onPressed:
-                                                            _editPersonalMnemonic,
-                                                        icon: Icon(
-                                                          Icons
-                                                              .edit_note_rounded,
-                                                          size: 20,
-                                                          color: palette
-                                                              .inkSecondary,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  if (_currentItem.meaningFor(
-                                                          c.uiLocale)
-                                                      case final meaning?) ...<Widget>[
-                                                    Text(
-                                                      meaning,
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: TextStyle(
-                                                        fontSize: 15,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color:
-                                                            palette.inkPrimary,
-                                                      ),
-                                                    ),
-                                                    const SizedBox(height: 2),
-                                                    Text(
-                                                      _kanjiReadings(
-                                                          c, _currentItem),
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: TextStyle(
-                                                        fontSize: 12.5,
-                                                        color: palette
-                                                            .inkSecondary,
-                                                      ),
-                                                    ),
-                                                    if (_currentItem.example
-                                                        case final example?) ...<Widget>[
                                                       const SizedBox(height: 2),
                                                       Text(
-                                                        c.t(
-                                                            'kanji.example',
-                                                            <String, Object>{
-                                                              'written': example
-                                                                  .written,
-                                                              'kana':
-                                                                  example.kana,
-                                                              'meaning': example
-                                                                  .meaningFor(c
-                                                                      .uiLocale),
-                                                            }),
+                                                        _kanjiReadings(
+                                                            c, _currentItem),
                                                         textAlign:
                                                             TextAlign.center,
                                                         style: TextStyle(
@@ -675,255 +1267,75 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                                                               .inkSecondary,
                                                         ),
                                                       ),
+                                                      if (_currentItem.example
+                                                          case final example?) ...<Widget>[
+                                                        const SizedBox(
+                                                            height: 2),
+                                                        Text(
+                                                          c.t(
+                                                              'kanji.example',
+                                                              <String, Object>{
+                                                                'written':
+                                                                    example
+                                                                        .written,
+                                                                'kana': example
+                                                                    .kana,
+                                                                'meaning': example
+                                                                    .meaningFor(
+                                                                        c.uiLocale),
+                                                              }),
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: TextStyle(
+                                                            fontSize: 12.5,
+                                                            color: palette
+                                                                .inkSecondary,
+                                                          ),
+                                                        ),
+                                                      ],
                                                     ],
-                                                  ],
-                                                  const SizedBox(height: 6),
-                                                  Text(
-                                                    c.mnemonicForItem(
-                                                        _currentItem),
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                      fontSize: 13.5,
-                                                      height: 1.4,
-                                                      color:
-                                                          palette.inkSecondary,
+                                                    const SizedBox(height: 6),
+                                                    Text(
+                                                      c.mnemonicForItem(
+                                                          _currentItem),
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontSize: 13.5,
+                                                        height: 1.4,
+                                                        color: palette
+                                                            .inkSecondary,
+                                                      ),
                                                     ),
-                                                  ),
-                                                ],
+                                                  ],
+                                                ),
                                               ),
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
-                                    )
-                                  : _step == _StudioStep.guided
-                                      ? CalligraphyCanvas(
-                                          strokesNormalized: _guidedStrokes,
-                                          onStrokeCompleted:
-                                              _handleGuidedStroke,
-                                          stylusOnly: c.stylusOnly,
-                                          onStylusDetected: () =>
-                                              c.setStylusOnly(true),
-                                          referenceStrokes: refStrokes,
-                                          activeGuideStrokeIndex:
-                                              _guidedStrokes.length <
-                                                      refStrokes.length
-                                                  ? _guidedStrokes.length
-                                                  : null,
-                                          showAllGuides: true,
-                                          onDrawingChanged: (drawing) =>
-                                              setState(
-                                                  () => _isDrawing = drawing),
-                                        )
-                                      : CalligraphyCanvas(
-                                          strokesNormalized: _freehandStrokes,
-                                          onStrokeCompleted:
-                                              _handleFreehandStroke,
-                                          stylusOnly: c.stylusOnly,
-                                          onStylusDetected: () =>
-                                              c.setStylusOnly(true),
-                                          referenceStrokes: refStrokes,
-                                          showGhostHint: _ghostHintVisible,
-                                          showOverlayComparison:
-                                              _freehandComparison != null,
-                                          onDrawingChanged: (drawing) =>
-                                              setState(
-                                                  () => _isDrawing = drawing),
-                                        ),
-                            ),
+                                    ),
+                                  )
+                                : _buildWritingCanvas(c, refStrokes),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      if (_step == _StudioStep.mnemonic)
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                onPressed: () => c.playItemAudio(_currentItem),
-                                icon: const Icon(Icons.volume_up_rounded,
-                                    size: 18),
-                                label: Text(c.t('study.replay_audio')),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: FilledButton(
-                                onPressed: () {
-                                  unawaited(HapticFeedback.selectionClick());
-                                  setState(() => _step = _StudioStep.guided);
-                                },
-                                child: Text(c.t('study.next_step')),
-                              ),
-                            ),
-                          ],
-                        )
-                      else if (_step == _StudioStep.guided)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: <Widget>[
-                                Text(
-                                  refStrokes.isEmpty
-                                      ? ''
-                                      : c.t(
-                                          'study.stroke_progress',
-                                          <String, Object>{
-                                              'current': _guidedStrokes.length
-                                                  .clamp(0, refStrokes.length),
-                                              'total': refStrokes.length,
-                                            }),
-                                  style: TextStyle(
-                                      fontSize: 13,
-                                      color: palette.inkSecondary),
-                                ),
-                                if (_strokeFeedbackKey != null) ...<Widget>[
-                                  const SizedBox(width: 12),
-                                  Flexible(
-                                    child: Text(
-                                      c.t(_strokeFeedbackKey!),
-                                      textAlign: TextAlign.end,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: _strokeFeedbackKey ==
-                                                'stroke.accepted'
-                                            ? palette.strokeOverlayMatch
-                                            : palette.hankoSeal,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: () => setState(() {
-                                      _guidedStrokes = <List<StrokePoint>>[];
-                                      _strokeFeedbackKey = null;
-                                    }),
-                                    child: Text(c.t('study.clear_canvas')),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: FilledButton(
-                                    onPressed: guidedComplete
-                                        ? () {
-                                            unawaited(HapticFeedback
-                                                .selectionClick());
-                                            setState(() {
-                                              _step = _StudioStep.freehand;
-                                              _strokeFeedbackKey = null;
-                                            });
-                                          }
-                                        : null,
-                                    child: Text(c.t('study.next_step')),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        )
-                      else
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            if (_freehandComparison != null) ...<Widget>[
-                              Text(
-                                c.t('stroke.similarity', <String, Object>{
-                                  'percent':
-                                      (_freehandComparison!.overallSimilarity *
-                                              100)
-                                          .round(),
-                                }),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: palette.strokeOverlayMatch,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      onPressed: () =>
-                                          _rateAndAdvance(FsrsRating.again),
-                                      child: Text(c.t('rating.again')),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      onPressed: () =>
-                                          _rateAndAdvance(FsrsRating.hard),
-                                      child: Text(c.t('rating.hard')),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: FilledButton(
-                                      onPressed: () =>
-                                          _rateAndAdvance(FsrsRating.good),
-                                      child: Text(c.t('rating.good')),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ] else ...<Widget>[
-                              Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      onPressed: () => setState(() =>
-                                          _ghostHintVisible =
-                                              !_ghostHintVisible),
-                                      child: Text(c.t('study.ghost_hint')),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  IconButton.outlined(
-                                    tooltip: c.t('study.undo_stroke'),
-                                    onPressed: _freehandStrokes.isEmpty
-                                        ? null
-                                        : _undoFreehandStroke,
-                                    icon: const Icon(Icons.undo_rounded,
-                                        size: 18),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  OutlinedButton(
-                                    onPressed: () => setState(() {
-                                      _freehandStrokes = <List<StrokePoint>>[];
-                                    }),
-                                    child: Text(c.t('study.clear_canvas')),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              FilledButton(
-                                style: FilledButton.styleFrom(
-                                  minimumSize: const Size.fromHeight(48),
-                                ),
-                                onPressed: _freehandStrokes.isEmpty
-                                    ? null
-                                    : _compareFreehand,
-                                child: Text(c.t('study.check_drawing')),
-                              ),
-                            ],
-                          ],
-                        ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+              child: _buildActionFooter(
+                c,
+                palette,
+                refStrokes,
+                guidedComplete,
+                includeGuidedStatus: true,
+              ),
+            ),
+          ],
         ),
       ),
     );

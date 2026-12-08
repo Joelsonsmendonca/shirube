@@ -12,6 +12,7 @@ import '../services/ai_tutor_http_client.dart';
 import '../services/local_sync_service.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import 'placement_quiz_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.controller});
@@ -409,25 +410,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ],
                   const SizedBox(height: 14),
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: <ButtonSegment<bool>>[
-                      const ButtonSegment<bool>(
-                        value: false,
-                        label: Text('Wi-Fi / USB'),
-                      ),
-                      ButtonSegment<bool>(
-                        value: true,
-                        label: Text(c.t('sync.bt_tab')),
-                      ),
-                    ],
-                    selected: <bool>{_useBluetoothSync},
-                    onSelectionChanged: (sel) {
-                      setState(() => _useBluetoothSync = sel.first);
-                      if (sel.first) {
-                        _refreshBluetoothDevices();
-                      }
-                    },
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        const ButtonSegment<bool>(
+                          value: false,
+                          label: Text('Wi-Fi / USB'),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('sync.bt_tab')),
+                        ),
+                      ],
+                      selected: <bool>{_useBluetoothSync},
+                      onSelectionChanged: (sel) {
+                        setState(() => _useBluetoothSync = sel.first);
+                        if (sel.first) {
+                          _refreshBluetoothDevices();
+                        }
+                      },
+                    ),
                   ),
                   const SizedBox(height: 10),
                   if (!_useBluetoothSync) ...<Widget>[
@@ -495,27 +500,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: 10),
                   ],
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: TextField(
-                          controller: _syncPinCtrl,
-                          keyboardType: TextInputType.number,
-                          maxLength: 6,
-                          decoration: InputDecoration(
-                            labelText: c.t('sync.client_pin'),
-                            counterText: '',
-                            border: const OutlineInputBorder(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      FilledButton.icon(
-                        onPressed: _syncBusy ? null : _runLocalSync,
-                        icon: const Icon(Icons.sync_rounded, size: 18),
-                        label: Text(c.t('sync.now')),
-                      ),
-                    ],
+                  TextField(
+                    controller: _syncPinCtrl,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    decoration: InputDecoration(
+                      labelText: c.t('sync.client_pin'),
+                      counterText: '',
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: _syncBusy ? null : _runLocalSync,
+                    icon: const Icon(Icons.sync_rounded, size: 18),
+                    label: Text(c.t('sync.now')),
                   ),
                 ],
               ),
@@ -523,16 +522,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.language'),
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const <ButtonSegment<String>>[
-                  ButtonSegment<String>(
-                      value: 'pt-BR', label: Text('Português')),
-                  ButtonSegment<String>(value: 'en', label: Text('English')),
-                  ButtonSegment<String>(value: 'es', label: Text('Español')),
-                ],
-                selected: <String>{c.uiLocale},
-                onSelectionChanged: (v) => c.setLocale(v.first),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<String>>[
+                    ButtonSegment<String>(
+                        value: 'pt-BR', label: Text('Português')),
+                    ButtonSegment<String>(value: 'en', label: Text('English')),
+                    ButtonSegment<String>(value: 'es', label: Text('Español')),
+                  ],
+                  selected: <String>{c.uiLocale},
+                  onSelectionChanged: (v) => c.setLocale(v.first),
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -563,6 +566,86 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: Text(c.t('settings.writing_only_caption')),
                     value: c.reviewWritingOnly,
                     onChanged: c.setReviewWritingOnly,
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.left_handed')),
+                    subtitle: Text(c.t('settings.left_handed_caption')),
+                    value: c.leftHanded,
+                    onChanged: c.setLeftHanded,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    c.t('settings.audio_speed'),
+                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 8),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        ButtonSegment<bool>(
+                          value: false,
+                          label: Text(c.t('settings.audio_normal')),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('settings.audio_slow')),
+                        ),
+                      ],
+                      selected: <bool>{c.audioSlow},
+                      onSelectionChanged: (v) => c.setAudioSlow(v.first),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.placement_section'),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PlacementQuizScreen(
+                            controller: c,
+                            script: 'hiragana',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      c.isScriptMastered('hiragana')
+                          ? Icons.check_circle_rounded
+                          : Icons.quiz_outlined,
+                      size: 16,
+                    ),
+                    label: Text(c.t('home.hiragana')),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PlacementQuizScreen(
+                            controller: c,
+                            script: 'katakana',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      c.isScriptMastered('katakana')
+                          ? Icons.check_circle_rounded
+                          : Icons.quiz_outlined,
+                      size: 16,
+                    ),
+                    label: Text(c.t('home.katakana')),
                   ),
                 ],
               ),

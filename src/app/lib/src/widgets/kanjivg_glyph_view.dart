@@ -18,6 +18,7 @@ class KanjiVgGlyphView extends StatefulWidget {
     this.replayToken = 0,
     this.strokeColor,
     this.strokeWidthFactor = 1.0,
+    this.showStrokeOrder = false,
   });
 
   final KanjiVgGlyph? glyph;
@@ -27,6 +28,7 @@ class KanjiVgGlyphView extends StatefulWidget {
   final int replayToken;
   final Color? strokeColor;
   final double strokeWidthFactor;
+  final bool showStrokeOrder;
 
   @override
   State<KanjiVgGlyphView> createState() => _KanjiVgGlyphViewState();
@@ -67,8 +69,8 @@ class _KanjiVgGlyphViewState extends State<KanjiVgGlyphView>
       _controller.value = 1.0;
       return;
     }
-    final perStrokeMs = strokes.length > 6 ? 320 : 440;
-    final totalMs = (strokes.length * perStrokeMs).clamp(480, 4200);
+    final perStrokeMs = strokes.length > 6 ? 680 : 1050;
+    final totalMs = (strokes.length * perStrokeMs).clamp(1100, 9000);
     _controller.duration = Duration(milliseconds: totalMs);
     if (restart) {
       _controller.forward(from: 0.0);
@@ -115,6 +117,7 @@ class _KanjiVgGlyphViewState extends State<KanjiVgGlyphView>
             guideColor: palette.strokeGuide.withValues(alpha: 0.24),
             tipColor: palette.hankoSeal,
             strokeWidthFactor: widget.strokeWidthFactor,
+            showStrokeOrder: widget.showStrokeOrder,
           ),
         ),
       ),
@@ -130,6 +133,7 @@ class _KanjiVgGlyphPainter extends CustomPainter {
     required this.guideColor,
     required this.tipColor,
     required this.strokeWidthFactor,
+    required this.showStrokeOrder,
   });
 
   final List<StrokePolyline> strokes;
@@ -138,6 +142,7 @@ class _KanjiVgGlyphPainter extends CustomPainter {
   final Color guideColor;
   final Color tipColor;
   final double strokeWidthFactor;
+  final bool showStrokeOrder;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -156,6 +161,9 @@ class _KanjiVgGlyphPainter extends CustomPainter {
       for (final stroke in strokes) {
         _paintPolyline(canvas, stroke.points, scale, inkPaint);
       }
+      if (showStrokeOrder) {
+        _paintStrokeOrderMarkers(canvas, scale, side);
+      }
       return;
     }
 
@@ -173,10 +181,20 @@ class _KanjiVgGlyphPainter extends CustomPainter {
 
     final scaledProgress = progress * strokes.length;
     final activeIndex = scaledProgress.floor().clamp(0, strokes.length - 1);
-    final localT = (scaledProgress - activeIndex).clamp(0.0, 1.0);
+    // Hold briefly at the end of each stroke (last 16% of its slot) so the eye
+    // clearly sees where one stroke finishes before the next begins.
+    final rawLocalT = (scaledProgress - activeIndex).clamp(0.0, 1.0);
+    final localT = (rawLocalT / 0.84).clamp(0.0, 1.0);
+
+    final priorPaint = Paint()
+      ..color = color.withValues(alpha: 0.68)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = baseWidth;
 
     for (var i = 0; i < activeIndex; i++) {
-      _paintPolyline(canvas, strokes[i].points, scale, inkPaint);
+      _paintPolyline(canvas, strokes[i].points, scale, priorPaint);
     }
 
     final activePoints = _slicePolyline(strokes[activeIndex].points, localT);
@@ -190,8 +208,128 @@ class _KanjiVgGlyphPainter extends CustomPainter {
       );
       canvas.drawCircle(
         tip,
-        baseWidth * 0.62,
+        baseWidth * 0.56,
+        Paint()..color = tipColor.withValues(alpha: 0.9),
+      );
+    }
+    if (showStrokeOrder) {
+      _paintStrokeOrderMarkers(canvas, scale, side, maxIndex: activeIndex);
+    }
+  }
+
+  void _paintStrokeOrderMarkers(
+    Canvas canvas,
+    double scale,
+    double side, {
+    int? maxIndex,
+  }) {
+    final limit = maxIndex == null
+        ? strokes.length
+        : math.min(maxIndex + 1, strokes.length);
+    final badgeRadius = (side / 152) * 4.6;
+    final arrowPaint = Paint()
+      ..color = tipColor.withValues(alpha: 0.78)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = (side / 152) * 1.3;
+
+    for (var i = 0; i < limit; i++) {
+      final pts = strokes[i].points;
+      if (pts.isEmpty) continue;
+      final start = Offset(pts.first.x * scale, pts.first.y * scale);
+
+      StrokePoint? aim;
+      for (var j = 1; j < pts.length; j++) {
+        if (pts.first.distanceTo(pts[j]) >= 6.0) {
+          aim = pts[j];
+          break;
+        }
+      }
+      aim ??= pts.length > 1 ? pts.last : null;
+
+      var ux = 1.0;
+      var uy = 0.0;
+      var hasDir = false;
+      if (aim != null) {
+        final dx = (aim.x - pts.first.x) * scale;
+        final dy = (aim.y - pts.first.y) * scale;
+        final len = math.sqrt(dx * dx + dy * dy);
+        if (len > 1.0) {
+          ux = dx / len;
+          uy = dy / len;
+          hasDir = true;
+        }
+      }
+
+      // Offset the compact number badge slightly behind the stroke start so it
+      // never covers the stroke ink or where curves cross/finish (e.g. あ #3).
+      final margin = badgeRadius + 2.0;
+      final badgeCenter = Offset(
+        (start.dx - ux * (badgeRadius * 1.45)).clamp(margin, side - margin),
+        (start.dy - uy * (badgeRadius * 1.45)).clamp(margin, side - margin),
+      );
+
+      canvas.drawCircle(
+        start,
+        (side / 152) * 2.0,
         Paint()..color = tipColor.withValues(alpha: 0.85),
+      );
+      if (hasDir) {
+        final shaftStart = Offset(
+          start.dx + ux * ((side / 152) * 3.0),
+          start.dy + uy * ((side / 152) * 3.0),
+        );
+        final arrowLen = (side / 152) * 8.0;
+        final tip = Offset(
+          shaftStart.dx + ux * arrowLen,
+          shaftStart.dy + uy * arrowLen,
+        );
+        canvas.drawLine(shaftStart, tip, arrowPaint);
+
+        final headLen = (side / 152) * 3.2;
+        final angle = math.atan2(uy, ux);
+        const spread = 0.6;
+        canvas.drawLine(
+          tip,
+          Offset(
+            tip.dx - headLen * math.cos(angle - spread),
+            tip.dy - headLen * math.sin(angle - spread),
+          ),
+          arrowPaint,
+        );
+        canvas.drawLine(
+          tip,
+          Offset(
+            tip.dx - headLen * math.cos(angle + spread),
+            tip.dy - headLen * math.sin(angle + spread),
+          ),
+          arrowPaint,
+        );
+      }
+
+      canvas.drawCircle(
+        badgeCenter,
+        badgeRadius,
+        Paint()..color = tipColor.withValues(alpha: 0.92),
+      );
+      final tp = TextPainter(
+        text: TextSpan(
+          text: '${i + 1}',
+          style: TextStyle(
+            color: const Color(0xFFFDFBF6),
+            fontSize: badgeRadius * 1.3,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(
+        canvas,
+        Offset(
+          badgeCenter.dx - tp.width / 2,
+          badgeCenter.dy - tp.height / 2,
+        ),
       );
     }
   }
@@ -247,5 +385,6 @@ class _KanjiVgGlyphPainter extends CustomPainter {
       oldDelegate.strokes != strokes ||
       oldDelegate.color != color ||
       oldDelegate.guideColor != guideColor ||
-      oldDelegate.tipColor != tipColor;
+      oldDelegate.tipColor != tipColor ||
+      oldDelegate.showStrokeOrder != showStrokeOrder;
 }

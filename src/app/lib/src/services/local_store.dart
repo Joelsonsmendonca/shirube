@@ -7,6 +7,94 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shirube_core/shirube_core.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+/// A locally saved Practice Notebook sheet (device-only, never synced to cloud).
+class SavedNotebookPage {
+  const SavedNotebookPage({
+    required this.id,
+    required this.title,
+    required this.savedAtUtc,
+    required this.boxes,
+  });
+
+  final String id;
+  final String title;
+  final DateTime savedAtUtc;
+
+  /// Each entry is one practice box containing a list of normalized strokes.
+  final List<List<List<StrokePoint>>> boxes;
+
+  Map<String, Object?> toJson() => <String, Object?>{
+        'id': id,
+        'title': title,
+        'savedAtUtc': savedAtUtc.toUtc().toIso8601String(),
+        'boxes': boxes
+            .map((box) => box
+                .map((stroke) => stroke
+                    .map((pt) => <double>[pt.x, pt.y, pt.pressure])
+                    .toList())
+                .toList())
+            .toList(),
+      };
+
+  static SavedNotebookPage? tryFromJson(Object? raw) {
+    if (raw is! Map<String, Object?>) return null;
+    final id = raw['id'];
+    final title = raw['title'];
+    final savedRaw = raw['savedAtUtc'];
+    final boxesRaw = raw['boxes'];
+    if (id is! String ||
+        title is! String ||
+        savedRaw is! String ||
+        boxesRaw is! List<Object?>) {
+      return null;
+    }
+    final savedAt = DateTime.tryParse(savedRaw)?.toUtc();
+    if (savedAt == null) return null;
+    final boxes = <List<List<StrokePoint>>>[];
+    for (final boxRaw in boxesRaw) {
+      if (boxRaw is! List<Object?>) continue;
+      final strokes = <List<StrokePoint>>[];
+      for (final strokeRaw in boxRaw) {
+        if (strokeRaw is! List<Object?>) continue;
+        final pts = <StrokePoint>[];
+        for (final ptRaw in strokeRaw) {
+          if (ptRaw is List<Object?> && ptRaw.length >= 2) {
+            final x = (ptRaw[0] as num?)?.toDouble();
+            final y = (ptRaw[1] as num?)?.toDouble();
+            final pr =
+                ptRaw.length >= 3 ? (ptRaw[2] as num?)?.toDouble() ?? 0.5 : 0.5;
+            if (x != null && y != null) {
+              pts.add(StrokePoint.withPressure(x, y, pr));
+            }
+          }
+        }
+        if (pts.length >= 2) strokes.add(pts);
+      }
+      boxes.add(strokes);
+    }
+    return SavedNotebookPage(
+      id: id,
+      title: title,
+      savedAtUtc: savedAt,
+      boxes: boxes,
+    );
+  }
+
+  static List<SavedNotebookPage> decodeList(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const <SavedNotebookPage>[];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List<Object?>) return const <SavedNotebookPage>[];
+      return decoded.map(tryFromJson).whereType<SavedNotebookPage>().toList();
+    } on Object {
+      return const <SavedNotebookPage>[];
+    }
+  }
+
+  static String encodeList(List<SavedNotebookPage> pages) =>
+      jsonEncode(pages.map((p) => p.toJson()).toList());
+}
+
 /// Persisted offline snapshot read on startup.
 class PersistedAppState {
   const PersistedAppState({
@@ -28,6 +116,10 @@ class PersistedAppState {
     this.playlistUrl,
     this.batchesPerDay,
     this.writingOnly = false,
+    this.leftHanded = false,
+    this.audioSlow = false,
+    this.masteredScripts = const <String>{},
+    this.savedNotebookPages = const <SavedNotebookPage>[],
   });
 
   final String uiLocale;
@@ -48,6 +140,10 @@ class PersistedAppState {
   final String? playlistUrl;
   final int? batchesPerDay;
   final bool writingOnly;
+  final bool leftHanded;
+  final bool audioSlow;
+  final Set<String> masteredScripts;
+  final List<SavedNotebookPage> savedNotebookPages;
 }
 
 abstract interface class LocalStore {
@@ -56,6 +152,7 @@ abstract interface class LocalStore {
 
   Future<PersistedAppState> loadState();
   Future<void> appendReview(ReviewEvent event);
+  Future<void> deleteReview(String reviewId);
   Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
   Future<void> saveCustomMnemonic(CustomMnemonicEntry entry);
   Future<void> savePref(String key, String value);
@@ -66,6 +163,11 @@ abstract interface class LocalStore {
     String target,
     DateTime exportedAtUtc,
   );
+}
+
+Set<String> _decodeCsvSet(String? raw) {
+  if (raw == null || raw.trim().isEmpty) return const <String>{};
+  return raw.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toSet();
 }
 
 class MemoryLocalStore implements LocalStore {
@@ -101,12 +203,22 @@ class MemoryLocalStore implements LocalStore {
       playlistUrl: _prefs['playlistUrl'],
       batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
       writingOnly: _prefs['reviewWritingOnly'] == 'true',
+      leftHanded: _prefs['leftHanded'] == 'true',
+      audioSlow: _prefs['audioSlow'] == 'true',
+      masteredScripts: _decodeCsvSet(_prefs['masteredScripts']),
+      savedNotebookPages:
+          SavedNotebookPage.decodeList(_prefs['savedNotebookPages']),
     );
   }
 
   @override
   Future<void> appendReview(ReviewEvent event) async {
     _reviews.putIfAbsent(event.reviewId, () => event);
+  }
+
+  @override
+  Future<void> deleteReview(String reviewId) async {
+    _reviews.remove(reviewId);
   }
 
   @override
@@ -347,6 +459,11 @@ class SqliteLocalStore implements LocalStore {
       playlistUrl: prefs['playlistUrl'],
       batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
       writingOnly: prefs['reviewWritingOnly'] == 'true',
+      leftHanded: prefs['leftHanded'] == 'true',
+      audioSlow: prefs['audioSlow'] == 'true',
+      masteredScripts: _decodeCsvSet(prefs['masteredScripts']),
+      savedNotebookPages:
+          SavedNotebookPage.decodeList(prefs['savedNotebookPages']),
     );
   }
 
@@ -363,6 +480,15 @@ class SqliteLocalStore implements LocalStore {
         'device_id': event.deviceId,
       },
       conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+  }
+
+  @override
+  Future<void> deleteReview(String reviewId) async {
+    await _db.delete(
+      'reviews',
+      where: 'review_id = ?',
+      whereArgs: <Object?>[reviewId],
     );
   }
 
