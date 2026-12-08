@@ -107,17 +107,19 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
           'script': _scriptName,
         })),
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
-            child: _quiz == null
-                ? _buildIntro(c, palette, alreadyMastered)
-                : _finished
-                    ? _buildResult(c, palette)
-                    : _buildQuestion(c, palette),
+      body: SafeArea(
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              child: _quiz == null
+                  ? _buildIntro(c, palette, alreadyMastered)
+                  : _finished
+                      ? _buildResult(c, palette)
+                      : _buildQuestion(c, palette),
+            ),
           ),
         ),
       ),
@@ -271,7 +273,7 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
           crossAxisCount: 2,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 2.2,
+          childAspectRatio: 1.85,
           children: q.options.map((opt) {
             final isSelected = _selectedOptionId == opt.id;
             final isTarget = opt.id == q.target.id;
@@ -291,18 +293,22 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
               onTap: _selectedOptionId == null ? () => _pickOption(opt) : null,
               child: Container(
                 alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
                   color: bg ?? palette.sheetSurface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: border, width: 1.5),
                 ),
-                child: Text(
-                  q.audioPrompt ? opt.symbol : opt.reading,
-                  style: TextStyle(
-                    fontFamily: q.audioPrompt ? 'NotoSerifJP' : null,
-                    fontSize: q.audioPrompt ? 30 : 20,
-                    fontWeight: FontWeight.w600,
-                    color: palette.inkPrimary,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    q.audioPrompt ? opt.symbol : opt.reading,
+                    style: TextStyle(
+                      fontFamily: q.audioPrompt ? 'NotoSerifJP' : null,
+                      fontSize: q.audioPrompt ? 30 : 20,
+                      fontWeight: FontWeight.w600,
+                      color: palette.inkPrimary,
+                    ),
                   ),
                 ),
               ),

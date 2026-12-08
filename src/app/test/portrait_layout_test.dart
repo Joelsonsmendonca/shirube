@@ -162,7 +162,10 @@ void main() {
           }
           await checkScreen(
             'PlacementQuizScreen',
-            _host(PlacementQuizScreen(controller: c, script: 'hiragana')),
+            _host(MediaQuery(
+              data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+              child: PlacementQuizScreen(controller: c, script: 'hiragana'),
+            )),
           );
           await checkScreen(
             'MiniWordsScreen',
