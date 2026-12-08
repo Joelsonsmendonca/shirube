@@ -1,0 +1,4 @@
+- Memorização reforçada: revisão D+1, rodada de fixação ao final de cada lote, repetição de erros na sessão, desfazer nota e Pontos fracos.
+- Nova Home em trilha sinuosa por unidades + teste de nivelamento para pular Hiragana/Katakana.
+- Caderno japonês tela cheia com busca instantânea, ordem de traços animada e palavras completas.
+- S Pen com pressão, botões fixos no primeiro toque, modo canhoto, áudio 0.75x/1.0x e escrita lado a lado no celular deitado.

@@ -1,0 +1,23 @@
+{
+  "version": "0.3.6",
+  "notes": {
+    "pt-BR": [
+      "Memorização reforçada nos kanas: primeira revisão garantida em D+1, rodada de fixação embaralhada ao final de cada lote (reconhecimento, mini-palavras reais e escrita livre), repetição imediata dos erros na própria sessão, desfazer última nota, filtros de revisão e prática de Pontos fracos.",
+      "Nova tela inicial em trilha sinuosa por unidades, com selos de progresso, atalho de pares confusos, teste rápido de nivelamento (ou pular reversível) para quem já domina Hiragana/Katakana e linguagem acessível ('Revisão inteligente').",
+      "Novo Caderno de prática em folha japonesa quase 100% útil: grade de repetição com primeira célula animada mostrando ordem e direção dos traços, busca instantânea de Hiragana, Katakana, Kanji e palavras multi-kana completas, modo tela cheia e salvamento opcional de páginas no dispositivo.",
+      "Experiência aprimorada para celular (em pé e deitado) e S Pen: traço sensível à pressão, botões fixos fora do scroll para registro no primeiro toque, modo canhoto, áudio em 0.75x/1.0x, escrita lado a lado no modo paisagem e eliminação de overflows em telas compactas."
+    ],
+    "en": [
+      "Stronger kana memorization: guaranteed D+1 first review, shuffled batch lock-in round (recognition, real mini-words, and freehand write), intra-session mistake requeue, undo last rating, category filters, and Weak points practice.",
+      "Redesigned winding path Home organized by units with progress nodes, confusables station, quick placement quiz (or reversible skip) to unlock Kanji, and clear user-facing copy ('Smart review').",
+      "Full-bleed Japanese Practice Notebook (~95-100% writing area): animated stroke-order & direction model cell, instant search across Hiragana, Katakana, Kanji, and full multi-kana words, fullscreen toggle, and opt-in local page saving.",
+      "Polished phone portrait & landscape UX with S Pen: pressure-sensitive ink, fixed controls outside scroll for reliable first-tap response, left-handed layout flip, 0.75x/1.0x audio toggle, split-pane landscape writing, and zero portrait/landscape overflows."
+    ],
+    "es": [
+      "Memorización reforzada de kanas: primera revisión garantizada en D+1, ronda de fijación mezclada al final de cada lote (reconocimiento, mini-palabras reales y escritura libre), repetición inmediata de errores en la sesión, deshacer última nota, filtros y práctica de Puntos débiles.",
+      "Nueva pantalla principal en ruta sinuosa por unidades, con nodos de progreso, estación de pares confusos, prueba rápida de nivel (o saltar reversible) para desbloquear Kanji y textos claros ('Repaso inteligente').",
+      "Nuevo Cuaderno de práctica en hoja japonesa casi al 100%: primera celda animada con orden y dirección de trazos, búsqueda instantánea de Hiragana, Katakana, Kanji y palabras completas, pantalla completa y guardado local opcional.",
+      "Mejor experiencia en móvil (vertical y horizontal) y S Pen: tinta sensible a la presión, botones fijos fuera del scroll para respuesta al primer toque, modo zurdo, audio 0.75x/1.0x, escritura dividida en horizontal y cero desbordamientos."
+    ]
+  }
+}
