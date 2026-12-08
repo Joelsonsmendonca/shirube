@@ -43,6 +43,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
 
   late List<StudyItem> _targetItems;
   late String _targetLabel;
+  WordEntry? _activeWord;
   int _selectedItemIndex = 0;
   final Map<String, KanjiVgGlyph?> _glyphs = <String, KanjiVgGlyph?>{};
 
@@ -52,38 +53,60 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   bool _isDrawing = false;
   int _replayToken = 0;
 
+  bool get _isWordSequence => _activeWord != null && _targetItems.length > 1;
+
   StudyItem? get _activeItem =>
       _targetItems.isEmpty ? null : _targetItems[_selectedItemIndex];
+
+  List<StudyItem> _itemsForWord(WordEntry word) {
+    final c = widget.controller;
+    return WordDrill.morae(word.text)
+        .map((mora) {
+          final direct = c.moraLookup.studyItemForMora(mora);
+          if (direct != null) return direct;
+          if (mora == 'っ') return c.moraLookup.studyItemForMora('つ');
+          if (mora == 'ッ') return c.moraLookup.studyItemForMora('ツ');
+          return null;
+        })
+        .whereType<StudyItem>()
+        .toList();
+  }
+
+  void _resetBoxesForCurrentTarget() {
+    final count = _isWordSequence ? _targetItems.length * 2 : 8;
+    _boxes = List<List<List<StrokePoint>>>.generate(
+      count,
+      (_) => <List<StrokePoint>>[],
+    );
+    _boxUndoHistory.clear();
+  }
 
   @override
   void initState() {
     super.initState();
     _initTarget();
-    _boxes = List<List<List<StrokePoint>>>.generate(
-      8,
-      (_) => <List<StrokePoint>>[],
-    );
+    _resetBoxesForCurrentTarget();
     _loadGlyphs();
   }
 
   void _initTarget() {
     final c = widget.controller;
     if (widget.initialItem != null) {
+      _activeWord = null;
       _targetItems = <StudyItem>[widget.initialItem!];
       _targetLabel =
           '${widget.initialItem!.symbol} (${widget.initialItem!.reading})';
     } else if (widget.initialWord != null) {
       final w = widget.initialWord!;
-      final moras = WordDrill.morae(w.text);
-      _targetItems = moras
-          .map(c.moraLookup.studyItemForMora)
-          .whereType<StudyItem>()
-          .toList();
+      _activeWord = w;
+      _targetItems = _itemsForWord(w);
       _targetLabel = '${w.text} (${w.translationFor(c.uiLocale)})';
     } else if (widget.initialBatch != null) {
+      _activeWord = null;
       _targetItems = c.itemsForBatch(widget.initialBatch!);
       _targetLabel = widget.initialBatch!.titleFor(c.uiLocale);
     } else {
+      _activeWord = null;
       final batch = c.activeBatch;
       _targetItems = c.itemsForBatch(batch);
       _targetLabel = batch.titleFor(c.uiLocale);
@@ -106,10 +129,11 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
 
   void _addRows() {
     unawaited(HapticFeedback.selectionClick());
+    final extra = _isWordSequence ? _targetItems.length : 6;
     setState(() {
       _boxes.addAll(
         List<List<List<StrokePoint>>>.generate(
-          6,
+          extra,
           (_) => <List<StrokePoint>>[],
         ),
       );
@@ -283,16 +307,21 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   Future<void> _openCharacterPicker() async {
     final c = widget.controller;
     final palette = context.palette;
-    var tab = _activeItem?.script ?? 'hiragana';
-    if (tab != 'hiragana' && tab != 'katakana' && tab != 'kanji') {
+    var tab =
+        _activeWord != null ? 'words' : (_activeItem?.script ?? 'hiragana');
+    if (tab != 'hiragana' &&
+        tab != 'katakana' &&
+        tab != 'kanji' &&
+        tab != 'words') {
       tab = 'hiragana';
     }
     var query = '';
 
     await showModalBottomSheet<void>(
       context: context,
-      showDragHandle: true,
       isScrollControlled: true,
+      enableDrag: false,
+      useSafeArea: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) {
           final q = query.trim().toLowerCase();
@@ -314,28 +343,44 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                 w.translationFor(c.uiLocale).toLowerCase().contains(q);
           }).toList();
 
-          return DraggableScrollableSheet(
-            expand: false,
-            initialChildSize: 0.78,
-            minChildSize: 0.45,
-            maxChildSize: 0.94,
-            builder: (_, scrollCtrl) => SafeArea(
+          final viewHeight = MediaQuery.sizeOf(ctx).height;
+          final keyboardInset = MediaQuery.viewInsetsOf(ctx).bottom;
+
+          return Padding(
+            padding: EdgeInsets.only(bottom: keyboardInset),
+            child: SizedBox(
+              height: math
+                  .min(viewHeight * 0.85, viewHeight - keyboardInset - 24)
+                  .clamp(280.0, viewHeight),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    TextField(
-                      autofocus: false,
-                      decoration: InputDecoration(
-                        hintText: c.t('notebook.search_hint'),
-                        prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                        isDense: true,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: TextField(
+                            autofocus: false,
+                            decoration: InputDecoration(
+                              hintText: c.t('notebook.search_hint'),
+                              prefixIcon:
+                                  const Icon(Icons.search_rounded, size: 20),
+                              isDense: true,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            onChanged: (v) => setSheetState(() => query = v),
+                          ),
                         ),
-                      ),
-                      onChanged: (v) => setSheetState(() => query = v),
+                        const SizedBox(width: 6),
+                        IconButton(
+                          tooltip: c.t('common.cancel'),
+                          onPressed: () => Navigator.of(ctx).pop(),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     if (q.isEmpty) ...<Widget>[
@@ -363,7 +408,9 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                       ),
                       const SizedBox(height: 10),
                     ],
-                    if (_targetItems.length > 1 && q.isEmpty) ...<Widget>[
+                    if (!_isWordSequence &&
+                        _targetItems.length > 1 &&
+                        q.isEmpty) ...<Widget>[
                       SizedBox(
                         height: 38,
                         child: ListView.separated(
@@ -382,6 +429,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                             onSelected: (_) {
                               setState(() {
                                 _mode = _NotebookMode.repeat;
+                                _activeWord = null;
                                 _selectedItemIndex = i;
                                 _replayToken += 1;
                               });
@@ -397,7 +445,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                       child: (tab == 'words' && q.isEmpty) ||
                               (q.isNotEmpty && filteredItems.isEmpty)
                           ? ListView.separated(
-                              controller: scrollCtrl,
+                              physics: const AlwaysScrollableScrollPhysics(),
                               itemCount: filteredWords.length,
                               separatorBuilder: (_, __) =>
                                   const SizedBox(height: 6),
@@ -425,19 +473,17 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                                     ),
                                   ),
                                   onTap: () {
-                                    final moras = WordDrill.morae(w.text);
-                                    final items = moras
-                                        .map(c.moraLookup.studyItemForMora)
-                                        .whereType<StudyItem>()
-                                        .toList();
+                                    final items = _itemsForWord(w);
                                     if (items.isEmpty) return;
                                     setState(() {
                                       _mode = _NotebookMode.repeat;
+                                      _activeWord = w;
                                       _targetItems = items;
                                       _targetLabel =
                                           '${w.text} (${w.translationFor(c.uiLocale)})';
                                       _selectedItemIndex = 0;
                                       _replayToken += 1;
+                                      _resetBoxesForCurrentTarget();
                                     });
                                     unawaited(_loadGlyphs());
                                     unawaited(c.playWordAudio(w.id));
@@ -447,7 +493,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                               },
                             )
                           : GridView.builder(
-                              controller: scrollCtrl,
+                              physics: const AlwaysScrollableScrollPhysics(),
                               gridDelegate:
                                   const SliverGridDelegateWithMaxCrossAxisExtent(
                                 maxCrossAxisExtent: 76,
@@ -464,11 +510,13 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                                   onTap: () {
                                     setState(() {
                                       _mode = _NotebookMode.repeat;
+                                      _activeWord = null;
                                       _targetItems = <StudyItem>[item];
                                       _targetLabel =
                                           '${item.symbol} (${item.reading})';
                                       _selectedItemIndex = 0;
                                       _replayToken += 1;
+                                      _resetBoxesForCurrentTarget();
                                     });
                                     unawaited(_loadGlyphs());
                                     unawaited(c.playItemAudio(item));
@@ -479,7 +527,8 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                                       color: palette.sheetSurface,
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
-                                        color: _activeItem?.id == item.id
+                                        color: !_isWordSequence &&
+                                                _activeItem?.id == item.id
                                             ? palette.accentIndigo
                                             : palette.hairline,
                                       ),
@@ -667,6 +716,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
             replayToken: _replayToken,
             strokeColor: palette.inkPrimary,
             animate: true,
+            showStrokeOrder: true,
           ),
         ),
         actions: <Widget>[
@@ -778,6 +828,16 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                   color: palette.inkPrimary,
                 ),
               )
+            else if (_isWordSequence && _activeWord != null)
+              Text(
+                _activeWord!.text,
+                style: TextStyle(
+                  fontFamily: 'NotoSerifJP',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: palette.inkPrimary,
+                ),
+              )
             else if (activeItem != null) ...<Widget>[
               Text(
                 activeItem.symbol,
@@ -822,10 +882,17 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
         );
 
     final actionButtons = <Widget>[
-      if (_mode == _NotebookMode.repeat && activeItem != null)
+      if (_mode == _NotebookMode.repeat &&
+          (_activeWord != null || activeItem != null))
         compactBtn(
           tooltip: c.t('study.replay_audio'),
-          onPressed: () => c.playItemAudio(activeItem),
+          onPressed: () {
+            if (_activeWord != null) {
+              unawaited(c.playWordAudio(_activeWord!.id));
+            } else if (activeItem != null) {
+              unawaited(c.playItemAudio(activeItem));
+            }
+          },
           icon: Icons.volume_up_rounded,
         ),
       compactBtn(
@@ -894,6 +961,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
   ) {
     final activeItem = _activeItem;
     final activeGlyph = activeItem == null ? null : _glyphs[activeItem.id];
+    final isWord = _isWordSequence;
     return LayoutBuilder(
       builder: (context, constraints) {
         final cols = constraints.maxWidth >= 700 ? 4 : 2;
@@ -908,7 +976,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                 spacing: 0,
                 runSpacing: 0,
                 children: <Widget>[
-                  if (activeItem != null)
+                  if (!isWord && activeItem != null)
                     _StrokeOrderModelCell(
                       size: cellWidth,
                       item: activeItem,
@@ -921,30 +989,84 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                       },
                     ),
                   for (var i = 0; i < _boxes.length; i++)
-                    SizedBox(
-                      width: cellWidth,
-                      height: cellWidth,
-                      child: CalligraphyCanvas(
-                        sheetCell: true,
-                        strokesNormalized: _boxes[i],
-                        onStrokeCompleted: (stroke) {
-                          setState(() {
-                            _boxUndoHistory.add(i);
-                            _boxes[i] = <List<StrokePoint>>[
-                              ..._boxes[i],
-                              stroke,
-                            ];
-                          });
-                        },
-                        stylusOnly: c.stylusOnly,
-                        onStylusDetected: () => c.setStylusOnly(true),
-                        referenceStrokes: refStrokes,
-                        showGhostHint: _guideMode == _GuideMode.all ||
-                            (_guideMode == _GuideMode.firstOnly && i == 0),
-                        onDrawingChanged: (drawing) =>
-                            setState(() => _isDrawing = drawing),
-                      ),
-                    ),
+                    Builder(builder: (context) {
+                      final cellItem = isWord
+                          ? _targetItems[i % _targetItems.length]
+                          : activeItem;
+                      final cellGlyph =
+                          cellItem == null ? null : _glyphs[cellItem.id];
+                      final cellRef =
+                          cellGlyph?.strokes ?? const <StrokePolyline>[];
+                      final showGhost = _guideMode == _GuideMode.all ||
+                          (_guideMode == _GuideMode.firstOnly &&
+                              (isWord ? i < _targetItems.length : i == 0));
+
+                      return SizedBox(
+                        width: cellWidth,
+                        height: cellWidth,
+                        child: Stack(
+                          children: <Widget>[
+                            Positioned.fill(
+                              child: CalligraphyCanvas(
+                                sheetCell: true,
+                                strokesNormalized: _boxes[i],
+                                onStrokeCompleted: (stroke) {
+                                  setState(() {
+                                    _boxUndoHistory.add(i);
+                                    _boxes[i] = <List<StrokePoint>>[
+                                      ..._boxes[i],
+                                      stroke,
+                                    ];
+                                  });
+                                },
+                                stylusOnly: c.stylusOnly,
+                                onStylusDetected: () => c.setStylusOnly(true),
+                                referenceStrokes: isWord ? cellRef : refStrokes,
+                                showGhostHint: showGhost,
+                                onDrawingChanged: (drawing) =>
+                                    setState(() => _isDrawing = drawing),
+                              ),
+                            ),
+                            if (isWord && cellItem != null)
+                              Positioned(
+                                top: 5,
+                                left: 5,
+                                child: InkWell(
+                                  borderRadius: BorderRadius.circular(7),
+                                  onTap: () {
+                                    unawaited(c.playItemAudio(cellItem));
+                                    if (cellGlyph != null) {
+                                      setState(() => _replayToken += 1);
+                                      _showStrokePreview(cellItem, cellGlyph);
+                                    }
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: palette.sheetSurface
+                                          .withValues(alpha: 0.9),
+                                      borderRadius: BorderRadius.circular(7),
+                                      border:
+                                          Border.all(color: palette.hairline),
+                                    ),
+                                    child: Text(
+                                      '${cellItem.symbol} ${cellItem.reading}',
+                                      style: TextStyle(
+                                        fontFamily: 'NotoSerifJP',
+                                        fontSize: 11.5,
+                                        color: palette.inkSecondary,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                    }),
                 ],
               ),
               Padding(

@@ -171,4 +171,25 @@ void main() {
     expect(find.textContaining('Rodada de fixação'), findsOneWidget);
     expect(find.textContaining('Reconhecimento'), findsOneWidget);
   });
+
+  testWidgets(
+      'PracticeNotebookScreen renders every mora of a multi-kana word (e.g. すみません)',
+      (tester) async {
+    final c = await _createController();
+    addTearDown(c.dispose);
+
+    final sumimasen = c.content.words.firstWhere(
+      (w) => w.text == 'すみません',
+      orElse: () => c.content.words.firstWhere((w) => w.text.length >= 4),
+    );
+    await tester.pumpWidget(
+      _wrap(PracticeNotebookScreen(controller: c, initialWord: sumimasen)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(sumimasen.text), findsOneWidget);
+    for (final mora in WordDrill.morae(sumimasen.text)) {
+      expect(find.textContaining(mora), findsWidgets);
+    }
+  });
 }
