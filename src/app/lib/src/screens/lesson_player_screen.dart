@@ -335,6 +335,12 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
               ),
             ),
           ),
+          TextButton(
+            onPressed: () => setState(() {
+              unawaited(c.setAudioSlow(!c.audioSlow));
+            }),
+            child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+          ),
           if (showReviewNotes)
             IconButton(
               tooltip: c.t('lesson.review_notes'),

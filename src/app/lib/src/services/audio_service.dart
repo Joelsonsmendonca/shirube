@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 
 abstract interface class AudioService {
+  double get playbackRate;
+  Future<void> setPlaybackRate(double rate);
   Future<bool> playKanaReading(String reading);
   Future<bool> playWordId(String wordId);
   Future<bool> playKanjiId(String kanjiId);
@@ -9,6 +11,16 @@ abstract interface class AudioService {
 }
 
 class NoopAudioService implements AudioService {
+  double _rate = 1.0;
+
+  @override
+  double get playbackRate => _rate;
+
+  @override
+  Future<void> setPlaybackRate(double rate) async {
+    _rate = rate.clamp(0.5, 1.5).toDouble();
+  }
+
   @override
   Future<bool> playKanaReading(String reading) async => true;
 
@@ -27,8 +39,22 @@ class NoopAudioService implements AudioService {
 
 class OfflineAudioService implements AudioService {
   AudioPlayer? _player;
+  double _rate = 1.0;
 
   AudioPlayer _getOrCreatePlayer() => _player ??= AudioPlayer();
+
+  @override
+  double get playbackRate => _rate;
+
+  @override
+  Future<void> setPlaybackRate(double rate) async {
+    _rate = rate.clamp(0.5, 1.5).toDouble();
+    try {
+      await _player?.setPlaybackRate(_rate);
+    } on Object {
+      // Ignore backends that only accept playback rate once media is loaded.
+    }
+  }
 
   @override
   Future<bool> playKanaReading(String reading) async {
@@ -55,7 +81,11 @@ class OfflineAudioService implements AudioService {
     try {
       final player = _getOrCreatePlayer();
       await player.stop();
+      await player.setPlaybackRate(_rate);
       await player.play(AssetSource(assetPath));
+      if (_rate != 1.0) {
+        await player.setPlaybackRate(_rate);
+      }
       return true;
     } on Object {
       // Graceful degradation when a device lacks audio output or codec support.

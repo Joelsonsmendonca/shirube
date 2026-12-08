@@ -15,7 +15,7 @@ import 'package:shirube_app/src/widgets/kanjivg_glyph_view.dart';
 import 'package:shirube_core/shirube_core.dart';
 import 'support/test_content.dart';
 
-class _RecordingAudioService implements AudioService {
+class _RecordingAudioService extends NoopAudioService {
   final List<String> kanaPlayed = <String>[];
   final List<String> wordsPlayed = <String>[];
   final List<String> sentencesPlayed = <String>[];
@@ -33,16 +33,10 @@ class _RecordingAudioService implements AudioService {
   }
 
   @override
-  Future<bool> playKanjiId(String kanjiId) async => true;
-
-  @override
   Future<bool> playSentence(String audioId) async {
     sentencesPlayed.add(audioId);
     return true;
   }
-
-  @override
-  Future<void> dispose() async {}
 }
 
 Future<(AppController, _RecordingAudioService)> _bootWithVowelsDone() async {

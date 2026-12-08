@@ -55,12 +55,27 @@ class _CalligraphyCanvasState extends State<CalligraphyCanvas> {
         kind == PointerDeviceKind.trackpad;
   }
 
-  StrokePoint _toNormalized(Offset local, double size) {
+  double _normalizedPressure(PointerEvent event) {
+    final isStylus = event.kind == PointerDeviceKind.stylus ||
+        event.kind == PointerDeviceKind.invertedStylus;
+    if (!isStylus) return 0.5;
+    final range = event.pressureMax - event.pressureMin;
+    if (!range.isFinite || range <= 0) {
+      return event.pressure.isFinite && event.pressure > 0
+          ? event.pressure.clamp(0.0, 1.0).toDouble()
+          : 0.5;
+    }
+    return ((event.pressure - event.pressureMin) / range)
+        .clamp(0.0, 1.0)
+        .toDouble();
+  }
+
+  StrokePoint _toNormalized(Offset local, double size, double pressure) {
     if (size <= 0) return const StrokePoint(0, 0);
     final scale = KanjiVgGlyph.coordinateSize / size;
     final x = (local.dx * scale).clamp(0.0, KanjiVgGlyph.coordinateSize);
     final y = (local.dy * scale).clamp(0.0, KanjiVgGlyph.coordinateSize);
-    return StrokePoint(x, y);
+    return StrokePoint.withPressure(x, y, pressure);
   }
 
   void _handleDown(PointerDownEvent event, double size) {
@@ -76,13 +91,16 @@ class _CalligraphyCanvasState extends State<CalligraphyCanvas> {
     _activePointerId = event.pointer;
     widget.onDrawingChanged?.call(true);
     setState(() {
-      _activeStroke = <StrokePoint>[_toNormalized(event.localPosition, size)];
+      _activeStroke = <StrokePoint>[
+        _toNormalized(event.localPosition, size, _normalizedPressure(event)),
+      ];
     });
   }
 
   void _handleMove(PointerMoveEvent event, double size) {
     if (event.pointer != _activePointerId) return;
-    final nextPoint = _toNormalized(event.localPosition, size);
+    final nextPoint =
+        _toNormalized(event.localPosition, size, _normalizedPressure(event));
     if (_activeStroke.isNotEmpty &&
         _activeStroke.last.distanceTo(nextPoint) < 0.35) {
       return;
@@ -210,18 +228,19 @@ class _CalligraphyPainter extends CustomPainter {
       }
     }
 
+    final baseWidth = 6.4 * (side / 260);
     final inkPaint = Paint()
       ..color = palette.strokeUser
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 6.4 * (side / 260);
+      ..strokeWidth = baseWidth;
 
     for (final stroke in completedStrokes) {
-      _paintPolyline(canvas, stroke, scale, inkPaint);
+      _paintInkStroke(canvas, stroke, scale, inkPaint, baseWidth);
     }
     if (activeStroke.length >= 2) {
-      _paintPolyline(canvas, activeStroke, scale, inkPaint);
+      _paintInkStroke(canvas, activeStroke, scale, inkPaint, baseWidth);
     }
   }
 
@@ -300,6 +319,38 @@ class _CalligraphyPainter extends CustomPainter {
     );
     canvas.drawLine(tip, leftWing, arrowPaint);
     canvas.drawLine(tip, rightWing, arrowPaint);
+  }
+
+  void _paintInkStroke(
+    Canvas canvas,
+    List<StrokePoint> pts,
+    double scale,
+    Paint basePaint,
+    double baseWidth,
+  ) {
+    if (pts.length < 2) return;
+    final hasPressureVariation =
+        pts.any((p) => (p.pressure - 0.5).abs() > 0.04);
+    if (!hasPressureVariation) {
+      _paintPolyline(canvas, pts, scale, basePaint);
+      return;
+    }
+    final segPaint = Paint()
+      ..color = basePaint.color
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (var i = 1; i < pts.length; i++) {
+      final a = pts[i - 1];
+      final b = pts[i];
+      final avgPressure = (a.pressure + b.pressure) * 0.5;
+      segPaint.strokeWidth = baseWidth * (0.55 + avgPressure * 0.9);
+      canvas.drawLine(
+        Offset(a.x * scale, a.y * scale),
+        Offset(b.x * scale, b.y * scale),
+        segPaint,
+      );
+    }
   }
 
   void _paintPolyline(

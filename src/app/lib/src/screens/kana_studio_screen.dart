@@ -9,6 +9,7 @@ import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
+import 'batch_fixation_screen.dart';
 
 enum _StudioStep {
   mnemonic,
@@ -36,6 +37,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   late final List<StudyItem> _items;
   int _itemIndex = 0;
   _StudioStep _step = _StudioStep.mnemonic;
+  String? _requeueBanner;
 
   KanjiVgGlyph? _glyph;
   List<List<StrokePoint>> _guidedStrokes = <List<StrokePoint>>[];
@@ -207,8 +209,16 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       rating: rating,
     );
 
+    final requeued = rating == FsrsRating.again;
+    if (requeued) {
+      final insertAt = (_itemIndex + 3).clamp(_itemIndex + 1, _items.length);
+      _items.insert(insertAt, _currentItem);
+    }
+
     if (_itemIndex + 1 < _items.length) {
       setState(() {
+        _requeueBanner =
+            requeued ? widget.controller.t('review.requeued') : null;
         _itemIndex += 1;
         _step = _StudioStep.mnemonic;
       });
@@ -217,9 +227,15 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     }
 
     await widget.controller.markBatchCompleted(widget.batch);
-    if (mounted) {
-      Navigator.of(context).pop();
-    }
+    if (!mounted) return;
+    await Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => BatchFixationScreen(
+          controller: widget.controller,
+          batch: widget.batch,
+        ),
+      ),
+    );
   }
 
   Future<void> _requestExit() async {
@@ -363,6 +379,10 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 ),
               ),
               actions: <Widget>[
+                TextButton(
+                  onPressed: () => c.setAudioSlow(!c.audioSlow),
+                  child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+                ),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   child: OutlinedButton.icon(
@@ -395,6 +415,26 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
+                      if (_requeueBanner != null) ...<Widget>[
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: palette.hankoSeal.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            _requeueBanner!,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: palette.inkPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
@@ -878,32 +918,38 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                               ),
                             ] else ...<Widget>[
                               Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      onPressed: () => setState(() =>
-                                          _ghostHintVisible =
-                                              !_ghostHintVisible),
-                                      child: Text(c.t('study.ghost_hint')),
+                                children: () {
+                                  final ctrls = <Widget>[
+                                    Expanded(
+                                      child: OutlinedButton(
+                                        onPressed: () => setState(() =>
+                                            _ghostHintVisible =
+                                                !_ghostHintVisible),
+                                        child: Text(c.t('study.ghost_hint')),
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  IconButton.outlined(
-                                    tooltip: c.t('study.undo_stroke'),
-                                    onPressed: _freehandStrokes.isEmpty
-                                        ? null
-                                        : _undoFreehandStroke,
-                                    icon: const Icon(Icons.undo_rounded,
-                                        size: 18),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  OutlinedButton(
-                                    onPressed: () => setState(() {
-                                      _freehandStrokes = <List<StrokePoint>>[];
-                                    }),
-                                    child: Text(c.t('study.clear_canvas')),
-                                  ),
-                                ],
+                                    const SizedBox(width: 8),
+                                    IconButton.outlined(
+                                      tooltip: c.t('study.undo_stroke'),
+                                      onPressed: _freehandStrokes.isEmpty
+                                          ? null
+                                          : _undoFreehandStroke,
+                                      icon: const Icon(Icons.undo_rounded,
+                                          size: 18),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    OutlinedButton(
+                                      onPressed: () => setState(() {
+                                        _freehandStrokes =
+                                            <List<StrokePoint>>[];
+                                      }),
+                                      child: Text(c.t('study.clear_canvas')),
+                                    ),
+                                  ];
+                                  return c.leftHanded
+                                      ? ctrls.reversed.toList()
+                                      : ctrls;
+                                }(),
                               ),
                               const SizedBox(height: 10),
                               FilledButton(

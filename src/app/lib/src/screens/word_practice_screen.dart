@@ -178,6 +178,14 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                       'total': _session.total,
                     }),
               ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => setState(() {
+                    unawaited(c.setAudioSlow(!c.audioSlow));
+                  }),
+                  child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+                ),
+              ],
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(3),
                 child: TweenAnimationBuilder<double>(

@@ -12,12 +12,24 @@ import '../widgets/word_drill_view.dart';
 import 'confusable_pairs_screen.dart';
 
 /// The day's FSRS-5 review: kana and kanji drawn from memory and self-rated,
-/// mixed with due words and lesson answers. Every answer is saved at once,
-/// so leaving mid-session loses nothing.
+/// mixed with quick recognition checks, due words, and lesson answers.
+/// Mistakes are requeued within the session until answered right, and the most
+/// recent rating can be undone with one tap.
 class ReviewSessionScreen extends StatefulWidget {
-  const ReviewSessionScreen({super.key, required this.controller});
+  const ReviewSessionScreen({
+    super.key,
+    required this.controller,
+    this.filter = ReviewCategoryFilter.all,
+    this.includeRecognition = false,
+    this.customTasks,
+    this.isWeakPoints = false,
+  });
 
   final AppController controller;
+  final ReviewCategoryFilter filter;
+  final bool includeRecognition;
+  final List<ReviewTask>? customTasks;
+  final bool isWeakPoints;
 
   @override
   State<ReviewSessionScreen> createState() => _ReviewSessionScreenState();
@@ -26,25 +38,35 @@ class ReviewSessionScreen extends StatefulWidget {
 class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
   final StrokeValidator _validator = const StrokeValidator();
 
-  late final List<ReviewTask> _queue =
-      List<ReviewTask>.of(widget.controller.reviewTasks);
-  int _index = 0;
+  late ReviewSessionQueue _queue;
+  late bool _hadInitialTasks;
   KanjiVgGlyph? _glyph;
   List<List<StrokePoint>> _strokes = <List<StrokePoint>>[];
   bool _ghostHintVisible = false;
   FreehandComparison? _comparison;
   bool _isDrawing = false;
-  bool _sessionComplete = false;
   WordDrill? _drill;
   bool? _answered;
+  String? _lastAnswerReviewId;
+  String? _selectedRecognitionId;
+  String? _requeueNote;
+  int _taskGeneration = 0;
 
-  ReviewTask? get _current =>
-      (_index >= 0 && _index < _queue.length) ? _queue[_index] : null;
+  ReviewTask? get _current => _queue.current;
 
   @override
   void initState() {
     super.initState();
-    if (_queue.isNotEmpty) {
+    final tasks = widget.customTasks ??
+        (widget.filter == ReviewCategoryFilter.all && !widget.includeRecognition
+            ? widget.controller.reviewTasks
+            : widget.controller.reviewTasksFor(
+                filter: widget.filter,
+                includeRecognition: widget.includeRecognition,
+              ));
+    _queue = ReviewSessionQueue(tasks);
+    _hadInitialTasks = tasks.isNotEmpty;
+    if (!_queue.isComplete) {
       _loadCurrent();
     }
   }
@@ -52,11 +74,14 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
   Future<void> _loadCurrent() async {
     final c = widget.controller;
     setState(() {
+      _taskGeneration += 1;
       _glyph = null;
       _strokes = <List<StrokePoint>>[];
       _ghostHintVisible = false;
       _comparison = null;
       _answered = null;
+      _lastAnswerReviewId = null;
+      _selectedRecognitionId = null;
       _drill = null;
     });
     switch (_current) {
@@ -65,6 +90,10 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
         if (!mounted) return;
         setState(() => _glyph = loaded);
         await c.playItemAudio(item);
+      case RecognitionTask(:final item, :final audioPrompt):
+        if (audioPrompt) {
+          await c.playItemAudio(item);
+        }
       case WordTask(:final word):
         final drill = c.wordDrill(word);
         setState(() => _drill = drill);
@@ -93,22 +122,60 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     setState(() => _comparison = cmp);
   }
 
-  Future<void> _advance() async {
-    if (_index + 1 < _queue.length) {
-      setState(() => _index += 1);
+  Future<void> _advance({
+    required bool requeue,
+    String? reviewId,
+  }) async {
+    setState(() {
+      _requeueNote = requeue ? widget.controller.t('review.requeued') : null;
+      _queue.completeCurrent(requeue: requeue, reviewId: reviewId);
+    });
+    if (!_queue.isComplete) {
       await _loadCurrent();
-      return;
     }
-    setState(() => _sessionComplete = true);
+  }
+
+  Future<void> _undoLastRating() async {
+    if (!_queue.canUndo) return;
+    unawaited(HapticFeedback.selectionClick());
+    final undoneId = _queue.undo();
+    if (undoneId != null) {
+      await widget.controller.undoReview(undoneId);
+    }
+    if (!mounted) return;
+    setState(() => _requeueNote = widget.controller.t('review.undone'));
+    await _loadCurrent();
   }
 
   Future<void> _rate(FsrsRating rating) async {
     final task = _current;
     if (task is! WritingTask) return;
     unawaited(HapticFeedback.selectionClick());
-    await widget.controller.recordReview(itemId: task.item.id, rating: rating);
+    final reviewId = await widget.controller.recordReview(
+      itemId: task.item.id,
+      rating: rating,
+    );
     if (!mounted) return;
-    await _advance();
+    await _advance(
+      requeue: rating == FsrsRating.again,
+      reviewId: reviewId,
+    );
+  }
+
+  Future<void> _pickRecognition(StudyItem option) async {
+    final task = _current;
+    if (task is! RecognitionTask || _selectedRecognitionId != null) return;
+    final correct = option.id == task.item.id;
+    unawaited(
+      correct ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
+    );
+    setState(() {
+      _selectedRecognitionId = option.id;
+      _answered = correct;
+    });
+    await Future<void>.delayed(Duration(milliseconds: correct ? 420 : 850));
+    if (!mounted) return;
+    await _advance(requeue: !correct);
   }
 
   Future<void> _answer(bool correct) async {
@@ -119,14 +186,48 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
       unawaited(HapticFeedback.mediumImpact());
     }
     setState(() => _answered = correct);
+    String? reviewId;
     switch (_current) {
       case WordTask(:final word):
-        await c.recordWordAnswer(word, correct: correct);
+        reviewId = await c.recordReview(
+          itemId: word.id,
+          rating: correct ? FsrsRating.good : FsrsRating.again,
+        );
       case ExerciseTask(:final exercise):
-        await c.recordLessonAnswer(exercise, correct: correct);
-      case WritingTask() || null:
+        reviewId = await c.recordReview(
+          itemId: exercise.srsItemId,
+          rating: correct ? FsrsRating.good : FsrsRating.again,
+        );
+      case WritingTask() || RecognitionTask() || null:
         break;
     }
+    if (!mounted) return;
+    _lastAnswerReviewId = reviewId;
+  }
+
+  Future<void> _continueAnswered() async {
+    final wasWrong = _answered == false;
+    await _advance(requeue: wasWrong, reviewId: _lastAnswerReviewId);
+  }
+
+  void _openWeakPoints() {
+    final c = widget.controller;
+    final tasks = c.weakPointReviewTasks();
+    if (tasks.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(c.t('review.weak_empty'))),
+      );
+      return;
+    }
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => ReviewSessionScreen(
+          controller: c,
+          customTasks: tasks,
+          isWeakPoints: true,
+        ),
+      ),
+    );
   }
 
   @override
@@ -134,9 +235,16 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     final c = widget.controller;
     final palette = context.palette;
 
-    if (_queue.isEmpty || _sessionComplete) {
+    if (_queue.isComplete) {
+      final sessionComplete = _hadInitialTasks;
       return Scaffold(
-        appBar: AppBar(title: Text(c.t('review.title'))),
+        appBar: AppBar(
+          title: Text(
+            widget.isWeakPoints
+                ? c.t('review.weak_title')
+                : c.t('review.title'),
+          ),
+        ),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 440),
@@ -152,7 +260,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _sessionComplete
+                    sessionComplete
                         ? c.t('review.completed')
                         : c.t('review.all_caught_up'),
                     textAlign: TextAlign.center,
@@ -184,6 +292,15 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                     icon: const Icon(Icons.compare_arrows_rounded, size: 18),
                     label: Text(c.t('confusable.title')),
                   ),
+                  if (!widget.isWeakPoints &&
+                      c.learnedStudyItems.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: _openWeakPoints,
+                      icon: const Icon(Icons.track_changes_rounded, size: 18),
+                      label: Text(c.t('review.weak_title')),
+                    ),
+                  ],
                   const SizedBox(height: 10),
                   OutlinedButton(
                     onPressed: () => Navigator.of(context).pop(),
@@ -198,6 +315,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     }
 
     final task = _current!;
+    final total = _queue.totalCount;
+    final done = _queue.completedCount;
+
     return CallbackShortcuts(
       bindings: <ShortcutActivator, VoidCallback>{
         const SingleActivator(LogicalKeyboardKey.enter): () {
@@ -205,8 +325,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
               _comparison == null &&
               _strokes.isNotEmpty) {
             _compare();
-          } else if (_answered != null) {
-            unawaited(_advance());
+          } else if (_answered != null && task is! RecognitionTask) {
+            unawaited(_continueAnswered());
           }
         },
         const SingleActivator(LogicalKeyboardKey.keyZ, control: true):
@@ -215,6 +335,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
         const SingleActivator(LogicalKeyboardKey.keyR): () {
           switch (task) {
             case WritingTask(:final item):
+              unawaited(c.playItemAudio(item));
+            case RecognitionTask(:final item):
               unawaited(c.playItemAudio(item));
             case WordTask(:final word):
               unawaited(c.playWordAudio(word.id));
@@ -249,8 +371,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           appBar: AppBar(
             title: Text(
               c.t('review.progress', <String, Object>{
-                'done': _index + 1,
-                'total': _queue.length,
+                'done': (done + 1).clamp(1, total),
+                'total': total,
               }),
             ),
             bottom: PreferredSize(
@@ -258,7 +380,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
               child: TweenAnimationBuilder<double>(
                 duration: const Duration(milliseconds: 240),
                 curve: Curves.easeOutCubic,
-                tween: Tween<double>(end: (_index + 1) / _queue.length),
+                tween: Tween<double>(
+                  end: total == 0 ? 1 : ((done + 1) / total).clamp(0.0, 1.0),
+                ),
                 builder: (_, value, __) => LinearProgressIndicator(
                   value: value,
                   minHeight: 3,
@@ -268,6 +392,16 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
               ),
             ),
             actions: <Widget>[
+              if (_queue.canUndo)
+                IconButton(
+                  tooltip: c.t('review.undo'),
+                  onPressed: _undoLastRating,
+                  icon: const Icon(Icons.history_rounded, size: 20),
+                ),
+              TextButton(
+                onPressed: () => c.setAudioSlow(!c.audioSlow),
+                child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+              ),
               if (task is WritingTask)
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
@@ -290,12 +424,13 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           ),
           body: switch (task) {
             WritingTask(:final item) => _writing(c, palette, item),
+            RecognitionTask() => _recognition(c, palette, task),
             WordTask(:final word) => _exercise(
                 palette,
                 _drill == null
                     ? const SizedBox.shrink()
                     : WordDrillView(
-                        key: ValueKey<int>(_index),
+                        key: ValueKey<int>(_taskGeneration),
                         controller: c,
                         word: word,
                         drill: _drill!,
@@ -309,7 +444,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                         word: word,
                         drill: _drill!,
                         answered: _answered!,
-                        onNext: _advance,
+                        onNext: _continueAnswered,
                       ),
               ),
             ExerciseTask(:final lesson, :final exercise) => _exercise(
@@ -317,17 +452,20 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Text(lesson.titleFor(c.uiLocale),
-                        style: TextStyle(
-                            fontSize: 13, color: palette.inkSecondary)),
-                    const SizedBox(height: 8),
+                    Text(
+                      lesson.titleFor(c.uiLocale),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     ExerciseView(
-                      key: ValueKey<int>(_index),
+                      key: ValueKey<int>(_taskGeneration),
                       controller: c,
                       exercise: exercise,
                       answered: _answered,
                       onAnswer: _answer,
-                      seed: _index,
                     ),
                   ],
                 ),
@@ -337,7 +475,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                         controller: c,
                         exercise: exercise,
                         answered: _answered!,
-                        onNext: _advance,
+                        onNext: _continueAnswered,
                       ),
               ),
           },
@@ -346,27 +484,156 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     );
   }
 
-  Widget _exercise(ShirubePalette palette, Widget body, Widget? footer) =>
-      Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 640),
+  Widget _recognition(
+    AppController c,
+    ShirubePalette palette,
+    RecognitionTask task,
+  ) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                  child: body,
+              if (_requeueNote != null) _requeuePill(palette),
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: palette.sheetSurface,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: palette.hairline),
+                ),
+                child: Column(
+                  children: <Widget>[
+                    Text(
+                      task.audioPrompt
+                          ? c.t('review.recognition_listen')
+                          : c.t('review.recognition_read'),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    if (task.audioPrompt)
+                      FilledButton.tonalIcon(
+                        onPressed: () => c.playItemAudio(task.item),
+                        icon: const Icon(Icons.volume_up_rounded),
+                        label: Text(c.t('study.replay_audio')),
+                      )
+                    else
+                      Text(
+                        task.item.symbol,
+                        style: TextStyle(
+                          fontFamily: 'NotoSerifJP',
+                          fontSize: 68,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              if (footer != null)
-                Container(
-                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
-                  decoration: BoxDecoration(
-                    color: palette.sheetSurface,
-                    border: Border(top: BorderSide(color: palette.hairline)),
+              const SizedBox(height: 16),
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 2.2,
+                children: task.choices.map((opt) {
+                  final selected = _selectedRecognitionId == opt.id;
+                  final isTarget = opt.id == task.item.id;
+                  Color? bg;
+                  Color border = palette.hairline;
+                  if (_selectedRecognitionId != null) {
+                    if (isTarget) {
+                      bg = palette.strokeOverlayMatch.withValues(alpha: 0.2);
+                      border = palette.strokeOverlayMatch;
+                    } else if (selected) {
+                      bg = palette.hankoSeal.withValues(alpha: 0.2);
+                      border = palette.hankoSeal;
+                    }
+                  }
+                  return InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: _selectedRecognitionId == null
+                        ? () => _pickRecognition(opt)
+                        : null,
+                    child: Container(
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: bg ?? palette.sheetSurface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: border, width: 1.5),
+                      ),
+                      child: Text(
+                        task.audioPrompt ? opt.symbol : opt.reading,
+                        style: TextStyle(
+                          fontFamily: task.audioPrompt ? 'NotoSerifJP' : null,
+                          fontSize: task.audioPrompt ? 30 : 20,
+                          fontWeight: FontWeight.w600,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _requeuePill(ShirubePalette palette) => Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: palette.hankoSeal.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Text(
+          _requeueNote!,
+          style: TextStyle(fontSize: 12.5, color: palette.inkPrimary),
+        ),
+      );
+
+  Widget _exercise(ShirubePalette palette, Widget body, Widget? feedback) =>
+      Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 640),
+          child: Column(
+            children: <Widget>[
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      if (_requeueNote != null) _requeuePill(palette),
+                      body,
+                    ],
                   ),
-                  child: footer,
+                ),
+              ),
+              if (feedback != null)
+                SafeArea(
+                  top: false,
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+                    decoration: BoxDecoration(
+                      color: palette.sheetSurface,
+                      border: Border(top: BorderSide(color: palette.hairline)),
+                    ),
+                    child: feedback,
+                  ),
                 ),
             ],
           ),
@@ -375,6 +642,27 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
 
   Widget _writing(AppController c, ShirubePalette palette, StudyItem item) {
     final refStrokes = _glyph?.strokes ?? const <StrokePolyline>[];
+    final controls = <Widget>[
+      Expanded(
+        child: OutlinedButton(
+          onPressed: () =>
+              setState(() => _ghostHintVisible = !_ghostHintVisible),
+          child: Text(c.t('study.ghost_hint')),
+        ),
+      ),
+      const SizedBox(width: 8),
+      IconButton.outlined(
+        tooltip: c.t('study.undo_stroke'),
+        onPressed: _strokes.isEmpty ? null : _undoStroke,
+        icon: const Icon(Icons.undo_rounded, size: 18),
+      ),
+      const SizedBox(width: 8),
+      OutlinedButton(
+        onPressed: () => setState(() => _strokes = <List<StrokePoint>>[]),
+        child: Text(c.t('study.clear_canvas')),
+      ),
+    ];
+
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -387,6 +675,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
+              if (_requeueNote != null) _requeuePill(palette),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
@@ -508,27 +797,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                 ),
               ] else ...<Widget>[
                 Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => setState(
-                            () => _ghostHintVisible = !_ghostHintVisible),
-                        child: Text(c.t('study.ghost_hint')),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton.outlined(
-                      tooltip: c.t('study.undo_stroke'),
-                      onPressed: _strokes.isEmpty ? null : _undoStroke,
-                      icon: const Icon(Icons.undo_rounded, size: 18),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton(
-                      onPressed: () =>
-                          setState(() => _strokes = <List<StrokePoint>>[]),
-                      child: Text(c.t('study.clear_canvas')),
-                    ),
-                  ],
+                  children:
+                      c.leftHanded ? controls.reversed.toList() : controls,
                 ),
                 const SizedBox(height: 10),
                 FilledButton(
