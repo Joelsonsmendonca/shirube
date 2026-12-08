@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -141,57 +142,72 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (context, _) => _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
+    final screenSize = MediaQuery.sizeOf(context);
+    final compactAppBar =
+        screenSize.height < 520 && screenSize.width > screenSize.height;
 
     if (_session.isComplete) {
       return Scaffold(
-        appBar: AppBar(title: Text(c.t('fixation.title'))),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 460),
-            child: Padding(
+        appBar: AppBar(
+          toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
+          title: Text(c.t('fixation.title')),
+        ),
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Icon(
-                    Icons.verified_rounded,
-                    size: 54,
-                    color: palette.strokeOverlayMatch,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    c.t('fixation.done_title'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 460),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Icon(
+                      Icons.verified_rounded,
+                      size: 54,
+                      color: palette.strokeOverlayMatch,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    c.t('fixation.done_body'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      height: 1.45,
-                      color: palette.inkSecondary,
+                    const SizedBox(height: 16),
+                    Text(
+                      c.t('fixation.done_title'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 22),
-                  FilledButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(c.t('fixation.finish')),
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton(
-                    onPressed: _restart,
-                    child: Text(c.t('fixation.repeat')),
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                    Text(
+                      c.t('fixation.done_body'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    FilledButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(c.t('fixation.finish')),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton(
+                      onPressed: _restart,
+                      child: Text(c.t('fixation.repeat')),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -206,6 +222,7 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
         title: Text('${c.t('fixation.title')} · ${_phaseLabel(c, step.phase)}'),
         actions: <Widget>[
           TextButton(
@@ -223,49 +240,48 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
           ),
         ),
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 540),
-          child: SingleChildScrollView(
-            physics: _isDrawing
-                ? const NeverScrollableScrollPhysics()
-                : const ClampingScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                if (_requeueNote != null) ...<Widget>[
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: palette.hankoSeal.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      _requeueNote!,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: palette.inkPrimary,
-                      ),
+      body: SafeArea(
+        top: false,
+        child: step is WriteFixationStep
+            ? _buildWriteBody(c, palette, step)
+            : Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 540),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        if (_requeueNote != null) _requeuePill(palette),
+                        switch (step) {
+                          RecognitionFixationStep() =>
+                            _buildRecognition(c, palette, step),
+                          MiniWordFixationStep() =>
+                            _buildMiniWord(c, palette, step),
+                          WriteFixationStep() => const SizedBox.shrink(),
+                        },
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                switch (step) {
-                  RecognitionFixationStep() =>
-                    _buildRecognition(c, palette, step),
-                  MiniWordFixationStep() => _buildMiniWord(c, palette, step),
-                  WriteFixationStep() => _buildWrite(c, palette, step),
-                },
-              ],
-            ),
-          ),
-        ),
+                ),
+              ),
       ),
     );
   }
+
+  Widget _requeuePill(ShirubePalette palette) => Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: palette.hankoSeal.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Text(
+          _requeueNote!,
+          style: TextStyle(fontSize: 12.5, color: palette.inkPrimary),
+        ),
+      );
 
   Widget _buildRecognition(
     AppController c,
@@ -457,7 +473,7 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
     );
   }
 
-  Widget _buildWrite(
+  Widget _buildWriteBody(
     AppController c,
     ShirubePalette palette,
     WriteFixationStep step,
@@ -469,7 +485,10 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
         child: OutlinedButton(
           onPressed: () =>
               setState(() => _ghostHintVisible = !_ghostHintVisible),
-          child: Text(c.t('study.ghost_hint')),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(c.t('study.ghost_hint')),
+          ),
         ),
       ),
       const SizedBox(width: 8),
@@ -488,64 +507,54 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
       ),
     ];
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final promptRow = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    c.t('fixation.write_prompt'),
-                    style:
-                        TextStyle(fontSize: 12.5, color: palette.inkSecondary),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    c.t('review.prompt_draw',
-                        <String, Object>{'reading': item.reading}),
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
-                    ),
-                  ),
-                ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                c.t('fixation.write_prompt'),
+                style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
               ),
-            ),
-            TextButton.icon(
-              onPressed: () => c.playItemAudio(item),
-              icon: const Icon(Icons.volume_up_rounded, size: 18),
-              label: Text(item.reading),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 340, maxHeight: 340),
-            child: CalligraphyCanvas(
-              strokesNormalized: _strokes,
-              onStrokeCompleted: (stroke) {
-                setState(
-                    () => _strokes = <List<StrokePoint>>[..._strokes, stroke]);
-              },
-              stylusOnly: c.stylusOnly,
-              onStylusDetected: () => c.setStylusOnly(true),
-              referenceStrokes: refStrokes,
-              showGhostHint: _ghostHintVisible,
-              showOverlayComparison: _comparison != null,
-              onDrawingChanged: (drawing) =>
-                  setState(() => _isDrawing = drawing),
-            ),
+              const SizedBox(height: 2),
+              Text(
+                c.t('review.prompt_draw',
+                    <String, Object>{'reading': item.reading}),
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: palette.inkPrimary,
+                ),
+              ),
+            ],
           ),
         ),
-        const SizedBox(height: 16),
-        if (_comparison != null) ...<Widget>[
-          Row(
+        TextButton.icon(
+          onPressed: () => c.playItemAudio(item),
+          icon: const Icon(Icons.volume_up_rounded, size: 18),
+          label: Text(item.reading),
+        ),
+      ],
+    );
+
+    final canvas = CalligraphyCanvas(
+      strokesNormalized: _strokes,
+      onStrokeCompleted: (stroke) {
+        setState(() => _strokes = <List<StrokePoint>>[..._strokes, stroke]);
+      },
+      stylusOnly: c.stylusOnly,
+      onStylusDetected: () => c.setStylusOnly(true),
+      referenceStrokes: refStrokes,
+      showGhostHint: _ghostHintVisible,
+      showOverlayComparison: _comparison != null,
+      onDrawingChanged: (drawing) => setState(() => _isDrawing = drawing),
+    );
+
+    final comparisonRow = _comparison == null
+        ? null
+        : Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               Text(
@@ -570,45 +579,149 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-          Row(
+          );
+
+    final actionFooter = _comparison != null
+        ? Row(
             children: <Widget>[
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => _rateWrite(FsrsRating.again),
-                  child: Text(c.t('rating.again')),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.again')),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => _rateWrite(FsrsRating.hard),
-                  child: Text(c.t('rating.hard')),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.hard')),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: FilledButton(
                   onPressed: () => _rateWrite(FsrsRating.good),
-                  child: Text(c.t('rating.good')),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.good')),
+                  ),
                 ),
               ),
             ],
+          )
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: c.leftHanded ? controls.reversed.toList() : controls,
+              ),
+              const SizedBox(height: 10),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(44)),
+                onPressed: _strokes.isEmpty ? null : _compareWrite,
+                child: Text(c.t('study.check_drawing')),
+              ),
+            ],
+          );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isLandscapeCompact = constraints.maxHeight < 500 &&
+            constraints.maxWidth > constraints.maxHeight;
+        if (isLandscapeCompact) {
+          final canvasSide = math
+              .min(constraints.maxHeight - 16, constraints.maxWidth * 0.48)
+              .clamp(160.0, 340.0);
+          final canvasPane = SizedBox(
+            width: canvasSide,
+            height: canvasSide,
+            child: canvas,
+          );
+          final controlPane = Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (_requeueNote != null) _requeuePill(palette),
+                promptRow,
+                const SizedBox(height: 8),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: comparisonRow ?? const SizedBox.shrink(),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                actionFooter,
+              ],
+            ),
+          );
+          final panes = c.leftHanded
+              ? <Widget>[canvasPane, const SizedBox(width: 18), controlPane]
+              : <Widget>[controlPane, const SizedBox(width: 18), canvasPane];
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 860),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: panes,
+                ),
+              ),
+            ),
+          );
+        }
+
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: _isDrawing
+                        ? const NeverScrollableScrollPhysics()
+                        : const ClampingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        if (_requeueNote != null) _requeuePill(palette),
+                        promptRow,
+                        const SizedBox(height: 12),
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                                maxWidth: 340, maxHeight: 340),
+                            child: canvas,
+                          ),
+                        ),
+                        if (comparisonRow != null) ...<Widget>[
+                          const SizedBox(height: 12),
+                          comparisonRow,
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                  child: actionFooter,
+                ),
+              ],
+            ),
           ),
-        ] else ...<Widget>[
-          Row(
-            children: c.leftHanded ? controls.reversed.toList() : controls,
-          ),
-          const SizedBox(height: 10),
-          FilledButton(
-            style:
-                FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: _strokes.isEmpty ? null : _compareWrite,
-            child: Text(c.t('study.check_drawing')),
-          ),
-        ],
-      ],
+        );
+      },
     );
   }
 }

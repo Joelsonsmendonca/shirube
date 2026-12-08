@@ -202,6 +202,8 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
     final palette = context.palette;
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       builder: (ctx) => ListenableBuilder(
         listenable: c,
@@ -345,13 +347,13 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
 
           final viewHeight = MediaQuery.sizeOf(ctx).height;
           final keyboardInset = MediaQuery.viewInsetsOf(ctx).bottom;
+          final maxAvailable = math.max(140.0, viewHeight - keyboardInset - 24);
+          final sheetHeight = math.min(viewHeight * 0.85, maxAvailable);
 
           return Padding(
             padding: EdgeInsets.only(bottom: keyboardInset),
             child: SizedBox(
-              height: math
-                  .min(viewHeight * 0.85, viewHeight - keyboardInset - 24)
-                  .clamp(280.0, viewHeight),
+              height: sheetHeight,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
                 child: Column(
@@ -580,6 +582,8 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
 
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       showDragHandle: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSheetState) => SafeArea(

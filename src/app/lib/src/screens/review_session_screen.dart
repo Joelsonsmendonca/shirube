@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -232,81 +233,95 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (context, _) => _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
+    final screenSize = MediaQuery.sizeOf(context);
+    final compactAppBar =
+        screenSize.height < 520 && screenSize.width > screenSize.height;
 
     if (_queue.isComplete) {
       final sessionComplete = _hadInitialTasks;
       return Scaffold(
         appBar: AppBar(
+          toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
           title: Text(
             widget.isWeakPoints
                 ? c.t('review.weak_title')
                 : c.t('review.title'),
           ),
         ),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Padding(
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    Icons.check_circle_outline_rounded,
-                    size: 56,
-                    color: palette.strokeOverlayMatch,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    sessionComplete
-                        ? c.t('review.completed')
-                        : c.t('review.all_caught_up'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      size: 56,
+                      color: palette.strokeOverlayMatch,
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    c.t('review.all_caught_up_hint'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      height: 1.45,
-                      color: palette.inkSecondary,
+                    const SizedBox(height: 16),
+                    Text(
+                      sessionComplete
+                          ? c.t('review.completed')
+                          : c.t('review.all_caught_up'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: palette.inkPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute<void>(
-                          builder: (_) => ConfusablePairsScreen(controller: c),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.compare_arrows_rounded, size: 18),
-                    label: Text(c.t('confusable.title')),
-                  ),
-                  if (!widget.isWeakPoints &&
-                      c.learnedStudyItems.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 8),
+                    Text(
+                      c.t('review.all_caught_up_hint'),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.45,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ConfusablePairsScreen(controller: c),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.compare_arrows_rounded, size: 18),
+                      label: Text(c.t('confusable.title')),
+                    ),
+                    if (!widget.isWeakPoints &&
+                        c.learnedStudyItems.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        onPressed: _openWeakPoints,
+                        icon: const Icon(Icons.track_changes_rounded, size: 18),
+                        label: Text(c.t('review.weak_title')),
+                      ),
+                    ],
                     const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      onPressed: _openWeakPoints,
-                      icon: const Icon(Icons.track_changes_rounded, size: 18),
-                      label: Text(c.t('review.weak_title')),
+                    OutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(c.t('nav.home')),
                     ),
                   ],
-                  const SizedBox(height: 10),
-                  OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(c.t('nav.home')),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -369,6 +384,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
         autofocus: true,
         child: Scaffold(
           appBar: AppBar(
+            toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
             title: Text(
               c.t('review.progress', <String, Object>{
                 'done': (done + 1).clamp(1, total),
@@ -647,7 +663,10 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
         child: OutlinedButton(
           onPressed: () =>
               setState(() => _ghostHintVisible = !_ghostHintVisible),
-          child: Text(c.t('study.ghost_hint')),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(c.t('study.ghost_hint')),
+          ),
         ),
       ),
       const SizedBox(width: 8),
@@ -663,164 +682,271 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
       ),
     ];
 
-    return Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
-        child: SingleChildScrollView(
-          physics: _isDrawing
-              ? const NeverScrollableScrollPhysics()
-              : const ClampingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    final promptRow = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        Expanded(
+          child: Text(
+            switch (item.meaningFor(c.uiLocale)) {
+              final meaning? => c.t(
+                    'review.prompt_draw_kanji', <String, Object>{
+                  'meaning': meaning,
+                  'reading': item.reading
+                }),
+              null => c.t('review.prompt_draw',
+                  <String, Object>{'reading': item.reading}),
+            },
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w600,
+              color: palette.inkPrimary,
+            ),
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () => c.playItemAudio(item),
+          icon: const Icon(Icons.volume_up_rounded, size: 18),
+          label: Text(item.reading),
+        ),
+      ],
+    );
+
+    final canvas = CalligraphyCanvas(
+      strokesNormalized: _strokes,
+      onStrokeCompleted: (stroke) {
+        setState(() {
+          _strokes = <List<StrokePoint>>[..._strokes, stroke];
+        });
+      },
+      stylusOnly: c.stylusOnly,
+      onStylusDetected: () => c.setStylusOnly(true),
+      referenceStrokes: refStrokes,
+      showGhostHint: _ghostHintVisible,
+      showOverlayComparison: _comparison != null,
+      onDrawingChanged: (drawing) => setState(() => _isDrawing = drawing),
+    );
+
+    final ratingButtons = Row(
+      children: <Widget>[
+        for (final (rating, key, filled) in <(FsrsRating, String, bool)>[
+          (FsrsRating.again, 'rating.again', false),
+          (FsrsRating.hard, 'rating.hard', false),
+          (FsrsRating.good, 'rating.good', true),
+          (FsrsRating.easy, 'rating.easy', false),
+        ]) ...<Widget>[
+          if (rating != FsrsRating.again) const SizedBox(width: 6),
+          Expanded(
+            child: filled
+                ? FilledButton(
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 12),
+                    ),
+                    onPressed: () => _rate(rating),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(c.t(key), maxLines: 1),
+                    ),
+                  )
+                : OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 12),
+                    ),
+                    onPressed: () => _rate(rating),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(c.t(key), maxLines: 1),
+                    ),
+                  ),
+          ),
+        ],
+      ],
+    );
+
+    final comparisonHeader = _comparison == null
+        ? null
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              if (_requeueNote != null) _requeuePill(palette),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Text(
+                item.symbol,
+                style: TextStyle(
+                  fontFamily: 'NotoSerifJP',
+                  fontSize: 32,
+                  color: palette.inkPrimary,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Flexible(
+                child: Text(
+                  c.t('stroke.similarity', <String, Object>{
+                    'percent': (_comparison!.overallSimilarity * 100).round(),
+                  }),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: palette.strokeOverlayMatch,
+                  ),
+                ),
+              ),
+            ],
+          );
+
+    return SafeArea(
+      top: false,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isLandscapeCompact = constraints.maxHeight < 500 &&
+              constraints.maxWidth > constraints.maxHeight;
+          if (isLandscapeCompact) {
+            final canvasSide = math
+                .min(constraints.maxHeight - 16, constraints.maxWidth * 0.48)
+                .clamp(160.0, 340.0);
+            final canvasPane = SizedBox(
+              width: canvasSide,
+              height: canvasSide,
+              child: canvas,
+            );
+            final controlPane = Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (_requeueNote != null) _requeuePill(palette),
+                  promptRow,
+                  const SizedBox(height: 6),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: _comparison != null
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                comparisonHeader!,
+                                const SizedBox(height: 6),
+                                Text(
+                                  c.mnemonicForItem(item),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    height: 1.4,
+                                    color: palette.inkSecondary,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (_comparison != null)
+                    ratingButtons
+                  else ...<Widget>[
+                    Row(
+                      children:
+                          c.leftHanded ? controls.reversed.toList() : controls,
+                    ),
+                    const SizedBox(height: 10),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(44),
+                      ),
+                      onPressed: _strokes.isEmpty ? null : _compare,
+                      child: Text(c.t('study.check_drawing')),
+                    ),
+                  ],
+                ],
+              ),
+            );
+            final panes = c.leftHanded
+                ? <Widget>[canvasPane, const SizedBox(width: 18), controlPane]
+                : <Widget>[controlPane, const SizedBox(width: 18), canvasPane];
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 860),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: panes,
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   Expanded(
-                    child: Text(
-                      switch (item.meaningFor(c.uiLocale)) {
-                        final meaning? =>
-                          c.t('review.prompt_draw_kanji', <String, Object>{
-                            'meaning': meaning,
-                            'reading': item.reading,
-                          }),
-                        null => c.t('review.prompt_draw',
-                            <String, Object>{'reading': item.reading}),
-                      },
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: palette.inkPrimary,
+                    child: SingleChildScrollView(
+                      physics: _isDrawing
+                          ? const NeverScrollableScrollPhysics()
+                          : const ClampingScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          if (_requeueNote != null) _requeuePill(palette),
+                          promptRow,
+                          const SizedBox(height: 10),
+                          Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                  maxWidth: 340, maxHeight: 340),
+                              child: canvas,
+                            ),
+                          ),
+                          if (_comparison != null) ...<Widget>[
+                            const SizedBox(height: 12),
+                            comparisonHeader!,
+                            const SizedBox(height: 6),
+                            Text(
+                              c.mnemonicForItem(item),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                height: 1.4,
+                                color: palette.inkSecondary,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                   ),
-                  TextButton.icon(
-                    onPressed: () => c.playItemAudio(item),
-                    icon: const Icon(Icons.volume_up_rounded, size: 18),
-                    label: Text(item.reading),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                    child: _comparison != null
+                        ? ratingButtons
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              Row(
+                                children: c.leftHanded
+                                    ? controls.reversed.toList()
+                                    : controls,
+                              ),
+                              const SizedBox(height: 10),
+                              FilledButton(
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size.fromHeight(48),
+                                ),
+                                onPressed: _strokes.isEmpty ? null : _compare,
+                                child: Text(c.t('study.check_drawing')),
+                              ),
+                            ],
+                          ),
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              Center(
-                child: ConstrainedBox(
-                  constraints:
-                      const BoxConstraints(maxWidth: 340, maxHeight: 340),
-                  child: CalligraphyCanvas(
-                    strokesNormalized: _strokes,
-                    onStrokeCompleted: (stroke) {
-                      setState(() {
-                        _strokes = <List<StrokePoint>>[..._strokes, stroke];
-                      });
-                    },
-                    stylusOnly: c.stylusOnly,
-                    onStylusDetected: () => c.setStylusOnly(true),
-                    referenceStrokes: refStrokes,
-                    showGhostHint: _ghostHintVisible,
-                    showOverlayComparison: _comparison != null,
-                    onDrawingChanged: (drawing) =>
-                        setState(() => _isDrawing = drawing),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              if (_comparison != null) ...<Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Text(
-                      item.symbol,
-                      style: TextStyle(
-                        fontFamily: 'NotoSerifJP',
-                        fontSize: 32,
-                        color: palette.inkPrimary,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Flexible(
-                      child: Text(
-                        c.t('stroke.similarity', <String, Object>{
-                          'percent':
-                              (_comparison!.overallSimilarity * 100).round(),
-                        }),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: palette.strokeOverlayMatch,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  c.mnemonicForItem(item),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 13.5,
-                    height: 1.4,
-                    color: palette.inkSecondary,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  children: <Widget>[
-                    for (final (rating, key, filled)
-                        in <(FsrsRating, String, bool)>[
-                      (FsrsRating.again, 'rating.again', false),
-                      (FsrsRating.hard, 'rating.hard', false),
-                      (FsrsRating.good, 'rating.good', true),
-                      (FsrsRating.easy, 'rating.easy', false),
-                    ]) ...<Widget>[
-                      if (rating != FsrsRating.again) const SizedBox(width: 6),
-                      Expanded(
-                        child: filled
-                            ? FilledButton(
-                                style: FilledButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 6, vertical: 12),
-                                ),
-                                onPressed: () => _rate(rating),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(c.t(key), maxLines: 1),
-                                ),
-                              )
-                            : OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 6, vertical: 12),
-                                ),
-                                onPressed: () => _rate(rating),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(c.t(key), maxLines: 1),
-                                ),
-                              ),
-                      ),
-                    ],
-                  ],
-                ),
-              ] else ...<Widget>[
-                Row(
-                  children:
-                      c.leftHanded ? controls.reversed.toList() : controls,
-                ),
-                const SizedBox(height: 10),
-                FilledButton(
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(48),
-                  ),
-                  onPressed: _strokes.isEmpty ? null : _compare,
-                  child: Text(c.t('study.check_drawing')),
-                ),
-              ],
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }

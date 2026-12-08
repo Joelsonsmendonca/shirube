@@ -23,6 +23,7 @@ import 'package:shirube_app/src/theme/shirube_theme.dart';
 import 'package:shirube_app/src/widgets/calligraphy_canvas.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import 'support/real_fonts.dart';
 import 'support/test_content.dart';
 
 Future<AppController> _seededController({
@@ -58,6 +59,8 @@ Widget _host(Widget child) => MaterialApp(
     );
 
 void main() {
+  setUpAll(loadAppFonts);
+
   const portraitSizes = <Size>[
     Size(360, 800), // Compact Android portrait
     Size(412, 915), // Galaxy S25 Ultra logical portrait
@@ -167,6 +170,24 @@ void main() {
               child: PlacementQuizScreen(controller: c, script: 'hiragana'),
             )),
           );
+          // Also check Kanji group 1 in Home (after unlocking Kanji) and KanaStudio.
+          await c.markScriptMastered('hiragana');
+          await c.markScriptMastered('katakana');
+          await checkScreen(
+              'ShirubeApp(Home Kanji)', ShirubeApp(controller: c));
+          final kanjiBtn = find.text(c.t('home.kanji'));
+          await tester.tap(kanjiBtn);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull,
+              reason: 'Home Kanji tab overflowed at $size ($locale)');
+          final kanjiBatch =
+              c.catalog.batches.firstWhere((b) => b.script == 'kanji');
+          await checkScreen(
+            'KanaStudioScreen(Kanji group 1)',
+            _host(KanaStudioScreen(controller: c, batch: kanjiBatch)),
+          );
+          await c.unmarkScriptMastered('hiragana');
+          await c.unmarkScriptMastered('katakana');
           await checkScreen(
             'MiniWordsScreen',
             _host(Scaffold(body: MiniWordsScreen(controller: c))),

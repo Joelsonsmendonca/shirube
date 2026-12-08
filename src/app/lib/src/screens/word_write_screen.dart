@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -168,12 +169,236 @@ class _WordWriteScreenState extends State<WordWriteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.controller,
+      builder: (context, _) => _buildContent(context),
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
     final c = widget.controller;
     final palette = context.palette;
     final refStrokes = _currentGlyph?.strokes ?? const <StrokePolyline>[];
+    final screenSize = MediaQuery.sizeOf(context);
+    final compactAppBar =
+        screenSize.height < 520 && screenSize.width > screenSize.height;
+
+    final wordHeader = Row(
+      children: <Widget>[
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                widget.word.translationFor(c.uiLocale),
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: palette.inkPrimary,
+                ),
+              ),
+              Text(
+                widget.word.reading,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: palette.inkSecondary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          tooltip: c.t('study.replay_audio'),
+          onPressed: () => c.playWordAudio(widget.word.id),
+          icon: const Icon(Icons.volume_up_rounded),
+        ),
+      ],
+    );
+
+    final slotPills = Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: <Widget>[
+        for (var i = 0; i < _morae.length; i++)
+          _SlotPill(
+            mora: _morae[i],
+            active: !_wordCompleted && i == _slotIndex,
+            completed: _completedSlots.contains(i),
+            palette: palette,
+            onTap: () => _selectSlot(i),
+          ),
+      ],
+    );
+
+    final completedCard = Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: palette.sheetSurface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: palette.hairline),
+      ),
+      child: Column(
+        children: <Widget>[
+          Icon(
+            Icons.check_circle_outline_rounded,
+            size: 48,
+            color: palette.strokeOverlayMatch,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            c.t('words.write_done'),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+              color: palette.inkPrimary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            widget.word.text,
+            style: TextStyle(
+              fontFamily: 'NotoSerifJP',
+              fontSize: 34,
+              color: palette.inkPrimary,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _restartWord,
+                  child: Text(c.t('words.write_again')),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(c.t('words.back_to_words')),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final moraProgressRow = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        Flexible(
+          child: Text(
+            c.t('words.write_kana_progress', <String, Object>{
+              'current': _slotIndex + 1,
+              'total': _morae.length,
+              'kana': _currentMora,
+            }),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: palette.inkSecondary,
+            ),
+          ),
+        ),
+        TextButton.icon(
+          onPressed: () => c.playKanaSymbolAudio(_currentMora),
+          icon: const Icon(Icons.volume_up_rounded, size: 18),
+          label: Text(
+            c.moraLookup.readingForMora(_currentMora) ?? _currentMora,
+          ),
+        ),
+      ],
+    );
+
+    final canvas = CalligraphyCanvas(
+      strokesNormalized: _strokes,
+      onStrokeCompleted: _handleStroke,
+      stylusOnly: c.stylusOnly,
+      onStylusDetected: () => c.setStylusOnly(true),
+      referenceStrokes: refStrokes,
+      activeGuideStrokeIndex: _showGuides && _strokes.length < refStrokes.length
+          ? _strokes.length
+          : null,
+      showAllGuides: _showGuides,
+      showGhostHint: !_showGuides,
+      onDrawingChanged: (d) => setState(() => _isDrawing = d),
+    );
+
+    final strokeStatusRow = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        Text(
+          refStrokes.isEmpty
+              ? ''
+              : c.t('study.stroke_progress', <String, Object>{
+                  'current': _strokes.length.clamp(0, refStrokes.length),
+                  'total': refStrokes.length,
+                }),
+          style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+        ),
+        if (_strokeFeedbackKey != null)
+          Flexible(
+            child: Text(
+              c.t(_strokeFeedbackKey!),
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                fontSize: 13,
+                color: _strokeFeedbackKey == 'stroke.accepted'
+                    ? palette.strokeOverlayMatch
+                    : palette.hankoSeal,
+              ),
+            ),
+          ),
+      ],
+    );
+
+    final actionControls = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => setState(() => _showGuides = !_showGuides),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(c.t('study.ghost_hint')),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            IconButton.outlined(
+              tooltip: c.t('study.undo_stroke'),
+              onPressed: _strokes.isEmpty ? null : _undoStroke,
+              icon: const Icon(Icons.undo_rounded, size: 18),
+            ),
+            const SizedBox(width: 8),
+            OutlinedButton(
+              onPressed: () => setState(() {
+                _strokes = <List<StrokePoint>>[];
+                _strokeFeedbackKey = null;
+              }),
+              child: Text(c.t('study.clear_canvas')),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(44),
+          ),
+          onPressed: _slotComplete ? _advanceSlot : null,
+          child: Text(c.t('study.next_step')),
+        ),
+      ],
+    );
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
         title: Text(
           widget.word.text,
           style: const TextStyle(fontFamily: 'NotoSerifJP'),
@@ -196,235 +421,116 @@ class _WordWriteScreenState extends State<WordWriteScreen> {
           ),
         ],
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: SingleChildScrollView(
-            physics: _isDrawing
-                ? const NeverScrollableScrollPhysics()
-                : const ClampingScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Row(
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isLandscapeCompact = !_wordCompleted &&
+                constraints.maxHeight < 500 &&
+                constraints.maxWidth > constraints.maxHeight;
+            if (isLandscapeCompact) {
+              final canvasSide = math
+                  .min(constraints.maxHeight - 16, constraints.maxWidth * 0.48)
+                  .clamp(160.0, 340.0);
+              final canvasPane = SizedBox(
+                width: canvasSide,
+                height: canvasSide,
+                child: canvas,
+              );
+              final controlPane = Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
+                    wordHeader,
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            widget.word.translationFor(c.uiLocale),
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              color: palette.inkPrimary,
-                            ),
-                          ),
-                          Text(
-                            widget.word.reading,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: palette.inkSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: c.t('study.replay_audio'),
-                      onPressed: () => c.playWordAudio(widget.word.id),
-                      icon: const Icon(Icons.volume_up_rounded),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: <Widget>[
-                    for (var i = 0; i < _morae.length; i++)
-                      _SlotPill(
-                        mora: _morae[i],
-                        active: !_wordCompleted && i == _slotIndex,
-                        completed: _completedSlots.contains(i),
-                        palette: palette,
-                        onTap: () => _selectSlot(i),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                if (_wordCompleted)
-                  Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: BoxDecoration(
-                      color: palette.sheetSurface,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: palette.hairline),
-                    ),
-                    child: Column(
-                      children: <Widget>[
-                        Icon(
-                          Icons.check_circle_outline_rounded,
-                          size: 48,
-                          color: palette.strokeOverlayMatch,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          c.t('words.write_done'),
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          widget.word.text,
-                          style: TextStyle(
-                            fontFamily: 'NotoSerifJP',
-                            fontSize: 34,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 18),
-                        Row(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            Expanded(
-                              child: OutlinedButton(
-                                onPressed: _restartWord,
-                                child: Text(c.t('words.write_again')),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: FilledButton(
-                                onPressed: () => Navigator.of(context).pop(),
-                                child: Text(c.t('words.back_to_words')),
-                              ),
-                            ),
+                            const SizedBox(height: 4),
+                            slotPills,
+                            const SizedBox(height: 8),
+                            moraProgressRow,
+                            strokeStatusRow,
                           ],
                         ),
-                      ],
-                    ),
-                  )
-                else ...<Widget>[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        c.t('words.write_kana_progress', <String, Object>{
-                          'current': _slotIndex + 1,
-                          'total': _morae.length,
-                          'kana': _currentMora,
-                        }),
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: palette.inkSecondary,
-                        ),
-                      ),
-                      TextButton.icon(
-                        onPressed: () => c.playKanaSymbolAudio(_currentMora),
-                        icon: const Icon(Icons.volume_up_rounded, size: 18),
-                        label: Text(
-                          c.moraLookup.readingForMora(_currentMora) ??
-                              _currentMora,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Center(
-                    child: ConstrainedBox(
-                      constraints:
-                          const BoxConstraints(maxWidth: 340, maxHeight: 340),
-                      child: CalligraphyCanvas(
-                        strokesNormalized: _strokes,
-                        onStrokeCompleted: _handleStroke,
-                        stylusOnly: c.stylusOnly,
-                        onStylusDetected: () => c.setStylusOnly(true),
-                        referenceStrokes: refStrokes,
-                        activeGuideStrokeIndex:
-                            _showGuides && _strokes.length < refStrokes.length
-                                ? _strokes.length
-                                : null,
-                        showAllGuides: _showGuides,
-                        showGhostHint: !_showGuides,
-                        onDrawingChanged: (d) => setState(() => _isDrawing = d),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        refStrokes.isEmpty
-                            ? ''
-                            : c.t('study.stroke_progress', <String, Object>{
-                                'current':
-                                    _strokes.length.clamp(0, refStrokes.length),
-                                'total': refStrokes.length,
-                              }),
-                        style: TextStyle(
-                            fontSize: 13, color: palette.inkSecondary),
-                      ),
-                      if (_strokeFeedbackKey != null)
-                        Flexible(
-                          child: Text(
-                            c.t(_strokeFeedbackKey!),
-                            textAlign: TextAlign.end,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: _strokeFeedbackKey == 'stroke.accepted'
-                                  ? palette.strokeOverlayMatch
-                                  : palette.hankoSeal,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () =>
-                              setState(() => _showGuides = !_showGuides),
-                          child: Text(c.t('study.ghost_hint')),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton.outlined(
-                        tooltip: c.t('study.undo_stroke'),
-                        onPressed: _strokes.isEmpty ? null : _undoStroke,
-                        icon: const Icon(Icons.undo_rounded, size: 18),
-                      ),
-                      const SizedBox(width: 8),
-                      OutlinedButton(
-                        onPressed: () => setState(() {
-                          _strokes = <List<StrokePoint>>[];
-                          _strokeFeedbackKey = null;
-                        }),
-                        child: Text(c.t('study.clear_canvas')),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
+                    const SizedBox(height: 8),
+                    actionControls,
+                  ],
+                ),
+              );
+              final panes = c.leftHanded
+                  ? <Widget>[canvasPane, const SizedBox(width: 18), controlPane]
+                  : <Widget>[
+                      controlPane,
+                      const SizedBox(width: 18),
+                      canvasPane,
+                    ];
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 860),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: panes,
                     ),
-                    onPressed: _slotComplete ? _advanceSlot : null,
-                    child: Text(c.t('study.next_step')),
                   ),
-                ],
-              ],
-            ),
-          ),
+                ),
+              );
+            }
+
+            return Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 520),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: _isDrawing
+                            ? const NeverScrollableScrollPhysics()
+                            : const ClampingScrollPhysics(),
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            wordHeader,
+                            const SizedBox(height: 12),
+                            slotPills,
+                            const SizedBox(height: 14),
+                            if (_wordCompleted)
+                              completedCard
+                            else ...<Widget>[
+                              moraProgressRow,
+                              const SizedBox(height: 8),
+                              Center(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                      maxWidth: 340, maxHeight: 340),
+                                  child: canvas,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              strokeStatusRow,
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (!_wordCompleted)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                        child: actionControls,
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

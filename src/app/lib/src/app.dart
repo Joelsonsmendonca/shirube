@@ -80,47 +80,83 @@ class _ShirubeAppState extends State<ShirubeApp> {
 
                     if (useRail) {
                       return Scaffold(
-                        body: Row(
-                          children: <Widget>[
-                            NavigationRail(
-                              selectedIndex: _tabIndex,
-                              onDestinationSelected: (i) =>
-                                  setState(() => _tabIndex = i),
-                              labelType: NavigationRailLabelType.all,
-                              destinations: <NavigationRailDestination>[
-                                NavigationRailDestination(
-                                  icon: const Icon(Icons.brush_outlined),
-                                  selectedIcon: const Icon(Icons.brush_rounded),
-                                  label: Text(c.t('nav.home')),
-                                ),
-                                NavigationRailDestination(
-                                  icon: const Icon(Icons.menu_book_outlined),
-                                  selectedIcon:
-                                      const Icon(Icons.menu_book_rounded),
-                                  label: Text(c.t('nav.words')),
-                                ),
-                                NavigationRailDestination(
-                                  icon: const Icon(Icons.school_outlined),
-                                  selectedIcon:
-                                      const Icon(Icons.school_rounded),
-                                  label: Text(c.t('nav.grammar')),
-                                ),
-                                NavigationRailDestination(
-                                  icon: Badge(
-                                    isLabelVisible: hasUpdate,
-                                    child: const Icon(Icons.tune_outlined),
-                                  ),
-                                  selectedIcon: Badge(
-                                    isLabelVisible: hasUpdate,
-                                    child: const Icon(Icons.tune_rounded),
-                                  ),
-                                  label: Text(c.t('nav.settings')),
-                                ),
-                              ],
-                            ),
-                            const VerticalDivider(width: 1),
-                            Expanded(child: body),
-                          ],
+                        body: SafeArea(
+                          child: Row(
+                            children: <Widget>[
+                              LayoutBuilder(
+                                builder: (context, railConstraints) {
+                                  return SingleChildScrollView(
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        minHeight: railConstraints.maxHeight,
+                                      ),
+                                      child: IntrinsicHeight(
+                                        child: NavigationRail(
+                                          minWidth: 88,
+                                          selectedIndex: _tabIndex,
+                                          onDestinationSelected: (i) =>
+                                              setState(() => _tabIndex = i),
+                                          labelType:
+                                              NavigationRailLabelType.all,
+                                          destinations: <NavigationRailDestination>[
+                                            NavigationRailDestination(
+                                              icon: const Icon(
+                                                  Icons.brush_outlined),
+                                              selectedIcon: const Icon(
+                                                  Icons.brush_rounded),
+                                              label: FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(c.t('nav.home')),
+                                              ),
+                                            ),
+                                            NavigationRailDestination(
+                                              icon: const Icon(
+                                                  Icons.menu_book_outlined),
+                                              selectedIcon: const Icon(
+                                                  Icons.menu_book_rounded),
+                                              label: FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(c.t('nav.words')),
+                                              ),
+                                            ),
+                                            NavigationRailDestination(
+                                              icon: const Icon(
+                                                  Icons.school_outlined),
+                                              selectedIcon: const Icon(
+                                                  Icons.school_rounded),
+                                              label: FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child: Text(c.t('nav.grammar')),
+                                              ),
+                                            ),
+                                            NavigationRailDestination(
+                                              icon: Badge(
+                                                isLabelVisible: hasUpdate,
+                                                child: const Icon(
+                                                    Icons.tune_outlined),
+                                              ),
+                                              selectedIcon: Badge(
+                                                isLabelVisible: hasUpdate,
+                                                child: const Icon(
+                                                    Icons.tune_rounded),
+                                              ),
+                                              label: FittedBox(
+                                                fit: BoxFit.scaleDown,
+                                                child:
+                                                    Text(c.t('nav.settings')),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                              const VerticalDivider(width: 1),
+                              Expanded(child: body),
+                            ],
+                          ),
                         ),
                       );
                     }
