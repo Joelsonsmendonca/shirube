@@ -33,7 +33,7 @@ const Map<String, String> esBundle = <String, String>{
   'study.grammar_title': 'Gramática desde cero',
   'study.grammar_examples': 'Ejemplos',
   'study.grammar_drill': 'Práctica rápida',
-  'study.grammar_correct': '¡Correcto! Programado en FSRS.',
+  'study.grammar_correct': '¡Correcto! Programado en el repaso inteligente.',
   'study.grammar_retry': 'Casi — prueba otra partícula.',
   'rating.again': 'Otra vez',
   'rating.hard': 'Difícil',
@@ -104,7 +104,7 @@ const Map<String, String> esBundle = <String, String>{
       'Todo al día. Próximo repaso en {days} días: {count}',
   'home.review_not_started': 'Aprende tu primer lote para empezar los repasos.',
   'home.review_now': 'Repasar ahora',
-  'review.title': 'Repaso FSRS',
+  'review.title': 'Repaso inteligente',
   'review.start_now': 'Repasar pendientes ({count})',
   'review.all_caught_up': 'Todo al día hoy',
   'review.all_caught_up_hint':
@@ -115,7 +115,7 @@ const Map<String, String> esBundle = <String, String>{
   'kanji.kun_readings': 'kun: {readings}',
   'kanji.example': '{written} ({kana}): {meaning}',
   'review.progress': '{done}/{total} pendientes',
-  'review.completed': '¡Repaso FSRS de hoy completado!',
+  'review.completed': '¡Repaso de hoy completado!',
   'confusable.title': 'Práctica de pares confusos',
   'confusable.subtitle': 'Entrenamiento rápido de 2 min para kanas parecidos',
   'confusable.prompt': 'Escucha y toca el carácter de "{reading}"',
@@ -366,7 +366,7 @@ const Map<String, String> esBundle = <String, String>{
   'words.practice_title': 'Práctica de palabras',
   'words.practice_finished': '¡Práctica terminada!',
   'words.practice_finished_body':
-      '{count} palabra(s) marcada(s) como hecha(s) y programada(s) en FSRS.',
+      '{count} palabra(s) marcada(s) como hecha(s) y programada(s) en el repaso inteligente.',
   'words.back_to_words': 'Volver a Palabras',
   'words.leave_title': '¿Salir de la práctica?',
   'words.leave_body':
@@ -434,7 +434,8 @@ const Map<String, String> esBundle = <String, String>{
       'Aún no hay páginas guardadas. Toca Guardar página cuando quieras conservar una.',
   'notebook.delete_page': 'Borrar página',
   'notebook.pick_target': 'Elegir kana, kanji o palabra',
-  'notebook.no_fsrs_note': 'Práctica libre — no afecta tu calendario FSRS.',
+  'notebook.no_fsrs_note':
+      'Práctica libre — no afecta tu calendario de repaso.',
   'notebook.options': 'Opciones del cuaderno',
   'notebook.fullscreen': 'Pantalla completa',
   'notebook.exit_fullscreen': 'Mostrar barra',

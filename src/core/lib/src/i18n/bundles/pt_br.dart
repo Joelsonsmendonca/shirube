@@ -33,7 +33,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'study.grammar_title': 'Gramática do zero',
   'study.grammar_examples': 'Exemplos',
   'study.grammar_drill': 'Exercício rápido',
-  'study.grammar_correct': 'Correto! Agendado no FSRS.',
+  'study.grammar_correct': 'Correto! Agendado na revisão inteligente.',
   'study.grammar_retry': 'Quase lá — tente outra partícula.',
   'rating.again': 'De novo',
   'rating.hard': 'Difícil',
@@ -106,7 +106,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'home.review_not_started':
       'Aprenda o primeiro lote para começar as revisões.',
   'home.review_now': 'Revisar agora',
-  'review.title': 'Revisão FSRS',
+  'review.title': 'Revisão inteligente',
   'review.start_now': 'Revisar pendentes ({count})',
   'review.all_caught_up': 'Tudo em dia hoje',
   'review.all_caught_up_hint':
@@ -117,7 +117,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'kanji.kun_readings': 'kun: {readings}',
   'kanji.example': '{written} ({kana}): {meaning}',
   'review.progress': '{done}/{total} pendentes',
-  'review.completed': 'Revisão FSRS de hoje concluída!',
+  'review.completed': 'Revisão de hoje concluída!',
   'confusable.title': 'Treino de pares confusos',
   'confusable.subtitle': 'Treino rápido de 2 min para kanas parecidos',
   'confusable.prompt': 'Ouça e toque no caractere de "{reading}"',
@@ -365,7 +365,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.practice_title': 'Prática de palavras',
   'words.practice_finished': 'Prática concluída!',
   'words.practice_finished_body':
-      '{count} palavra(s) marcada(s) como feita(s) e agendada(s) no FSRS.',
+      '{count} palavra(s) marcada(s) como feita(s) e agendada(s) na revisão inteligente.',
   'words.back_to_words': 'Voltar para Palavras',
   'words.leave_title': 'Sair da prática?',
   'words.leave_body':
@@ -432,7 +432,7 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Nenhuma página salva ainda. Toque em Salvar página quando quiser guardar uma.',
   'notebook.delete_page': 'Apagar página',
   'notebook.pick_target': 'Escolher kana, kanji ou palavra',
-  'notebook.no_fsrs_note': 'Treino livre — não altera sua agenda do FSRS.',
+  'notebook.no_fsrs_note': 'Treino livre — não altera sua agenda de revisão.',
   'notebook.options': 'Opções do caderno',
   'notebook.fullscreen': 'Tela cheia',
   'notebook.exit_fullscreen': 'Mostrar barra',

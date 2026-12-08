@@ -305,7 +305,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         _openNotebook(context, batch: batch);
                       },
                       icon: const Icon(Icons.edit_note_rounded, size: 18),
-                      label: Text(c.t('notebook.open_in')),
+                      label: Text(
+                        c.t('notebook.short'),
+                        maxLines: 1,
+                        softWrap: false,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -684,7 +688,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   onPressed: () => _openNotebook(context),
                   icon: const Icon(Icons.edit_note_rounded, size: 18),
-                  label: Text(c.t('notebook.short')),
+                  label: Text(
+                    c.t('notebook.short'),
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
                 ),
               ),
           ],
@@ -773,6 +781,7 @@ class _UnitBanner extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(width: 10),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFFFDFBF6),
@@ -780,12 +789,17 @@ class _UnitBanner extends StatelessWidget {
                 color: const Color(0xFFFDFBF6).withValues(alpha: 0.35),
               ),
               backgroundColor: const Color(0xFFFDFBF6).withValues(alpha: 0.1),
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             ),
             onPressed: onOpenNotebook,
             icon: const Icon(Icons.edit_note_rounded, size: 16),
             label: Text(
               c.t('notebook.short'),
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.visible,
               style: const TextStyle(fontSize: 12),
             ),
           ),
