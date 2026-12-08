@@ -24,7 +24,9 @@ class LearnerProgress {
     required this.today,
     required this.batchesPerDay,
     this.writingOnly = false,
-  }) : completedBatchIds = Set<String>.unmodifiable(completedBatchIds);
+    Set<String> masteredScripts = const <String>{},
+  })  : completedBatchIds = Set<String>.unmodifiable(completedBatchIds),
+        masteredScripts = Set<String>.unmodifiable(masteredScripts);
 
   factory LearnerProgress.fromReviews({
     required StudyCatalog catalog,
@@ -34,6 +36,7 @@ class LearnerProgress {
     required CivilDate today,
     required int batchesPerDay,
     bool writingOnly = false,
+    Set<String> masteredScripts = const <String>{},
   }) {
     final merged = SyncReducer.mergeLogs(reviews, const <ReviewEvent>[]);
     return LearnerProgress(
@@ -45,6 +48,7 @@ class LearnerProgress {
       today: today,
       batchesPerDay: batchesPerDay,
       writingOnly: writingOnly,
+      masteredScripts: masteredScripts,
     );
   }
 
@@ -63,15 +67,23 @@ class LearnerProgress {
   /// answers out of the review session.
   final bool writingOnly;
 
+  /// Scripts the learner marked as already known (directly or via placement
+  /// quiz), unlocking Kanji and words without blocking practice later.
+  final Set<String> masteredScripts;
+
   late final Map<String, StudyItem> _itemsById = <String, StudyItem>{
     for (final item in catalog.items) item.id: item,
   };
 
-  /// A batch completed in the studio or an item reviewed at least once.
+  /// A batch completed in the studio, an item reviewed at least once, or an
+  /// item belonging to a script marked as mastered via placement.
   late final List<StudyItem> learnedItems = () {
     final ids = <String>{};
     for (final batch in catalog.batches) {
-      if (completedBatchIds.contains(batch.id)) ids.addAll(batch.itemIds);
+      if (completedBatchIds.contains(batch.id) ||
+          masteredScripts.contains(batch.script)) {
+        ids.addAll(batch.itemIds);
+      }
     }
     for (final card in cards.values) {
       if (card.reps > 0) ids.add(card.itemId);

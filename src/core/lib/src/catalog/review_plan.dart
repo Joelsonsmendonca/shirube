@@ -1,7 +1,11 @@
+import 'dart:math';
+
 import '../srs/civil_date.dart';
 import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
 import 'models.dart';
+
+enum ReviewCategoryFilter { all, writing, words, grammar }
 
 sealed class ReviewTask {
   const ReviewTask();
@@ -15,6 +19,25 @@ final class WritingTask extends ReviewTask {
   const WritingTask(this.item, {required this.due});
 
   final StudyItem item;
+  final bool due;
+
+  @override
+  String get itemId => item.id;
+}
+
+/// Fast recognition check (sound <-> kana) interleaved for newly learned items
+/// with fewer than 3 successful reviews so recall builds before heavy writing.
+final class RecognitionTask extends ReviewTask {
+  const RecognitionTask(
+    this.item, {
+    required this.choices,
+    required this.audioPrompt,
+    required this.due,
+  });
+
+  final StudyItem item;
+  final List<StudyItem> choices;
+  final bool audioPrompt;
   final bool due;
 
   @override
@@ -51,6 +74,10 @@ class ReviewPlan {
   /// next days' reviews.
   static const int newPerDay = 10;
 
+  /// Characters with fewer than this many reps receive quick recognition checks
+  /// alongside writing when [includeRecognition] is enabled.
+  static const int recognitionMaxReps = 3;
+
   final List<ReviewTask> tasks;
 
   /// What is genuinely due, for the daily goal; extra writing practice is
@@ -65,10 +92,16 @@ class ReviewPlan {
     required List<GrammarLesson> lessons,
     required CivilDate today,
     required bool writingOnly,
+    ReviewCategoryFilter filter = ReviewCategoryFilter.all,
+    bool includeRecognition = false,
+    List<StudyItem> distractorPool = const <StudyItem>[],
+    Random? random,
   }) {
     bool isDue(FsrsCard? c) => c != null && c.dueDate <= today;
     int byDue(String a, String b) =>
         cards[a]!.dueDate.compareTo(cards[b]!.dueDate);
+
+    final effectiveFilter = writingOnly ? ReviewCategoryFilter.writing : filter;
 
     final writingDue = <StudyItem>[
       for (final item in learnedItems)
@@ -77,8 +110,10 @@ class ReviewPlan {
     final writing = <WritingTask>[
       for (final item in writingDue) WritingTask(item, due: true),
     ];
-    if (writingOnly) {
-      return ReviewPlan._(List.unmodifiable(writing), writing.length);
+
+    if (effectiveFilter == ReviewCategoryFilter.writing) {
+      return ReviewPlan._(
+          List<ReviewTask>.unmodifiable(writing), writing.length);
     }
 
     final first = _firstSeen(reviews);
@@ -95,6 +130,23 @@ class ReviewPlan {
     final wordIds = dueAdmitted(wordsById.keys.where(cards.containsKey));
     final exerciseIds =
         dueAdmitted(exercisesById.keys.where(cards.containsKey));
+
+    if (effectiveFilter == ReviewCategoryFilter.words) {
+      final wordTasks = <ReviewTask>[
+        for (final id in wordIds) WordTask(wordsById[id]!, cards[id]!),
+      ];
+      return ReviewPlan._(
+          List<ReviewTask>.unmodifiable(wordTasks), wordTasks.length);
+    }
+
+    if (effectiveFilter == ReviewCategoryFilter.grammar) {
+      final grammarTasks = <ReviewTask>[
+        for (final id in exerciseIds) exercisesById[id]!,
+      ];
+      return ReviewPlan._(
+          List<ReviewTask>.unmodifiable(grammarTasks), grammarTasks.length);
+    }
+
     final others = <ReviewTask>[];
     for (var i = 0; i < wordIds.length || i < exerciseIds.length; i++) {
       if (i < wordIds.length) {
@@ -118,12 +170,106 @@ class ReviewPlan {
     final shown = others.take(writing.length).toList();
 
     final tasks = <ReviewTask>[];
+    final rng =
+        random ?? Random(today.year * 10000 + today.month * 100 + today.day);
+    final pool = distractorPool.isNotEmpty ? distractorPool : learnedItems;
+    var recIndex = 0;
+
     for (var i = 0; i < writing.length; i++) {
-      tasks.add(writing[i]);
+      final wTask = writing[i];
+      final card = cards[wTask.item.id];
+      if (includeRecognition &&
+          card != null &&
+          card.reps < recognitionMaxReps &&
+          pool.length >= 2) {
+        final choices = _recognitionChoices(wTask.item, pool, rng);
+        if (choices.length >= 2) {
+          tasks.add(RecognitionTask(
+            wTask.item,
+            choices: choices,
+            audioPrompt: recIndex.isEven,
+            due: false,
+          ));
+          recIndex += 1;
+        }
+      }
+      tasks.add(wTask);
       if (i < shown.length) tasks.add(shown[i]);
     }
     final pairable = learnedItems.isEmpty ? 0 : others.length;
-    return ReviewPlan._(List.unmodifiable(tasks), writingDue.length + pairable);
+    return ReviewPlan._(
+        List<ReviewTask>.unmodifiable(tasks), writingDue.length + pairable);
+  }
+
+  /// Focused extra practice on the learner's hardest items (most lapses, then
+  /// lowest stability / highest difficulty), even when nothing is due today.
+  /// Marks every task as non-due so daily goals stay accurate.
+  factory ReviewPlan.weakPoints({
+    required List<StudyItem> learnedItems,
+    required Map<String, FsrsCard> cards,
+    required List<WordEntry> words,
+    int limit = 8,
+  }) {
+    final itemsById = <String, StudyItem>{
+      for (final item in learnedItems) item.id: item,
+    };
+    final wordsById = <String, WordEntry>{
+      for (final word in words) word.id: word,
+    };
+
+    final candidates = cards.values
+        .where((c) =>
+            itemsById.containsKey(c.itemId) || wordsById.containsKey(c.itemId))
+        .toList()
+      ..sort((a, b) {
+        final lapseCmp = b.lapses.compareTo(a.lapses);
+        if (lapseCmp != 0) return lapseCmp;
+        final stabCmp = a.stability.compareTo(b.stability);
+        if (stabCmp != 0) return stabCmp;
+        return b.difficulty.compareTo(a.difficulty);
+      });
+
+    final tasks = <ReviewTask>[];
+    for (final card in candidates) {
+      if (tasks.length >= limit) break;
+      final item = itemsById[card.itemId];
+      if (item != null) {
+        tasks.add(WritingTask(item, due: false));
+        continue;
+      }
+      final word = wordsById[card.itemId];
+      if (word != null) {
+        tasks.add(WordTask(word, card));
+      }
+    }
+
+    // If the learner has completed batches with no cards yet, include them too.
+    if (tasks.isEmpty) {
+      for (final item in learnedItems.take(limit)) {
+        tasks.add(WritingTask(item, due: false));
+      }
+    }
+
+    return ReviewPlan._(List<ReviewTask>.unmodifiable(tasks), 0);
+  }
+
+  static List<StudyItem> _recognitionChoices(
+    StudyItem target,
+    List<StudyItem> pool,
+    Random rng,
+  ) {
+    final sameScript = pool
+        .where((i) => i.script == target.script && i.id != target.id)
+        .toList()
+      ..shuffle(rng);
+    final chosen = <StudyItem>[target];
+    final readings = <String>{target.reading};
+    for (final item in sameScript) {
+      if (chosen.length >= 4) break;
+      if (readings.add(item.reading)) chosen.add(item);
+    }
+    chosen.shuffle(rng);
+    return List<StudyItem>.unmodifiable(chosen);
   }
 
   static Map<String, (CivilDate, DateTime)> _firstSeen(

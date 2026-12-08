@@ -5,10 +5,19 @@ import 'package:meta/meta.dart';
 /// Canonical point in KanjiVG 0..109 coordinate space (or raw canvas pixels before normalization).
 @immutable
 class StrokePoint {
-  const StrokePoint(this.x, this.y);
+  const StrokePoint(this.x, this.y, {this.pressure = 0.5});
+
+  factory StrokePoint.withPressure(double x, double y, double rawPressure) {
+    final normalized =
+        rawPressure.isFinite ? rawPressure.clamp(0.0, 1.0).toDouble() : 0.5;
+    return StrokePoint(x, y, pressure: normalized);
+  }
 
   final double x;
   final double y;
+
+  /// Normalized stylus pressure in 0.0..1.0; defaults to 0.5 for touch/mouse.
+  final double pressure;
 
   double distanceTo(StrokePoint other) {
     final dx = x - other.x;
@@ -18,10 +27,13 @@ class StrokePoint {
 
   @override
   bool operator ==(Object other) =>
-      other is StrokePoint && x == other.x && y == other.y;
+      other is StrokePoint &&
+      x == other.x &&
+      y == other.y &&
+      pressure == other.pressure;
 
   @override
-  int get hashCode => Object.hash(x, y);
+  int get hashCode => Object.hash(x, y, pressure);
 
   @override
   String toString() => 'StrokePoint($x, $y)';

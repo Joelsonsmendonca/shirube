@@ -118,7 +118,9 @@ class FsrsEngine {
     if (isFirstReview) {
       final s0 = _initialStability(rating);
       final d0 = _initialDifficulty(rating);
-      final interval = rating == FsrsRating.again ? 1 : _nextIntervalDays(s0);
+      // Newly learned items always return on D+1 before spacing out so
+      // short-term studio recall does not skip straight to 3+ days.
+      const interval = 1;
       return FsrsCard(
         itemId: card.itemId,
         state: rating == FsrsRating.again
