@@ -339,29 +339,27 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                     ),
                     const SizedBox(height: 10),
                     if (q.isEmpty) ...<Widget>[
-                      SegmentedButton<String>(
-                        showSelectedIcon: false,
-                        segments: <ButtonSegment<String>>[
-                          ButtonSegment<String>(
-                            value: 'hiragana',
-                            label: Text(c.t('home.hiragana')),
-                          ),
-                          ButtonSegment<String>(
-                            value: 'katakana',
-                            label: Text(c.t('home.katakana')),
-                          ),
-                          ButtonSegment<String>(
-                            value: 'kanji',
-                            label: Text(c.t('home.kanji')),
-                          ),
-                          ButtonSegment<String>(
-                            value: 'words',
-                            label: Text(c.t('nav.words')),
-                          ),
-                        ],
-                        selected: <String>{tab},
-                        onSelectionChanged: (v) =>
-                            setSheetState(() => tab = v.first),
+                      SizedBox(
+                        height: 38,
+                        child: ListView(
+                          scrollDirection: Axis.horizontal,
+                          children: <Widget>[
+                            for (final (key, label) in <(String, String)>[
+                              ('hiragana', c.t('home.hiragana')),
+                              ('katakana', c.t('home.katakana')),
+                              ('kanji', c.t('home.kanji')),
+                              ('words', c.t('nav.words')),
+                            ]) ...<Widget>[
+                              ChoiceChip(
+                                selected: tab == key,
+                                label: Text(label),
+                                onSelected: (_) =>
+                                    setSheetState(() => tab = key),
+                              ),
+                              const SizedBox(width: 6),
+                            ],
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 10),
                     ],
@@ -810,43 +808,50 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
       ),
     );
 
+    IconButton compactBtn({
+      required String tooltip,
+      required VoidCallback? onPressed,
+      required IconData icon,
+    }) =>
+        IconButton(
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints.tightFor(width: 34, height: 36),
+          tooltip: tooltip,
+          onPressed: onPressed,
+          icon: Icon(icon, size: 19),
+        );
+
     final actionButtons = <Widget>[
       if (_mode == _NotebookMode.repeat && activeItem != null)
-        IconButton(
-          visualDensity: VisualDensity.compact,
+        compactBtn(
           tooltip: c.t('study.replay_audio'),
           onPressed: () => c.playItemAudio(activeItem),
-          icon: const Icon(Icons.volume_up_rounded, size: 19),
+          icon: Icons.volume_up_rounded,
         ),
-      IconButton(
-        visualDensity: VisualDensity.compact,
+      compactBtn(
         tooltip: c.t('study.undo_stroke'),
         onPressed: _hasAnyInk ? _undoLastStroke : null,
-        icon: const Icon(Icons.undo_rounded, size: 19),
+        icon: Icons.undo_rounded,
       ),
-      IconButton(
-        visualDensity: VisualDensity.compact,
+      compactBtn(
         tooltip: c.t('notebook.clear_page'),
         onPressed: _hasAnyInk ? _clearPage : null,
-        icon: const Icon(Icons.delete_sweep_outlined, size: 19),
+        icon: Icons.delete_sweep_outlined,
       ),
-      IconButton(
-        visualDensity: VisualDensity.compact,
+      compactBtn(
         tooltip: c.t('notebook.save_page'),
         onPressed: _hasAnyInk ? _savePage : null,
-        icon: const Icon(Icons.bookmark_add_outlined, size: 19),
+        icon: Icons.bookmark_add_outlined,
       ),
-      IconButton(
-        visualDensity: VisualDensity.compact,
+      compactBtn(
         tooltip: c.t('notebook.fullscreen'),
         onPressed: () => setState(() => _fullscreen = true),
-        icon: const Icon(Icons.fullscreen_rounded, size: 19),
+        icon: Icons.fullscreen_rounded,
       ),
-      IconButton(
-        visualDensity: VisualDensity.compact,
+      compactBtn(
         tooltip: c.t('notebook.options'),
         onPressed: _openOptionsSheet,
-        icon: const Icon(Icons.tune_rounded, size: 19),
+        icon: Icons.tune_rounded,
       ),
     ];
 
@@ -860,12 +865,22 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
       child: Row(
         children: <Widget>[
           IconButton(
-            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 36, height: 36),
             onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.arrow_back_rounded, size: 20),
           ),
-          targetPill,
-          const Spacer(),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: targetPill,
+              ),
+            ),
+          ),
+          const SizedBox(width: 4),
           ...(c.leftHanded ? actionButtons.reversed : actionButtons),
         ],
       ),

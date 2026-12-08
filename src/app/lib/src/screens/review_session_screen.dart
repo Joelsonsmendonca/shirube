@@ -740,15 +740,17 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                       ),
                     ),
                     const SizedBox(width: 14),
-                    Text(
-                      c.t('stroke.similarity', <String, Object>{
-                        'percent':
-                            (_comparison!.overallSimilarity * 100).round(),
-                      }),
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: palette.strokeOverlayMatch,
+                    Flexible(
+                      child: Text(
+                        c.t('stroke.similarity', <String, Object>{
+                          'percent':
+                              (_comparison!.overallSimilarity * 100).round(),
+                        }),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: palette.strokeOverlayMatch,
+                        ),
                       ),
                     ),
                   ],
@@ -766,33 +768,40 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                 const SizedBox(height: 14),
                 Row(
                   children: <Widget>[
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => _rate(FsrsRating.again),
-                        child: Text(c.t('rating.again')),
+                    for (final (rating, key, filled)
+                        in <(FsrsRating, String, bool)>[
+                      (FsrsRating.again, 'rating.again', false),
+                      (FsrsRating.hard, 'rating.hard', false),
+                      (FsrsRating.good, 'rating.good', true),
+                      (FsrsRating.easy, 'rating.easy', false),
+                    ]) ...<Widget>[
+                      if (rating != FsrsRating.again) const SizedBox(width: 6),
+                      Expanded(
+                        child: filled
+                            ? FilledButton(
+                                style: FilledButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 12),
+                                ),
+                                onPressed: () => _rate(rating),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(c.t(key), maxLines: 1),
+                                ),
+                              )
+                            : OutlinedButton(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 12),
+                                ),
+                                onPressed: () => _rate(rating),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(c.t(key), maxLines: 1),
+                                ),
+                              ),
                       ),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => _rate(FsrsRating.hard),
-                        child: Text(c.t('rating.hard')),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: () => _rate(FsrsRating.good),
-                        child: Text(c.t('rating.good')),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => _rate(FsrsRating.easy),
-                        child: Text(c.t('rating.easy')),
-                      ),
-                    ),
+                    ],
                   ],
                 ),
               ] else ...<Widget>[

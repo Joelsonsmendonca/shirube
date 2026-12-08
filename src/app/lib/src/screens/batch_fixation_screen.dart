@@ -557,14 +557,16 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                 ),
               ),
               const SizedBox(width: 12),
-              Text(
-                c.t('stroke.similarity', <String, Object>{
-                  'percent': (_comparison!.overallSimilarity * 100).round(),
-                }),
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: palette.strokeOverlayMatch,
+              Flexible(
+                child: Text(
+                  c.t('stroke.similarity', <String, Object>{
+                    'percent': (_comparison!.overallSimilarity * 100).round(),
+                  }),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: palette.strokeOverlayMatch,
+                  ),
                 ),
               ),
             ],

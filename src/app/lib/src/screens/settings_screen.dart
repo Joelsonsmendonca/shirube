@@ -410,25 +410,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ],
                   const SizedBox(height: 14),
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: <ButtonSegment<bool>>[
-                      const ButtonSegment<bool>(
-                        value: false,
-                        label: Text('Wi-Fi / USB'),
-                      ),
-                      ButtonSegment<bool>(
-                        value: true,
-                        label: Text(c.t('sync.bt_tab')),
-                      ),
-                    ],
-                    selected: <bool>{_useBluetoothSync},
-                    onSelectionChanged: (sel) {
-                      setState(() => _useBluetoothSync = sel.first);
-                      if (sel.first) {
-                        _refreshBluetoothDevices();
-                      }
-                    },
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        const ButtonSegment<bool>(
+                          value: false,
+                          label: Text('Wi-Fi / USB'),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('sync.bt_tab')),
+                        ),
+                      ],
+                      selected: <bool>{_useBluetoothSync},
+                      onSelectionChanged: (sel) {
+                        setState(() => _useBluetoothSync = sel.first);
+                        if (sel.first) {
+                          _refreshBluetoothDevices();
+                        }
+                      },
+                    ),
                   ),
                   const SizedBox(height: 10),
                   if (!_useBluetoothSync) ...<Widget>[
@@ -496,27 +500,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: 10),
                   ],
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: TextField(
-                          controller: _syncPinCtrl,
-                          keyboardType: TextInputType.number,
-                          maxLength: 6,
-                          decoration: InputDecoration(
-                            labelText: c.t('sync.client_pin'),
-                            counterText: '',
-                            border: const OutlineInputBorder(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      FilledButton.icon(
-                        onPressed: _syncBusy ? null : _runLocalSync,
-                        icon: const Icon(Icons.sync_rounded, size: 18),
-                        label: Text(c.t('sync.now')),
-                      ),
-                    ],
+                  TextField(
+                    controller: _syncPinCtrl,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    decoration: InputDecoration(
+                      labelText: c.t('sync.client_pin'),
+                      counterText: '',
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: _syncBusy ? null : _runLocalSync,
+                    icon: const Icon(Icons.sync_rounded, size: 18),
+                    label: Text(c.t('sync.now')),
                   ),
                 ],
               ),
@@ -524,16 +522,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.language'),
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                segments: const <ButtonSegment<String>>[
-                  ButtonSegment<String>(
-                      value: 'pt-BR', label: Text('Português')),
-                  ButtonSegment<String>(value: 'en', label: Text('English')),
-                  ButtonSegment<String>(value: 'es', label: Text('Español')),
-                ],
-                selected: <String>{c.uiLocale},
-                onSelectionChanged: (v) => c.setLocale(v.first),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<String>>[
+                    ButtonSegment<String>(
+                        value: 'pt-BR', label: Text('Português')),
+                    ButtonSegment<String>(value: 'en', label: Text('English')),
+                    ButtonSegment<String>(value: 'es', label: Text('Español')),
+                  ],
+                  selected: <String>{c.uiLocale},
+                  onSelectionChanged: (v) => c.setLocale(v.first),
+                ),
               ),
             ),
             const SizedBox(height: 14),
@@ -578,20 +580,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     style: TextStyle(fontSize: 13, color: palette.inkSecondary),
                   ),
                   const SizedBox(height: 8),
-                  SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: <ButtonSegment<bool>>[
-                      ButtonSegment<bool>(
-                        value: false,
-                        label: Text(c.t('settings.audio_normal')),
-                      ),
-                      ButtonSegment<bool>(
-                        value: true,
-                        label: Text(c.t('settings.audio_slow')),
-                      ),
-                    ],
-                    selected: <bool>{c.audioSlow},
-                    onSelectionChanged: (v) => c.setAudioSlow(v.first),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        ButtonSegment<bool>(
+                          value: false,
+                          label: Text(c.t('settings.audio_normal')),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('settings.audio_slow')),
+                        ),
+                      ],
+                      selected: <bool>{c.audioSlow},
+                      onSelectionChanged: (v) => c.setAudioSlow(v.first),
+                    ),
                   ),
                 ],
               ),
