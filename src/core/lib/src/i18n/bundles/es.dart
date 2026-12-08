@@ -346,6 +346,7 @@ const Map<String, String> esBundle = <String, String>{
   'study.leave_batch_title': '¿Salir de este lote?',
   'study.leave_batch_body':
       'Los elementos que ya calificaste están guardados. Puedes volver a este lote cuando quieras.',
+  'study.leave_batch_confirm': 'Salir',
   'words.search_hint': 'Buscar palabras…',
   'words.filter_all': 'Todas',
   'words.filter_todo': 'Por practicar',

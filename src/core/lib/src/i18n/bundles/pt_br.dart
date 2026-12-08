@@ -345,6 +345,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'study.leave_batch_title': 'Sair deste lote?',
   'study.leave_batch_body':
       'Os itens que você já avaliou estão salvos. Você pode voltar a este lote quando quiser.',
+  'study.leave_batch_confirm': 'Sair',
   'words.search_hint': 'Buscar palavras…',
   'words.filter_all': 'Todas',
   'words.filter_todo': 'A praticar',

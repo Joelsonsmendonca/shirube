@@ -257,7 +257,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(c.t('nav.home')),
+            child: Text(c.t('study.leave_batch_confirm')),
           ),
         ],
       ),

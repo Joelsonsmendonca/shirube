@@ -337,6 +337,7 @@ const Map<String, String> enBundle = <String, String>{
   'study.leave_batch_title': 'Leave this batch?',
   'study.leave_batch_body':
       'Items you already rated are saved. You can come back to this batch anytime.',
+  'study.leave_batch_confirm': 'Leave',
   'words.search_hint': 'Search words…',
   'words.filter_all': 'All',
   'words.filter_todo': 'To practise',
