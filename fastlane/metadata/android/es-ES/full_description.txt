@@ -6,7 +6,7 @@ Qué puedes estudiar 100% offline:
 - 195 palabras cotidianas con frase de ejemplo, audio y práctica de escuchar, leer y armar.
 - 80 kanji de primer grado con significado, lecturas on/kun, palabra de ejemplo, audio y trazo guiado KanjiVG.
 - Lecturas cortas al final de cada etapa con audio y preguntas de comprensión.
-- Repaso espaciado FSRS-5 en tu zona horaria local, práctica de pares confusos y widget nativo en la pantalla de inicio de Android.
+- Repaso espaciado inteligente en tu zona horaria local, práctica de pares confusos y widget nativo en la pantalla de inicio de Android.
 - Exportación en 1 toque a AnkiDroid o .tsv sin duplicar notas.
 - Sincronización directa móvil ↔ PC por Bluetooth, cable USB o Wi-Fi local, sin nube.
 

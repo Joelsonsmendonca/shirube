@@ -6,7 +6,7 @@ What you can study completely offline:
 - 195 everyday words with example sentences, audio, and listening/reading/building practice.
 - 80 first-grade Kanji with meanings, on/kun readings, example words, audio, and KanjiVG guided strokes.
 - Short stage-closing readings with audio and comprehension questions.
-- FSRS-5 spaced repetition on your local civil date, confusable-pairs drills, and a native Android home-screen widget.
+- Smart spaced review on your local civil date, confusable-pairs drills, and a native Android home-screen widget.
 - One-tap AnkiDroid and TSV export without duplicate notes.
 - Direct peer-to-peer sync between phone and PC over Bluetooth, USB, or local Wi-Fi — no cloud account needed.
 

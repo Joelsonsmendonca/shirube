@@ -29,8 +29,10 @@ class AppController extends ChangeNotifier {
     ExternalLinkService? links,
     DateTime Function()? clock,
     String? Function(String? databasePath)? resolveMcpCommand,
+    bool? selfUpdateEnabled,
   })  : _store = store,
         _resolveMcpCommand = resolveMcpCommand ?? _installedMcpCommand,
+        _selfUpdateEnabled = selfUpdateEnabled ?? !selfUpdateDisabled,
         _links = links ?? ExternalLinkService(),
         _audio = audio,
         _reminders = reminders,
@@ -129,7 +131,8 @@ class AppController extends ChangeNotifier {
 
   static const bool selfUpdateDisabled =
       bool.fromEnvironment('DISABLE_SELF_UPDATE');
-  bool get selfUpdateEnabled => !selfUpdateDisabled;
+  final bool _selfUpdateEnabled;
+  bool get selfUpdateEnabled => _selfUpdateEnabled;
   BatchProgress get batchProgress => _batchProgress;
   AiTutorConfig get aiConfig => _aiConfig;
   String get currentVersion => _updater.currentVersion;
@@ -776,7 +779,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> checkForUpdatesOnLaunch() async {
-    if (kIsWeb || selfUpdateDisabled) return;
+    if (kIsWeb || !_selfUpdateEnabled) return;
     final today = todayLocal;
     if (!AutoUpdateCheckSchedule.isDue(
         lastCheckedOn: _lastUpdateCheckOn, today: today)) {
@@ -803,6 +806,9 @@ class AppController extends ChangeNotifier {
     ReleaseAsset asset, {
     void Function(int received, int total)? onProgress,
   }) async {
+    if (!_selfUpdateEnabled) {
+      throw const DomainError('SELF_UPDATE_DISABLED');
+    }
     final verifiedPath =
         await _updater.downloadAndVerify(asset, onProgress: onProgress);
     final outcome = await _updater.launchVerifiedInstaller(verifiedPath);

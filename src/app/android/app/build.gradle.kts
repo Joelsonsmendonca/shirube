@@ -37,6 +37,17 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("direct") {
+            dimension = "distribution"
+            isDefault = true
+        }
+        create("play") {
+            dimension = "distribution"
+        }
+    }
+
     signingConfigs {
         val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
         val keystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
