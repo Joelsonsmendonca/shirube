@@ -244,7 +244,8 @@ class MemoryLocalStore implements LocalStore {
       ..clear()
       ..addEntries(backup.reviews
           .map((e) => MapEntry<String, ReviewEvent>(e.reviewId, e)));
-    _unlocked = backup.unlockedBatchIds.toSet();
+    _completed = backup.completedBatchIds.toSet();
+    _unlocked = <String>{...backup.unlockedBatchIds, ..._completed};
     if (_unlocked.isEmpty) {
       _unlocked.add('ja:hiragana:row_a');
     }
@@ -260,6 +261,7 @@ class MemoryLocalStore implements LocalStore {
       }
     }
     _prefs['uiLocale'] = backup.uiLocale;
+    _prefs['masteredScripts'] = backup.masteredScripts.join(',');
   }
 
   @override
@@ -552,13 +554,18 @@ class SqliteLocalStore implements LocalStore {
       }
 
       await txn.delete('batch_progress');
-      final unlocked = backup.unlockedBatchIds.isEmpty
-          ? const <String>['ja:hiragana:row_a']
-          : backup.unlockedBatchIds;
+      final completed = backup.completedBatchIds.toSet();
+      final unlocked = <String>{...backup.unlockedBatchIds, ...completed};
+      if (unlocked.isEmpty) {
+        unlocked.add('ja:hiragana:row_a');
+      }
       for (final batchId in unlocked) {
         await txn.insert(
           'batch_progress',
-          <String, Object?>{'batch_id': batchId, 'completed': 0},
+          <String, Object?>{
+            'batch_id': batchId,
+            'completed': completed.contains(batchId) ? 1 : 0,
+          },
           conflictAlgorithm: ConflictAlgorithm.replace,
         );
       }
@@ -582,6 +589,14 @@ class SqliteLocalStore implements LocalStore {
       await txn.insert(
         'prefs',
         <String, Object?>{'key': 'uiLocale', 'value': backup.uiLocale},
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await txn.insert(
+        'prefs',
+        <String, Object?>{
+          'key': 'masteredScripts',
+          'value': backup.masteredScripts.join(','),
+        },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
     });

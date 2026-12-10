@@ -754,6 +754,8 @@ class AppController extends ChangeNotifier {
       exportedAtUtc: _clock().toUtc(),
       uiLocale: _uiLocale,
       unlockedBatchIds: _batchProgress.unlockedBatchIds.toList(),
+      completedBatchIds: _batchProgress.completedBatchIds.toList(),
+      masteredScripts: _masteredScripts.toList(),
       customMnemonics: mnemonicsMap,
       reviews: _reviews,
     );
@@ -761,9 +763,15 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> importBackupJson(String rawJson) async {
-    final validated = BackupCodec.decode(rawJson);
+    var validated = BackupCodec.decode(rawJson);
+    if (validated.schemaVersion == 1 && validated.completedBatchIds.isEmpty) {
+      validated = validated.withCompletedBatchIds(
+        validated.inferLegacyCompletedBatchIds(catalog),
+      );
+    }
     await _store.replaceFromBackup(validated);
     await initialize();
+    await _syncHomeWidget();
   }
 
   UpdateCheckResult? _launchDetectedUpdate;
