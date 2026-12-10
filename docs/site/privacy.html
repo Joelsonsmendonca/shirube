@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shirube (標) — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for Shirube (org.shirube.shirube_app) — 100% offline, local-first Japanese learning app with zero telemetry, zero ads, and zero personal data collection." />
+  <meta name="theme-color" content="#050608" />
+  <link rel="icon" type="image/png" href="assets/shirube_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050608;
+      --sheet: #0d1016;
+      --raised: #141923;
+      --ink: #f3efe6;
+      --muted: #98a0ad;
+      --hairline: #1e2430;
+      --hairline-strong: #2c3546;
+      --indigo: #5b8def;
+      --hanko-soft: rgba(200, 62, 55, 0.18);
+      --match: #4caf7d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 460px at 78% -40px, rgba(91, 141, 239, 0.08), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: "Shippori Mincho", "Noto Serif JP", Georgia, serif; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline-strong);
+    }
+    .brand-title { font-weight: 600; font-size: 17px; }
+    .brand-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid rgba(200, 62, 55, 0.55);
+      background: var(--hanko-soft);
+      color: #ee6a63;
+      font-size: 13px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--sheet);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--raised);
+      color: var(--ink);
+    }
+    main { padding: 48px 0 72px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(76, 175, 125, 0.12);
+      border: 1px solid rgba(76, 175, 125, 0.35);
+      color: #8ee0b4;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 600;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    section {
+      background: var(--sheet);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: #d7d4cc; font-size: 15px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; color: #d7d4cc; font-size: 15px; }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--raised);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 26px 0 42px;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-pt [data-lang="pt"] { display: block; }
+    body.lang-es [data-lang="es"] { display: block; }
+    body.lang-en span[data-lang="en"],
+    body.lang-pt span[data-lang="pt"],
+    body.lang-es span[data-lang="es"] { display: inline; }
+  </style>
+</head>
+<body class="lang-en">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <img src="assets/shirube_logo.png" alt="Shirube logo" />
+        <span class="brand-title">Shirube</span>
+        <span class="brand-seal serif">標</span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-pt" type="button" onclick="setLang('pt')">PT-BR</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        <button id="btn-es" type="button" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ENGLISH -->
+    <article data-lang="en">
+      <div class="badge">Zero telemetry · Zero ads · 100% offline local-first</div>
+      <h1 class="serif">Privacy Policy</h1>
+      <div class="meta">
+        Application: <strong>Shirube</strong> (<code>org.shirube.shirube_app</code>) · Developer: Joelson S. Mendonça · Effective date: December 10, 2026
+      </div>
+
+      <section>
+        <h2>1. Summary</h2>
+        <p>Shirube is a free, open-source (GPL-3.0), local-first Japanese learning application. <strong>We do not collect, store, sell, or share any personal data.</strong></p>
+        <ul>
+          <li>No user account or registration is required.</li>
+          <li>No analytics, telemetry, crash-reporting SDKs, or advertising SDKs are included.</li>
+          <li>No advertising ID is accessed or used.</li>
+          <li>All lessons, audio clips, stroke guides, and review history work 100% offline on your device.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>Your study progress, review history, notebook sketches, custom mnemonics, and app preferences are stored exclusively in a local SQLite database on your device. Optional API keys (if you choose to configure the optional BYOK AI Tutor) are stored strictly in your operating system's secure keystore and are never included in backups or logs.</p>
+        <p>You can export or delete your local data at any time using the in-app backup tools, by clearing the app's storage in Android Settings, or by uninstalling Shirube.</p>
+      </section>
+
+      <section>
+        <h2>3. Optional User-Initiated Network &amp; Device Features</h2>
+        <p>Shirube makes zero background network connections. External communication happens <strong>only</strong> when you explicitly choose to use an optional feature:</p>
+        <ul>
+          <li><strong>Local Peer-to-Peer Sync:</strong> Direct device-to-device synchronization between your own phone and PC over Bluetooth, USB, or local Wi-Fi. Data travels directly between your devices and never passes through our servers.</li>
+          <li><strong>Optional BYOK AI Tutor:</strong> Hidden and disabled by default. If you supply your own API key (Gemini, OpenAI-compatible provider, or local Ollama), study prompts are sent directly from your device to the provider you configured, without personal identifiers.</li>
+          <li><strong>AnkiDroid / TSV Export:</strong> When you tap Export, Shirube writes only your selected study cards directly to your locally installed AnkiDroid app or to a file you choose.</li>
+          <li><strong>Direct GitHub Distribution Updates (non-Play builds only):</strong> Builds distributed directly via GitHub Releases may check GitHub's public release manifest. Google Play builds disable this feature and receive updates exclusively through Google Play.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Device Permissions</h2>
+        <ul>
+          <li><strong>Notifications:</strong> Used solely to display optional offline daily study reminders configured by you.</li>
+          <li><strong>Bluetooth:</strong> Used solely when you explicitly start direct phone-to-PC local sync.</li>
+          <li><strong>AnkiDroid database permission:</strong> Used solely when you tap to export cards to AnkiDroid on your device.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Children's Privacy</h2>
+        <p>Shirube is aimed at learners aged 13 and older and does not knowingly collect personal information from children or any other users.</p>
+      </section>
+
+      <section>
+        <h2>6. Changes &amp; Contact</h2>
+        <p>Because Shirube is open source, every change to the app and this policy is publicly auditable in our <a href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">GitHub repository</a>. If you have any privacy questions, contact Joelson S. Mendonça at <a href="mailto:joelsonsantos181040@gmail.com">joelsonsantos181040@gmail.com</a>.</p>
+      </section>
+    </article>
+
+    <!-- PORTUGUÊS (BRASIL) -->
+    <article data-lang="pt">
+      <div class="badge">Zero telemetria · Zero anúncios · 100% offline local-first</div>
+      <h1 class="serif">Política de Privacidade</h1>
+      <div class="meta">
+        Aplicativo: <strong>Shirube</strong> (<code>org.shirube.shirube_app</code>) · Desenvolvedor: Joelson S. Mendonça · Vigência: 10 de dezembro de 2026
+      </div>
+
+      <section>
+        <h2>1. Resumo</h2>
+        <p>O Shirube é um aplicativo gratuito, open-source (GPL-3.0) e local-first para aprender japonês. <strong>Nós não coletamos, armazenamos, vendemos nem compartilhamos nenhum dado pessoal.</strong></p>
+        <ul>
+          <li>Não exige conta nem cadastro.</li>
+          <li>Não contém analytics, telemetria, SDKs de rastreamento de falhas nem anúncios.</li>
+          <li>Não acessa nem utiliza ID de publicidade.</li>
+          <li>Todas as aulas, áudios, guias de traço e revisões funcionam 100% offline no seu aparelho.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Dados Armazenados Localmente no Seu Aparelho</h2>
+        <p>Seu progresso de estudo, histórico de revisões, rascunhos do caderno, mnemônicos personalizados e preferências ficam salvos exclusivamente em um banco SQLite local no seu dispositivo. Caso você configure o Tutor de IA opcional (com sua própria chave), a chave é guardada apenas no cofre seguro do sistema operacional e nunca entra em backups ou logs.</p>
+        <p>Você pode exportar ou apagar seus dados locais a qualquer momento pelo backup do app, limpando o armazenamento nas configurações do Android ou desinstalando o Shirube.</p>
+      </section>
+
+      <section>
+        <h2>3. Recursos Opcionais Iniciados pelo Usuário</h2>
+        <p>O Shirube não faz conexões ocultas em segundo plano. Comunicação externa ocorre <strong>somente</strong> quando você aciona explicitamente um recurso opcional:</p>
+        <ul>
+          <li><strong>Sincronização local ponto a ponto:</strong> sincronização direta entre o seu celular e o seu computador por Bluetooth, cabo USB ou Wi-Fi local. Os dados trafegam apenas entre seus aparelhos e nunca passam por servidores nossos.</li>
+          <li><strong>Tutor de IA opcional (BYOK):</strong> oculto e desativado por padrão. Se você informar sua própria chave de API (Gemini, provedor compatível com OpenAI ou Ollama local), os pedidos vão direto do seu dispositivo para o provedor escolhido, sem identificadores pessoais.</li>
+          <li><strong>Exportação para AnkiDroid / TSV:</strong> ao tocar em exportar, o Shirube envia apenas os cartões escolhidos diretamente para o AnkiDroid instalado no seu aparelho ou para um arquivo selecionado por você.</li>
+          <li><strong>Atualizações da versão GitHub (apenas fora da Play Store):</strong> versões baixadas diretamente do GitHub podem consultar o manifesto público de lançamentos. A versão da Google Play desativa esse recurso e recebe atualizações apenas pela própria Google Play.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Permissões do Dispositivo</h2>
+        <ul>
+          <li><strong>Notificações:</strong> usadas apenas para exibir lembretes diários offline configurados por você.</li>
+          <li><strong>Bluetooth:</strong> usado apenas quando você inicia a sincronização local direta entre celular e PC.</li>
+          <li><strong>Permissão do AnkiDroid:</strong> usada apenas quando você solicita a exportação de cartões para o AnkiDroid local.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Privacidade de Crianças</h2>
+        <p>O Shirube é voltado para estudantes a partir de 13 anos e não coleta intencionalmente informações pessoais de crianças nem de qualquer outro usuário.</p>
+      </section>
+
+      <section>
+        <h2>6. Alterações e Contato</h2>
+        <p>Por ser open-source, toda alteração no aplicativo e nesta política é auditável no <a href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">repositório no GitHub</a>. Em caso de dúvidas sobre privacidade, fale com Joelson S. Mendonça pelo e-mail <a href="mailto:joelsonsantos181040@gmail.com">joelsonsantos181040@gmail.com</a>.</p>
+      </section>
+    </article>
+
+    <!-- ESPAÑOL -->
+    <article data-lang="es">
+      <div class="badge">Cero telemetría · Cero anuncios · 100% offline local-first</div>
+      <h1 class="serif">Política de Privacidad</h1>
+      <div class="meta">
+        Aplicación: <strong>Shirube</strong> (<code>org.shirube.shirube_app</code>) · Desarrollador: Joelson S. Mendonça · Fecha de vigencia: 10 de diciembre de 2026
+      </div>
+
+      <section>
+        <h2>1. Resumen</h2>
+        <p>Shirube es una aplicación gratuita, open-source (GPL-3.0) y local-first para aprender japonés. <strong>No recopilamos, almacenamos, vendemos ni compartimos datos personales.</strong></p>
+        <ul>
+          <li>No requiere cuenta ni registro.</li>
+          <li>No incluye analítica, telemetría, SDKs de reportes de fallos ni publicidad.</li>
+          <li>No accede ni utiliza el ID de publicidad.</li>
+          <li>Todas las clases, audios, guías de trazos y repasos funcionan 100% offline en tu dispositivo.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Datos Almacenados Localmente en Tu Dispositivo</h2>
+        <p>Tu progreso de estudio, historial de repasos, cuaderno, mnemotecnia personalizada y preferencias se guardan exclusivamente en una base SQLite local en tu dispositivo. Si decides configurar el Tutor de IA opcional con tu propia clave, esta se guarda únicamente en el almacenamiento seguro del sistema operativo y nunca se incluye en copias de seguridad ni registros.</p>
+        <p>Puedes exportar o eliminar tus datos locales en cualquier momento desde las copias de seguridad de la app, borrando los datos en los ajustes de Android o desinstalando Shirube.</p>
+      </section>
+
+      <section>
+        <h2>3. Funciones Opcionales Iniciadas por el Usuario</h2>
+        <p>Shirube no realiza conexiones en segundo plano. La comunicación externa ocurre <strong>únicamente</strong> cuando activas de forma explícita una función opcional:</p>
+        <ul>
+          <li><strong>Sincronización local punto a punto:</strong> sincronización directa entre tu teléfono y tu PC por Bluetooth, cable USB o Wi-Fi local, sin pasar por servidores nuestros.</li>
+          <li><strong>Tutor de IA opcional (BYOK):</strong> oculto y desactivado por defecto. Si proporcionas tu propia clave de API (Gemini, proveedor compatible con OpenAI u Ollama local), las consultas van directamente desde tu dispositivo al proveedor que elegiste, sin datos personales.</li>
+          <li><strong>Exportación a AnkiDroid / TSV:</strong> al pulsar exportar, Shirube escribe únicamente las tarjetas elegidas en tu AnkiDroid local o en el archivo que selecciones.</li>
+          <li><strong>Actualizaciones de la versión de GitHub (solo fuera de Google Play):</strong> las versiones directas de GitHub pueden consultar el manifiesto público de lanzamientos. La versión de Google Play desactiva esta función y se actualiza solo a través de Google Play.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Permisos del Dispositivo</h2>
+        <ul>
+          <li><strong>Notificaciones:</strong> usadas solo para mostrar recordatorios diarios offline configurados por ti.</li>
+          <li><strong>Bluetooth:</strong> usado solo cuando inicias la sincronización local directa entre teléfono y PC.</li>
+          <li><strong>Permiso de AnkiDroid:</strong> usado solo cuando exportas tarjetas a tu instalación local de AnkiDroid.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Privacidad de Menores</h2>
+        <p>Shirube está dirigido a estudiantes mayores de 13 años y no recopila información personal de menores ni de ningún otro usuario.</p>
+      </section>
+
+      <section>
+        <h2>6. Cambios y Contacto</h2>
+        <p>Como proyecto open-source, cada cambio en la app y en esta política es auditable en el <a href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">repositorio de GitHub</a>. Si tienes preguntas sobre privacidad, escribe a Joelson S. Mendonça a <a href="mailto:joelsonsantos181040@gmail.com">joelsonsantos181040@gmail.com</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap">
+    <div>Shirube (標) · GPL-3.0 Open Source</div>
+    <div>
+      <a href="index.html">Home</a> ·
+      <a href="https://github.com/Joelsonsmendonca/shirube" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:joelsonsantos181040@gmail.com">joelsonsantos181040@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_HTML = { en: 'en', pt: 'pt-BR', es: 'es' };
+    function setLang(lang) {
+      if (!LANG_HTML[lang]) lang = 'en';
+      document.body.classList.remove('lang-en', 'lang-pt', 'lang-es');
+      document.body.classList.add('lang-' + lang);
+      document.documentElement.lang = LANG_HTML[lang];
+      ['en', 'pt', 'es'].forEach((k) => {
+        const btn = document.getElementById('btn-' + k);
+        if (btn) btn.classList.toggle('active', k === lang);
+      });
+      try { localStorage.setItem('shirube_site_lang', lang); } catch (_) {}
+    }
+    (function init() {
+      let saved = null;
+      try { saved = localStorage.getItem('shirube_site_lang'); } catch (_) {}
+      const navLang = (navigator.language || '').toLowerCase();
+      if (saved === 'pt' || saved === 'es' || saved === 'en') {
+        setLang(saved);
+      } else if (navLang.startsWith('pt')) {
+        setLang('pt');
+      } else if (navLang.startsWith('es')) {
+        setLang('es');
+      } else {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

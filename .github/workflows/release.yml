@@ -194,7 +194,7 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/shirube-release.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/shirube-release.jks" >> "$GITHUB_ENV"
 
-      - name: Build Android APK
+      - name: Build Android APK (direct) and AAB (Google Play)
         working-directory: src/app
         env:
           VERSION: ${{ inputs.version || github.ref_name }}
@@ -204,9 +204,11 @@ jobs:
         run: |
           CLEAN_VER="${VERSION#v}"
           flutter pub get
-          flutter build apk --release --split-per-abi
+          flutter build apk --release --flavor direct --split-per-abi
+          flutter build appbundle --release --flavor play --dart-define=DISABLE_SELF_UPDATE=true
           mkdir -p dist/android
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/android/shirube-${CLEAN_VER}-android-arm64.apk"
+          cp build/app/outputs/flutter-apk/app-direct-arm64-v8a-release.apk "dist/android/shirube-${CLEAN_VER}-android-arm64.apk"
+          cp build/app/outputs/bundle/playRelease/app-play-release.aab "dist/android/shirube-${CLEAN_VER}-play.aab"
 
       - uses: actions/upload-artifact@v4
         with:

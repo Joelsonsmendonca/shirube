@@ -40,7 +40,7 @@ Shirube is designed to **complement Anki — not replace it**. It gives zero-beg
 - **Linux (x64):** `.deb` package or portable `.tar.gz` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
 - **Windows (x64):** `.exe` installer from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
 - **macOS:** Universal `.dmg` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
-- **F-Droid / reproducible builds:** pass `--dart-define=DISABLE_SELF_UPDATE=true` to `flutter build apk --release` to disable the built-in GitHub Releases update checker.
+- **Google Play / F-Droid / reproducible builds:** use `--flavor play --dart-define=DISABLE_SELF_UPDATE=true` with `flutter build appbundle --release` (or `flutter build apk --release`) to omit Play-restricted permissions (`REQUEST_INSTALL_PACKAGES`, `SCHEDULE_EXACT_ALARM`) and disable the built-in GitHub Releases update checker. Direct GitHub builds use `--flavor direct`.
 
 ## Core Principles
 
