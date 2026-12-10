@@ -144,8 +144,18 @@ void main() {
       expect(
         workflow,
         contains(
+          'build/app/outputs/flutter-apk/app-arm64-v8a-direct-release.apk',
+        ),
+      );
+      expect(
+        workflow,
+        contains(
           'flutter build appbundle --release --flavor play --dart-define=DISABLE_SELF_UPDATE=true',
         ),
+      );
+      expect(
+        workflow,
+        contains('build/app/outputs/bundle/playRelease/app-play-release.aab'),
       );
     });
   });
