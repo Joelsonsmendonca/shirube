@@ -1,0 +1,2 @@
+- Corrección en copias de seguridad y restauración para devolver la ruta exactamente a los lotes completados y escrituras dominadas (incluyendo recuperación automática de backups v1 antiguos).
+- Nuevo flavor dedicado para Google Play Store y publicación automatizada.

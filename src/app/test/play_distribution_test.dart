@@ -144,9 +144,55 @@ void main() {
       expect(
         workflow,
         contains(
+          'build/app/outputs/flutter-apk/app-arm64-v8a-direct-release.apk',
+        ),
+      );
+      expect(
+        workflow,
+        contains(
           'flutter build appbundle --release --flavor play --dart-define=DISABLE_SELF_UPDATE=true',
         ),
       );
+      expect(
+        workflow,
+        contains('build/app/outputs/bundle/playRelease/app-play-release.aab'),
+      );
+      expect(workflow, contains('publish-google-play:'));
+      expect(workflow, contains('r0adkll/upload-google-play@v1'));
+      expect(workflow, contains('packageName: org.shirube.shirube_app'));
+      expect(workflow, contains('GOOGLE_PLAY_SERVICE_ACCOUNT_JSON'));
+      expect(workflow, contains('build_play_whatsnew.py'));
+    });
+
+    test('Play whatsnew generator formats 3 locales within 500-char limit', () {
+      final script = File('packaging/android/build_play_whatsnew.py');
+      expect(script.existsSync(), isTrue);
+
+      final outDir = Directory.systemTemp.createTempSync('shirube_whatsnew_');
+      addTearDown(() => outDir.deleteSync(recursive: true));
+
+      final result = Process.runSync('python3', <String>[
+        script.path,
+        '../../docs/release-notes/0.3.6.json',
+        outDir.path,
+      ]);
+      expect(result.exitCode, 0, reason: '${result.stderr}');
+
+      for (final fileName in <String>[
+        'whatsnew-pt-BR',
+        'whatsnew-en-US',
+        'whatsnew-es-ES',
+      ]) {
+        final file = File('${outDir.path}/$fileName');
+        expect(file.existsSync(), isTrue, reason: 'Missing $fileName');
+        final content = file.readAsStringSync().trim();
+        expect(content, isNotEmpty);
+        expect(
+          content.length,
+          lessThanOrEqualTo(500),
+          reason: '$fileName exceeded Play Store 500-char limit',
+        );
+      }
     });
   });
 }

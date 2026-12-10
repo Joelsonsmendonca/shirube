@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:meta/meta.dart';
 
+import '../catalog/models.dart';
 import '../errors/domain_error.dart';
 import '../srs/civil_date.dart';
 import '../srs/fsrs.dart';
@@ -14,9 +15,13 @@ class ShirubeBackup {
     required this.exportedAtUtc,
     required this.uiLocale,
     required List<String> unlockedBatchIds,
+    List<String> completedBatchIds = const <String>[],
+    List<String> masteredScripts = const <String>[],
     required Map<String, Map<String, String>> customMnemonics,
     required List<ReviewEvent> reviews,
   })  : unlockedBatchIds = List<String>.unmodifiable(unlockedBatchIds),
+        completedBatchIds = List<String>.unmodifiable(completedBatchIds),
+        masteredScripts = List<String>.unmodifiable(masteredScripts),
         customMnemonics = Map<String, Map<String, String>>.unmodifiable(
           customMnemonics.map(
             (key, value) => MapEntry<String, Map<String, String>>(
@@ -27,14 +32,51 @@ class ShirubeBackup {
         ),
         reviews = List<ReviewEvent>.unmodifiable(reviews);
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   final int schemaVersion;
   final DateTime exportedAtUtc;
   final String uiLocale;
   final List<String> unlockedBatchIds;
+  final List<String> completedBatchIds;
+  final List<String> masteredScripts;
   final Map<String, Map<String, String>> customMnemonics;
   final List<ReviewEvent> reviews;
+
+  /// Reconstructs completed batches for schema v1 backups that only persisted
+  /// `unlockedBatchIds` and `reviews`: completing batch `i` unlocked `i + 1`,
+  /// and reviewing every item in a batch marks it done as well.
+  Set<String> inferLegacyCompletedBatchIds(StudyCatalog catalog) {
+    if (completedBatchIds.isNotEmpty) {
+      return completedBatchIds.toSet();
+    }
+    final unlocked = unlockedBatchIds.toSet();
+    final reviewedItems = <String>{for (final r in reviews) r.itemId};
+    final inferred = <String>{};
+    for (var i = 0; i < catalog.batches.length; i++) {
+      final batch = catalog.batches[i];
+      final nextUnlocked = i + 1 < catalog.batches.length &&
+          unlocked.contains(catalog.batches[i + 1].id);
+      final allReviewed = batch.itemIds.isNotEmpty &&
+          batch.itemIds.every(reviewedItems.contains);
+      if ((unlocked.contains(batch.id) && nextUnlocked) || allReviewed) {
+        inferred.add(batch.id);
+      }
+    }
+    return inferred;
+  }
+
+  ShirubeBackup withCompletedBatchIds(Iterable<String> completed) =>
+      ShirubeBackup(
+        schemaVersion: schemaVersion,
+        exportedAtUtc: exportedAtUtc,
+        uiLocale: uiLocale,
+        unlockedBatchIds: <String>{...unlockedBatchIds, ...completed}.toList(),
+        completedBatchIds: completed.toList(),
+        masteredScripts: masteredScripts,
+        customMnemonics: customMnemonics,
+        reviews: reviews,
+      );
 }
 
 /// Strict serializer/deserializer for offline backups.
@@ -45,6 +87,8 @@ class BackupCodec {
     'exportedAtUtc',
     'uiLocale',
     'unlockedBatchIds',
+    'completedBatchIds',
+    'masteredScripts',
     'customMnemonics',
     'reviews',
   };
@@ -64,6 +108,8 @@ class BackupCodec {
       'exportedAtUtc': backup.exportedAtUtc.toUtc().toIso8601String(),
       'uiLocale': backup.uiLocale,
       'unlockedBatchIds': backup.unlockedBatchIds,
+      'completedBatchIds': backup.completedBatchIds,
+      'masteredScripts': backup.masteredScripts,
       'customMnemonics': backup.customMnemonics,
       'reviews': backup.reviews.map((e) => e.toJson()).toList(),
     });
@@ -119,6 +165,30 @@ class BackupCodec {
     }
     final unlockedBatchIds = unlockedRaw.cast<String>();
 
+    final completedRaw = parsed['completedBatchIds'];
+    final List<String> completedBatchIds;
+    if (completedRaw == null) {
+      completedBatchIds = const <String>[];
+    } else if (completedRaw is! List<Object?> ||
+        completedRaw.any((e) => e is! String)) {
+      throw const DomainError('BACKUP_INVALID_FIELD',
+          <String, Object?>{'field': 'completedBatchIds'});
+    } else {
+      completedBatchIds = completedRaw.cast<String>();
+    }
+
+    final masteredRaw = parsed['masteredScripts'];
+    final List<String> masteredScripts;
+    if (masteredRaw == null) {
+      masteredScripts = const <String>[];
+    } else if (masteredRaw is! List<Object?> ||
+        masteredRaw.any((e) => e is! String)) {
+      throw const DomainError('BACKUP_INVALID_FIELD',
+          <String, Object?>{'field': 'masteredScripts'});
+    } else {
+      masteredScripts = masteredRaw.cast<String>();
+    }
+
     final mnemonicsRaw = parsed['customMnemonics'];
     if (mnemonicsRaw is! Map<String, Object?>) {
       throw const DomainError('BACKUP_INVALID_FIELD',
@@ -152,6 +222,8 @@ class BackupCodec {
       exportedAtUtc: exportedAt.toUtc(),
       uiLocale: uiLocale,
       unlockedBatchIds: unlockedBatchIds,
+      completedBatchIds: completedBatchIds,
+      masteredScripts: masteredScripts,
       customMnemonics: customMnemonics,
       reviews: reviews,
     );

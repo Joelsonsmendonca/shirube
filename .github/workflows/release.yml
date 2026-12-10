@@ -10,6 +10,11 @@ on:
         description: "Release version (SemVer, e.g. 0.3.1)"
         required: true
         default: "0.3.1"
+      publish_google_play:
+        description: "Upload signed .aab to Google Play (requires GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -207,7 +212,7 @@ jobs:
           flutter build apk --release --flavor direct --split-per-abi
           flutter build appbundle --release --flavor play --dart-define=DISABLE_SELF_UPDATE=true
           mkdir -p dist/android
-          cp build/app/outputs/flutter-apk/app-direct-arm64-v8a-release.apk "dist/android/shirube-${CLEAN_VER}-android-arm64.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-direct-release.apk "dist/android/shirube-${CLEAN_VER}-android-arm64.apk"
           cp build/app/outputs/bundle/playRelease/app-play-release.aab "dist/android/shirube-${CLEAN_VER}-play.aab"
 
       - uses: actions/upload-artifact@v4
@@ -293,3 +298,63 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: release-artifacts/*
+
+  publish-google-play:
+    name: Upload signed AAB to Google Play
+    needs: [android]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_google_play == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Google Play service account secret
+        id: check-secret
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT_JSON" ]; then
+            echo "GOOGLE_PLAY_SERVICE_ACCOUNT_JSON secret is not configured; skipping Google Play upload."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout release notes and Play formatter
+        if: steps.check-secret.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/release-notes
+            src/app/packaging/android
+
+      - name: Download signed Android artifacts
+        if: steps.check-secret.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: installer-android
+          path: play-artifacts
+
+      - name: Format localized Google Play release notes (<=500 chars)
+        if: steps.check-secret.outputs.enabled == 'true'
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          CLEAN_VER="${VERSION#v}"
+          NOTES="docs/release-notes/${CLEAN_VER}.json"
+          if [ ! -f "$NOTES" ]; then
+            echo "::error::$NOTES is missing; write the pt-BR, en and es notes before publishing to Google Play."
+            exit 1
+          fi
+          python3 src/app/packaging/android/build_play_whatsnew.py "$NOTES" play-whatsnew
+
+      # Google Play Developer API rejects status=completed on unreviewed draft apps until
+      # the first Closed Testing/Production review passes; set repo variable
+      # GOOGLE_PLAY_RELEASE_STATUS=completed once reviewed for zero-click rollouts.
+      - name: Upload AAB to Google Play track
+        if: steps.check-secret.outputs.enabled == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: org.shirube.shirube_app
+          releaseFiles: play-artifacts/shirube-*-play.aab
+          track: ${{ vars.GOOGLE_PLAY_TRACK || 'internal' }}
+          status: ${{ vars.GOOGLE_PLAY_RELEASE_STATUS || 'draft' }}
+          whatsNewDirectory: play-whatsnew

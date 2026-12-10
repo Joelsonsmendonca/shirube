@@ -1,0 +1,17 @@
+{
+  "version": "0.3.7",
+  "notes": {
+    "pt-BR": [
+      "Correção no backup e restauração: o progresso completo da trilha (lotes concluídos e escritas já dominadas) agora é salvo no backup v2 e restaurado no lugar exato, com recuperação automática para backups v1 exportados anteriormente.",
+      "Build dedicado para a Google Play Store sem permissões restritas (atualizações gerenciadas pela própria loja) mantendo o APK direto do GitHub intacto."
+    ],
+    "en": [
+      "Backup and restore fix: full winding-path progress (completed batches and mastered scripts) is now saved in backup schema v2 and restored to the exact node, with automatic recovery for previously exported v1 backups.",
+      "Dedicated Google Play build flavor omitting restricted permissions (updates handled by Google Play) while keeping the direct GitHub APK unchanged."
+    ],
+    "es": [
+      "Corrección en copias de seguridad y restauración: el progreso completo de la ruta (lotes completados y escrituras dominadas) ahora se guarda en el backup v2 y vuelve al punto exacto, con recuperación automática de backups v1 anteriores.",
+      "Compilación dedicada para Google Play sin permisos restringidos (actualizaciones gestionadas por la tienda), manteniendo el APK directo de GitHub sin cambios."
+    ]
+  }
+}

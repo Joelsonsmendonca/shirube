@@ -92,7 +92,7 @@ Flutter/Dart unified client + pure Dart domain + optional Go backend under `src/
 
 - **Owner decisions first (`aprovar-decisoes`):** scope, edge cases, new dependencies, API endpoints, and architectural changes are approved via a structured decision doc before coding. Only approved items enter scope.
 - **Direct, fast delivery (no multi-agent `codar-em-fatias` ceremony):** implement directly and pragmatically in clean commits while preserving TDD on high-risk logic, edge-case coverage, and strict pre-commit/CI gates.
-- **Branch policy:** all work lands on `dev` (directly or via feature branches merged into `dev`). `main` ONLY receives PRs from `dev`. Direct commits to `main` are blocked by pre-commit hook and CI. **Agents never merge into `main`.**
+- **Branch policy:** all work lands on `dev` (directly or via feature branches merged into `dev`). `main` ONLY receives PRs from `dev`. Direct commits to `main` are blocked by pre-commit hook and CI. **Agents never merge into `main`.** Before pushing `dev` or opening/updating a PR to `main`, ALWAYS run `git fetch origin && git merge --no-edit origin/main` on `dev` so the PR branch is up to date with `main`'s latest merge commits and never hits GitHub's *"Required to update: Update your branch with the base branch before merging"* blocker.
 - **Pre-commit & CI:** run `pre-commit install` locally. Hooks enforce `no-commit-to-branch` (`main`), `detect-secrets` against `.secrets.baseline`, blocking `.env`/token files, and blocking Portuguese secret variable names (`senha`, `chave`, `segredo`). GitHub Actions repeats all checks (`dart format`, `dart analyze --fatal-infos`, `dart test`, `go vet`, `go test`, secrets scan, and multi-platform release builds).
 
 <!-- ai-memory:start -->

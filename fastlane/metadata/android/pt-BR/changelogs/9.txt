@@ -1,0 +1,2 @@
+- Correção no backup e restauração para devolver a trilha exatamente aos lotes concluídos e escritas dominadas (incluindo recuperação automática de backups v1 antigos).
+- Novo flavor dedicado para a Google Play Store e publicação automatizada.

@@ -34,7 +34,16 @@ void main() {
         schemaVersion: ShirubeBackup.currentSchemaVersion,
         exportedAtUtc: DateTime.utc(2026, 12, 5, 6, 0),
         uiLocale: 'pt-BR',
-        unlockedBatchIds: const <String>['ja:hiragana:row_a'],
+        unlockedBatchIds: const <String>[
+          'ja:hiragana:row_a',
+          'ja:hiragana:row_k',
+          'ja:hiragana:row_s',
+        ],
+        completedBatchIds: const <String>[
+          'ja:hiragana:row_a',
+          'ja:hiragana:row_k',
+        ],
+        masteredScripts: const <String>['katakana'],
         customMnemonics: const <String, Map<String, String>>{
           'ja:hiragana:a': <String, String>{'pt-BR': 'Uma antena'},
         },
@@ -55,9 +64,38 @@ void main() {
 
       expect(decoded.schemaVersion, equals(ShirubeBackup.currentSchemaVersion));
       expect(decoded.uiLocale, equals('pt-BR'));
+      expect(
+        decoded.completedBatchIds,
+        equals(const <String>['ja:hiragana:row_a', 'ja:hiragana:row_k']),
+      );
+      expect(decoded.masteredScripts, equals(const <String>['katakana']));
       expect(decoded.reviews.length, equals(1));
       expect(decoded.reviews.first.reviewId,
           equals('44444444-4444-4444-8444-444444444444'));
+    });
+
+    test(
+        'decodes legacy v1 backup and infers completed batches from unlocked chain and reviews',
+        () {
+      final catalog = JapaneseKanaCatalog.build();
+      final first = catalog.batches[0];
+      final second = catalog.batches[1];
+      final third = catalog.batches[2];
+      final legacyV1 = jsonEncode(<String, Object?>{
+        'schemaVersion': 1,
+        'exportedAtUtc': '2026-12-10T12:00:00.000Z',
+        'uiLocale': 'pt-BR',
+        'unlockedBatchIds': <String>[first.id, second.id, third.id],
+        'customMnemonics': <String, Object?>{},
+        'reviews': <Object?>[],
+      });
+
+      final decoded = BackupCodec.decode(legacyV1);
+      expect(decoded.schemaVersion, equals(1));
+      expect(decoded.completedBatchIds, isEmpty);
+
+      final inferred = decoded.inferLegacyCompletedBatchIds(catalog);
+      expect(inferred, equals(<String>{first.id, second.id}));
     });
 
     test(
