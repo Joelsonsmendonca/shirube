@@ -1,0 +1,3 @@
+- Pistas visuales ilustradas para los 92 Hiragana y Katakana, con toque para alternar dibujo/kana y pantalla dedicada.
+- Nueva Práctica de lectura a tu ritmo (Comprobar -> Continuar), estudio de kana por fases y pista visual en el repaso.
+- Corrección del retorno D+1 en el repaso inteligente y presentación visual de palabras nuevas antes de los ejercicios.

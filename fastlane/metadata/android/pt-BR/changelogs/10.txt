@@ -1,0 +1,3 @@
+- Dicas visuais ilustradas para todos os 92 Hiragana e Katakana, com toque para alternar desenho/kana e tela dedicada.
+- Novo Treino de leitura no seu ritmo (Conferir -> Continuar), estúdio de kana por fases e dica visual na revisão.
+- Correção do retorno D+1 na revisão inteligente e apresentação visual de palavras novas antes dos exercícios.

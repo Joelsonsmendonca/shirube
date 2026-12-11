@@ -1,0 +1,3 @@
+- Visual Hints for all 92 Hiragana & Katakana with tap-to-flip illustrations and a dedicated Hints screen.
+- Calm Reading Practice mode (Check -> Continue), phased Kana Studio, and visual hint peeks during review.
+- Fixed D+1 smart review scheduling, reading-first review for new kana, and teach-before-test visual badges for unseen words.
