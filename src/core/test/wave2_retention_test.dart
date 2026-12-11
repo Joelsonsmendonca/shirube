@@ -228,6 +228,26 @@ void main() {
       expect(sprint.isComplete, isTrue);
     });
 
+    test('prefers studied kanas as distractors instead of unstudied yoon', () {
+      final sprint = KanaSprintSession.build(
+        studiedItems: hiragana,
+        distractorPool: catalog.items,
+        questionCount: 10,
+        random: Random(4),
+      );
+      final studiedIds = hiragana.map((i) => i.id).toSet();
+      while (!sprint.isComplete) {
+        final q = sprint.current!;
+        expect(
+          q.choices.every((c) => studiedIds.contains(c.id)),
+          isTrue,
+          reason:
+              'All distractors should come from studied kanas when >= 4 studied',
+        );
+        sprint.recordAnswer(correct: true);
+      }
+    });
+
     test('returns clean empty session when no kana studied yet', () {
       final sprint = KanaSprintSession.build(
         studiedItems: const <StudyItem>[],

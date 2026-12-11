@@ -534,72 +534,74 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
         MnemonicVisualOverlay.hasCustomIllustration(item.symbol);
     final stageSide = isLandscape
         ? math
-            .min(constraints.maxHeight - 24, constraints.maxWidth * 0.44)
-            .clamp(160.0, 260.0)
+            .min(constraints.maxHeight - 44, constraints.maxWidth * 0.44)
+            .clamp(144.0, 244.0)
         : math.min(constraints.maxWidth - 48, 250.0).clamp(180.0, 250.0);
 
-    final stageCard = GestureDetector(
-      onTap: hasIllustration
-          ? () {
-              unawaited(HapticFeedback.selectionClick());
-              setState(() => _visualCueVisible = !_visualCueVisible);
-            }
-          : () => setState(() => _strokeReplayToken += 1),
-      child: Container(
-        width: stageSide,
-        height: stageSide,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: palette.sheetSurface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: hasIllustration && _visualCueVisible
-                ? palette.accentIndigo.withValues(alpha: 0.55)
-                : palette.hairline,
-            width: hasIllustration && _visualCueVisible ? 1.5 : 1,
-          ),
-        ),
-        child: Stack(
-          children: <Widget>[
-            if (KanaMoraLookup.hasPrintedVariantDifference(item.symbol))
-              Positioned(
-                top: 0,
-                right: 0,
-                child: _buildPrintedVariantBadge(c, palette),
-              ),
-            Center(
-              child: Stack(
-                alignment: Alignment.center,
-                children: <Widget>[
-                  if (hasIllustration)
-                    MnemonicVisualOverlay(
-                      symbol: item.symbol,
-                      size: stageSide * 0.78,
-                      visible: _visualCueVisible,
-                    ),
-                  KanjiVgGlyphView(
-                    glyph: _glyph,
-                    fallbackSymbol: item.symbol,
-                    size: stageSide * 0.78,
-                    replayToken: _strokeReplayToken,
-                  ),
-                ],
+    final stageCard = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        GestureDetector(
+          onTap: hasIllustration
+              ? () {
+                  unawaited(HapticFeedback.selectionClick());
+                  setState(() => _visualCueVisible = !_visualCueVisible);
+                }
+              : () => setState(() => _strokeReplayToken += 1),
+          child: Container(
+            width: stageSide,
+            height: stageSide,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: palette.sheetSurface,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: hasIllustration && _visualCueVisible
+                    ? palette.accentIndigo.withValues(alpha: 0.55)
+                    : palette.hairline,
+                width: hasIllustration && _visualCueVisible ? 1.5 : 1,
               ),
             ),
-            if (hasIllustration)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Text(
-                  c.t('cues.tap_to_flip'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 11, color: palette.inkSecondary),
+            child: Stack(
+              children: <Widget>[
+                if (KanaMoraLookup.hasPrintedVariantDifference(item.symbol))
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: _buildPrintedVariantBadge(c, palette),
+                  ),
+                Center(
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      if (hasIllustration)
+                        MnemonicVisualOverlay(
+                          symbol: item.symbol,
+                          size: stageSide * 0.78,
+                          visible: _visualCueVisible,
+                        ),
+                      KanjiVgGlyphView(
+                        glyph: _glyph,
+                        fallbackSymbol: item.symbol,
+                        size: stageSide * 0.78,
+                        replayToken: _strokeReplayToken,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-          ],
+              ],
+            ),
+          ),
         ),
-      ),
+        if (hasIllustration) ...<Widget>[
+          const SizedBox(height: 6),
+          Text(
+            c.t('cues.tap_to_flip'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 11.5, color: palette.inkSecondary),
+          ),
+        ],
+      ],
     );
 
     final meaning = item.meaningFor(c.uiLocale);

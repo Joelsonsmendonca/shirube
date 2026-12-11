@@ -288,58 +288,62 @@ class _VisualCuesScreenState extends State<VisualCuesScreen> {
 
             final stageSize = isLandscape
                 ? math
-                    .min(
-                        constraints.maxHeight - 80, constraints.maxWidth * 0.36)
-                    .clamp(136.0, 210.0)
+                    .min(constraints.maxHeight - 104,
+                        constraints.maxWidth * 0.36)
+                    .clamp(124.0, 196.0)
                 : math
                     .min(constraints.maxWidth - 72, 236.0)
                     .clamp(168.0, 236.0);
 
-            final stageCard = GestureDetector(
-              onTap: () {
-                unawaited(HapticFeedback.selectionClick());
-                setState(() => _showIllustration = !_showIllustration);
-              },
-              child: Container(
-                width: stageSize,
-                height: stageSize,
-                decoration: BoxDecoration(
-                  color: palette.sheetSurface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: _showIllustration
-                        ? palette.accentIndigo.withValues(alpha: 0.55)
-                        : palette.hairline,
-                    width: _showIllustration ? 1.5 : 1,
-                  ),
-                ),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: <Widget>[
-                    MnemonicVisualOverlay(
-                      symbol: current.symbol,
-                      size: stageSize * 0.82,
-                      visible: _showIllustration,
-                    ),
-                    KanjiVgGlyphView(
-                      glyph: _glyph,
-                      fallbackSymbol: current.symbol,
-                      size: stageSize * 0.82,
-                      replayToken: _replayToken,
-                    ),
-                    Positioned(
-                      bottom: 8,
-                      child: Text(
-                        c.t('cues.tap_to_flip'),
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: palette.inkSecondary,
-                        ),
+            final stageCard = Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                GestureDetector(
+                  onTap: () {
+                    unawaited(HapticFeedback.selectionClick());
+                    setState(() => _showIllustration = !_showIllustration);
+                  },
+                  child: Container(
+                    width: stageSize,
+                    height: stageSize,
+                    decoration: BoxDecoration(
+                      color: palette.sheetSurface,
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: _showIllustration
+                            ? palette.accentIndigo.withValues(alpha: 0.55)
+                            : palette.hairline,
+                        width: _showIllustration ? 1.5 : 1,
                       ),
                     ),
-                  ],
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: <Widget>[
+                        MnemonicVisualOverlay(
+                          symbol: current.symbol,
+                          size: stageSize * 0.82,
+                          visible: _showIllustration,
+                        ),
+                        KanjiVgGlyphView(
+                          glyph: _glyph,
+                          fallbackSymbol: current.symbol,
+                          size: stageSize * 0.82,
+                          replayToken: _replayToken,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 6),
+                Text(
+                  c.t('cues.tap_to_flip'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    color: palette.inkSecondary,
+                  ),
+                ),
+              ],
             );
 
             final detailBlock = Column(

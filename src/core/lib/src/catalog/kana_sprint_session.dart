@@ -86,7 +86,12 @@ class KanaSprintSession {
     final queue = <KanaSprintQuestion>[];
     for (var i = 0; i < selected.length; i++) {
       final item = selected[i];
-      final choices = _pickChoices(target: item, pool: pool, rng: rng);
+      final choices = _pickChoices(
+        target: item,
+        primaryPool: filtered,
+        fallbackPool: pool,
+        rng: rng,
+      );
       queue.add(KanaSprintQuestion(
         item: item,
         choices: choices,
@@ -136,26 +141,35 @@ class KanaSprintSession {
 
   static List<StudyItem> _pickChoices({
     required StudyItem target,
-    required List<StudyItem> pool,
+    required List<StudyItem> primaryPool,
+    required List<StudyItem> fallbackPool,
     required Random rng,
   }) {
-    final sameScript = pool
-        .where((i) => i.script == target.script && i.id != target.id)
-        .toList()
-      ..shuffle(rng);
     final chosen = <StudyItem>[target];
     final seenReadings = <String>{target.reading};
-    for (final item in sameScript) {
-      if (chosen.length >= 4) break;
-      if (seenReadings.add(item.reading)) chosen.add(item);
-    }
-    if (chosen.length < 4) {
-      final fallback = pool.where((i) => i.id != target.id).toList()
+    final targetRunes = target.symbol.runes.length;
+
+    void pull(Iterable<StudyItem> source) {
+      final list = source.where((i) => i.id != target.id).toList()
         ..shuffle(rng);
-      for (final item in fallback) {
+      for (final item in list) {
         if (chosen.length >= 4) break;
         if (seenReadings.add(item.reading)) chosen.add(item);
       }
+    }
+
+    // Prefer already-studied kanas of the same script first so the learner must
+    // actively distinguish known symbols instead of guessing against exotic yoon.
+    pull(primaryPool.where((i) => i.script == target.script));
+    if (chosen.length < 4) {
+      pull(fallbackPool.where((i) =>
+          i.script == target.script && i.symbol.runes.length == targetRunes));
+    }
+    if (chosen.length < 4) {
+      pull(fallbackPool.where((i) => i.script == target.script));
+    }
+    if (chosen.length < 4) {
+      pull(fallbackPool);
     }
     chosen.shuffle(rng);
     return List<StudyItem>.unmodifiable(chosen);
