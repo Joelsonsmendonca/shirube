@@ -4,6 +4,7 @@ import 'package:shirube_app/src/app.dart';
 import 'package:shirube_app/src/screens/batch_fixation_screen.dart';
 import 'package:shirube_app/src/screens/confusable_pairs_screen.dart';
 import 'package:shirube_app/src/screens/grammar_screen.dart';
+import 'package:shirube_app/src/screens/kana_sprint_screen.dart';
 import 'package:shirube_app/src/screens/kana_studio_screen.dart';
 import 'package:shirube_app/src/screens/lesson_player_screen.dart';
 import 'package:shirube_app/src/screens/mini_words_screen.dart';
@@ -12,6 +13,7 @@ import 'package:shirube_app/src/screens/placement_quiz_screen.dart';
 import 'package:shirube_app/src/screens/review_session_screen.dart';
 import 'package:shirube_app/src/screens/settings_screen.dart';
 import 'package:shirube_app/src/screens/study_path_screen.dart';
+import 'package:shirube_app/src/screens/visual_cues_screen.dart';
 import 'package:shirube_app/src/screens/word_practice_screen.dart';
 import 'package:shirube_app/src/screens/word_write_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
@@ -129,21 +131,31 @@ void main() {
               .pop();
           await tester.pumpAndSettle();
 
-          // Verify KanaStudio Step 2 (Guided) as well.
           await checkScreen(
-            'KanaStudioScreen Step 1',
+            'VisualCuesScreen',
+            _host(VisualCuesScreen(controller: c)),
+          );
+          await checkScreen(
+            'KanaSprintScreen',
+            _host(KanaSprintScreen(controller: c)),
+          );
+          // Verify KanaStudio Guided phase as well as Visual Cue & Cue Check.
+          await checkScreen(
+            'KanaStudioScreen CueCheck',
             _host(KanaStudioScreen(
               controller: c,
               batch: c.catalog.batches.first,
+              initialPhase: KanaStudioPhase.cueCheck,
             )),
           );
-          final nextLabel = c.t('study.next_step');
-          await tester.ensureVisible(find.text(nextLabel));
-          await tester.pumpAndSettle();
-          await tester.tap(find.text(nextLabel));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull,
-              reason: 'KanaStudio Step 2 overflowed at $size ($locale)');
+          await checkScreen(
+            'KanaStudioScreen Guided',
+            _host(KanaStudioScreen(
+              controller: c,
+              batch: c.catalog.batches.first,
+              initialPhase: KanaStudioPhase.guided,
+            )),
+          );
 
           // Verify ReviewSessionScreen post-comparison rating row (4 buttons).
           await checkScreen(

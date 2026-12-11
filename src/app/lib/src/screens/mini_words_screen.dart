@@ -4,6 +4,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/kana_mora_bar.dart';
+import '../widgets/word_visual_badge.dart';
 import 'word_practice_screen.dart';
 import 'word_write_screen.dart';
 
@@ -404,12 +405,16 @@ class _MiniWordsScreenState extends State<MiniWordsScreen> {
                       else ...<Widget>[
                         Row(
                           children: <Widget>[
-                            Text(
-                              word.translationFor(c.uiLocale),
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: palette.inkPrimary,
+                            WordVisualBadge(word: word, size: 36),
+                            const SizedBox(width: 10),
+                            Flexible(
+                              child: Text(
+                                word.translationFor(c.uiLocale),
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: palette.inkPrimary,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 10),

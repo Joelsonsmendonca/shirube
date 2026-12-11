@@ -1,0 +1,23 @@
+{
+  "version": "0.3.8",
+  "notes": {
+    "pt-BR": [
+      "Dicas visuais em tela cheia com ilustrações para todos os 92 kanas (Hiragana e Katakana), toque para alternar desenho/kana e tela dedicada na Home.",
+      "Novo Treino de leitura (Conferir -> Continuar) e estúdio por fases: dicas -> leitura -> guiado -> livre.",
+      "Correção do retorno D+1, revisão em 2 níveis (leitura antes da escrita) e pares confusos filtrados.",
+      "Palavras novas agora são ensinadas com emblema visual, leitura e áudio antes dos exercícios."
+    ],
+    "en": [
+      "Full-stage Visual Hints with illustrations for all 92 kana (Hiragana & Katakana), tap-to-flip, and a dedicated Hints screen.",
+      "Calm Reading Practice (Check -> Continue) and phased Kana Studio: hints -> sight check -> guided -> freehand.",
+      "Fixed D+1 smart review scheduling, reading-first two-level review, and studied Look-alike Pairs filtering.",
+      "Unseen words are now taught with a visual emblem, reading, and audio before being quizzed."
+    ],
+    "es": [
+      "Pistas visuales con ilustraciones para los 92 kanas (Hiragana y Katakana), toque para alternar y pantalla dedicada.",
+      "Nueva Práctica de lectura (Comprobar -> Continuar) y estudio por fases: pistas -> lectura -> guiado -> libre.",
+      "Corrección del retorno D+1, repaso en 2 niveles (lectura antes de escribir) y pares confusos filtrados.",
+      "Las palabras nuevas ahora se enseñan con emblema visual, lectura y audio antes de los ejercicios."
+    ]
+  }
+}

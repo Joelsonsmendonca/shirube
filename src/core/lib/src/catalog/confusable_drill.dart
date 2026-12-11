@@ -39,13 +39,15 @@ class ConfusablePairsDrill {
     int maxQuestions = 10,
     int? seed,
     String? scriptFilter,
+    Set<String>? studiedSymbols,
+    bool includeUnstudied = false,
   }) {
     final bySymbol = <String, StudyItem>{
       for (final item in catalog.items) item.symbol: item,
     };
 
     final rng = math.Random(seed);
-    final groups = <List<StudyItem>>[];
+    final scriptGroups = <List<StudyItem>>[];
     for (final rawGroup in _classicSymbolGroups) {
       final resolved = rawGroup
           .map((s) => bySymbol[s])
@@ -53,7 +55,29 @@ class ConfusablePairsDrill {
           .where((item) => scriptFilter == null || item.script == scriptFilter)
           .toList();
       if (resolved.length >= 2) {
-        groups.add(resolved);
+        scriptGroups.add(resolved);
+      }
+    }
+
+    if (scriptGroups.isEmpty) return const <ConfusableDrillQuestion>[];
+
+    List<List<StudyItem>> groups = scriptGroups;
+    if (studiedSymbols != null && !includeUnstudied) {
+      final fullyStudied = scriptGroups
+          .where((g) => g.every((item) => studiedSymbols.contains(item.symbol)))
+          .toList();
+      if (fullyStudied.isNotEmpty) {
+        groups = fullyStudied;
+      } else {
+        final partial = scriptGroups
+            .where((g) => g.any((item) => studiedSymbols.contains(item.symbol)))
+            .toList();
+        groups = partial
+            .map((g) => g
+                .where((item) => studiedSymbols.contains(item.symbol))
+                .toList())
+            .where((g) => g.length >= 2)
+            .toList();
       }
     }
 

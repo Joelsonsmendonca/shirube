@@ -165,7 +165,13 @@ class FsrsEngine {
     }
 
     nextS = math.max(0.1, nextS);
-    final interval = rating == FsrsRating.again ? 1 : _nextIntervalDays(nextS);
+    // Same-day follow-ups (e.g. Studio -> Batch Fixation or intra-session
+    // requeue after a lapse) must never push a D+1 card past tomorrow.
+    final sameDayPinnedToTomorrow =
+        elapsedDays == 0 && card.dueDate <= reviewedOn.addDays(1);
+    final interval = (rating == FsrsRating.again || sameDayPinnedToTomorrow)
+        ? 1
+        : _nextIntervalDays(nextS);
 
     return FsrsCard(
       itemId: card.itemId,

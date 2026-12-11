@@ -8,6 +8,7 @@ import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/kana_mora_bar.dart';
 import '../widgets/word_drill_view.dart';
+import '../widgets/word_visual_badge.dart';
 
 /// Dedicated, spoiler-free practice player for one word (4-step cycle) or a
 /// 5-word interleaved quick session. Marks a word completed in FSRS only when
@@ -304,6 +305,8 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
           ),
           child: Column(
             children: <Widget>[
+              WordVisualBadge(word: word, size: 70),
+              const SizedBox(height: 14),
               KanaMoraBar(
                 controller: c,
                 wordText: word.text,

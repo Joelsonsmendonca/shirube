@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../srs/fsrs.dart';
 import 'mini_words.dart';
 import 'models.dart';
 
@@ -25,6 +26,17 @@ final class RecognitionFixationStep extends FixationStep {
 
   @override
   FixationPhase get phase => FixationPhase.recognition;
+}
+
+/// Introduces an unseen real word (visual cue, reading, audio, and meaning)
+/// before testing it inside a batch fixation round.
+final class MiniWordIntroStep extends FixationStep {
+  const MiniWordIntroStep({required this.word});
+
+  final WordEntry word;
+
+  @override
+  FixationPhase get phase => FixationPhase.miniWords;
 }
 
 /// Read a real word built strictly from known symbols + this batch.
@@ -80,18 +92,42 @@ class BatchFixationSession {
     required List<StudyItem> distractorPool,
     required Set<String> knownSymbols,
     required List<WordEntry> words,
+    Set<String> knownWordIds = const <String>{},
+    List<StudyItem> previousItems = const <StudyItem>[],
+    Map<String, FsrsCard> cards = const <String, FsrsCard>{},
+    int maxInterleave = 3,
     Random? random,
   }) {
     final rng = random ?? Random();
     final queue = <FixationStep>[];
 
-    // Phase 1: Shuffled recognition for every item in the batch.
-    final recItems = List<StudyItem>.of(batchItems)..shuffle(rng);
+    // Cumulative interleaving: pull up to [maxInterleave] previously studied
+    // items from earlier batches (prioritizing high lapses / low stability)
+    // so earlier rows stay sharp as new rows are learned.
+    final batchIds = batchItems.map((i) => i.id).toSet();
+    final priorCandidates =
+        previousItems.where((i) => !batchIds.contains(i.id)).toList();
+    priorCandidates.shuffle(rng);
+    priorCandidates.sort((a, b) {
+      final ca = cards[a.id];
+      final cb = cards[b.id];
+      if (ca == null && cb == null) return 0;
+      if (ca == null) return 1;
+      if (cb == null) return -1;
+      final lapseCmp = cb.lapses.compareTo(ca.lapses);
+      if (lapseCmp != 0) return lapseCmp;
+      return ca.stability.compareTo(cb.stability);
+    });
+    final interleaved = priorCandidates.take(maxInterleave).toList();
+    final combinedForPractice = <StudyItem>[...batchItems, ...interleaved];
+
+    // Phase 1: Shuffled recognition for the batch + interleaved prior items.
+    final recItems = List<StudyItem>.of(combinedForPractice)..shuffle(rng);
     for (var i = 0; i < recItems.length; i++) {
       final item = recItems[i];
       final choices = _pickDistractors(
         target: item,
-        primaryPool: batchItems,
+        primaryPool: combinedForPractice,
         fallbackPool: distractorPool,
         count: 4,
         rng: rng,
@@ -99,7 +135,8 @@ class BatchFixationSession {
       queue.add(RecognitionFixationStep(
         item: item,
         choices: choices,
-        audioPrompt: i.isEven,
+        // Visual reading first (see kana -> pick sound), alternating with audio.
+        audioPrompt: i.isOdd,
       ));
     }
 
@@ -117,19 +154,24 @@ class BatchFixationSession {
       ..shuffle(rng);
     final pickedWords = relevant.take(4).toList();
     final wordDistractorSource = unlockable.length >= 4 ? unlockable : words;
+    final quizSteps = <MiniWordFixationStep>[];
     for (final word in pickedWords) {
       final others = wordDistractorSource.where((w) => w.id != word.id).toList()
         ..shuffle(rng);
       if (others.isEmpty) continue;
-      queue.add(MiniWordFixationStep(
+      if (!knownWordIds.contains(word.id)) {
+        queue.add(MiniWordIntroStep(word: word));
+      }
+      quizSteps.add(MiniWordFixationStep(
         word: word,
         distractorWords: others.take(3).toList(),
       ));
     }
+    queue.addAll(quizSteps);
 
-    // Phase 3: Shuffled freehand write of every item in the batch.
-    final writeItems = List<StudyItem>.of(batchItems)..shuffle(rng);
-    if (writeItems.length > 1 && _sameOrder(writeItems, batchItems)) {
+    // Phase 3: Shuffled freehand write of batch + interleaved prior items.
+    final writeItems = List<StudyItem>.of(combinedForPractice)..shuffle(rng);
+    if (writeItems.length > 1 && _sameOrder(writeItems, combinedForPractice)) {
       writeItems.add(writeItems.removeAt(0));
     }
     for (final item in writeItems) {

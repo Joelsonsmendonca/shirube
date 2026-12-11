@@ -127,11 +127,15 @@ class WordPracticeSession {
     List<WordEntry> targets, {
     required List<WordEntry> pool,
     List<WordEntry> fallbackPool = const <WordEntry>[],
+    Set<String>? knownWordIds,
     int maxWords = 5,
     int seed = 0,
   }) {
     final selected = targets.take(maxWords).toList();
     final steps = <WordPracticeStep>[
+      if (knownWordIds != null)
+        for (final word in selected)
+          if (!knownWordIds.contains(word.id)) WordExploreStep(word),
       for (var i = 0; i < selected.length; i++)
         WordDrillStep(
           selected[i],

@@ -2,10 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_app/src/app.dart';
 import 'package:shirube_app/src/screens/batch_fixation_screen.dart';
+import 'package:shirube_app/src/screens/kana_sprint_screen.dart';
 import 'package:shirube_app/src/screens/kana_studio_screen.dart';
 import 'package:shirube_app/src/screens/notebook_screen.dart';
 import 'package:shirube_app/src/screens/placement_quiz_screen.dart';
 import 'package:shirube_app/src/screens/review_session_screen.dart';
+import 'package:shirube_app/src/screens/visual_cues_screen.dart';
 import 'package:shirube_app/src/screens/word_write_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
@@ -116,20 +118,29 @@ void main() {
             reason: 'Kanji batch bottom sheet overflowed at $size ($locale)',
           );
 
-          // KanaStudio Step 1 -> Step 2 (Guided) in landscape: canvas fits fully on screen.
           await checkScreen(
-            'KanaStudio(Hiragana Step 1)',
+            'VisualCuesScreen(Landscape)',
+            _host(VisualCuesScreen(controller: c)),
+          );
+          await checkScreen(
+            'KanaSprintScreen(Landscape)',
+            _host(KanaSprintScreen(controller: c)),
+          );
+          // KanaStudio Phase 1 (Visual cue) and Phase 3 (Guided) in landscape.
+          await checkScreen(
+            'KanaStudio(Hiragana VisualCue)',
             _host(KanaStudioScreen(
               controller: c,
               batch: c.catalog.batches.first,
             )),
           );
-          await tester.tap(find.text(c.t('study.next_step')));
-          await tester.pumpAndSettle();
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: 'KanaStudio Step 2 overflowed at $size ($locale)',
+          await checkScreen(
+            'KanaStudio(Hiragana Guided)',
+            _host(KanaStudioScreen(
+              controller: c,
+              batch: c.catalog.batches.first,
+              initialPhase: KanaStudioPhase.guided,
+            )),
           );
           final canvasRectRight =
               tester.getRect(find.byType(CalligraphyCanvas));

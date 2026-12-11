@@ -82,9 +82,28 @@ void main() {
     await tester.tap(find.text('Começar prática'));
     await tester.pumpAndSettle();
 
-    // Step 1 -> Step 2 (Guided KanjiVG tracing)
-    await tester.tap(find.text('Avançar'));
-    await tester.pumpAndSettle();
+    // Phase 1: Walk through the 5 visual cues of row_a.
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.text('Avançar'));
+      await tester.pumpAndSettle();
+    }
+
+    // Phase 2: Answer the 5 quick sight-check prompts to enter Guided tracing.
+    final rowItems = controller.itemsForBatch(controller.activeBatch);
+    final readingBySymbol = <String, String>{
+      for (final item in rowItems) item.symbol: item.reading,
+    };
+    for (var i = 0; i < 5; i++) {
+      final symbol = readingBySymbol.keys.firstWhere(
+        (s) => find.text(s).evaluate().isNotEmpty,
+      );
+      await tester.tap(find.text(readingBySymbol[symbol]!));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Conferir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continuar'));
+      await tester.pumpAndSettle();
+    }
 
     expect(controller.stylusOnly, isFalse);
 
