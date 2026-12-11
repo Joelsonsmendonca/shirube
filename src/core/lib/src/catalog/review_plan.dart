@@ -5,7 +5,7 @@ import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
 import 'models.dart';
 
-enum ReviewCategoryFilter { all, writing, words, grammar }
+enum ReviewCategoryFilter { all, reading, writing, words, grammar }
 
 sealed class ReviewTask {
   const ReviewTask();
@@ -26,19 +26,22 @@ final class WritingTask extends ReviewTask {
 }
 
 /// Fast recognition check (sound <-> kana) interleaved for newly learned items
-/// with fewer than 3 successful reviews so recall builds before heavy writing.
+/// with fewer than 3 distinct successful review days so recall builds before
+/// heavy writing. When [recordToFsrs] is true, answering updates FSRS directly.
 final class RecognitionTask extends ReviewTask {
   const RecognitionTask(
     this.item, {
     required this.choices,
     required this.audioPrompt,
     required this.due,
+    this.recordToFsrs = false,
   });
 
   final StudyItem item;
   final List<StudyItem> choices;
   final bool audioPrompt;
   final bool due;
+  final bool recordToFsrs;
 
   @override
   String get itemId => item.id;
@@ -116,6 +119,30 @@ class ReviewPlan {
           List<ReviewTask>.unmodifiable(writing), writing.length);
     }
 
+    final rng =
+        random ?? Random(today.year * 10000 + today.month * 100 + today.day);
+    final pool = distractorPool.isNotEmpty ? distractorPool : learnedItems;
+
+    if (effectiveFilter == ReviewCategoryFilter.reading) {
+      final readingTasks = <ReviewTask>[];
+      var recIdx = 0;
+      for (final item in writingDue) {
+        final choices = _recognitionChoices(item, pool, rng);
+        if (choices.length >= 2) {
+          readingTasks.add(RecognitionTask(
+            item,
+            choices: choices,
+            audioPrompt: recIdx.isOdd,
+            due: true,
+            recordToFsrs: true,
+          ));
+          recIdx += 1;
+        }
+      }
+      return ReviewPlan._(
+          List<ReviewTask>.unmodifiable(readingTasks), readingTasks.length);
+    }
+
     final first = _firstSeen(reviews);
     final wordsById = <String, WordEntry>{for (final w in words) w.id: w};
     final exercisesById = <String, ExerciseTask>{
@@ -170,30 +197,53 @@ class ReviewPlan {
     final shown = others.take(writing.length).toList();
 
     final tasks = <ReviewTask>[];
-    final rng =
-        random ?? Random(today.year * 10000 + today.month * 100 + today.day);
-    final pool = distractorPool.isNotEmpty ? distractorPool : learnedItems;
+    final goodDaysByItem = _distinctSuccessfulDays(reviews);
     var recIndex = 0;
 
     for (var i = 0; i < writing.length; i++) {
       final wTask = writing[i];
       final card = cards[wTask.item.id];
-      if (includeRecognition &&
+      final days = _effectiveProgressDays(wTask.item.id, card, goodDaysByItem);
+      final needsReadingFirst = includeRecognition &&
           card != null &&
-          card.reps < recognitionMaxReps &&
-          pool.length >= 2) {
+          pool.length >= 2 &&
+          (days < 2 || (card.lapses > 0 && card.stability < 1.5));
+      final needsReadingWarmup = includeRecognition &&
+          card != null &&
+          pool.length >= 2 &&
+          !needsReadingFirst &&
+          (days < recognitionMaxReps ||
+              (card.lapses > 0 && card.stability < 3.0));
+
+      if (needsReadingFirst) {
         final choices = _recognitionChoices(wTask.item, pool, rng);
         if (choices.length >= 2) {
           tasks.add(RecognitionTask(
             wTask.item,
             choices: choices,
-            audioPrompt: recIndex.isEven,
-            due: false,
+            audioPrompt: recIndex.isOdd,
+            due: wTask.due,
+            recordToFsrs: true,
           ));
           recIndex += 1;
+        } else {
+          tasks.add(wTask);
         }
+      } else {
+        if (needsReadingWarmup) {
+          final choices = _recognitionChoices(wTask.item, pool, rng);
+          if (choices.length >= 2) {
+            tasks.add(RecognitionTask(
+              wTask.item,
+              choices: choices,
+              audioPrompt: recIndex.isOdd,
+              due: false,
+            ));
+            recIndex += 1;
+          }
+        }
+        tasks.add(wTask);
       }
-      tasks.add(wTask);
       if (i < shown.length) tasks.add(shown[i]);
     }
     final pairable = learnedItems.isEmpty ? 0 : others.length;
@@ -203,12 +253,16 @@ class ReviewPlan {
 
   /// Focused extra practice on the learner's hardest items (most lapses, then
   /// lowest stability / highest difficulty), even when nothing is due today.
-  /// Marks every task as non-due so daily goals stay accurate.
+  /// Weak kana with high lapses or low stability train reading first before
+  /// blank-canvas writing. Marks every task as non-due so daily goals stay accurate.
   factory ReviewPlan.weakPoints({
     required List<StudyItem> learnedItems,
     required Map<String, FsrsCard> cards,
     required List<WordEntry> words,
+    List<StudyItem> distractorPool = const <StudyItem>[],
+    bool includeRecognition = true,
     int limit = 8,
+    Random? random,
   }) {
     final itemsById = <String, StudyItem>{
       for (final item in learnedItems) item.id: item,
@@ -229,11 +283,31 @@ class ReviewPlan {
         return b.difficulty.compareTo(a.difficulty);
       });
 
+    final rng = random ?? Random(42);
+    final pool = distractorPool.isNotEmpty ? distractorPool : learnedItems;
     final tasks = <ReviewTask>[];
+    var recIdx = 0;
     for (final card in candidates) {
       if (tasks.length >= limit) break;
       final item = itemsById[card.itemId];
       if (item != null) {
+        final preferReading = includeRecognition &&
+            pool.length >= 2 &&
+            (card.lapses > 0 || card.stability < 3.0);
+        if (preferReading) {
+          final choices = _recognitionChoices(item, pool, rng);
+          if (choices.length >= 2) {
+            tasks.add(RecognitionTask(
+              item,
+              choices: choices,
+              audioPrompt: recIdx.isOdd,
+              due: false,
+              recordToFsrs: true,
+            ));
+            recIdx += 1;
+            continue;
+          }
+        }
         tasks.add(WritingTask(item, due: false));
         continue;
       }
@@ -251,6 +325,27 @@ class ReviewPlan {
     }
 
     return ReviewPlan._(List<ReviewTask>.unmodifiable(tasks), 0);
+  }
+
+  static Map<String, int> _distinctSuccessfulDays(List<ReviewEvent> reviews) {
+    final daysByItem = <String, Set<CivilDate>>{};
+    for (final r in reviews) {
+      if (r.rating == FsrsRating.again) continue;
+      daysByItem.putIfAbsent(r.itemId, () => <CivilDate>{}).add(r.localDate);
+    }
+    return <String, int>{
+      for (final entry in daysByItem.entries) entry.key: entry.value.length,
+    };
+  }
+
+  static int _effectiveProgressDays(
+    String itemId,
+    FsrsCard? card,
+    Map<String, int> goodDaysByItem,
+  ) {
+    final fromLog = goodDaysByItem[itemId];
+    if (fromLog != null) return fromLog;
+    return card?.reps ?? 0;
   }
 
   static List<StudyItem> _recognitionChoices(
