@@ -390,6 +390,8 @@ const Map<String, String> esBundle = <String, String>{
   'fixation.phase_write': 'Escribir de memoria',
   'fixation.listen_pick': 'Escucha y toca el kana correcto.',
   'fixation.read_pick': '¿Cuál es el sonido de este kana?',
+  'fixation.word_intro_prompt':
+      'Palabra nueva con los kanas que acabas de aprender',
   'fixation.word_prompt': '¿Qué significa esta palabra?',
   'fixation.write_prompt': 'Escribe de memoria (orden mezclado).',
   'fixation.requeued':

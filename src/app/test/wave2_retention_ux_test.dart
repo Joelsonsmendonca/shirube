@@ -6,6 +6,7 @@ import 'package:shirube_app/src/screens/kana_sprint_screen.dart';
 import 'package:shirube_app/src/screens/kana_studio_screen.dart';
 import 'package:shirube_app/src/screens/review_session_screen.dart';
 import 'package:shirube_app/src/screens/visual_cues_screen.dart';
+import 'package:shirube_app/src/screens/word_practice_screen.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
 import 'package:shirube_app/src/services/local_store.dart';
@@ -13,6 +14,7 @@ import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
 import 'package:shirube_app/src/widgets/mnemonic_visual_overlay.dart';
+import 'package:shirube_app/src/widgets/word_visual_badge.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import 'support/test_content.dart';
@@ -212,5 +214,27 @@ void main() {
     await tester.tap(find.text('Ver dica visual'));
     await tester.pumpAndSettle();
     expect(find.text('Esconder dica'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Quick word session teaches unseen words (e.g. iie) with WordVisualBadge before quizzing',
+      (tester) async {
+    final c = await _createController();
+    addTearDown(c.dispose);
+    final rowA =
+        c.catalog.batches.firstWhere((b) => b.id == 'ja:hiragana:row_a');
+    await c.markBatchCompleted(rowA);
+
+    final iie = c.content.words.firstWhere((w) => w.id == 'ja:word:iie');
+    final session = c.createQuickWordSession(<WordEntry>[iie]);
+    await tester.pumpWidget(
+      _wrap(WordPracticeScreen(controller: c, session: session)),
+    );
+    await tester.pumpAndSettle();
+
+    // Unseen word opens on WordExploreStep with visual badge + meaning first!
+    expect(find.byType(WordVisualBadge), findsOneWidget);
+    expect(find.text(iie.translationFor('pt-BR')), findsOneWidget);
+    expect(find.text('Começar exercícios'), findsOneWidget);
   });
 }

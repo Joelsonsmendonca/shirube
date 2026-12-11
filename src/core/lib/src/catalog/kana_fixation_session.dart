@@ -28,6 +28,17 @@ final class RecognitionFixationStep extends FixationStep {
   FixationPhase get phase => FixationPhase.recognition;
 }
 
+/// Introduces an unseen real word (visual cue, reading, audio, and meaning)
+/// before testing it inside a batch fixation round.
+final class MiniWordIntroStep extends FixationStep {
+  const MiniWordIntroStep({required this.word});
+
+  final WordEntry word;
+
+  @override
+  FixationPhase get phase => FixationPhase.miniWords;
+}
+
 /// Read a real word built strictly from known symbols + this batch.
 final class MiniWordFixationStep extends FixationStep {
   const MiniWordFixationStep({
@@ -81,6 +92,7 @@ class BatchFixationSession {
     required List<StudyItem> distractorPool,
     required Set<String> knownSymbols,
     required List<WordEntry> words,
+    Set<String> knownWordIds = const <String>{},
     List<StudyItem> previousItems = const <StudyItem>[],
     Map<String, FsrsCard> cards = const <String, FsrsCard>{},
     int maxInterleave = 3,
@@ -142,15 +154,20 @@ class BatchFixationSession {
       ..shuffle(rng);
     final pickedWords = relevant.take(4).toList();
     final wordDistractorSource = unlockable.length >= 4 ? unlockable : words;
+    final quizSteps = <MiniWordFixationStep>[];
     for (final word in pickedWords) {
       final others = wordDistractorSource.where((w) => w.id != word.id).toList()
         ..shuffle(rng);
       if (others.isEmpty) continue;
-      queue.add(MiniWordFixationStep(
+      if (!knownWordIds.contains(word.id)) {
+        queue.add(MiniWordIntroStep(word: word));
+      }
+      quizSteps.add(MiniWordFixationStep(
         word: word,
         distractorWords: others.take(3).toList(),
       ));
     }
+    queue.addAll(quizSteps);
 
     // Phase 3: Shuffled freehand write of batch + interleaved prior items.
     final writeItems = List<StudyItem>.of(combinedForPractice)..shuffle(rng);

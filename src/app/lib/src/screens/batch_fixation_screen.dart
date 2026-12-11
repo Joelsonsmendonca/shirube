@@ -8,6 +8,10 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/kana_mora_bar.dart';
+import '../widgets/kanjivg_glyph_view.dart';
+import '../widgets/mnemonic_visual_overlay.dart';
+import '../widgets/word_visual_badge.dart';
 
 /// Closing 60-90s shuffled lock-in round at the end of a Kana Studio batch:
 /// 1. Shuffled sound <-> kana recognition,
@@ -39,7 +43,9 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
   bool _isDrawing = false;
 
   String? _selectedAnswer;
+  bool _confirmed = false;
   bool? _wasRight;
+  bool _hintVisible = false;
   String? _requeueNote;
 
   @override
@@ -56,14 +62,21 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
       _ghostHintVisible = false;
       _comparison = null;
       _selectedAnswer = null;
+      _confirmed = false;
       _wasRight = null;
+      _hintVisible = false;
     });
     final step = _session.currentStep;
     switch (step) {
       case RecognitionFixationStep(:final item, :final audioPrompt):
+        final loaded = await widget.controller.loadGlyphForItem(item);
+        if (!mounted) return;
+        setState(() => _glyph = loaded);
         if (audioPrompt) {
           await widget.controller.playItemAudio(item);
         }
+      case MiniWordIntroStep(:final word):
+        await widget.controller.playWordAudio(word.id);
       case MiniWordFixationStep(:final word):
         await widget.controller.playWordAudio(word.id);
       case WriteFixationStep(:final item):
@@ -76,24 +89,54 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
     }
   }
 
-  Future<void> _pickChoice({
-    required String pickedKey,
-    required bool isCorrect,
-  }) async {
-    if (_selectedAnswer != null) return;
+  void _selectChoice(String pickedKey) {
+    if (_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() => _selectedAnswer = pickedKey);
+  }
+
+  void _confirmChoice() {
+    final step = _session.currentStep;
+    final picked = _selectedAnswer;
+    if (picked == null || _confirmed) return;
+    bool isCorrect = false;
+    switch (step) {
+      case RecognitionFixationStep(:final item):
+        isCorrect = picked == item.id;
+        unawaited(widget.controller.playItemAudio(item));
+      case MiniWordFixationStep(:final word):
+        isCorrect =
+            picked == step.correctMeaningFor(widget.controller.uiLocale);
+        unawaited(widget.controller.playWordAudio(word.id));
+      case MiniWordIntroStep() || WriteFixationStep() || null:
+        return;
+    }
     unawaited(
       isCorrect ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
     );
     setState(() {
-      _selectedAnswer = pickedKey;
+      _confirmed = true;
       _wasRight = isCorrect;
+      if (!isCorrect) _hintVisible = true;
       _requeueNote =
           isCorrect ? null : widget.controller.t('fixation.requeued');
     });
-    await Future<void>.delayed(Duration(milliseconds: isCorrect ? 420 : 850));
-    if (!mounted) return;
+  }
+
+  Future<void> _continueChoiceStep() async {
+    if (!_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
     setState(() {
-      _session.recordOutcome(correct: isCorrect);
+      _session.recordOutcome(correct: _wasRight == true);
+    });
+    await _prepareCurrentStep();
+  }
+
+  Future<void> _advanceIntroStep() async {
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _requeueNote = null;
+      _session.recordOutcome(correct: true);
     });
     await _prepareCurrentStep();
   }
@@ -248,21 +291,39 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                 alignment: Alignment.topCenter,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 540),
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        if (_requeueNote != null) _requeuePill(palette),
-                        switch (step) {
-                          RecognitionFixationStep() =>
-                            _buildRecognition(c, palette, step),
-                          MiniWordFixationStep() =>
-                            _buildMiniWord(c, palette, step),
-                          WriteFixationStep() => const SizedBox.shrink(),
-                        },
-                      ],
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
+                              if (_requeueNote != null) _requeuePill(palette),
+                              switch (step) {
+                                RecognitionFixationStep() =>
+                                  _buildRecognition(c, palette, step),
+                                MiniWordIntroStep() =>
+                                  _buildMiniWordIntro(c, palette, step),
+                                MiniWordFixationStep() =>
+                                  _buildMiniWord(c, palette, step),
+                                WriteFixationStep() => const SizedBox.shrink(),
+                              },
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+                        decoration: BoxDecoration(
+                          color: palette.sheetSurface,
+                          border:
+                              Border(top: BorderSide(color: palette.hairline)),
+                        ),
+                        child: _buildChoiceFooter(c, palette, step),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -283,16 +344,73 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
         ),
       );
 
+  Widget _buildChoiceFooter(
+    AppController c,
+    ShirubePalette palette,
+    FixationStep step,
+  ) {
+    if (step is MiniWordIntroStep) {
+      return FilledButton(
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+        onPressed: _advanceIntroStep,
+        child: Text(c.t('lesson.next')),
+      );
+    }
+    if (_confirmed) {
+      final answerText = switch (step) {
+        RecognitionFixationStep(:final item) =>
+          '${item.symbol} (${item.reading})',
+        MiniWordFixationStep(:final word) =>
+          '${word.text} — ${step.correctMeaningFor(c.uiLocale)}',
+        _ => '',
+      };
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            _wasRight == true
+                ? '${c.t('review.recognition_right')} $answerText'
+                : c.t('review.recognition_wrong',
+                    <String, Object>{'answer': answerText}),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+              color: _wasRight == true
+                  ? palette.strokeOverlayMatch
+                  : palette.hankoSeal,
+            ),
+          ),
+          const SizedBox(height: 10),
+          FilledButton(
+            style:
+                FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+            onPressed: _continueChoiceStep,
+            child: Text(c.t('lesson.next')),
+          ),
+        ],
+      );
+    }
+    return FilledButton(
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+      onPressed: _selectedAnswer == null ? null : _confirmChoice,
+      child: Text(c.t('lesson.check')),
+    );
+  }
+
   Widget _buildRecognition(
     AppController c,
     ShirubePalette palette,
     RecognitionFixationStep step,
   ) {
+    final hasIllustration =
+        MnemonicVisualOverlay.hasCustomIllustration(step.item.symbol);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: palette.sheetSurface,
             borderRadius: BorderRadius.circular(16),
@@ -306,7 +424,7 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                     : c.t('fixation.read_pick'),
                 style: TextStyle(fontSize: 14, color: palette.inkSecondary),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               if (step.audioPrompt)
                 FilledButton.tonalIcon(
                   onPressed: () => c.playItemAudio(step.item),
@@ -314,53 +432,101 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                   label: Text(c.t('study.replay_audio')),
                 )
               else
+                Stack(
+                  alignment: Alignment.center,
+                  children: <Widget>[
+                    if (_hintVisible && hasIllustration)
+                      MnemonicVisualOverlay(
+                        symbol: step.item.symbol,
+                        size: 120,
+                      ),
+                    if (_hintVisible && _glyph != null)
+                      KanjiVgGlyphView(
+                        glyph: _glyph,
+                        fallbackSymbol: step.item.symbol,
+                        size: 120,
+                      )
+                    else
+                      Text(
+                        step.item.symbol,
+                        style: TextStyle(
+                          fontFamily: 'NotoSerifJP',
+                          fontSize: 66,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                  ],
+                ),
+              if (_hintVisible) ...<Widget>[
+                const SizedBox(height: 10),
                 Text(
-                  step.item.symbol,
+                  c.mnemonicForItem(step.item),
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'NotoSerifJP',
-                    fontSize: 68,
+                    fontSize: 13.5,
+                    height: 1.4,
                     color: palette.inkPrimary,
                   ),
                 ),
+              ],
+              if (!_confirmed) ...<Widget>[
+                const SizedBox(height: 6),
+                TextButton.icon(
+                  onPressed: () => setState(() => _hintVisible = !_hintVisible),
+                  icon: Icon(
+                    _hintVisible
+                        ? Icons.visibility_off_outlined
+                        : Icons.lightbulb_outline_rounded,
+                    size: 17,
+                  ),
+                  label: Text(
+                    _hintVisible
+                        ? c.t('sprint.hide_hint')
+                        : c.t('sprint.hint_button'),
+                  ),
+                ),
+              ],
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         GridView.count(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           crossAxisCount: 2,
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
-          childAspectRatio: 2.2,
+          childAspectRatio: 2.3,
           children: step.choices.map((choice) {
             final selected = _selectedAnswer == choice.id;
             final isTarget = choice.id == step.item.id;
             Color? bg;
             Color border = palette.hairline;
-            if (_selectedAnswer != null) {
+            double width = 1.5;
+            if (_confirmed) {
               if (isTarget) {
                 bg = palette.strokeOverlayMatch.withValues(alpha: 0.2);
                 border = palette.strokeOverlayMatch;
+                width = 2;
               } else if (selected) {
                 bg = palette.hankoSeal.withValues(alpha: 0.2);
                 border = palette.hankoSeal;
+                width = 2;
               }
+            } else if (selected) {
+              bg = palette.accentIndigo.withValues(alpha: 0.18);
+              border = palette.accentIndigo;
+              width = 2;
             }
             return InkWell(
               borderRadius: BorderRadius.circular(12),
-              onTap: _selectedAnswer == null
-                  ? () => _pickChoice(
-                        pickedKey: choice.id,
-                        isCorrect: isTarget,
-                      )
-                  : null,
+              onTap: _confirmed ? null : () => _selectChoice(choice.id),
               child: Container(
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: bg ?? palette.sheetSurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: border, width: 1.5),
+                  border: Border.all(color: border, width: width),
                 ),
                 child: Text(
                   step.audioPrompt ? choice.symbol : choice.reading,
@@ -379,6 +545,68 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
     );
   }
 
+  Widget _buildMiniWordIntro(
+    AppController c,
+    ShirubePalette palette,
+    MiniWordIntroStep step,
+  ) {
+    final word = step.word;
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: palette.sheetSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: palette.hairline),
+      ),
+      child: Column(
+        children: <Widget>[
+          Text(
+            c.t('fixation.word_intro_prompt'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: palette.inkSecondary),
+          ),
+          const SizedBox(height: 16),
+          WordVisualBadge(word: word, size: 74),
+          const SizedBox(height: 16),
+          KanaMoraBar(
+            controller: c,
+            wordText: word.text,
+            fontSize: 36,
+            showReadingSublabel: true,
+            alignment: WrapAlignment.center,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            c.t('words.tap_kana_hint'),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: palette.inkSecondary),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            word.translationFor(c.uiLocale),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: palette.inkPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            word.reading,
+            style: TextStyle(fontSize: 14, color: palette.inkSecondary),
+          ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: () => c.playWordAudio(word.id),
+            icon: const Icon(Icons.volume_up_rounded, size: 18),
+            label: Text(c.t('study.replay_audio')),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMiniWord(
     AppController c,
     ShirubePalette palette,
@@ -390,7 +618,7 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: palette.sheetSurface,
             borderRadius: BorderRadius.circular(16),
@@ -403,6 +631,10 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                 style: TextStyle(fontSize: 14, color: palette.inkSecondary),
               ),
               const SizedBox(height: 12),
+              if (_hintVisible || _confirmed) ...<Widget>[
+                WordVisualBadge(word: step.word, size: 54),
+                const SizedBox(height: 10),
+              ],
               Text(
                 step.word.text,
                 style: TextStyle(
@@ -411,41 +643,72 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                   color: palette.inkPrimary,
                 ),
               ),
+              if (_hintVisible || _confirmed) ...<Widget>[
+                const SizedBox(height: 4),
+                Text(
+                  step.word.reading,
+                  style: TextStyle(fontSize: 14, color: palette.inkSecondary),
+                ),
+              ],
               const SizedBox(height: 10),
-              TextButton.icon(
-                onPressed: () => c.playWordAudio(step.word.id),
-                icon: const Icon(Icons.volume_up_rounded, size: 18),
-                label: Text(c.t('study.replay_audio')),
+              Wrap(
+                spacing: 8,
+                alignment: WrapAlignment.center,
+                children: <Widget>[
+                  TextButton.icon(
+                    onPressed: () => c.playWordAudio(step.word.id),
+                    icon: const Icon(Icons.volume_up_rounded, size: 18),
+                    label: Text(c.t('study.replay_audio')),
+                  ),
+                  if (!_confirmed)
+                    TextButton.icon(
+                      onPressed: () =>
+                          setState(() => _hintVisible = !_hintVisible),
+                      icon: Icon(
+                        _hintVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.lightbulb_outline_rounded,
+                        size: 17,
+                      ),
+                      label: Text(
+                        _hintVisible
+                            ? c.t('sprint.hide_hint')
+                            : c.t('sprint.hint_button'),
+                      ),
+                    ),
+                ],
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         for (final opt in options) ...<Widget>[
           Builder(builder: (context) {
             final selected = _selectedAnswer == opt;
             final isTarget = opt == correct;
             Color? bg;
             Color border = palette.hairline;
-            if (_selectedAnswer != null) {
+            double width = 1.5;
+            if (_confirmed) {
               if (isTarget) {
                 bg = palette.strokeOverlayMatch.withValues(alpha: 0.2);
                 border = palette.strokeOverlayMatch;
+                width = 2;
               } else if (selected && _wasRight == false) {
                 bg = palette.hankoSeal.withValues(alpha: 0.2);
                 border = palette.hankoSeal;
+                width = 2;
               }
+            } else if (selected) {
+              bg = palette.accentIndigo.withValues(alpha: 0.18);
+              border = palette.accentIndigo;
+              width = 2;
             }
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: InkWell(
                 borderRadius: BorderRadius.circular(12),
-                onTap: _selectedAnswer == null
-                    ? () => _pickChoice(
-                          pickedKey: opt,
-                          isCorrect: isTarget,
-                        )
-                    : null,
+                onTap: _confirmed ? null : () => _selectChoice(opt),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,
@@ -454,7 +717,7 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
                   decoration: BoxDecoration(
                     color: bg ?? palette.sheetSurface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: border, width: 1.5),
+                    border: Border.all(color: border, width: width),
                   ),
                   child: Text(
                     opt,

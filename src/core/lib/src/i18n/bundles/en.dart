@@ -380,6 +380,7 @@ const Map<String, String> enBundle = <String, String>{
   'fixation.phase_write': 'Write from memory',
   'fixation.listen_pick': 'Listen and pick the right kana.',
   'fixation.read_pick': 'Which sound is this kana?',
+  'fixation.word_intro_prompt': 'New word built from the kana you just learned',
   'fixation.word_prompt': 'What does this word mean?',
   'fixation.write_prompt': 'Write from memory (shuffled order).',
   'fixation.requeued': 'Added back to this round so you get another try.',

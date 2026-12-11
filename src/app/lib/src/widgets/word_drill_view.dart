@@ -3,6 +3,7 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import 'exercise_view.dart';
+import 'word_visual_badge.dart';
 
 /// A practice question about one word, in words practice and in review.
 class WordDrillView extends StatelessWidget {
@@ -69,20 +70,31 @@ class WordDrillFeedback extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
-    return ExerciseFeedback(
-      controller: c,
-      exercise: drill.exercise,
-      answered: answered,
-      onNext: onNext,
-      answerText: drill.kind == WordDrillKind.build ||
-              drill.kind == WordDrillKind.context
-          ? word.text
-          : null,
-      why: c.t('lesson.word_reading', <String, Object>{
-        'surface': word.text,
-        'reading': word.reading,
-        'meaning': word.translationFor(c.uiLocale),
-      }),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(top: 4, right: 12),
+          child: WordVisualBadge(word: word, size: 42),
+        ),
+        Expanded(
+          child: ExerciseFeedback(
+            controller: c,
+            exercise: drill.exercise,
+            answered: answered,
+            onNext: onNext,
+            answerText: drill.kind == WordDrillKind.build ||
+                    drill.kind == WordDrillKind.context
+                ? word.text
+                : null,
+            why: c.t('lesson.word_reading', <String, Object>{
+              'surface': word.text,
+              'reading': word.reading,
+              'meaning': word.translationFor(c.uiLocale),
+            }),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -305,6 +305,7 @@ class AppController extends ChangeNotifier {
       cards: _cards,
       distractorPool: pool,
       knownSymbols: knownSymbols,
+      knownWordIds: readWordIds,
       words: content.words,
     );
   }
@@ -358,6 +359,7 @@ class AppController extends ChangeNotifier {
         targets,
         pool: unlockedMiniWords,
         fallbackPool: content.words,
+        knownWordIds: readWordIds,
         seed: _reviews.length,
       );
 

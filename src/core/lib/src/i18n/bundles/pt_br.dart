@@ -389,6 +389,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'fixation.phase_write': 'Escrever de memória',
   'fixation.listen_pick': 'Ouça e toque no kana certo.',
   'fixation.read_pick': 'Qual é o som deste kana?',
+  'fixation.word_intro_prompt': 'Nova palavra com os kanas que você aprendeu',
   'fixation.word_prompt': 'O que significa esta palavra?',
   'fixation.write_prompt': 'Escreva de memória (fora de ordem).',
   'fixation.requeued':

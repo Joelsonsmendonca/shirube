@@ -417,4 +417,75 @@ void main() {
       expect(freehandOrder, isNot(equals(rowKa.map((i) => i.id).toList())));
     });
   });
+
+  group('Teach-before-test for unseen words in Fixation and Quick Word Session',
+      () {
+    final rowA = catalog.batches
+        .firstWhere((b) => b.id == 'ja:hiragana:row_a')
+        .itemIds
+        .map((id) => catalog.items.firstWhere((i) => i.id == id))
+        .toList();
+
+    test(
+        'BatchFixationSession introduces unseen mini-words before quizzing them',
+        () {
+      final session = BatchFixationSession.build(
+        batchItems: rowA,
+        distractorPool: rowA,
+        knownSymbols: rowA.map((i) => i.symbol).toSet(),
+        words: content.words,
+        knownWordIds: const <String>{},
+        random: Random(7),
+      );
+
+      final introduced = <String>{};
+      var sawQuiz = false;
+      while (!session.isComplete) {
+        final step = session.currentStep!;
+        if (step is MiniWordIntroStep) {
+          introduced.add(step.word.id);
+        } else if (step is MiniWordFixationStep) {
+          sawQuiz = true;
+          expect(
+            introduced.contains(step.word.id),
+            isTrue,
+            reason:
+                'Word ${step.word.text} was quizzed before being introduced!',
+          );
+        }
+        session.recordOutcome(correct: true);
+      }
+      expect(sawQuiz, isTrue);
+    });
+
+    test(
+        'WordPracticeSession.quickSession introduces unseen words via WordExploreStep before drilling',
+        () {
+      final targets = content.words.take(4).toList();
+      final session = WordPracticeSession.quickSession(
+        targets,
+        pool: content.words,
+        knownWordIds: <String>{targets.first.id},
+      );
+
+      final explored = <String>{targets.first.id};
+      while (!session.finished) {
+        final step = session.current;
+        if (step is WordExploreStep) {
+          explored.add(step.word.id);
+          session.next();
+        } else if (step is WordDrillStep) {
+          expect(
+            explored.contains(step.word.id),
+            isTrue,
+            reason:
+                'Unseen word ${step.word.text} was drilled before WordExploreStep!',
+          );
+          session.answer(correct: true);
+          session.next();
+        }
+      }
+      expect(explored, hasLength(4));
+    });
+  });
 }
