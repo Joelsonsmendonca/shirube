@@ -1,0 +1,3 @@
+- Ritmo tranquilo con Comprobar -> Continuar en todos los ejercicios de opción múltiple y en el test de nivel.
+- Sesión rápida de palabras más clara (Siguiente palabra, contador en el título y emblema visual al escribir) y confirmación al salir.
+- Textos sin tecnicismos, botón Cuaderno sin duplicar en Inicio y capturas actualizadas.
