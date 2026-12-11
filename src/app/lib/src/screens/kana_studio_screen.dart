@@ -47,7 +47,8 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
 
   // Cue-check mini-quiz state
   List<StudyItem> _cueCheckChoices = const <StudyItem>[];
-  String? _cueCheckSelectedId;
+  StudyItem? _cueCheckSelected;
+  bool _cueCheckConfirmed = false;
   bool? _cueCheckWasRight;
   bool _cueCheckHintVisible = false;
 
@@ -88,7 +89,8 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       _freehandCueHintVisible = false;
       _freehandComparison = null;
       _visualCueVisible = true;
-      _cueCheckSelectedId = null;
+      _cueCheckSelected = null;
+      _cueCheckConfirmed = false;
       _cueCheckWasRight = null;
       _cueCheckHintVisible = false;
       _cueCheckChoices = phase == KanaStudioPhase.cueCheck
@@ -198,26 +200,30 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     unawaited(_prepareCurrentStep());
   }
 
-  Future<void> _pickCueCheck(StudyItem option) async {
-    if (_cueCheckSelectedId != null) return;
+  void _selectCueCheck(StudyItem option) {
+    if (_cueCheckConfirmed) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() => _cueCheckSelected = option);
+  }
+
+  void _confirmCueCheck() {
+    final option = _cueCheckSelected;
+    if (option == null || _cueCheckConfirmed) return;
     final correct = option.id == _currentItem.id;
     unawaited(
       correct ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
     );
     setState(() {
-      _cueCheckSelectedId = option.id;
+      _cueCheckConfirmed = true;
       _cueCheckWasRight = correct;
       if (!correct) _cueCheckHintVisible = true;
     });
     unawaited(widget.controller.playItemAudio(_currentItem));
-    if (correct) {
-      await Future<void>.delayed(const Duration(milliseconds: 420));
-      if (!mounted) return;
-      _advanceCueCheck(correct: true);
-    }
   }
 
-  void _advanceCueCheck({required bool correct}) {
+  void _advanceCueCheck() {
+    if (!_cueCheckConfirmed) return;
+    final correct = _cueCheckWasRight == true;
     setState(() {
       _requeueBanner = correct ? null : widget.controller.t('review.requeued');
       _session.recordCueCheck(correct: correct);
@@ -240,8 +246,10 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       case KanaStudioPhase.visualCue:
         _advanceVisualCue();
       case KanaStudioPhase.cueCheck:
-        if (_cueCheckWasRight == false) {
-          _advanceCueCheck(correct: false);
+        if (_cueCheckConfirmed) {
+          _advanceCueCheck();
+        } else if (_cueCheckSelected != null) {
+          _confirmCueCheck();
         }
       case KanaStudioPhase.guided:
         if (_guidedComplete) _advanceGuided();
@@ -855,7 +863,6 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     required ShirubePalette palette,
   }) {
     final item = _currentItem;
-    final answeredWrong = _cueCheckWasRight == false;
     final showIllustration = _cueCheckHintVisible &&
         MnemonicVisualOverlay.hasCustomIllustration(item.symbol);
 
@@ -863,165 +870,207 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              if (_requeueBanner != null) _buildRequeueBanner(palette),
-              Text(
-                c.t('study.cue_check_subtitle'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13.5, color: palette.inkSecondary),
-              ),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: palette.sheetSurface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: palette.hairline),
-                ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
+                    if (_requeueBanner != null) _buildRequeueBanner(palette),
                     Text(
-                      c.t('study.cue_check_prompt'),
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: palette.inkSecondary,
+                      c.t('study.cue_check_subtitle'),
+                      textAlign: TextAlign.center,
+                      style:
+                          TextStyle(fontSize: 13, color: palette.inkSecondary),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: palette.sheetSurface,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: palette.hairline),
+                      ),
+                      child: Column(
+                        children: <Widget>[
+                          Text(
+                            c.t('study.cue_check_prompt'),
+                            style: TextStyle(
+                              fontSize: 14.5,
+                              color: palette.inkSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Stack(
+                            alignment: Alignment.center,
+                            children: <Widget>[
+                              if (showIllustration)
+                                MnemonicVisualOverlay(
+                                  symbol: item.symbol,
+                                  size: 116,
+                                ),
+                              if (showIllustration && _glyph != null)
+                                KanjiVgGlyphView(
+                                  glyph: _glyph,
+                                  fallbackSymbol: item.symbol,
+                                  size: 116,
+                                )
+                              else
+                                Text(
+                                  item.symbol,
+                                  style: TextStyle(
+                                    fontFamily: 'NotoSerifJP',
+                                    fontSize: 64,
+                                    height: 1.05,
+                                    color: palette.inkPrimary,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          if (_cueCheckHintVisible) ...<Widget>[
+                            Text(
+                              c.mnemonicForItem(item),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 14,
+                                height: 1.42,
+                                color: palette.inkPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                          ],
+                          if (!_cueCheckConfirmed)
+                            TextButton.icon(
+                              onPressed: () => setState(
+                                () => _cueCheckHintVisible =
+                                    !_cueCheckHintVisible,
+                              ),
+                              icon: Icon(
+                                _cueCheckHintVisible
+                                    ? Icons.visibility_off_outlined
+                                    : Icons.lightbulb_outline_rounded,
+                                size: 17,
+                              ),
+                              label: Text(
+                                _cueCheckHintVisible
+                                    ? c.t('sprint.hide_hint')
+                                    : c.t('sprint.hint_button'),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 12),
-                    Stack(
-                      alignment: Alignment.center,
-                      children: <Widget>[
-                        if (showIllustration)
-                          MnemonicVisualOverlay(
-                            symbol: item.symbol,
-                            size: 138,
+                    GridView.count(
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      childAspectRatio: 2.35,
+                      children: _cueCheckChoices.map((opt) {
+                        final isTarget = opt.id == item.id;
+                        final isSelected = _cueCheckSelected?.id == opt.id;
+                        Color border = palette.hairline;
+                        Color? fill;
+                        double width = 1;
+                        if (_cueCheckConfirmed) {
+                          if (isTarget) {
+                            border = palette.strokeOverlayMatch;
+                            fill = palette.strokeOverlayMatch
+                                .withValues(alpha: 0.16);
+                            width = 2;
+                          } else if (isSelected) {
+                            border = palette.hankoSeal;
+                            fill = palette.hankoSeal.withValues(alpha: 0.16);
+                            width = 2;
+                          }
+                        } else if (isSelected) {
+                          border = palette.accentIndigo;
+                          fill = palette.accentIndigo.withValues(alpha: 0.16);
+                          width = 2;
+                        }
+                        return Material(
+                          color: fill ?? palette.sheetSurface,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            side: BorderSide(color: border, width: width),
                           ),
-                        if (showIllustration && _glyph != null)
-                          KanjiVgGlyphView(
-                            glyph: _glyph,
-                            fallbackSymbol: item.symbol,
-                            size: 138,
-                          )
-                        else
-                          Text(
-                            item.symbol,
-                            style: TextStyle(
-                              fontFamily: 'NotoSerifJP',
-                              fontSize: 74,
-                              height: 1.05,
-                              color: palette.inkPrimary,
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: _cueCheckConfirmed
+                                ? null
+                                : () => _selectCueCheck(opt),
+                            child: Center(
+                              child: Text(
+                                opt.reading,
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w600,
+                                  color: palette.inkPrimary,
+                                ),
+                              ),
                             ),
                           ),
-                      ],
+                        );
+                      }).toList(),
                     ),
-                    const SizedBox(height: 10),
-                    if (_cueCheckHintVisible) ...<Widget>[
-                      Text(
-                        c.mnemonicForItem(item),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.42,
-                          color: palette.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                    ],
-                    if (!answeredWrong)
-                      TextButton.icon(
-                        onPressed: () => setState(
-                          () => _cueCheckHintVisible = !_cueCheckHintVisible,
-                        ),
-                        icon: Icon(
-                          _cueCheckHintVisible
-                              ? Icons.visibility_off_outlined
-                              : Icons.lightbulb_outline_rounded,
-                          size: 17,
-                        ),
-                        label: Text(
-                          _cueCheckHintVisible
-                              ? c.t('sprint.hide_hint')
-                              : c.t('sprint.hint_button'),
-                        ),
-                      ),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 2.1,
-                children: _cueCheckChoices.map((opt) {
-                  final isTarget = opt.id == item.id;
-                  final isPicked = _cueCheckSelectedId == opt.id;
-                  Color border = palette.hairline;
-                  if (_cueCheckSelectedId != null && isTarget) {
-                    border = palette.strokeOverlayMatch;
-                  } else if (_cueCheckSelectedId != null &&
-                      isPicked &&
-                      !isTarget) {
-                    border = palette.hankoSeal;
-                  }
-                  return Material(
-                    color: palette.sheetSurface,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      side: BorderSide(
-                        color: border,
-                        width: _cueCheckSelectedId != null &&
-                                (isTarget || isPicked)
-                            ? 2
-                            : 1,
-                      ),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: _cueCheckSelectedId != null
-                          ? null
-                          : () => _pickCueCheck(opt),
-                      child: Center(
-                        child: Text(
-                          opt.reading,
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w600,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
+            ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+              decoration: BoxDecoration(
+                color: palette.sheetSurface,
+                border: Border(top: BorderSide(color: palette.hairline)),
               ),
-              if (answeredWrong) ...<Widget>[
-                const SizedBox(height: 14),
-                Text(
-                  c.t('review.recognition_wrong', <String, Object>{
-                    'answer': '${item.symbol} (${item.reading})',
-                  }),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: palette.hankoSeal,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                FilledButton(
-                  onPressed: () => _advanceCueCheck(correct: false),
-                  child: Text(c.t('lesson.next')),
-                ),
-              ],
-            ],
-          ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (_cueCheckConfirmed) ...<Widget>[
+                    Text(
+                      _cueCheckWasRight == true
+                          ? '${c.t('review.recognition_right')} ${item.symbol} (${item.reading})'
+                          : c.t('review.recognition_wrong', <String, Object>{
+                              'answer': '${item.symbol} (${item.reading})',
+                            }),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w600,
+                        color: _cueCheckWasRight == true
+                            ? palette.strokeOverlayMatch
+                            : palette.hankoSeal,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(46),
+                      ),
+                      onPressed: _advanceCueCheck,
+                      child: Text(c.t('lesson.next')),
+                    ),
+                  ] else
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(46),
+                      ),
+                      onPressed:
+                          _cueCheckSelected == null ? null : _confirmCueCheck,
+                      child: Text(c.t('lesson.check')),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

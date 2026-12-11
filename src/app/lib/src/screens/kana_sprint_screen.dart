@@ -9,9 +9,9 @@ import '../theme/shirube_theme.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
 
-/// Fast 1-2 minute sight-reading sprint (kana <-> sound) strictly over studied
-/// characters, with instant visual-hint peek when a blank hits and automatic
-/// intra-session requeue on mistakes.
+/// Calm sight-reading practice (kana <-> sound) over studied characters, with
+/// explicit Confirm -> Continue controls so audio never overlaps and mistakes
+/// requeue smoothly inside the session.
 class KanaSprintScreen extends StatefulWidget {
   const KanaSprintScreen({
     super.key,
@@ -29,7 +29,8 @@ class KanaSprintScreen extends StatefulWidget {
 class _KanaSprintScreenState extends State<KanaSprintScreen> {
   late KanaSprintScope _scope;
   late KanaSprintSession _session;
-  String? _selectedId;
+  StudyItem? _selectedOption;
+  bool _confirmed = false;
   bool? _wasRight;
   bool _hintVisible = false;
   bool _usedHintOnCurrent = false;
@@ -56,7 +57,8 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
   Future<void> _prepareCurrent() async {
     final current = _session.current;
     setState(() {
-      _selectedId = null;
+      _selectedOption = null;
+      _confirmed = false;
       _wasRight = null;
       _hintVisible = false;
       _usedHintOnCurrent = false;
@@ -87,15 +89,23 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
     }
   }
 
-  Future<void> _pick(StudyItem option) async {
+  void _selectOption(StudyItem option) {
+    if (_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() => _selectedOption = option);
+  }
+
+  Future<void> _confirmSelection() async {
     final current = _session.current;
-    if (current == null || _selectedId != null) return;
+    final option = _selectedOption;
+    if (current == null || option == null || _confirmed) return;
+
     final correct = option.id == current.item.id;
     unawaited(
       correct ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
     );
     setState(() {
-      _selectedId = option.id;
+      _confirmed = true;
       _wasRight = correct;
       if (!correct) _hintVisible = true;
     });
@@ -117,17 +127,16 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
         rating: rating,
       );
     }
-
-    if (correct) {
-      await Future<void>.delayed(const Duration(milliseconds: 420));
-      if (!mounted) return;
-      _advance(correct: true);
-    }
   }
 
-  void _advance({required bool correct}) {
+  void _continueNext() {
+    if (!_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
     setState(() {
-      _session.recordAnswer(correct: correct, usedHint: _usedHintOnCurrent);
+      _session.recordAnswer(
+        correct: _wasRight == true,
+        usedHint: _usedHintOnCurrent,
+      );
     });
     unawaited(_prepareCurrent());
   }
@@ -186,7 +195,7 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
                   children: <Widget>[
                     scopeChips,
                     const Spacer(),
-                    Icon(Icons.bolt_rounded,
+                    Icon(Icons.menu_book_rounded,
                         size: 50, color: palette.accentIndigo),
                     const SizedBox(height: 12),
                     Text(
@@ -290,7 +299,6 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
     final progress = _session.totalCount == 0
         ? 1.0
         : (_session.completedCount / _session.totalCount).clamp(0.05, 1.0);
-    final answeredWrong = _wasRight == false;
 
     return Scaffold(
       appBar: AppBar(
@@ -320,192 +328,262 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 540),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(18, 12, 18, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  scopeChips,
-                  const SizedBox(height: 14),
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: palette.sheetSurface,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: palette.hairline),
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        Text(
-                          q.audioPrompt
-                              ? c.t('review.recognition_listen')
-                              : c.t('review.recognition_read'),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            color: palette.inkSecondary,
+                        scopeChips,
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 14),
+                          decoration: BoxDecoration(
+                            color: palette.sheetSurface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: palette.hairline),
                           ),
-                        ),
-                        const SizedBox(height: 14),
-                        if (q.audioPrompt)
-                          FilledButton.tonalIcon(
-                            onPressed: () => c.playItemAudio(q.item),
-                            icon: const Icon(Icons.volume_up_rounded, size: 22),
-                            label: Text(
-                              q.item.reading,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          )
-                        else
-                          Stack(
-                            alignment: Alignment.center,
+                          child: Column(
                             children: <Widget>[
-                              if (_hintVisible)
-                                MnemonicVisualOverlay(
-                                  symbol: q.item.symbol,
-                                  size: 132,
+                              Text(
+                                q.audioPrompt
+                                    ? c.t('review.recognition_listen')
+                                    : c.t('review.recognition_read'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: palette.inkSecondary,
                                 ),
-                              if (_hintVisible && _glyph != null)
-                                KanjiVgGlyphView(
-                                  glyph: _glyph,
-                                  fallbackSymbol: q.item.symbol,
-                                  size: 132,
+                              ),
+                              const SizedBox(height: 10),
+                              if (q.audioPrompt)
+                                FilledButton.tonalIcon(
+                                  onPressed: () => c.playItemAudio(q.item),
+                                  icon: const Icon(Icons.volume_up_rounded,
+                                      size: 22),
+                                  label: Text(
+                                    q.item.reading,
+                                    style: const TextStyle(
+                                      fontSize: 22,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                                 )
                               else
+                                Stack(
+                                  alignment: Alignment.center,
+                                  children: <Widget>[
+                                    if (_hintVisible)
+                                      MnemonicVisualOverlay(
+                                        symbol: q.item.symbol,
+                                        size: 112,
+                                      ),
+                                    if (_hintVisible && _glyph != null)
+                                      KanjiVgGlyphView(
+                                        glyph: _glyph,
+                                        fallbackSymbol: q.item.symbol,
+                                        size: 112,
+                                      )
+                                    else
+                                      Text(
+                                        q.item.symbol,
+                                        style: TextStyle(
+                                          fontFamily: 'NotoSerifJP',
+                                          fontSize: 64,
+                                          height: 1.05,
+                                          color: palette.inkPrimary,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              const SizedBox(height: 8),
+                              if (_hintVisible) ...<Widget>[
+                                if (q.audioPrompt &&
+                                    _glyph != null) ...<Widget>[
+                                  SizedBox(
+                                    width: 112,
+                                    height: 112,
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      children: <Widget>[
+                                        MnemonicVisualOverlay(
+                                          symbol: q.item.symbol,
+                                          size: 108,
+                                        ),
+                                        KanjiVgGlyphView(
+                                          glyph: _glyph,
+                                          fallbackSymbol: q.item.symbol,
+                                          size: 108,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                ],
                                 Text(
-                                  q.item.symbol,
+                                  c.mnemonicForItem(q.item),
+                                  textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontFamily: 'NotoSerifJP',
-                                    fontSize: 74,
-                                    height: 1.05,
+                                    fontSize: 13.5,
+                                    height: 1.42,
                                     color: palette.inkPrimary,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                              ],
+                              if (!_confirmed)
+                                TextButton.icon(
+                                  onPressed: _toggleHint,
+                                  icon: Icon(
+                                    _hintVisible
+                                        ? Icons.visibility_off_outlined
+                                        : Icons.lightbulb_outline_rounded,
+                                    size: 17,
+                                  ),
+                                  label: Text(
+                                    _hintVisible
+                                        ? c.t('sprint.hide_hint')
+                                        : c.t('sprint.hint_button'),
                                   ),
                                 ),
                             ],
                           ),
+                        ),
                         const SizedBox(height: 12),
-                        if (_hintVisible) ...<Widget>[
-                          if (q.audioPrompt && _glyph != null) ...<Widget>[
-                            SizedBox(
-                              width: 112,
-                              height: 112,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: <Widget>[
-                                  MnemonicVisualOverlay(
-                                    symbol: q.item.symbol,
-                                    size: 108,
-                                  ),
-                                  KanjiVgGlyphView(
-                                    glyph: _glyph,
-                                    fallbackSymbol: q.item.symbol,
-                                    size: 108,
-                                  ),
-                                ],
+                        GridView.count(
+                          crossAxisCount: 2,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                          childAspectRatio: 2.35,
+                          children: q.choices.map((opt) {
+                            final isTarget = opt.id == q.item.id;
+                            final isSelected = _selectedOption?.id == opt.id;
+                            Color border = palette.hairline;
+                            Color? fill;
+                            double width = 1;
+                            if (_confirmed) {
+                              if (isTarget) {
+                                border = palette.strokeOverlayMatch;
+                                fill = palette.strokeOverlayMatch
+                                    .withValues(alpha: 0.16);
+                                width = 2;
+                              } else if (isSelected) {
+                                border = palette.hankoSeal;
+                                fill =
+                                    palette.hankoSeal.withValues(alpha: 0.16);
+                                width = 2;
+                              }
+                            } else if (isSelected) {
+                              border = palette.accentIndigo;
+                              fill =
+                                  palette.accentIndigo.withValues(alpha: 0.16);
+                              width = 2;
+                            }
+                            return Material(
+                              color: fill ?? palette.sheetSurface,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                                side: BorderSide(color: border, width: width),
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                          ],
-                          Text(
-                            c.mnemonicForItem(q.item),
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              height: 1.42,
-                              color: palette.inkPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                        ],
-                        if (!answeredWrong)
-                          TextButton.icon(
-                            onPressed: _toggleHint,
-                            icon: Icon(
-                              _hintVisible
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.lightbulb_outline_rounded,
-                              size: 17,
-                            ),
-                            label: Text(
-                              _hintVisible
-                                  ? c.t('sprint.hide_hint')
-                                  : c.t('sprint.hint_button'),
-                            ),
-                          ),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                onTap: _confirmed
+                                    ? null
+                                    : () => _selectOption(opt),
+                                child: Center(
+                                  child: Text(
+                                    q.audioPrompt ? opt.symbol : opt.reading,
+                                    style: TextStyle(
+                                      fontFamily:
+                                          q.audioPrompt ? 'NotoSerifJP' : null,
+                                      fontSize: q.audioPrompt ? 38 : 22,
+                                      fontWeight: FontWeight.w600,
+                                      color: palette.inkPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: 2.0,
-                    children: q.choices.map((opt) {
-                      final isTarget = opt.id == q.item.id;
-                      final isPicked = _selectedId == opt.id;
-                      Color border = palette.hairline;
-                      if (_selectedId != null && isTarget) {
-                        border = palette.strokeOverlayMatch;
-                      } else if (_selectedId != null && isPicked && !isTarget) {
-                        border = palette.hankoSeal;
-                      }
-                      return Material(
-                        color: palette.sheetSurface,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                          side: BorderSide(
-                            color: border,
-                            width: _selectedId != null && (isTarget || isPicked)
-                                ? 2
-                                : 1,
-                          ),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: _selectedId != null ? null : () => _pick(opt),
-                          child: Center(
-                            child: Text(
-                              q.audioPrompt ? opt.symbol : opt.reading,
-                              style: TextStyle(
-                                fontFamily:
-                                    q.audioPrompt ? 'NotoSerifJP' : null,
-                                fontSize: q.audioPrompt ? 38 : 22,
-                                fontWeight: FontWeight.w600,
-                                color: palette.inkPrimary,
+                ),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
+                  decoration: BoxDecoration(
+                    color: palette.sheetSurface,
+                    border: Border(top: BorderSide(color: palette.hairline)),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      if (_confirmed) ...<Widget>[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Icon(
+                              _wasRight == true
+                                  ? Icons.check_circle_rounded
+                                  : Icons.info_outline_rounded,
+                              size: 18,
+                              color: _wasRight == true
+                                  ? palette.strokeOverlayMatch
+                                  : palette.hankoSeal,
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                _wasRight == true
+                                    ? '${c.t('review.recognition_right')} ${q.item.symbol} (${q.item.reading})'
+                                    : c.t(
+                                        'review.recognition_wrong',
+                                        <String, Object>{
+                                            'answer':
+                                                '${q.item.symbol} (${q.item.reading})',
+                                          }),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: _wasRight == true
+                                      ? palette.strokeOverlayMatch
+                                      : palette.hankoSeal,
+                                ),
                               ),
                             ),
-                          ),
+                          ],
                         ),
-                      );
-                    }).toList(),
+                        const SizedBox(height: 10),
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(46),
+                          ),
+                          onPressed: _continueNext,
+                          child: Text(c.t('lesson.next')),
+                        ),
+                      ] else
+                        FilledButton(
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size.fromHeight(46),
+                          ),
+                          onPressed: _selectedOption == null
+                              ? null
+                              : _confirmSelection,
+                          child: Text(c.t('lesson.check')),
+                        ),
+                    ],
                   ),
-                  if (answeredWrong) ...<Widget>[
-                    const SizedBox(height: 16),
-                    Text(
-                      c.t('review.recognition_wrong', <String, Object>{
-                        'answer': '${q.item.symbol} (${q.item.reading})',
-                      }),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: palette.hankoSeal,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: () => _advance(correct: false),
-                      child: Text(c.t('lesson.next')),
-                    ),
-                  ],
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

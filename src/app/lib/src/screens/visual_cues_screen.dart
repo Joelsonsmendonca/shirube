@@ -185,7 +185,7 @@ class _VisualCuesScreenState extends State<VisualCuesScreen> {
         actions: <Widget>[
           TextButton.icon(
             onPressed: _openSprint,
-            icon: const Icon(Icons.bolt_rounded, size: 18),
+            icon: const Icon(Icons.menu_book_rounded, size: 18),
             label: Text(c.t('sprint.short')),
           ),
         ],

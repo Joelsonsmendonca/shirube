@@ -514,7 +514,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.bolt_rounded, size: 18),
+                      icon: const Icon(Icons.menu_book_rounded, size: 18),
                       label: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(c.t('sprint.short'), maxLines: 1),
@@ -606,7 +606,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.bolt_rounded, size: 17),
+                      icon: const Icon(Icons.menu_book_rounded, size: 17),
                       label: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(c.t('sprint.short'), maxLines: 1),

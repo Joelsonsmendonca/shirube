@@ -106,15 +106,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Mostrar desenho'), findsOneWidget);
 
-    // Jump straight from Visual Cues into Reading Sprint.
-    await tester.tap(find.text('Leitura rápida'));
+    // Jump straight from Visual Cues into Reading Practice.
+    await tester.tap(find.text('Treino de leitura'));
     await tester.pumpAndSettle();
     expect(find.byType(KanaSprintScreen), findsOneWidget);
     expect(find.text('Ver dica visual'), findsOneWidget);
+    expect(find.text('Conferir'), findsOneWidget);
 
     await tester.tap(find.text('Ver dica visual'));
     await tester.pumpAndSettle();
     expect(find.text('Esconder dica'), findsOneWidget);
+
+    // Selecting an option never auto-advances until Conferir -> Continuar.
+    final optionReadings = <String>['a', 'i', 'u', 'e', 'o'];
+    final firstChoice = optionReadings.firstWhere(
+      (r) => find.text(r).evaluate().isNotEmpty,
+    );
+    await tester.ensureVisible(find.text(firstChoice));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(firstChoice));
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(find.text('Continuar'), findsNothing);
+    expect(find.text('Conferir'), findsOneWidget);
+
+    await tester.tap(find.text('Conferir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continuar'), findsOneWidget);
+    expect(find.textContaining('1/'), findsOneWidget);
+
+    await tester.tap(find.text('Continuar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Conferir'), findsOneWidget);
   });
 
   testWidgets(

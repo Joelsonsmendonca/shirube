@@ -99,6 +99,10 @@ void main() {
       );
       await tester.tap(find.text(readingBySymbol[symbol]!));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Conferir'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continuar'));
+      await tester.pumpAndSettle();
     }
 
     expect(controller.stylusOnly, isFalse);
