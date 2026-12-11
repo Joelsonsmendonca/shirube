@@ -110,11 +110,17 @@ class _ExerciseViewState extends State<ExerciseView> {
       {required String label,
       required bool jp,
       required bool? picked,
+      bool selected = false,
       required VoidCallback? onTap}) {
     final color = switch (picked) {
       true => palette.strokeOverlayMatch,
       false => palette.hankoSeal,
-      null => palette.hairline,
+      null => selected ? palette.accentIndigo : palette.hairline,
+    };
+    final bg = switch (picked) {
+      true => palette.strokeOverlayMatch.withValues(alpha: 0.14),
+      false => palette.hankoSeal.withValues(alpha: 0.14),
+      null => selected ? palette.accentIndigo.withValues(alpha: 0.14) : null,
     };
     return OutlinedButton(
       onPressed: onTap,
@@ -122,7 +128,9 @@ class _ExerciseViewState extends State<ExerciseView> {
         minimumSize: const Size(64, 56),
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-        side: BorderSide(color: color, width: picked == null ? 1 : 2),
+        backgroundColor: bg,
+        side: BorderSide(
+            color: color, width: (picked != null || selected) ? 2 : 1),
         foregroundColor: palette.inkPrimary,
       ),
       child: Text(label,
@@ -133,29 +141,47 @@ class _ExerciseViewState extends State<ExerciseView> {
   }
 
   Widget _choose(ShirubePalette palette, ChooseExercise e, bool? answered) =>
-      Wrap(
-        spacing: 10,
-        runSpacing: 10,
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          for (final option in e.options)
-            _option(
-              palette,
-              label: option,
-              jp: true,
-              picked: answered == null
-                  ? null
-                  : option == e.answer
-                      ? true
-                      : option == _picked
-                          ? false
-                          : null,
-              onTap: answered != null
-                  ? null
-                  : () {
-                      _picked = option;
-                      _answer(e.isCorrect(option));
-                    },
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: <Widget>[
+              for (final option in e.options)
+                _option(
+                  palette,
+                  label: option,
+                  jp: true,
+                  selected: answered == null && _picked == option,
+                  picked: answered == null
+                      ? null
+                      : option == e.answer
+                          ? true
+                          : option == _picked
+                              ? false
+                              : null,
+                  onTap: answered != null
+                      ? null
+                      : () {
+                          unawaited(HapticFeedback.selectionClick());
+                          setState(() => _picked = option);
+                        },
+                ),
+            ],
+          ),
+          if (answered == null) ...<Widget>[
+            const SizedBox(height: 18),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton(
+                onPressed: _picked == null
+                    ? null
+                    : () => _answer(e.isCorrect(_picked!)),
+                child: Text(c.t('lesson.check')),
+              ),
             ),
+          ],
         ],
       );
 
@@ -170,6 +196,7 @@ class _ExerciseViewState extends State<ExerciseView> {
                 palette,
                 label: e.optionFor(i, c.uiLocale),
                 jp: false,
+                selected: answered == null && _picked == '$i',
                 picked: answered == null
                     ? null
                     : i == e.answer
@@ -180,11 +207,23 @@ class _ExerciseViewState extends State<ExerciseView> {
                 onTap: answered != null
                     ? null
                     : () {
-                        _picked = '$i';
-                        _answer(e.isCorrect(i));
+                        unawaited(HapticFeedback.selectionClick());
+                        setState(() => _picked = '$i');
                       },
               ),
             ),
+          if (answered == null) ...<Widget>[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton(
+                onPressed: _picked == null
+                    ? null
+                    : () => _answer(e.isCorrect(int.parse(_picked!))),
+                child: Text(c.t('lesson.check')),
+              ),
+            ),
+          ],
         ],
       );
 

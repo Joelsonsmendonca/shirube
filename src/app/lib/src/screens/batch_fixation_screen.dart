@@ -169,6 +169,37 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
     await _prepareCurrentStep();
   }
 
+  bool get _shouldConfirmExit =>
+      !_session.isComplete && (_session.hasStartedProgress || _confirmed);
+
+  Future<void> _requestExit() async {
+    if (!_shouldConfirmExit) {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
+    final c = widget.controller;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(c.t('study.leave_session_title')),
+        content: Text(c.t('study.leave_session_body')),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(c.t('lesson.stay')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(c.t('study.leave_batch_confirm')),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   void _restart() {
     setState(() {
       _session = widget.controller.createBatchFixationSession(widget.batch);
@@ -263,70 +294,82 @@ class _BatchFixationScreenState extends State<BatchFixationScreen> {
         ? 1.0
         : _session.completedCount / _session.totalSteps;
 
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
-        title: Text('${c.t('fixation.title')} · ${_phaseLabel(c, step.phase)}'),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => c.setAudioSlow(!c.audioSlow),
-            child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+    return PopScope(
+      canPop: !_shouldConfirmExit,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_requestExit());
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            onPressed: _requestExit,
           ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(3),
-          child: LinearProgressIndicator(
-            value: progress.clamp(0.05, 1.0),
-            minHeight: 3,
-            color: palette.accentIndigo,
-            backgroundColor: palette.hairline,
+          title:
+              Text('${c.t('fixation.title')} · ${_phaseLabel(c, step.phase)}'),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => c.setAudioSlow(!c.audioSlow),
+              child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+            ),
+          ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(3),
+            child: LinearProgressIndicator(
+              value: progress.clamp(0.05, 1.0),
+              minHeight: 3,
+              color: palette.accentIndigo,
+              backgroundColor: palette.hairline,
+            ),
           ),
         ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: step is WriteFixationStep
-            ? _buildWriteBody(c, palette, step)
-            : Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 540),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      Expanded(
-                        child: SingleChildScrollView(
-                          padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              if (_requeueNote != null) _requeuePill(palette),
-                              switch (step) {
-                                RecognitionFixationStep() =>
-                                  _buildRecognition(c, palette, step),
-                                MiniWordIntroStep() =>
-                                  _buildMiniWordIntro(c, palette, step),
-                                MiniWordFixationStep() =>
-                                  _buildMiniWord(c, palette, step),
-                                WriteFixationStep() => const SizedBox.shrink(),
-                              },
-                            ],
+        body: SafeArea(
+          top: false,
+          child: step is WriteFixationStep
+              ? _buildWriteBody(c, palette, step)
+              : Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 540),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Expanded(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                if (_requeueNote != null) _requeuePill(palette),
+                                switch (step) {
+                                  RecognitionFixationStep() =>
+                                    _buildRecognition(c, palette, step),
+                                  MiniWordIntroStep() =>
+                                    _buildMiniWordIntro(c, palette, step),
+                                  MiniWordFixationStep() =>
+                                    _buildMiniWord(c, palette, step),
+                                  WriteFixationStep() =>
+                                    const SizedBox.shrink(),
+                                },
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
-                        decoration: BoxDecoration(
-                          color: palette.sheetSurface,
-                          border:
-                              Border(top: BorderSide(color: palette.hairline)),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+                          decoration: BoxDecoration(
+                            color: palette.sheetSurface,
+                            border: Border(
+                                top: BorderSide(color: palette.hairline)),
+                          ),
+                          child: _buildChoiceFooter(c, palette, step),
                         ),
-                        child: _buildChoiceFooter(c, palette, step),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
+        ),
       ),
     );
   }

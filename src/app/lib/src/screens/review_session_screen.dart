@@ -240,6 +240,41 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     await _advance(requeue: wasWrong, reviewId: _lastAnswerReviewId);
   }
 
+  bool get _shouldConfirmExit =>
+      !_queue.isComplete &&
+      (_queue.completedCount > 0 ||
+          _queue.canUndo ||
+          _recognitionConfirmed ||
+          _answered != null);
+
+  Future<void> _requestExit() async {
+    if (!_shouldConfirmExit) {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
+    final c = widget.controller;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(c.t('study.leave_session_title')),
+        content: Text(c.t('study.leave_session_body')),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(c.t('lesson.stay')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(c.t('study.leave_batch_confirm')),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   void _openWeakPoints() {
     final c = widget.controller;
     final tasks = c.weakPointReviewTasks();
@@ -411,119 +446,129 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
       },
       child: Focus(
         autofocus: true,
-        child: Scaffold(
-          appBar: AppBar(
-            toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
-            title: Text(
-              c.t('review.progress', <String, Object>{
-                'done': (done + 1).clamp(1, total),
-                'total': total,
-              }),
-            ),
-            bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(3),
-              child: TweenAnimationBuilder<double>(
-                duration: const Duration(milliseconds: 240),
-                curve: Curves.easeOutCubic,
-                tween: Tween<double>(
-                  end: total == 0 ? 1 : ((done + 1) / total).clamp(0.0, 1.0),
-                ),
-                builder: (_, value, __) => LinearProgressIndicator(
-                  value: value,
-                  minHeight: 3,
-                  color: palette.inkPrimary,
-                  backgroundColor: palette.hairline,
-                ),
+        child: PopScope(
+          canPop: !_shouldConfirmExit,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) unawaited(_requestExit());
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: _requestExit,
               ),
-            ),
-            actions: <Widget>[
-              if (_queue.canUndo)
-                IconButton(
-                  tooltip: c.t('review.undo'),
-                  onPressed: _undoLastRating,
-                  icon: const Icon(Icons.history_rounded, size: 20),
-                ),
-              TextButton(
-                onPressed: () => c.setAudioSlow(!c.audioSlow),
-                child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+              title: Text(
+                c.t('review.progress', <String, Object>{
+                  'done': (done + 1).clamp(1, total),
+                  'total': total,
+                }),
               ),
-              if (task is WritingTask)
-                Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: OutlinedButton.icon(
-                    onPressed: () => c.setStylusOnly(!c.stylusOnly),
-                    icon: Icon(
-                      c.stylusOnly
-                          ? Icons.edit_rounded
-                          : Icons.touch_app_rounded,
-                      size: 16,
-                    ),
-                    label: Text(
-                      c.stylusOnly
-                          ? c.t('study.stylus_only')
-                          : c.t('study.finger_mode'),
-                    ),
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(3),
+                child: TweenAnimationBuilder<double>(
+                  duration: const Duration(milliseconds: 240),
+                  curve: Curves.easeOutCubic,
+                  tween: Tween<double>(
+                    end: total == 0 ? 1 : ((done + 1) / total).clamp(0.0, 1.0),
+                  ),
+                  builder: (_, value, __) => LinearProgressIndicator(
+                    value: value,
+                    minHeight: 3,
+                    color: palette.inkPrimary,
+                    backgroundColor: palette.hairline,
                   ),
                 ),
-            ],
-          ),
-          body: switch (task) {
-            WritingTask(:final item) => _writing(c, palette, item),
-            RecognitionTask() => _recognition(c, palette, task),
-            WordTask(:final word) => _exercise(
-                palette,
-                _drill == null
-                    ? const SizedBox.shrink()
-                    : WordDrillView(
+              ),
+              actions: <Widget>[
+                if (_queue.canUndo)
+                  IconButton(
+                    tooltip: c.t('review.undo'),
+                    onPressed: _undoLastRating,
+                    icon: const Icon(Icons.history_rounded, size: 20),
+                  ),
+                TextButton(
+                  onPressed: () => c.setAudioSlow(!c.audioSlow),
+                  child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+                ),
+                if (task is WritingTask)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: OutlinedButton.icon(
+                      onPressed: () => c.setStylusOnly(!c.stylusOnly),
+                      icon: Icon(
+                        c.stylusOnly
+                            ? Icons.edit_rounded
+                            : Icons.touch_app_rounded,
+                        size: 16,
+                      ),
+                      label: Text(
+                        c.stylusOnly
+                            ? c.t('study.stylus_only')
+                            : c.t('study.finger_mode'),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            body: switch (task) {
+              WritingTask(:final item) => _writing(c, palette, item),
+              RecognitionTask() => _recognition(c, palette, task),
+              WordTask(:final word) => _exercise(
+                  palette,
+                  _drill == null
+                      ? const SizedBox.shrink()
+                      : WordDrillView(
+                          key: ValueKey<int>(_taskGeneration),
+                          controller: c,
+                          word: word,
+                          drill: _drill!,
+                          answered: _answered,
+                          onAnswer: _answer,
+                        ),
+                  _drill == null || _answered == null
+                      ? null
+                      : WordDrillFeedback(
+                          controller: c,
+                          word: word,
+                          drill: _drill!,
+                          answered: _answered!,
+                          onNext: _continueAnswered,
+                        ),
+                ),
+              ExerciseTask(:final lesson, :final exercise) => _exercise(
+                  palette,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Text(
+                        lesson.titleFor(c.uiLocale),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: palette.inkSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      ExerciseView(
                         key: ValueKey<int>(_taskGeneration),
                         controller: c,
-                        word: word,
-                        drill: _drill!,
+                        exercise: exercise,
                         answered: _answered,
                         onAnswer: _answer,
                       ),
-                _drill == null || _answered == null
-                    ? null
-                    : WordDrillFeedback(
-                        controller: c,
-                        word: word,
-                        drill: _drill!,
-                        answered: _answered!,
-                        onNext: _continueAnswered,
-                      ),
-              ),
-            ExerciseTask(:final lesson, :final exercise) => _exercise(
-                palette,
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      lesson.titleFor(c.uiLocale),
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: palette.inkSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    ExerciseView(
-                      key: ValueKey<int>(_taskGeneration),
-                      controller: c,
-                      exercise: exercise,
-                      answered: _answered,
-                      onAnswer: _answer,
-                    ),
-                  ],
+                    ],
+                  ),
+                  _answered == null
+                      ? null
+                      : ExerciseFeedback(
+                          controller: c,
+                          exercise: exercise,
+                          answered: _answered!,
+                          onNext: _continueAnswered,
+                        ),
                 ),
-                _answered == null
-                    ? null
-                    : ExerciseFeedback(
-                        controller: c,
-                        exercise: exercise,
-                        answered: _answered!,
-                        onNext: _continueAnswered,
-                      ),
-              ),
-          },
+            },
+          ),
         ),
       ),
     );

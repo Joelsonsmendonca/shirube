@@ -583,9 +583,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 script: script,
                 onOpen: () => _openPlacement(context, script),
               ),
-              const SizedBox(height: 76),
+              const SizedBox(height: 28),
             ] else
-              const SizedBox(height: 76),
+              const SizedBox(height: 28),
           ],
         );
 
@@ -794,32 +794,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-            if (!isDesktop)
-              Positioned(
-                right: c.leftHanded ? null : 16,
-                left: c.leftHanded ? 16 : null,
-                bottom: 16,
-                child: FilledButton.tonalIcon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: palette.elevatedSurface,
-                    foregroundColor: palette.inkPrimary,
-                    side: BorderSide(color: palette.hairline),
-                    elevation: 3,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
-                    shape: const StadiumBorder(),
-                  ),
-                  onPressed: () => _openNotebook(context),
-                  icon: const Icon(Icons.edit_note_rounded, size: 18),
-                  label: Text(
-                    c.t('notebook.short'),
-                    maxLines: 1,
-                    softWrap: false,
-                  ),
-                ),
-              ),
           ],
         );
       },

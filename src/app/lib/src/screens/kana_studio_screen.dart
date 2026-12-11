@@ -439,8 +439,13 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: _requestExit,
               ),
-              title: Text(
-                '$stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
+              titleSpacing: 0,
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  '$stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
+                ),
               ),
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(3),

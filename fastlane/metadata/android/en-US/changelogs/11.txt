@@ -1,0 +1,3 @@
+- Calm Check -> Continue pacing across all multiple-choice exercises and the placement quiz.
+- Clearer quick word sessions (Next word button, step counter in title, visual emblem in writing) and back confirmation mid-session.
+- Cleaner jargon-free wording, deduplicated Home Notebook button, and refreshed screenshots.

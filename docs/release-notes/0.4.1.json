@@ -1,0 +1,23 @@
+{
+  "version": "0.4.1",
+  "notes": {
+    "pt-BR": [
+      "Ritmo calmo em todos os exercícios de escolha: selecione e toque em Conferir -> Continuar (inclusive no teste de nivelamento).",
+      "Sessão rápida de palavras mais clara: botão Próxima palavra, contador de etapas no título e emblema visual na escrita.",
+      "Proteção ao voltar no meio do treino de leitura, revisão e fixação, evitando perder o progresso por toque acidental.",
+      "Textos sem jargões técnicos em pt-BR, en e es, botão Caderno sem duplicação na Home e capturas atualizadas."
+    ],
+    "en": [
+      "Calm Check -> Continue pacing across all multiple-choice drills, including the placement quiz, so taps never auto-advance.",
+      "Clearer quick word sessions: Next word between new words, step counter in the title, and visual emblem in word writing.",
+      "Back-button confirmation during Reading practice, Review, and Fixation so accidental taps never wipe mid-session progress.",
+      "Cleaner everyday wording across en, pt-BR, and es, single Notebook button on Home, and refreshed localized screenshots."
+    ],
+    "es": [
+      "Ritmo tranquilo con Comprobar -> Continuar en todos los ejercicios de opción múltiple, incluido el test de nivel.",
+      "Sesión rápida de palabras más clara: botón Siguiente palabra entre palabras nuevas, contador en el título y emblema visual al escribir.",
+      "Confirmación al volver durante Práctica de lectura, Repaso y Fijación para evitar perder el progreso por toque accidental.",
+      "Textos sin tecnicismos en es, pt-BR y en, botón Cuaderno sin duplicar en Inicio y capturas actualizadas."
+    ]
+  }
+}

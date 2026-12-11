@@ -204,5 +204,32 @@ void main() {
         }
       }
     });
+
+    test(
+        'built-in locales stay free of internal technical jargon in learner-facing strings',
+        () {
+      final registry = LocaleRegistry.withBuiltInLocales();
+      final banned = RegExp(
+        r'KanjiVG|BYOK|RFCOMM|Dakuten|Mnemôn|Mnemonic|Mnemotécn',
+        caseSensitive: false,
+      );
+      for (final entry in registry.allBundles.entries) {
+        for (final kv in entry.value.entries) {
+          expect(
+            banned.hasMatch(kv.value),
+            isFalse,
+            reason: '${entry.key}:${kv.key} contains jargon: "${kv.value}"',
+          );
+        }
+        expect(
+          entry.value['update.downloading'],
+          isNot(contains('SHA-256')),
+        );
+        expect(
+          entry.value['update.verified_ready'],
+          isNot(contains('SHA-256')),
+        );
+      }
+    });
   });
 }

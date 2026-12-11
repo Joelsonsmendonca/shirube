@@ -28,6 +28,8 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
   int _index = 0;
   int _correct = 0;
   String? _selectedOptionId;
+  bool _confirmed = false;
+  bool? _wasRight;
   bool _finished = false;
 
   String get _scriptName => widget.script == 'katakana'
@@ -41,6 +43,8 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
       _index = 0;
       _correct = 0;
       _selectedOptionId = null;
+      _confirmed = false;
+      _wasRight = null;
       _finished = quiz.questions.isEmpty;
     });
     if (quiz.questions.isNotEmpty && quiz.questions.first.audioPrompt) {
@@ -48,24 +52,38 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
     }
   }
 
-  Future<void> _pickOption(StudyItem option) async {
+  void _selectOption(StudyItem option) {
+    if (_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() => _selectedOptionId = option.id);
+  }
+
+  void _confirmOption() {
     final quiz = _quiz;
-    if (quiz == null || _selectedOptionId != null) return;
+    if (quiz == null || _selectedOptionId == null || _confirmed) return;
     final question = quiz.questions[_index];
-    final isRight = option.id == question.target.id;
+    final isRight = _selectedOptionId == question.target.id;
     unawaited(
       isRight ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
     );
+    unawaited(widget.controller.playItemAudio(question.target));
     setState(() {
-      _selectedOptionId = option.id;
+      _confirmed = true;
+      _wasRight = isRight;
       if (isRight) _correct += 1;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 520));
-    if (!mounted) return;
+  }
+
+  Future<void> _continueQuestion() async {
+    final quiz = _quiz;
+    if (quiz == null || !_confirmed) return;
+    unawaited(HapticFeedback.selectionClick());
     if (_index + 1 < quiz.questions.length) {
       setState(() {
         _index += 1;
         _selectedOptionId = null;
+        _confirmed = false;
+        _wasRight = null;
       });
       final next = quiz.questions[_index];
       if (next.audioPrompt) {
@@ -279,25 +297,32 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
             final isTarget = opt.id == q.target.id;
             Color? bg;
             Color border = palette.hairline;
-            if (_selectedOptionId != null) {
+            double width = 1.5;
+            if (_confirmed) {
               if (isTarget) {
                 bg = palette.strokeOverlayMatch.withValues(alpha: 0.2);
                 border = palette.strokeOverlayMatch;
+                width = 2;
               } else if (isSelected) {
                 bg = palette.hankoSeal.withValues(alpha: 0.2);
                 border = palette.hankoSeal;
+                width = 2;
               }
+            } else if (isSelected) {
+              bg = palette.accentIndigo.withValues(alpha: 0.18);
+              border = palette.accentIndigo;
+              width = 2;
             }
             return InkWell(
               borderRadius: BorderRadius.circular(12),
-              onTap: _selectedOptionId == null ? () => _pickOption(opt) : null,
+              onTap: _confirmed ? null : () => _selectOption(opt),
               child: Container(
                 alignment: Alignment.center,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
                   color: bg ?? palette.sheetSurface,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: border, width: 1.5),
+                  border: Border.all(color: border, width: width),
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -315,6 +340,37 @@ class _PlacementQuizScreenState extends State<PlacementQuizScreen> {
             );
           }).toList(),
         ),
+        const SizedBox(height: 18),
+        if (_confirmed) ...<Widget>[
+          Text(
+            _wasRight == true
+                ? '${c.t('review.recognition_right')} ${q.target.symbol} (${q.target.reading})'
+                : c.t('review.recognition_wrong', <String, Object>{
+                    'answer': '${q.target.symbol} (${q.target.reading})',
+                  }),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w600,
+              color: _wasRight == true
+                  ? palette.strokeOverlayMatch
+                  : palette.hankoSeal,
+            ),
+          ),
+          const SizedBox(height: 10),
+          FilledButton(
+            style:
+                FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+            onPressed: _continueQuestion,
+            child: Text(c.t('lesson.next')),
+          ),
+        ] else
+          FilledButton(
+            style:
+                FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
+            onPressed: _selectedOptionId == null ? null : _confirmOption,
+            child: Text(c.t('lesson.check')),
+          ),
       ],
     );
   }

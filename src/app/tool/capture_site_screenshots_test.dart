@@ -81,13 +81,13 @@ void main() {
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.reset);
 
-    final locales = <(String, String)>[
-      ('en', 'en'),
-      ('pt-BR', 'pt'),
-      ('es', 'es'),
+    final locales = <(String, String, String)>[
+      ('en', 'en', 'en-US'),
+      ('pt-BR', 'pt', 'pt-BR'),
+      ('es', 'es', 'es-ES'),
     ];
 
-    for (final (appLocale, dirSlug) in locales) {
+    for (final (appLocale, dirSlug, playSlug) in locales) {
       final store = MemoryLocalStore();
       DateTime clock() => DateTime(2026, 12, 6, 15, 0);
       final c = AppController(
@@ -124,6 +124,20 @@ void main() {
       await c.setTheme(ShirubeThemeId.sumiOled);
 
       final outDir = '../../docs/site/assets/$dirSlug';
+      final playDir =
+          '../../fastlane/metadata/android/$playSlug/images/phoneScreenshots';
+
+      Future<void> saveBoth(
+        GlobalKey key,
+        String siteName,
+        String playName,
+      ) async {
+        await _savePng(tester, key, '$outDir/$siteName');
+        final bytes = File('$outDir/$siteName').readAsBytesSync();
+        final playFile = File('$playDir/$playName');
+        playFile.parent.createSync(recursive: true);
+        playFile.writeAsBytesSync(bytes);
+      }
 
       // 1. Home screen
       final homeKey = GlobalKey();
@@ -133,7 +147,7 @@ void main() {
           child: ShirubeApp(controller: c),
         ),
       );
-      await _savePng(tester, homeKey, '$outDir/screen_home.png');
+      await saveBoth(homeKey, 'screen_home.png', '1_home.png');
 
       // 2. Interactive grammar lesson (Example screen with a word tapped!)
       final grammarLesson = c.grammarStatuses
@@ -158,9 +172,9 @@ void main() {
       final firstTokenSurface =
           grammarLesson.examples.first.tokens.first.surface;
       await tester.tap(find.text(firstTokenSurface).first);
-      await _savePng(tester, lessonKey, '$outDir/screen_lesson.png');
+      await saveBoth(lessonKey, 'screen_lesson.png', '2_lesson.png');
 
-      // 3. Visual mnemonic screen (Step 1 on Hiragana a)
+      // 3. Visual hint screen (Phase 1 on Hiragana a, with vector overlay)
       final studioKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
@@ -172,11 +186,25 @@ void main() {
           ),
         ),
       );
-      await _savePng(tester, studioKey, '$outDir/screen_mnemonic.png');
+      await saveBoth(studioKey, 'screen_mnemonic.png', '3_mnemonic.png');
 
-      // 4. Guided tracing screen (Step 2 on Hiragana a, with start seal + direction arrow!)
-      await tester.tap(find.text(c.t('study.next_step')));
-      await _savePng(tester, studioKey, '$outDir/screen_tracing.png');
+      // 4. Guided tracing screen (Phase 3 on Hiragana a, with start seal + direction arrow!)
+      final tracingKey = GlobalKey();
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: tracingKey,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+            home: KanaStudioScreen(
+              controller: c,
+              batch: firstBatch,
+              initialPhase: KanaStudioPhase.guided,
+            ),
+          ),
+        ),
+      );
+      await saveBoth(tracingKey, 'screen_tracing.png', '4_tracing.png');
 
       c.dispose();
     }
