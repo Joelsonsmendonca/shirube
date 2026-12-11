@@ -61,6 +61,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # windows-2022 image 20261207 dropped unzip from Git Bash, and flutter-action's
+      # setup.sh extracts the Flutter SDK zip with it (exit 127 on v0.4.0).
+      - name: Ensure unzip for flutter-action
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          if ! command -v unzip >/dev/null; then
+            choco install unzip --yes --no-progress
+          fi
+          unzip -v | head -1
+
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
