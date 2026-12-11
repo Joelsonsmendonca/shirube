@@ -241,15 +241,68 @@ class AppController extends ChangeNotifier {
       learnedItems: p.learnedItems,
       cards: _cards,
       words: content.words,
+      distractorPool: catalog.items,
+      includeRecognition: !_writingOnly,
       limit: limit,
     ).tasks;
+  }
+
+  List<StudyItem> get studiedKanaItems {
+    final learned = progress.learnedItems;
+    final seen = <String>{for (final item in learned) item.id};
+    final out = <StudyItem>[
+      for (final item in learned)
+        if (item.script == 'hiragana' || item.script == 'katakana') item,
+    ];
+    for (final item in catalog.items) {
+      if ((item.script == 'hiragana' || item.script == 'katakana') &&
+          !seen.contains(item.id) &&
+          _cards.containsKey(item.id)) {
+        out.add(item);
+        seen.add(item.id);
+      }
+    }
+    return List<StudyItem>.unmodifiable(out);
+  }
+
+  Set<String> studiedSymbolsForScript(String script) => <String>{
+        for (final item in studiedKanaItems)
+          if (item.script == script) item.symbol,
+      };
+
+  KanaSprintSession createKanaSprint({
+    KanaSprintScope scope = KanaSprintScope.allStudied,
+    int questionCount = 16,
+    bool fallbackToFirstRow = false,
+  }) {
+    var studied = studiedKanaItems;
+    if (studied.isEmpty && fallbackToFirstRow) {
+      final first = catalog.batches.firstWhere(
+        (b) => b.id == 'ja:hiragana:row_a',
+        orElse: () => catalog.batches.first,
+      );
+      studied = itemsForBatch(first);
+    }
+    return KanaSprintSession.build(
+      studiedItems: studied,
+      distractorPool: catalog.items
+          .where((i) => i.script == 'hiragana' || i.script == 'katakana')
+          .toList(),
+      cards: _cards,
+      scope: scope,
+      questionCount: questionCount,
+    );
   }
 
   BatchFixationSession createBatchFixationSession(StudyBatch batch) {
     final batchItems = itemsForBatch(batch);
     final pool = catalog.items.where((i) => i.script == batch.script).toList();
+    final previous =
+        studiedKanaItems.where((i) => i.script == batch.script).toList();
     return BatchFixationSession.build(
       batchItems: batchItems,
+      previousItems: previous,
+      cards: _cards,
       distractorPool: pool,
       knownSymbols: knownSymbols,
       words: content.words,

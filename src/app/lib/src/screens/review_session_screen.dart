@@ -9,6 +9,8 @@ import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
 import '../widgets/exercise_view.dart';
+import '../widgets/kanjivg_glyph_view.dart';
+import '../widgets/mnemonic_visual_overlay.dart';
 import '../widgets/word_drill_view.dart';
 import 'confusable_pairs_screen.dart';
 
@@ -44,6 +46,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
   KanjiVgGlyph? _glyph;
   List<List<StrokePoint>> _strokes = <List<StrokePoint>>[];
   bool _ghostHintVisible = false;
+  bool _visualHintVisible = false;
+  bool _usedVisualHint = false;
   FreehandComparison? _comparison;
   bool _isDrawing = false;
   WordDrill? _drill;
@@ -79,6 +83,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
       _glyph = null;
       _strokes = <List<StrokePoint>>[];
       _ghostHintVisible = false;
+      _visualHintVisible = false;
+      _usedVisualHint = false;
       _comparison = null;
       _answered = null;
       _lastAnswerReviewId = null;
@@ -92,6 +98,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
         setState(() => _glyph = loaded);
         await c.playItemAudio(item);
       case RecognitionTask(:final item, :final audioPrompt):
+        final loaded = await c.loadGlyphForItem(item);
+        if (!mounted) return;
+        setState(() => _glyph = loaded);
         if (audioPrompt) {
           await c.playItemAudio(item);
         }
@@ -173,10 +182,26 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     setState(() {
       _selectedRecognitionId = option.id;
       _answered = correct;
+      if (!correct) _visualHintVisible = true;
     });
-    await Future<void>.delayed(Duration(milliseconds: correct ? 420 : 850));
+    unawaited(widget.controller.playItemAudio(task.item));
+    String? reviewId;
+    if (task.recordToFsrs) {
+      final rating = !correct
+          ? FsrsRating.again
+          : (_usedVisualHint ? FsrsRating.hard : FsrsRating.good);
+      reviewId = await widget.controller.recordReview(
+        itemId: task.item.id,
+        rating: rating,
+      );
+      _lastAnswerReviewId = reviewId;
+    }
     if (!mounted) return;
-    await _advance(requeue: !correct);
+    if (correct) {
+      await Future<void>.delayed(const Duration(milliseconds: 420));
+      if (!mounted) return;
+      await _advance(requeue: false, reviewId: reviewId);
+    }
   }
 
   Future<void> _answer(bool correct) async {
@@ -505,6 +530,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
     ShirubePalette palette,
     RecognitionTask task,
   ) {
+    final answeredWrong = _answered == false;
+    final hasIllustration =
+        MnemonicVisualOverlay.hasCustomIllustration(task.item.symbol);
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -516,7 +544,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
             children: <Widget>[
               if (_requeueNote != null) _requeuePill(palette),
               Container(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: palette.sheetSurface,
                   borderRadius: BorderRadius.circular(16),
@@ -533,7 +561,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                         color: palette.inkSecondary,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     if (task.audioPrompt)
                       FilledButton.tonalIcon(
                         onPressed: () => c.playItemAudio(task.item),
@@ -541,14 +569,85 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                         label: Text(c.t('study.replay_audio')),
                       )
                     else
+                      Stack(
+                        alignment: Alignment.center,
+                        children: <Widget>[
+                          if (_visualHintVisible && hasIllustration)
+                            MnemonicVisualOverlay(
+                              symbol: task.item.symbol,
+                              size: 132,
+                            ),
+                          if (_visualHintVisible && _glyph != null)
+                            KanjiVgGlyphView(
+                              glyph: _glyph,
+                              fallbackSymbol: task.item.symbol,
+                              size: 132,
+                            )
+                          else
+                            Text(
+                              task.item.symbol,
+                              style: TextStyle(
+                                fontFamily: 'NotoSerifJP',
+                                fontSize: 68,
+                                color: palette.inkPrimary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    if (_visualHintVisible) ...<Widget>[
+                      const SizedBox(height: 12),
+                      if (task.audioPrompt && _glyph != null) ...<Widget>[
+                        SizedBox(
+                          width: 112,
+                          height: 112,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: <Widget>[
+                              if (hasIllustration)
+                                MnemonicVisualOverlay(
+                                  symbol: task.item.symbol,
+                                  size: 108,
+                                ),
+                              KanjiVgGlyphView(
+                                glyph: _glyph,
+                                fallbackSymbol: task.item.symbol,
+                                size: 108,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
                       Text(
-                        task.item.symbol,
+                        c.mnemonicForItem(task.item),
+                        textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontFamily: 'NotoSerifJP',
-                          fontSize: 68,
+                          fontSize: 13.5,
+                          height: 1.42,
                           color: palette.inkPrimary,
                         ),
                       ),
+                    ],
+                    if (!answeredWrong) ...<Widget>[
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        onPressed: () => setState(() {
+                          _visualHintVisible = !_visualHintVisible;
+                          if (_visualHintVisible) _usedVisualHint = true;
+                        }),
+                        icon: Icon(
+                          _visualHintVisible
+                              ? Icons.visibility_off_outlined
+                              : Icons.lightbulb_outline_rounded,
+                          size: 17,
+                        ),
+                        label: Text(
+                          _visualHintVisible
+                              ? c.t('sprint.hide_hint')
+                              : c.t('sprint.hint_button'),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -599,6 +698,26 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                   );
                 }).toList(),
               ),
+              if (answeredWrong) ...<Widget>[
+                const SizedBox(height: 14),
+                Text(
+                  c.t('review.recognition_wrong', <String, Object>{
+                    'answer': '${task.item.symbol} (${task.item.reading})',
+                  }),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: palette.hankoSeal,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () =>
+                      _advance(requeue: true, reviewId: _lastAnswerReviewId),
+                  child: Text(c.t('lesson.next')),
+                ),
+              ],
             ],
           ),
         ),
@@ -669,13 +788,27 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           ),
         ),
       ),
-      const SizedBox(width: 8),
+      const SizedBox(width: 6),
+      IconButton.outlined(
+        tooltip: c.t('review.visual_hint'),
+        onPressed: () => setState(() {
+          _visualHintVisible = !_visualHintVisible;
+          if (_visualHintVisible) _usedVisualHint = true;
+        }),
+        icon: Icon(
+          _visualHintVisible
+              ? Icons.lightbulb_rounded
+              : Icons.lightbulb_outline_rounded,
+          size: 18,
+        ),
+      ),
+      const SizedBox(width: 6),
       IconButton.outlined(
         tooltip: c.t('study.undo_stroke'),
         onPressed: _strokes.isEmpty ? null : _undoStroke,
         icon: const Icon(Icons.undo_rounded, size: 18),
       ),
-      const SizedBox(width: 8),
+      const SizedBox(width: 6),
       OutlinedButton(
         onPressed: () => setState(() => _strokes = <List<StrokePoint>>[]),
         child: Text(c.t('study.clear_canvas')),
@@ -832,9 +965,38 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                     color: palette.inkSecondary,
                                   ),
                                 ),
+                                if (_usedVisualHint) ...<Widget>[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    c.t('review.hint_used_note'),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: palette.streakGold,
+                                    ),
+                                  ),
+                                ],
                               ],
                             )
-                          : const SizedBox.shrink(),
+                          : (_visualHintVisible
+                              ? Container(
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: palette.sheetSurface,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(color: palette.hairline),
+                                  ),
+                                  child: Text(
+                                    c.mnemonicForItem(item),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 13.5,
+                                      height: 1.4,
+                                      color: palette.inkPrimary,
+                                    ),
+                                  ),
+                                )
+                              : const SizedBox.shrink()),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -900,6 +1062,54 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                               child: canvas,
                             ),
                           ),
+                          if (_comparison == null &&
+                              _visualHintVisible) ...<Widget>[
+                            const SizedBox(height: 10),
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: palette.sheetSurface,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: palette.hairline),
+                              ),
+                              child: Column(
+                                children: <Widget>[
+                                  if (MnemonicVisualOverlay
+                                      .hasCustomIllustration(
+                                          item.symbol)) ...<Widget>[
+                                    SizedBox(
+                                      width: 96,
+                                      height: 96,
+                                      child: Stack(
+                                        alignment: Alignment.center,
+                                        children: <Widget>[
+                                          MnemonicVisualOverlay(
+                                            symbol: item.symbol,
+                                            size: 92,
+                                          ),
+                                          KanjiVgGlyphView(
+                                            glyph: _glyph,
+                                            fallbackSymbol: item.symbol,
+                                            size: 92,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                  ],
+                                  Text(
+                                    c.mnemonicForItem(item),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 13.5,
+                                      height: 1.4,
+                                      color: palette.inkPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                           if (_comparison != null) ...<Widget>[
                             const SizedBox(height: 12),
                             comparisonHeader!,
@@ -913,6 +1123,17 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                 color: palette.inkSecondary,
                               ),
                             ),
+                            if (_usedVisualHint) ...<Widget>[
+                              const SizedBox(height: 6),
+                              Text(
+                                c.t('review.hint_used_note'),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: palette.streakGold,
+                                ),
+                              ),
+                            ],
                           ],
                         ],
                       ),

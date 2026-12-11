@@ -12,21 +12,17 @@ import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
 import 'batch_fixation_screen.dart';
 
-enum _StudioStep {
-  mnemonic,
-  guided,
-  freehand,
-}
-
 class KanaStudioScreen extends StatefulWidget {
   const KanaStudioScreen({
     super.key,
     required this.controller,
     required this.batch,
+    this.initialPhase = KanaStudioPhase.visualCue,
   });
 
   final AppController controller;
   final StudyBatch batch;
+  final KanaStudioPhase initialPhase;
 
   @override
   State<KanaStudioScreen> createState() => _KanaStudioScreenState();
@@ -35,9 +31,7 @@ class KanaStudioScreen extends StatefulWidget {
 class _KanaStudioScreenState extends State<KanaStudioScreen> {
   final StrokeValidator _validator = const StrokeValidator();
 
-  late final List<StudyItem> _items;
-  int _itemIndex = 0;
-  _StudioStep _step = _StudioStep.mnemonic;
+  late KanaStudioSession _session;
   String? _requeueBanner;
 
   KanjiVgGlyph? _glyph;
@@ -46,11 +40,18 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   String? _strokeFeedbackKey;
   bool _ghostHintVisible = false;
   bool _visualCueVisible = true;
+  bool _freehandCueHintVisible = false;
   int _strokeReplayToken = 0;
   FreehandComparison? _freehandComparison;
   bool _isDrawing = false;
 
-  StudyItem get _currentItem => _items[_itemIndex];
+  // Cue-check mini-quiz state
+  List<StudyItem> _cueCheckChoices = const <StudyItem>[];
+  String? _cueCheckSelectedId;
+  bool? _cueCheckWasRight;
+  bool _cueCheckHintVisible = false;
+
+  StudyItem get _currentItem => _session.currentItem;
 
   bool get _guidedComplete {
     final refStrokes = _glyph?.strokes ?? const <StrokePolyline>[];
@@ -59,28 +60,47 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
         : _guidedStrokes.length >= refStrokes.length;
   }
 
-  bool get _shouldConfirmExit =>
-      _itemIndex > 0 || _step != _StudioStep.mnemonic;
+  bool get _shouldConfirmExit => _session.hasStartedProgress;
 
   @override
   void initState() {
     super.initState();
-    _items = widget.controller.itemsForBatch(widget.batch);
-    _loadCurrentGlyph();
+    final batchItems = widget.controller.itemsForBatch(widget.batch);
+    final pool = widget.controller.catalog.items
+        .where((i) => i.script == widget.batch.script)
+        .toList();
+    _session = KanaStudioSession.build(
+      batchItems: batchItems,
+      distractorPool: pool,
+      initialPhase: widget.initialPhase,
+    );
+    _prepareCurrentStep();
   }
 
-  Future<void> _loadCurrentGlyph() async {
-    final loaded = await widget.controller.loadGlyphForItem(_currentItem);
-    if (!mounted) return;
+  Future<void> _prepareCurrentStep() async {
+    final item = _currentItem;
+    final phase = _session.phase;
     setState(() {
-      _glyph = loaded;
       _guidedStrokes = <List<StrokePoint>>[];
       _freehandStrokes = <List<StrokePoint>>[];
       _strokeFeedbackKey = null;
       _ghostHintVisible = false;
+      _freehandCueHintVisible = false;
       _freehandComparison = null;
+      _visualCueVisible = true;
+      _cueCheckSelectedId = null;
+      _cueCheckWasRight = null;
+      _cueCheckHintVisible = false;
+      _cueCheckChoices = phase == KanaStudioPhase.cueCheck
+          ? _session.cueCheckChoices()
+          : const <StudyItem>[];
     });
-    await widget.controller.playItemAudio(_currentItem);
+    final loaded = await widget.controller.loadGlyphForItem(item);
+    if (!mounted) return;
+    setState(() => _glyph = loaded);
+    if (phase != KanaStudioPhase.cueCheck) {
+      await widget.controller.playItemAudio(item);
+    }
   }
 
   void _handleGuidedStroke(List<StrokePoint> normalizedStroke) {
@@ -147,7 +167,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   }
 
   void _undoFreehandStroke() {
-    if (_step != _StudioStep.freehand ||
+    if (_session.phase != KanaStudioPhase.freehand ||
         _freehandComparison != null ||
         _freehandStrokes.isEmpty) {
       return;
@@ -160,33 +180,75 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
   }
 
   void _goPreviousStep() {
-    if (_step == _StudioStep.mnemonic) return;
+    if (!_session.canGoBack) return;
     unawaited(HapticFeedback.selectionClick());
     setState(() {
-      if (_step == _StudioStep.freehand) {
-        _step = _StudioStep.guided;
-        _freehandComparison = null;
-      } else {
-        _step = _StudioStep.mnemonic;
-        _strokeFeedbackKey = null;
-      }
+      _session.goBack();
+      _requeueBanner = null;
     });
+    unawaited(_prepareCurrentStep());
+  }
+
+  void _advanceVisualCue() {
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _session.advanceVisualCue();
+      _requeueBanner = null;
+    });
+    unawaited(_prepareCurrentStep());
+  }
+
+  Future<void> _pickCueCheck(StudyItem option) async {
+    if (_cueCheckSelectedId != null) return;
+    final correct = option.id == _currentItem.id;
+    unawaited(
+      correct ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact(),
+    );
+    setState(() {
+      _cueCheckSelectedId = option.id;
+      _cueCheckWasRight = correct;
+      if (!correct) _cueCheckHintVisible = true;
+    });
+    unawaited(widget.controller.playItemAudio(_currentItem));
+    if (correct) {
+      await Future<void>.delayed(const Duration(milliseconds: 420));
+      if (!mounted) return;
+      _advanceCueCheck(correct: true);
+    }
+  }
+
+  void _advanceCueCheck({required bool correct}) {
+    setState(() {
+      _requeueBanner = correct ? null : widget.controller.t('review.requeued');
+      _session.recordCueCheck(correct: correct);
+    });
+    unawaited(_prepareCurrentStep());
+  }
+
+  void _advanceGuided() {
+    if (!_guidedComplete) return;
+    unawaited(HapticFeedback.selectionClick());
+    setState(() {
+      _session.advanceGuided();
+      _requeueBanner = null;
+    });
+    unawaited(_prepareCurrentStep());
   }
 
   void _advanceShortcut() {
-    if (_step == _StudioStep.mnemonic) {
-      unawaited(HapticFeedback.selectionClick());
-      setState(() => _step = _StudioStep.guided);
-    } else if (_step == _StudioStep.guided && _guidedComplete) {
-      unawaited(HapticFeedback.selectionClick());
-      setState(() {
-        _step = _StudioStep.freehand;
-        _strokeFeedbackKey = null;
-      });
-    } else if (_step == _StudioStep.freehand &&
-        _freehandComparison == null &&
-        _freehandStrokes.isNotEmpty) {
-      _compareFreehand();
+    switch (_session.phase) {
+      case KanaStudioPhase.visualCue:
+        _advanceVisualCue();
+      case KanaStudioPhase.cueCheck:
+        if (_cueCheckWasRight == false) {
+          _advanceCueCheck(correct: false);
+        }
+      case KanaStudioPhase.guided:
+        if (_guidedComplete) _advanceGuided();
+      case KanaStudioPhase.freehand:
+        if (_freehandComparison == null && _freehandStrokes.isNotEmpty) {
+          _compareFreehand();
+        }
     }
   }
 
@@ -210,20 +272,14 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       rating: rating,
     );
 
-    final requeued = rating == FsrsRating.again;
-    if (requeued) {
-      final insertAt = (_itemIndex + 3).clamp(_itemIndex + 1, _items.length);
-      _items.insert(insertAt, _currentItem);
-    }
+    final again = rating == FsrsRating.again;
+    setState(() {
+      _requeueBanner = again ? widget.controller.t('review.requeued') : null;
+      _session.recordFreehand(again: again);
+    });
 
-    if (_itemIndex + 1 < _items.length) {
-      setState(() {
-        _requeueBanner =
-            requeued ? widget.controller.t('review.requeued') : null;
-        _itemIndex += 1;
-        _step = _StudioStep.mnemonic;
-      });
-      await _loadCurrentGlyph();
+    if (!_session.isComplete) {
+      await _prepareCurrentStep();
       return;
     }
 
@@ -267,7 +323,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     }
   }
 
-  Future<void> _editPersonalMnemonic() async {
+  Future<void> _editPersonalHint() async {
     final c = widget.controller;
     final ctrl = TextEditingController(text: c.mnemonicForItem(_currentItem));
     final saved = await showDialog<bool>(
@@ -301,6 +357,13 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     ctrl.dispose();
   }
 
+  String _phaseTitle(AppController c) => switch (_session.phase) {
+        KanaStudioPhase.visualCue => c.t('study.step_mnemonic'),
+        KanaStudioPhase.cueCheck => c.t('study.step_cue_check'),
+        KanaStudioPhase.guided => c.t('study.step_guided'),
+        KanaStudioPhase.freehand => c.t('study.step_freehand'),
+      };
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -318,14 +381,10 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     final screenSize = MediaQuery.sizeOf(context);
     final compactAppBar =
         screenSize.height < 520 && screenSize.width > screenSize.height;
-    final totalSteps = _items.length * 3;
-    final currentStep = _itemIndex * 3 + _step.index + 1;
-
-    final stepTitle = switch (_step) {
-      _StudioStep.mnemonic => c.t('study.step_mnemonic'),
-      _StudioStep.guided => c.t('study.step_guided'),
-      _StudioStep.freehand => c.t('study.step_freehand'),
-    };
+    final phase = _session.phase;
+    final stepTitle = _phaseTitle(c);
+    final isWritingPhase =
+        phase == KanaStudioPhase.guided || phase == KanaStudioPhase.freehand;
 
     return PopScope(
       canPop: !_shouldConfirmExit,
@@ -345,17 +404,20 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
           const SingleActivator(LogicalKeyboardKey.keyZ, meta: true):
               _undoFreehandStroke,
           const SingleActivator(LogicalKeyboardKey.digit1): () {
-            if (_step == _StudioStep.freehand && _freehandComparison != null) {
+            if (phase == KanaStudioPhase.freehand &&
+                _freehandComparison != null) {
               unawaited(_rateAndAdvance(FsrsRating.again));
             }
           },
           const SingleActivator(LogicalKeyboardKey.digit2): () {
-            if (_step == _StudioStep.freehand && _freehandComparison != null) {
+            if (phase == KanaStudioPhase.freehand &&
+                _freehandComparison != null) {
               unawaited(_rateAndAdvance(FsrsRating.hard));
             }
           },
           const SingleActivator(LogicalKeyboardKey.digit3): () {
-            if (_step == _StudioStep.freehand && _freehandComparison != null) {
+            if (phase == KanaStudioPhase.freehand &&
+                _freehandComparison != null) {
               unawaited(_rateAndAdvance(FsrsRating.good));
             }
           },
@@ -370,20 +432,16 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 onPressed: _requestExit,
               ),
               title: Text(
-                c.t('study.batch_progress', <String, Object>{
-                  'done': _itemIndex + 1,
-                  'total': _items.length,
-                }),
+                '$stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
               ),
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(3),
                 child: TweenAnimationBuilder<double>(
                   duration: const Duration(milliseconds: 240),
                   curve: Curves.easeOutCubic,
-                  tween: Tween<double>(
-                      end: totalSteps == 0 ? 0 : currentStep / totalSteps),
+                  tween: Tween<double>(end: _session.overallProgress),
                   builder: (_, value, __) => LinearProgressIndicator(
-                    value: value,
+                    value: value.clamp(0.04, 1.0),
                     minHeight: 3,
                     color: palette.inkPrimary,
                     backgroundColor: palette.hairline,
@@ -395,23 +453,24 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                   onPressed: () => c.setAudioSlow(!c.audioSlow),
                   child: Text(c.audioSlow ? '0.75x' : '1.0x'),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: OutlinedButton.icon(
-                    onPressed: () => c.setStylusOnly(!c.stylusOnly),
-                    icon: Icon(
-                      c.stylusOnly
-                          ? Icons.edit_rounded
-                          : Icons.touch_app_rounded,
-                      size: 16,
-                    ),
-                    label: Text(
-                      c.stylusOnly
-                          ? c.t('study.stylus_only')
-                          : c.t('study.finger_mode'),
+                if (isWritingPhase)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: OutlinedButton.icon(
+                      onPressed: () => c.setStylusOnly(!c.stylusOnly),
+                      icon: Icon(
+                        c.stylusOnly
+                            ? Icons.edit_rounded
+                            : Icons.touch_app_rounded,
+                        size: 16,
+                      ),
+                      label: Text(
+                        c.stylusOnly
+                            ? c.t('study.stylus_only')
+                            : c.t('study.finger_mode'),
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
             body: SafeArea(
@@ -420,25 +479,38 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 builder: (context, constraints) {
                   final isLandscapeCompact = constraints.maxHeight < 500 &&
                       constraints.maxWidth > constraints.maxHeight;
-                  if (isLandscapeCompact) {
-                    return _buildLandscapeBody(
-                      c: c,
-                      palette: palette,
-                      refStrokes: refStrokes,
-                      guidedComplete: guidedComplete,
-                      disableAnim: disableAnim,
-                      stepTitle: stepTitle,
-                      constraints: constraints,
-                    );
-                  }
-                  return _buildPortraitBody(
-                    c: c,
-                    palette: palette,
-                    refStrokes: refStrokes,
-                    guidedComplete: guidedComplete,
-                    disableAnim: disableAnim,
-                    stepTitle: stepTitle,
-                  );
+                  return switch (phase) {
+                    KanaStudioPhase.visualCue => _buildVisualCuePhase(
+                        c: c,
+                        palette: palette,
+                        isLandscape: isLandscapeCompact,
+                        constraints: constraints,
+                      ),
+                    KanaStudioPhase.cueCheck => _buildCueCheckPhase(
+                        c: c,
+                        palette: palette,
+                      ),
+                    KanaStudioPhase.guided ||
+                    KanaStudioPhase.freehand =>
+                      isLandscapeCompact
+                          ? _buildLandscapeWritingBody(
+                              c: c,
+                              palette: palette,
+                              refStrokes: refStrokes,
+                              guidedComplete: guidedComplete,
+                              disableAnim: disableAnim,
+                              stepTitle: stepTitle,
+                              constraints: constraints,
+                            )
+                          : _buildPortraitWritingBody(
+                              c: c,
+                              palette: palette,
+                              refStrokes: refStrokes,
+                              guidedComplete: guidedComplete,
+                              disableAnim: disableAnim,
+                              stepTitle: stepTitle,
+                            ),
+                  };
                 },
               ),
             ),
@@ -448,6 +520,514 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     );
   }
 
+  // ---------------------------------------------------------------------------
+  // Phase 1: Dedicated full-stage Visual Cue (Dica visual em tela cheia)
+  // ---------------------------------------------------------------------------
+  Widget _buildVisualCuePhase({
+    required AppController c,
+    required ShirubePalette palette,
+    required bool isLandscape,
+    required BoxConstraints constraints,
+  }) {
+    final item = _currentItem;
+    final hasIllustration =
+        MnemonicVisualOverlay.hasCustomIllustration(item.symbol);
+    final stageSide = isLandscape
+        ? math
+            .min(constraints.maxHeight - 24, constraints.maxWidth * 0.44)
+            .clamp(160.0, 260.0)
+        : math.min(constraints.maxWidth - 48, 250.0).clamp(180.0, 250.0);
+
+    final stageCard = GestureDetector(
+      onTap: hasIllustration
+          ? () {
+              unawaited(HapticFeedback.selectionClick());
+              setState(() => _visualCueVisible = !_visualCueVisible);
+            }
+          : () => setState(() => _strokeReplayToken += 1),
+      child: Container(
+        width: stageSide,
+        height: stageSide,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: palette.sheetSurface,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: hasIllustration && _visualCueVisible
+                ? palette.accentIndigo.withValues(alpha: 0.55)
+                : palette.hairline,
+            width: hasIllustration && _visualCueVisible ? 1.5 : 1,
+          ),
+        ),
+        child: Stack(
+          children: <Widget>[
+            if (KanaMoraLookup.hasPrintedVariantDifference(item.symbol))
+              Positioned(
+                top: 0,
+                right: 0,
+                child: _buildPrintedVariantBadge(c, palette),
+              ),
+            Center(
+              child: Stack(
+                alignment: Alignment.center,
+                children: <Widget>[
+                  if (hasIllustration)
+                    MnemonicVisualOverlay(
+                      symbol: item.symbol,
+                      size: stageSide * 0.78,
+                      visible: _visualCueVisible,
+                    ),
+                  KanjiVgGlyphView(
+                    glyph: _glyph,
+                    fallbackSymbol: item.symbol,
+                    size: stageSide * 0.78,
+                    replayToken: _strokeReplayToken,
+                  ),
+                ],
+              ),
+            ),
+            if (hasIllustration)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Text(
+                  c.t('cues.tap_to_flip'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 11, color: palette.inkSecondary),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    final meaning = item.meaningFor(c.uiLocale);
+    final example = item.example;
+    final kanjiDetails = meaning == null
+        ? const <Widget>[]
+        : <Widget>[
+            Text(
+              meaning,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: palette.inkPrimary,
+              ),
+            ),
+            if (item.onReadings.isNotEmpty ||
+                item.kunReadings.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                alignment: WrapAlignment.center,
+                children: <Widget>[
+                  if (item.onReadings.isNotEmpty)
+                    Text(
+                      c.t('kanji.on_readings', <String, Object>{
+                        'readings': item.onReadings.join('・'),
+                      }),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                  if (item.kunReadings.isNotEmpty)
+                    Text(
+                      c.t('kanji.kun_readings', <String, Object>{
+                        'readings': item.kunReadings.join('・'),
+                      }),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+            if (example != null) ...<Widget>[
+              const SizedBox(height: 6),
+              Text(
+                c.t('kanji.example', <String, Object>{
+                  'written': example.written,
+                  'kana': example.kana,
+                  'meaning': example.meaningFor(c.uiLocale),
+                }),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  color: palette.inkPrimary,
+                ),
+              ),
+            ],
+          ];
+
+    final cueControlsRow = Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: <Widget>[
+        if (meaning == null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            decoration: BoxDecoration(
+              color: palette.accentIndigo.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              item.reading,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: palette.inkPrimary,
+              ),
+            ),
+          ),
+        if (hasIllustration)
+          OutlinedButton.icon(
+            onPressed: () {
+              unawaited(HapticFeedback.selectionClick());
+              setState(() => _visualCueVisible = !_visualCueVisible);
+            },
+            icon: Icon(
+              _visualCueVisible
+                  ? Icons.visibility_off_rounded
+                  : Icons.brush_rounded,
+              size: 16,
+            ),
+            label: Text(
+              _visualCueVisible
+                  ? c.t('study.cue_toggle_hide')
+                  : c.t('study.cue_toggle_show'),
+            ),
+          ),
+        IconButton.outlined(
+          tooltip: c.t('study.replay_strokes'),
+          onPressed: () => setState(() => _strokeReplayToken += 1),
+          icon: const Icon(Icons.replay_rounded, size: 18),
+        ),
+      ],
+    );
+
+    final cueTextCard = Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+      decoration: BoxDecoration(
+        color: palette.sheetSurface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: palette.hairline),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Expanded(
+            child: Text(
+              c.mnemonicForItem(item),
+              style: TextStyle(
+                fontSize: 15.5,
+                height: 1.48,
+                color: palette.inkPrimary,
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: c.t('mnemonic.edit_title'),
+            visualDensity: VisualDensity.compact,
+            onPressed: _editPersonalHint,
+            icon: Icon(
+              Icons.edit_outlined,
+              size: 18,
+              color: palette.inkSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final footer = Row(
+      children: <Widget>[
+        if (_session.canGoBack) ...<Widget>[
+          IconButton.outlined(
+            tooltip: c.t('study.prev_step'),
+            onPressed: _goPreviousStep,
+            icon: const Icon(Icons.arrow_back_rounded, size: 18),
+          ),
+          const SizedBox(width: 8),
+        ],
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => c.playItemAudio(item),
+            icon: const Icon(Icons.volume_up_rounded, size: 18),
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(c.t('study.replay_audio')),
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: FilledButton(
+            onPressed: _advanceVisualCue,
+            child: Text(c.t('study.next_step')),
+          ),
+        ),
+      ],
+    );
+
+    if (isLandscape) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+        child: Row(
+          children: <Widget>[
+            Center(child: stageCard),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          ...kanjiDetails,
+                          if (kanjiDetails.isNotEmpty)
+                            const SizedBox(height: 8),
+                          cueControlsRow,
+                          const SizedBox(height: 10),
+                          cueTextCard,
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  footer,
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: Column(
+          children: <Widget>[
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Center(child: stageCard),
+                    const SizedBox(height: 14),
+                    ...kanjiDetails,
+                    if (kanjiDetails.isNotEmpty) const SizedBox(height: 10),
+                    cueControlsRow,
+                    const SizedBox(height: 14),
+                    cueTextCard,
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
+              child: footer,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Phase 2: Quick sight check before tracing (Reconhecer no olho)
+  // ---------------------------------------------------------------------------
+  Widget _buildCueCheckPhase({
+    required AppController c,
+    required ShirubePalette palette,
+  }) {
+    final item = _currentItem;
+    final answeredWrong = _cueCheckWasRight == false;
+    final showIllustration = _cueCheckHintVisible &&
+        MnemonicVisualOverlay.hasCustomIllustration(item.symbol);
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              if (_requeueBanner != null) _buildRequeueBanner(palette),
+              Text(
+                c.t('study.cue_check_subtitle'),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13.5, color: palette.inkSecondary),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: palette.sheetSurface,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: palette.hairline),
+                ),
+                child: Column(
+                  children: <Widget>[
+                    Text(
+                      c.t('study.cue_check_prompt'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Stack(
+                      alignment: Alignment.center,
+                      children: <Widget>[
+                        if (showIllustration)
+                          MnemonicVisualOverlay(
+                            symbol: item.symbol,
+                            size: 138,
+                          ),
+                        if (showIllustration && _glyph != null)
+                          KanjiVgGlyphView(
+                            glyph: _glyph,
+                            fallbackSymbol: item.symbol,
+                            size: 138,
+                          )
+                        else
+                          Text(
+                            item.symbol,
+                            style: TextStyle(
+                              fontFamily: 'NotoSerifJP',
+                              fontSize: 74,
+                              height: 1.05,
+                              color: palette.inkPrimary,
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    if (_cueCheckHintVisible) ...<Widget>[
+                      Text(
+                        c.mnemonicForItem(item),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          height: 1.42,
+                          color: palette.inkPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                    ],
+                    if (!answeredWrong)
+                      TextButton.icon(
+                        onPressed: () => setState(
+                          () => _cueCheckHintVisible = !_cueCheckHintVisible,
+                        ),
+                        icon: Icon(
+                          _cueCheckHintVisible
+                              ? Icons.visibility_off_outlined
+                              : Icons.lightbulb_outline_rounded,
+                          size: 17,
+                        ),
+                        label: Text(
+                          _cueCheckHintVisible
+                              ? c.t('sprint.hide_hint')
+                              : c.t('sprint.hint_button'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 2.1,
+                children: _cueCheckChoices.map((opt) {
+                  final isTarget = opt.id == item.id;
+                  final isPicked = _cueCheckSelectedId == opt.id;
+                  Color border = palette.hairline;
+                  if (_cueCheckSelectedId != null && isTarget) {
+                    border = palette.strokeOverlayMatch;
+                  } else if (_cueCheckSelectedId != null &&
+                      isPicked &&
+                      !isTarget) {
+                    border = palette.hankoSeal;
+                  }
+                  return Material(
+                    color: palette.sheetSurface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(
+                        color: border,
+                        width: _cueCheckSelectedId != null &&
+                                (isTarget || isPicked)
+                            ? 2
+                            : 1,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: _cueCheckSelectedId != null
+                          ? null
+                          : () => _pickCueCheck(opt),
+                      child: Center(
+                        child: Text(
+                          opt.reading,
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w600,
+                            color: palette.inkPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+              if (answeredWrong) ...<Widget>[
+                const SizedBox(height: 14),
+                Text(
+                  c.t('review.recognition_wrong', <String, Object>{
+                    'answer': '${item.symbol} (${item.reading})',
+                  }),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: palette.hankoSeal,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  onPressed: () => _advanceCueCheck(correct: false),
+                  child: Text(c.t('lesson.next')),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Phase 3 & 4: Guided Tracing and Shuffled Freehand Recall
+  // ---------------------------------------------------------------------------
   Widget _buildRequeueBanner(ShirubePalette palette) => Container(
         margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -473,7 +1053,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                if (_step != _StudioStep.mnemonic)
+                if (_session.canGoBack)
                   IconButton(
                     visualDensity: VisualDensity.compact,
                     tooltip: c.t('study.prev_step'),
@@ -544,7 +1124,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     AppController c,
     List<StrokePolyline> refStrokes,
   ) =>
-      _step == _StudioStep.guided
+      _session.phase == KanaStudioPhase.guided
           ? CalligraphyCanvas(
               strokesNormalized: _guidedStrokes,
               onStrokeCompleted: _handleGuidedStroke,
@@ -613,34 +1193,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     bool guidedComplete, {
     required bool includeGuidedStatus,
   }) {
-    if (_step == _StudioStep.mnemonic) {
-      return Row(
-        children: <Widget>[
-          Expanded(
-            child: OutlinedButton.icon(
-              onPressed: () => c.playItemAudio(_currentItem),
-              icon: const Icon(Icons.volume_up_rounded, size: 18),
-              label: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(c.t('study.replay_audio')),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: FilledButton(
-              onPressed: () {
-                unawaited(HapticFeedback.selectionClick());
-                setState(() => _step = _StudioStep.guided);
-              },
-              child: Text(c.t('study.next_step')),
-            ),
-          ),
-        ],
-      );
-    }
-
-    if (_step == _StudioStep.guided) {
+    if (_session.phase == KanaStudioPhase.guided) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -666,15 +1219,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: FilledButton(
-                  onPressed: guidedComplete
-                      ? () {
-                          unawaited(HapticFeedback.selectionClick());
-                          setState(() {
-                            _step = _StudioStep.freehand;
-                            _strokeFeedbackKey = null;
-                          });
-                        }
-                      : null,
+                  onPressed: guidedComplete ? _advanceGuided : null,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(c.t('study.next_step')),
@@ -750,6 +1295,22 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
             ],
           ),
         ] else ...<Widget>[
+          if (_freehandCueHintVisible) ...<Widget>[
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: palette.sheetSurface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: palette.hairline),
+              ),
+              child: Text(
+                c.mnemonicForItem(_currentItem),
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 13, color: palette.inkPrimary),
+              ),
+            ),
+          ],
           Row(
             children: () {
               final ctrls = <Widget>[
@@ -763,14 +1324,22 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 6),
+                IconButton.outlined(
+                  tooltip: c.t('review.visual_hint'),
+                  onPressed: () => setState(
+                    () => _freehandCueHintVisible = !_freehandCueHintVisible,
+                  ),
+                  icon: const Icon(Icons.lightbulb_outline_rounded, size: 18),
+                ),
+                const SizedBox(width: 6),
                 IconButton.outlined(
                   tooltip: c.t('study.undo_stroke'),
                   onPressed:
                       _freehandStrokes.isEmpty ? null : _undoFreehandStroke,
                   icon: const Icon(Icons.undo_rounded, size: 18),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 6),
                 OutlinedButton(
                   onPressed: () => setState(() {
                     _freehandStrokes = <List<StrokePoint>>[];
@@ -794,7 +1363,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     );
   }
 
-  Widget _buildLandscapeBody({
+  Widget _buildLandscapeWritingBody({
     required AppController c,
     required ShirubePalette palette,
     required List<StrokePolyline> refStrokes,
@@ -815,83 +1384,9 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
             disableAnim ? Duration.zero : const Duration(milliseconds: 180),
         switchInCurve: Curves.easeOutCubic,
         child: KeyedSubtree(
-          key: ValueKey<String>('${_currentItem.id}:${_step.name}:land'),
-          child: _step == _StudioStep.mnemonic
-              ? Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: palette.sheetSurface,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: palette.hairline),
-                  ),
-                  child: Stack(
-                    children: <Widget>[
-                      if (KanaMoraLookup.hasPrintedVariantDifference(
-                          _currentItem.symbol))
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: _buildPrintedVariantBadge(c, palette),
-                        ),
-                      Center(
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: <Widget>[
-                            if (_visualCueVisible)
-                              MnemonicVisualOverlay(
-                                symbol: _currentItem.symbol,
-                                size: (canvasSide * 0.62).clamp(96.0, 180.0),
-                              ),
-                            KanjiVgGlyphView(
-                              glyph: _glyph,
-                              fallbackSymbol: _currentItem.symbol,
-                              size: (canvasSide * 0.62).clamp(96.0, 180.0),
-                              replayToken: _strokeReplayToken,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        right: 0,
-                        bottom: 0,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            if (refStrokes.isNotEmpty)
-                              IconButton(
-                                visualDensity: VisualDensity.compact,
-                                tooltip: c.t('study.replay_strokes'),
-                                onPressed: () =>
-                                    setState(() => _strokeReplayToken++),
-                                icon: Icon(
-                                  Icons.replay_rounded,
-                                  size: 18,
-                                  color: palette.inkSecondary,
-                                ),
-                              ),
-                            if (MnemonicVisualOverlay.hasCustomIllustration(
-                                _currentItem.symbol))
-                              IconButton(
-                                visualDensity: VisualDensity.compact,
-                                tooltip: c.t('mnemonic.visual_cue'),
-                                onPressed: () => setState(
-                                  () => _visualCueVisible = !_visualCueVisible,
-                                ),
-                                icon: Icon(
-                                  _visualCueVisible
-                                      ? Icons.visibility_rounded
-                                      : Icons.visibility_off_outlined,
-                                  size: 18,
-                                  color: palette.inkSecondary,
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : _buildWritingCanvas(c, refStrokes),
+          key: ValueKey<String>(
+              '${_currentItem.id}:${_session.phase.name}:land'),
+          child: _buildWritingCanvas(c, refStrokes),
         ),
       ),
     );
@@ -905,123 +1400,12 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
           const SizedBox(height: 6),
           Expanded(
             child: SingleChildScrollView(
-              child: switch (_step) {
-                _StudioStep.mnemonic => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Text(
-                            _currentItem.reading,
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w600,
-                              color: palette.accentIndigo,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          IconButton(
-                            visualDensity: VisualDensity.compact,
-                            tooltip: c.t('mnemonic.edit_title'),
-                            onPressed: _editPersonalMnemonic,
-                            icon: Icon(
-                              Icons.edit_note_rounded,
-                              size: 20,
-                              color: palette.inkSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (_currentItem.meaningFor(c.uiLocale)
-                          case final meaning?) ...<Widget>[
-                        Text(
-                          meaning,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          _kanjiReadings(c, _currentItem),
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: palette.inkSecondary,
-                          ),
-                        ),
-                        if (_currentItem.example
-                            case final example?) ...<Widget>[
-                          const SizedBox(height: 2),
-                          Text(
-                            c.t('kanji.example', <String, Object>{
-                              'written': example.written,
-                              'kana': example.kana,
-                              'meaning': example.meaningFor(c.uiLocale),
-                            }),
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              color: palette.inkSecondary,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 6),
-                      ],
-                      Text(
-                        c.mnemonicForItem(_currentItem),
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          height: 1.4,
-                          color: palette.inkSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                _StudioStep.guided => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      _buildStrokeProgressRow(c, palette, refStrokes),
-                      if (_currentItem.meaningFor(c.uiLocale)
-                          case final meaning?) ...<Widget>[
-                        const SizedBox(height: 8),
-                        Text(
-                          meaning,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                _StudioStep.freehand => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      if (_currentItem.meaningFor(c.uiLocale)
-                          case final meaning?)
-                        Text(
-                          meaning,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: palette.inkPrimary,
-                          ),
-                        ),
-                      if (_freehandComparison != null) ...<Widget>[
-                        const SizedBox(height: 6),
-                        Text(
-                          c.mnemonicForItem(_currentItem),
-                          style: TextStyle(
-                            fontSize: 13,
-                            height: 1.35,
-                            color: palette.inkSecondary,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-              },
+              child: _session.phase == KanaStudioPhase.guided
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: _buildStrokeProgressRow(c, palette, refStrokes),
+                    )
+                  : const SizedBox.shrink(),
             ),
           ),
           const SizedBox(height: 8),
@@ -1036,27 +1420,20 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       ),
     );
 
-    // Place the canvas on the writing-hand side so the palm never hits controls
-    // and the opposite thumb can effortlessly tap Next / Clear / Audio.
     final panes = c.leftHanded
-        ? <Widget>[visualPane, const SizedBox(width: 18), controlPane]
-        : <Widget>[controlPane, const SizedBox(width: 18), visualPane];
+        ? <Widget>[visualPane, const SizedBox(width: 16), controlPane]
+        : <Widget>[controlPane, const SizedBox(width: 16), visualPane];
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 860),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: panes,
-          ),
-        ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: panes,
       ),
     );
   }
 
-  Widget _buildPortraitBody({
+  Widget _buildPortraitWritingBody({
     required AppController c,
     required ShirubePalette palette,
     required List<StrokePolyline> refStrokes,
@@ -1069,254 +1446,33 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Expanded(
               child: SingleChildScrollView(
-                // Lock parent scrolling while drawing so vertical strokes never drag the page.
-                physics: _isDrawing
-                    ? const NeverScrollableScrollPhysics()
-                    : const ClampingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                physics:
+                    _isDrawing ? const NeverScrollableScrollPhysics() : null,
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     if (_requeueBanner != null) _buildRequeueBanner(palette),
                     _buildStepHeader(c, palette, stepTitle),
-                    const SizedBox(height: 10),
-                    // One anchored 1:1 spatial frame shared across all 3 steps, sized to fit one screen.
+                    const SizedBox(height: 12),
                     Center(
                       child: ConstrainedBox(
-                        constraints:
-                            const BoxConstraints(maxWidth: 340, maxHeight: 340),
-                        child: AnimatedSwitcher(
-                          duration: disableAnim
-                              ? Duration.zero
-                              : const Duration(milliseconds: 180),
-                          switchInCurve: Curves.easeOutCubic,
-                          child: KeyedSubtree(
-                            key: ValueKey<String>(
-                                '${_currentItem.id}:${_step.name}'),
-                            child: _step == _StudioStep.mnemonic
-                                ? AspectRatio(
-                                    aspectRatio: 1,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(18),
-                                      decoration: BoxDecoration(
-                                        color: palette.sheetSurface,
-                                        borderRadius: BorderRadius.circular(14),
-                                        border:
-                                            Border.all(color: palette.hairline),
-                                      ),
-                                      child: Stack(
-                                        children: <Widget>[
-                                          if (KanaMoraLookup
-                                              .hasPrintedVariantDifference(
-                                                  _currentItem.symbol))
-                                            Positioned(
-                                              top: 0,
-                                              right: 0,
-                                              child: _buildPrintedVariantBadge(
-                                                  c, palette),
-                                            ),
-                                          Positioned.fill(
-                                            child: Center(
-                                              child: SingleChildScrollView(
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  children: <Widget>[
-                                                    Stack(
-                                                      alignment:
-                                                          Alignment.center,
-                                                      children: <Widget>[
-                                                        if (_visualCueVisible)
-                                                          MnemonicVisualOverlay(
-                                                            symbol: _currentItem
-                                                                .symbol,
-                                                            size: _currentItem
-                                                                        .meaningFor(
-                                                                            c.uiLocale) !=
-                                                                    null
-                                                                ? 96
-                                                                : 118,
-                                                          ),
-                                                        KanjiVgGlyphView(
-                                                          glyph: _glyph,
-                                                          fallbackSymbol:
-                                                              _currentItem
-                                                                  .symbol,
-                                                          size: _currentItem
-                                                                      .meaningFor(
-                                                                          c.uiLocale) !=
-                                                                  null
-                                                              ? 96
-                                                              : 118,
-                                                          replayToken:
-                                                              _strokeReplayToken,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    const SizedBox(height: 6),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          _currentItem.reading,
-                                                          style: TextStyle(
-                                                            fontSize: 20,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: palette
-                                                                .accentIndigo,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: 4),
-                                                        if (refStrokes
-                                                            .isNotEmpty)
-                                                          IconButton(
-                                                            visualDensity:
-                                                                VisualDensity
-                                                                    .compact,
-                                                            tooltip: c.t(
-                                                                'study.replay_strokes'),
-                                                            onPressed: () =>
-                                                                setState(() =>
-                                                                    _strokeReplayToken++),
-                                                            icon: Icon(
-                                                              Icons
-                                                                  .replay_rounded,
-                                                              size: 18,
-                                                              color: palette
-                                                                  .inkSecondary,
-                                                            ),
-                                                          ),
-                                                        if (MnemonicVisualOverlay
-                                                            .hasCustomIllustration(
-                                                                _currentItem
-                                                                    .symbol))
-                                                          IconButton(
-                                                            visualDensity:
-                                                                VisualDensity
-                                                                    .compact,
-                                                            tooltip: c.t(
-                                                                'mnemonic.visual_cue'),
-                                                            onPressed: () =>
-                                                                setState(
-                                                              () => _visualCueVisible =
-                                                                  !_visualCueVisible,
-                                                            ),
-                                                            icon: Icon(
-                                                              _visualCueVisible
-                                                                  ? Icons
-                                                                      .visibility_rounded
-                                                                  : Icons
-                                                                      .visibility_off_outlined,
-                                                              size: 18,
-                                                              color: palette
-                                                                  .inkSecondary,
-                                                            ),
-                                                          ),
-                                                        IconButton(
-                                                          visualDensity:
-                                                              VisualDensity
-                                                                  .compact,
-                                                          tooltip: c.t(
-                                                              'mnemonic.edit_title'),
-                                                          onPressed:
-                                                              _editPersonalMnemonic,
-                                                          icon: Icon(
-                                                            Icons
-                                                                .edit_note_rounded,
-                                                            size: 20,
-                                                            color: palette
-                                                                .inkSecondary,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    if (_currentItem.meaningFor(
-                                                            c.uiLocale)
-                                                        case final meaning?) ...<Widget>[
-                                                      Text(
-                                                        meaning,
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: 15,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: palette
-                                                              .inkPrimary,
-                                                        ),
-                                                      ),
-                                                      const SizedBox(height: 2),
-                                                      Text(
-                                                        _kanjiReadings(
-                                                            c, _currentItem),
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: 12.5,
-                                                          color: palette
-                                                              .inkSecondary,
-                                                        ),
-                                                      ),
-                                                      if (_currentItem.example
-                                                          case final example?) ...<Widget>[
-                                                        const SizedBox(
-                                                            height: 2),
-                                                        Text(
-                                                          c.t(
-                                                              'kanji.example',
-                                                              <String, Object>{
-                                                                'written':
-                                                                    example
-                                                                        .written,
-                                                                'kana': example
-                                                                    .kana,
-                                                                'meaning': example
-                                                                    .meaningFor(
-                                                                        c.uiLocale),
-                                                              }),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style: TextStyle(
-                                                            fontSize: 12.5,
-                                                            color: palette
-                                                                .inkSecondary,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ],
-                                                    const SizedBox(height: 6),
-                                                    Text(
-                                                      c.mnemonicForItem(
-                                                          _currentItem),
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: TextStyle(
-                                                        fontSize: 13.5,
-                                                        height: 1.4,
-                                                        color: palette
-                                                            .inkSecondary,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  )
-                                : _buildWritingCanvas(c, refStrokes),
+                        constraints: const BoxConstraints(maxWidth: 320),
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: AnimatedSwitcher(
+                            duration: disableAnim
+                                ? Duration.zero
+                                : const Duration(milliseconds: 180),
+                            switchInCurve: Curves.easeOutCubic,
+                            child: KeyedSubtree(
+                              key: ValueKey<String>(
+                                  '${_currentItem.id}:${_session.phase.name}'),
+                              child: _buildWritingCanvas(c, refStrokes),
+                            ),
                           ),
                         ),
                       ),
@@ -1326,7 +1482,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 14),
               child: _buildActionFooter(
                 c,
                 palette,
@@ -1341,13 +1497,3 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
     );
   }
 }
-
-String _kanjiReadings(AppController c, StudyItem item) => <String>[
-      if (item.onReadings.isNotEmpty)
-        c.t('kanji.on_readings',
-            <String, Object>{'readings': item.onReadings.join('、')}),
-      if (item.kunReadings.isNotEmpty)
-        c.t('kanji.kun_readings', <String, Object>{
-          'readings': item.kunReadings.map(StudyItem.displayKun).join('、'),
-        }),
-    ].join('   ');

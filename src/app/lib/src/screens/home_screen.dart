@@ -4,12 +4,14 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import 'confusable_pairs_screen.dart';
+import 'kana_sprint_screen.dart';
 import 'kana_studio_screen.dart';
 import 'lesson_player_screen.dart';
 import 'notebook_screen.dart';
 import 'placement_quiz_screen.dart';
 import 'review_session_screen.dart';
 import 'study_path_screen.dart';
+import 'visual_cues_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -118,6 +120,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     onPressed: () {
                       Navigator.of(ctx).pop();
                       _openReview(context,
+                          filter: ReviewCategoryFilter.reading);
+                    },
+                    child: Text(c.t('review.filter_reading')),
+                  ),
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      _openReview(context,
                           filter: ReviewCategoryFilter.writing);
                     },
                     child: Text(c.t('review.filter_writing')),
@@ -190,10 +200,50 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _openConfusableDrill(BuildContext context) async {
+  Future<void> _openConfusableDrill(
+    BuildContext context, {
+    required String script,
+  }) async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => ConfusablePairsScreen(controller: widget.controller),
+        builder: (_) => ConfusablePairsScreen(
+          controller: widget.controller,
+          initialScript: script == 'katakana' ? 'katakana' : 'hiragana',
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openSprint(BuildContext context, {String? script}) async {
+    final scope = switch (script) {
+      'hiragana' => KanaSprintScope.hiragana,
+      'katakana' => KanaSprintScope.katakana,
+      _ => KanaSprintScope.allStudied,
+    };
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => KanaSprintScreen(
+          controller: widget.controller,
+          initialScope: scope,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openVisualCues(
+    BuildContext context, {
+    String? script,
+    StudyBatch? batch,
+  }) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => VisualCuesScreen(
+          controller: widget.controller,
+          initialScript: script == 'katakana' ? 'katakana' : 'hiragana',
+          initialBatch: batch,
+        ),
       ),
     );
     if (mounted) setState(() {});
@@ -316,17 +366,33 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FilledButton(
-                      onPressed: () {
-                        Navigator.of(ctx).pop();
-                        _openBatch(context, batch);
-                      },
-                      child: Text(c.t('home.node_practice')),
+                  if (batch.script != 'kanji') ...<Widget>[
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                          _openVisualCues(context, batch: batch);
+                        },
+                        icon: const Icon(Icons.lightbulb_outline_rounded,
+                            size: 18),
+                        label: Text(
+                          c.t('cues.short'),
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ],
+              ),
+              const SizedBox(height: 10),
+              FilledButton(
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                  _openBatch(context, batch);
+                },
+                child: Text(c.t('home.node_practice')),
               ),
             ],
           ),
@@ -442,6 +508,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
               ),
+              const SizedBox(height: 10),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openSprint(context),
+                      icon: const Icon(Icons.bolt_rounded, size: 18),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(c.t('sprint.short'), maxLines: 1),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openVisualCues(context, script: script),
+                      icon:
+                          const Icon(Icons.lightbulb_outline_rounded, size: 18),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(c.t('cues.title'), maxLines: 1),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               if (suggested != null) ...<Widget>[
                 const SizedBox(height: 12),
                 _LessonCard(
@@ -479,7 +572,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
                 },
                 onTapBatchDetails: (batch) => _openBatchSheet(context, batch),
-                onTapConfusables: () => _openConfusableDrill(context),
+                onTapConfusables: () =>
+                    _openConfusableDrill(context, script: script),
               ),
               const SizedBox(height: 22),
             ],
@@ -505,6 +599,33 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openSprint(context),
+                      icon: const Icon(Icons.bolt_rounded, size: 17),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(c.t('sprint.short'), maxLines: 1),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openVisualCues(context, script: script),
+                      icon:
+                          const Icon(Icons.lightbulb_outline_rounded, size: 17),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(c.t('cues.title'), maxLines: 1),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               _NotebookSideCard(
