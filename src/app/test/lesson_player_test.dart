@@ -142,6 +142,10 @@ void main() {
       expect(find.text('Continuar'), findsNothing);
       await tester.tap(find.text('を'));
       await tester.pumpAndSettle();
+      // Selecting an option lets the learner revise before confirming.
+      expect(find.text('Resposta certa: は'), findsNothing);
+      await tester.tap(find.text('Conferir'));
+      await tester.pumpAndSettle();
       expect(find.text('Resposta certa: は'), findsOneWidget);
       expect(find.text('は marca de quem se fala.'), findsOneWidget);
       await tester.tap(find.text('Continuar'));
@@ -159,6 +163,8 @@ void main() {
 
       expect(find.text('De novo, com calma'), findsOneWidget);
       await tester.tap(find.text('は'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Conferir'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continuar'));
       await tester.pumpAndSettle();

@@ -185,6 +185,7 @@ class BatchFixationSession {
 
   final List<FixationStep> _queue;
   int _completedCount = 0;
+  int _attemptCount = 0;
 
   FixationStep? get currentStep => _queue.isEmpty ? null : _queue.first;
 
@@ -197,6 +198,8 @@ class BatchFixationSession {
 
   int get completedCount => _completedCount;
 
+  bool get hasStartedProgress => _attemptCount > 0;
+
   int get totalSteps => _completedCount + _queue.length;
 
   /// Records the outcome of the current step. On a mistake, the step is
@@ -204,6 +207,7 @@ class BatchFixationSession {
   /// the learner leaves the phase.
   void recordOutcome({required bool correct}) {
     if (_queue.isEmpty) return;
+    _attemptCount += 1;
     final step = _queue.removeAt(0);
     if (correct) {
       _completedCount += 1;

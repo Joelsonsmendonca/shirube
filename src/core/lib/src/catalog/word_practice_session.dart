@@ -208,6 +208,9 @@ class WordPracticeSession {
         WordExploreStep() => false,
       };
 
+  bool get nextStepIsExplore =>
+      _position + 1 < _queue.length && _queue[_position + 1] is WordExploreStep;
+
   bool get canGoBack =>
       !finished &&
       _position > 0 &&

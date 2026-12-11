@@ -107,9 +107,11 @@ void main() {
     await tester.tap(find.text('Começar exercícios'));
     await tester.pumpAndSettle();
 
-    // Step 2: Listen -> answer correctly, word MUST NOT be marked done yet.
+    // Step 2: Listen -> select and confirm; word MUST NOT be marked done yet.
     final meaning = word.translationFor(c.uiLocale);
     await tester.tap(find.text(meaning));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferir'));
     await tester.pumpAndSettle();
     expect(c.readWordIds.contains(word.id), isFalse);
 
@@ -138,6 +140,8 @@ void main() {
     final answerLabel =
         step.drill.kind == WordDrillKind.context ? word.text : meaning;
     await tester.tap(find.text(answerLabel).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferir'));
     await tester.pumpAndSettle();
 
     // Now the full cycle finished -> word is marked done!

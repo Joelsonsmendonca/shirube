@@ -8,6 +8,7 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/word_visual_badge.dart';
 
 /// Guided multi-kana calligraphy pad for writing a whole word one mora at a
 /// time using the embedded KanjiVG guides, playing each kana's sound on
@@ -185,6 +186,8 @@ class _WordWriteScreenState extends State<WordWriteScreen> {
 
     final wordHeader = Row(
       children: <Widget>[
+        WordVisualBadge(word: widget.word, size: 42),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

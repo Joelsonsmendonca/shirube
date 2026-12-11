@@ -17,7 +17,7 @@ const Map<String, String> enBundle = <String, String>{
   'study.due_summary': '{count} reviews due today',
   'study.batch_progress': '{done}/{total} completed',
   'study.step_mnemonic': 'Visual hint & sound',
-  'study.step_guided': 'Guided KanjiVG tracing',
+  'study.step_guided': 'Guided tracing',
   'study.step_freehand': 'Freehand recall',
   'study.ghost_hint': 'Ghost hint',
   'study.replay_audio': 'Listen again',
@@ -65,7 +65,7 @@ const Map<String, String> enBundle = <String, String>{
   'settings.installed_version': 'v{version}',
   'settings.update_check': 'Check GitHub Releases',
   'settings.update_up_to_date': 'You are on the latest version ({version}).',
-  'settings.ai_section': 'Optional AI Tutor (BYOK)',
+  'settings.ai_section': 'Optional AI Tutor',
   'settings.ai_provider': 'Provider',
   'settings.ai_provider_none': 'Disabled',
   'settings.ai_endpoint': 'API endpoint URL',
@@ -88,7 +88,7 @@ const Map<String, String> enBundle = <String, String>{
   'sync.host_start': 'Start receiving (Host)',
   'sync.host_stop': 'Stop hosting',
   'sync.host_ready': 'Listening on {address} — PIN: {pin}',
-  'sync.bt_host_ready': 'Bluetooth RFCOMM listening — PIN: {pin}',
+  'sync.bt_host_ready': 'Bluetooth ready — PIN: {pin}',
   'sync.client_address': 'Host IP:port (Wi-Fi or 127.0.0.1 for USB)',
   'sync.client_pin': '6-digit PIN',
   'sync.usb_preset': 'USB cable (127.0.0.1)',
@@ -131,7 +131,7 @@ const Map<String, String> enBundle = <String, String>{
       'Exported {added} new notes to Anki ({skipped} already present).',
   'anki.tsv_saved': 'Anki TSV file exported successfully.',
   'anki.nothing_new': 'All learned items are already exported to Anki.',
-  'update.downloading': 'Downloading and verifying SHA-256…',
+  'update.downloading': 'Downloading and verifying file…',
   'update.download_progress': 'Downloading: {percent}%',
   'update.view': 'View',
   'update.whats_new': 'What\'s new in {version}',
@@ -141,7 +141,7 @@ const Map<String, String> enBundle = <String, String>{
   'update.folder_opened':
       'Update downloaded and verified. I opened its folder: install the file from there, because Shirube was installed from the .deb.',
   'update.install_now': 'Install {version}',
-  'update.verified_ready': 'Verified SHA-256 cleanly. Launching installer…',
+  'update.verified_ready': 'File verified. Launching installer…',
   'error.generic': 'Something went wrong ({code}).',
   'error.SYNC_PIN_INVALID':
       'Wrong PIN. Check the 6-digit PIN shown on the other device.',
@@ -280,7 +280,7 @@ const Map<String, String> enBundle = <String, String>{
   'path.coming_soon': 'Coming soon',
   'path.done': 'Done',
   'path.kanji_locked': 'Opens once hiragana and katakana are done.',
-  'path.words_hint': 'In Words, tap I can read it on the words you can read.',
+  'path.words_hint': 'In Words, complete practice for the words you unlock.',
   'path.grammar_hint': 'In Grammar, get each lesson\'s exercise right.',
   'path.kana_hint': 'Finish the batches on the home screen.',
   'path.next_lesson_missing': 'Next lesson: still to learn {kana}',
@@ -465,7 +465,7 @@ const Map<String, String> enBundle = <String, String>{
   'home.kanji_locked_action': 'Already know kana?',
   'home.unit_basics': 'First strokes',
   'home.unit_core': 'Core rows',
-  'home.unit_dakuten': 'Dakuten & handakuten',
+  'home.unit_dakuten': 'Sounds with ゛ & ゜',
   'home.unit_yoon': 'Small ゃ ゅ ょ blends',
   'home.unit_kanji_group': 'Grade 1 Kanji {n}',
   // Wave 2: Visual cues stage, Reading Sprint, two-level review & filtered drills
@@ -512,4 +512,8 @@ const Map<String, String> enBundle = <String, String>{
   'confusable.empty_title': 'Not enough studied pairs yet',
   'confusable.empty_body':
       'Study a few more rows or tap below to practise all {script} look-alike pairs.',
+  'words.next_word': 'Next word',
+  'study.leave_session_title': 'Leave this session?',
+  'study.leave_session_body':
+      'Everything you already completed is saved. You can come back anytime.',
 };

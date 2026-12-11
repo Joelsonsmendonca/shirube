@@ -173,11 +173,12 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                 onPressed: _requestExit,
               ),
               title: Text(
-                widget.title ??
-                    c.t('lesson.progress', <String, Object>{
-                      'n': _session.position + 1,
-                      'total': _session.total,
-                    }),
+                widget.title != null
+                    ? '${widget.title!} · ${_session.position + 1}/${_session.total}'
+                    : c.t('lesson.progress', <String, Object>{
+                        'n': _session.position + 1,
+                        'total': _session.total,
+                      }),
               ),
               actions: <Widget>[
                 TextButton(
@@ -259,7 +260,11 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                             minimumSize: const Size.fromHeight(52),
                           ),
                           onPressed: _advance,
-                          child: Text(c.t('words.start_drills')),
+                          child: Text(
+                            _session.nextStepIsExplore
+                                ? c.t('words.next_word')
+                                : c.t('words.start_drills'),
+                          ),
                         ),
                       )
                     else if (step is WordDrillStep && answered != null)

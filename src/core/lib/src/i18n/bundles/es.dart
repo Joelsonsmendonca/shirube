@@ -17,7 +17,7 @@ const Map<String, String> esBundle = <String, String>{
   'study.due_summary': '{count} repasos pendientes hoy',
   'study.batch_progress': '{done}/{total} completados',
   'study.step_mnemonic': 'Pista visual y sonido',
-  'study.step_guided': 'Trazo guiado (KanjiVG)',
+  'study.step_guided': 'Trazo guiado',
   'study.step_freehand': 'Escritura libre de memoria',
   'study.ghost_hint': 'Pista fantasma',
   'study.replay_audio': 'Escuchar de nuevo',
@@ -65,7 +65,7 @@ const Map<String, String> esBundle = <String, String>{
   'settings.installed_version': 'v{version}',
   'settings.update_check': 'Comprobar GitHub Releases',
   'settings.update_up_to_date': 'Ya tienes la última versión ({version}).',
-  'settings.ai_section': 'Tutor IA opcional (BYOK)',
+  'settings.ai_section': 'Tutor IA opcional',
   'settings.ai_provider': 'Proveedor',
   'settings.ai_provider_none': 'Desactivado',
   'settings.ai_endpoint': 'URL del endpoint API',
@@ -89,7 +89,7 @@ const Map<String, String> esBundle = <String, String>{
   'sync.host_start': 'Abrir recepción (Host)',
   'sync.host_stop': 'Detener recepción',
   'sync.host_ready': 'Escuchando en {address} — PIN: {pin}',
-  'sync.bt_host_ready': 'Bluetooth RFCOMM activo — PIN: {pin}',
+  'sync.bt_host_ready': 'Bluetooth listo — PIN: {pin}',
   'sync.client_address': 'IP:puerto del Host (Wi-Fi o 127.0.0.1 por USB)',
   'sync.client_pin': 'PIN de 6 dígitos',
   'sync.usb_preset': 'Cable USB (127.0.0.1)',
@@ -134,7 +134,7 @@ const Map<String, String> esBundle = <String, String>{
   'anki.tsv_saved': 'Archivo .tsv de Anki exportado correctamente.',
   'anki.nothing_new':
       'Todos los elementos aprendidos ya fueron enviados a Anki.',
-  'update.downloading': 'Descargando y verificando SHA-256…',
+  'update.downloading': 'Descargando y verificando archivo…',
   'update.download_progress': 'Descargando: {percent}%',
   'update.view': 'Ver',
   'update.whats_new': 'Novedades de la versión {version}',
@@ -144,7 +144,7 @@ const Map<String, String> esBundle = <String, String>{
   'update.folder_opened':
       'Actualización descargada y verificada. Abrí la carpeta: instala el archivo desde ahí, porque Shirube se instaló desde el .deb.',
   'update.install_now': 'Instalar {version}',
-  'update.verified_ready': 'SHA-256 verificado. Abriendo instalador…',
+  'update.verified_ready': 'Archivo verificado. Abriendo instalador…',
   'error.generic': 'Ocurrió un error ({code}).',
   'error.SYNC_PIN_INVALID':
       'PIN incorrecto. Revisa el PIN de 6 dígitos que muestra el otro dispositivo.',
@@ -289,7 +289,7 @@ const Map<String, String> esBundle = <String, String>{
   'path.done': 'Completada',
   'path.kanji_locked': 'Se abre cuando completes hiragana y katakana.',
   'path.words_hint':
-      'En Palabras, toca Ya sé leerla en las palabras que puedes leer.',
+      'En Palabras, completa la práctica de las palabras desbloqueadas.',
   'path.grammar_hint': 'En Gramática, acierta el ejercicio de cada lección.',
   'path.kana_hint': 'Completa los lotes en la pantalla de inicio.',
   'path.next_lesson_missing': 'Próxima lección: falta aprender {kana}',
@@ -478,7 +478,7 @@ const Map<String, String> esBundle = <String, String>{
   'home.kanji_locked_action': '¿Ya sabes kana?',
   'home.unit_basics': 'Primeros trazos',
   'home.unit_core': 'Filas principales',
-  'home.unit_dakuten': 'Dakuten y handakuten',
+  'home.unit_dakuten': 'Sonidos con ゛ y ゜',
   'home.unit_yoon': 'Combinaciones ゃ ゅ ょ',
   'home.unit_kanji_group': 'Kanji Grado 1 · Parte {n}',
   // Wave 2: Visual cues stage, Reading Sprint, two-level review & filtered drills
@@ -525,4 +525,8 @@ const Map<String, String> esBundle = <String, String>{
   'confusable.empty_title': 'Aún hay pocos pares estudiados',
   'confusable.empty_body':
       'Avanza un poco más en la ruta o toca abajo para practicar todos los pares de {script}.',
+  'words.next_word': 'Siguiente palabra',
+  'study.leave_session_title': '¿Salir de esta sesión?',
+  'study.leave_session_body':
+      'Lo que ya completaste queda guardado. Puedes volver cuando quieras.',
 };

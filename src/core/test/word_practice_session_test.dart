@@ -198,5 +198,28 @@ void main() {
       expect(completedIds.toSet(),
           equals(session.targetWords.map((w) => w.id).toSet()));
     });
+
+    test(
+        'nextStepIsExplore distinguishes intermediate explores from final explore',
+        () {
+      final session = WordPracticeSession.quickSession(
+        <WordEntry>[neko, inu],
+        pool: pool,
+        knownWordIds: const <String>{},
+      );
+      // Step 0: explore neko -> next step is explore inu.
+      expect(session.current, isA<WordExploreStep>());
+      expect(session.nextStepIsExplore, isTrue);
+
+      // Step 1: explore inu -> next step is first drill (not explore).
+      session.next();
+      expect(session.current, isA<WordExploreStep>());
+      expect(session.nextStepIsExplore, isFalse);
+
+      // Step 2: drill -> next step is also a drill.
+      session.next();
+      expect(session.current, isA<WordDrillStep>());
+      expect(session.nextStepIsExplore, isFalse);
+    });
   });
 }

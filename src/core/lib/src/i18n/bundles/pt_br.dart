@@ -17,7 +17,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'study.due_summary': '{count} revisões pendentes hoje',
   'study.batch_progress': '{done}/{total} concluídos',
   'study.step_mnemonic': 'Dica visual e som',
-  'study.step_guided': 'Traço guiado (KanjiVG)',
+  'study.step_guided': 'Traço guiado',
   'study.step_freehand': 'Escrita livre de memória',
   'study.ghost_hint': 'Dica fantasma',
   'study.replay_audio': 'Ouvir de novo',
@@ -66,7 +66,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'settings.update_check': 'Verificar GitHub Releases',
   'settings.update_up_to_date':
       'Você já está na versão mais recente ({version}).',
-  'settings.ai_section': 'Tutor IA opcional (BYOK)',
+  'settings.ai_section': 'Tutor IA opcional',
   'settings.ai_provider': 'Provedor',
   'settings.ai_provider_none': 'Desativado',
   'settings.ai_endpoint': 'URL do endpoint da API',
@@ -90,7 +90,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'sync.host_start': 'Abrir recepção (Host)',
   'sync.host_stop': 'Encerrar recepção',
   'sync.host_ready': 'Aguardando em {address} — PIN: {pin}',
-  'sync.bt_host_ready': 'Bluetooth RFCOMM ativo — PIN: {pin}',
+  'sync.bt_host_ready': 'Bluetooth pronto — PIN: {pin}',
   'sync.client_address': 'IP:porta do Host (Wi-Fi ou 127.0.0.1 no cabo USB)',
   'sync.client_pin': 'PIN de 6 dígitos',
   'sync.usb_preset': 'Cabo USB (127.0.0.1)',
@@ -134,7 +134,7 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Enviadas {added} notas novas ao Anki ({skipped} já existiam).',
   'anki.tsv_saved': 'Arquivo .tsv do Anki exportado com sucesso.',
   'anki.nothing_new': 'Todos os itens aprendidos já foram enviados ao Anki.',
-  'update.downloading': 'Baixando e validando SHA-256…',
+  'update.downloading': 'Baixando e verificando arquivo…',
   'update.download_progress': 'Baixando: {percent}%',
   'update.view': 'Ver',
   'update.whats_new': 'Novidades da versão {version}',
@@ -144,7 +144,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'update.folder_opened':
       'Atualização baixada e verificada. Abri a pasta: instale o arquivo por lá, porque o Shirube foi instalado pelo .deb.',
   'update.install_now': 'Instalar {version}',
-  'update.verified_ready': 'SHA-256 verificado. Abrindo instalador…',
+  'update.verified_ready': 'Arquivo verificado. Abrindo instalador…',
   'error.generic': 'Ocorreu um erro ({code}).',
   'error.SYNC_PIN_INVALID':
       'PIN incorreto. Confira o PIN de 6 dígitos mostrado no outro aparelho.',
@@ -288,7 +288,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'path.done': 'Concluída',
   'path.kanji_locked': 'Abre quando hiragana e katakana estiverem concluídos.',
   'path.words_hint':
-      'Em Palavras, toque em Já sei ler nas palavras que você consegue ler.',
+      'Em Palavras, conclua a prática das palavras desbloqueadas.',
   'path.grammar_hint': 'Em Gramática, acerte o exercício de cada lição.',
   'path.kana_hint': 'Conclua os lotes na tela inicial.',
   'path.next_lesson_missing': 'Próxima lição: falta aprender {kana}',
@@ -474,7 +474,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'home.kanji_locked_action': 'Já sabe kana?',
   'home.unit_basics': 'Primeiros traços',
   'home.unit_core': 'Fileiras principais',
-  'home.unit_dakuten': 'Dakuten e handakuten',
+  'home.unit_dakuten': 'Sons com ゛ e ゜',
   'home.unit_yoon': 'Combinações ゃ ゅ ょ',
   'home.unit_kanji_group': 'Kanji Grau 1 · Parte {n}',
   // Wave 2: Visual cues stage, Reading Sprint, two-level review & filtered drills
@@ -520,4 +520,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'confusable.empty_title': 'Poucos pares estudados ainda',
   'confusable.empty_body':
       'Avance mais um pouco na trilha ou toque abaixo para treinar todos os pares de {script}.',
+  'words.next_word': 'Próxima palavra',
+  'study.leave_session_title': 'Sair desta sessão?',
+  'study.leave_session_body':
+      'O que você já concluiu está salvo. Você pode voltar quando quiser.',
 };

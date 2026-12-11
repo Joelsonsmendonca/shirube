@@ -94,6 +94,8 @@ void main() {
     expect(find.text('O que esta palavra quer dizer?'), findsOneWidget);
     await tester.tap(find.widgetWithText(OutlinedButton, 'amor'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferir'));
+    await tester.pumpAndSettle();
     expect(find.text('Certo!'), findsOneWidget);
     await tester.tap(find.text('Continuar'));
     await tester.pumpAndSettle();
@@ -126,6 +128,8 @@ void main() {
     final meaning = word.translationFor('pt-BR');
     await tester.tap(find.widgetWithText(OutlinedButton, meaning));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferir'));
+    await tester.pumpAndSettle();
     expect(find.text('Certo!'), findsOneWidget);
     // Word stays pending until the full practice cycle completes.
     expect(c.readWordIds, isNot(contains(word.id)));
@@ -151,6 +155,8 @@ void main() {
     } else {
       await tester.tap(find.widgetWithText(OutlinedButton, meaning));
     }
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Conferir'));
     await tester.pumpAndSettle();
     expect(c.readWordIds, contains(word.id));
   });

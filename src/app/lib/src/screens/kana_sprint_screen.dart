@@ -129,6 +129,38 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
     }
   }
 
+  bool get _shouldConfirmExit =>
+      !_session.isComplete &&
+      (_session.completedCount > 0 || _session.mistakeCount > 0 || _confirmed);
+
+  Future<void> _requestExit() async {
+    if (!_shouldConfirmExit) {
+      if (mounted) Navigator.of(context).pop();
+      return;
+    }
+    final c = widget.controller;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(c.t('study.leave_session_title')),
+        content: Text(c.t('study.leave_session_body')),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(c.t('lesson.stay')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(c.t('study.leave_batch_confirm')),
+          ),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
   void _continueNext() {
     if (!_confirmed) return;
     unawaited(HapticFeedback.selectionClick());
@@ -300,290 +332,301 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
         ? 1.0
         : (_session.completedCount / _session.totalCount).clamp(0.05, 1.0);
 
-    return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
-        title: Text(
-          '${c.t('sprint.title')} · ${_session.completedCount + 1}/${_session.totalCount}',
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => c.setAudioSlow(!c.audioSlow),
-            child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+    return PopScope(
+      canPop: !_shouldConfirmExit,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_requestExit());
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            onPressed: _requestExit,
           ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(3),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 3,
-            color: palette.accentIndigo,
-            backgroundColor: palette.hairline,
+          title: Text(
+            '${c.t('sprint.title')} · ${_session.completedCount + 1}/${_session.totalCount}',
+          ),
+          actions: <Widget>[
+            TextButton(
+              onPressed: () => c.setAudioSlow(!c.audioSlow),
+              child: Text(c.audioSlow ? '0.75x' : '1.0x'),
+            ),
+          ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(3),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 3,
+              color: palette.accentIndigo,
+              backgroundColor: palette.hairline,
+            ),
           ),
         ),
-      ),
-      body: SafeArea(
-        top: false,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 540),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        scopeChips,
-                        const SizedBox(height: 10),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 18, vertical: 14),
-                          decoration: BoxDecoration(
-                            color: palette.sheetSurface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: palette.hairline),
-                          ),
-                          child: Column(
-                            children: <Widget>[
-                              Text(
-                                q.audioPrompt
-                                    ? c.t('review.recognition_listen')
-                                    : c.t('review.recognition_read'),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: palette.inkSecondary,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              if (q.audioPrompt)
-                                FilledButton.tonalIcon(
-                                  onPressed: () => c.playItemAudio(q.item),
-                                  icon: const Icon(Icons.volume_up_rounded,
-                                      size: 22),
-                                  label: Text(
-                                    q.item.reading,
-                                    style: const TextStyle(
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.w700,
-                                    ),
+        body: SafeArea(
+          top: false,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 540),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          scopeChips,
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 18, vertical: 14),
+                            decoration: BoxDecoration(
+                              color: palette.sheetSurface,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: palette.hairline),
+                            ),
+                            child: Column(
+                              children: <Widget>[
+                                Text(
+                                  q.audioPrompt
+                                      ? c.t('review.recognition_listen')
+                                      : c.t('review.recognition_read'),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: palette.inkSecondary,
                                   ),
-                                )
-                              else
-                                Stack(
-                                  alignment: Alignment.center,
-                                  children: <Widget>[
-                                    if (_hintVisible)
-                                      MnemonicVisualOverlay(
-                                        symbol: q.item.symbol,
-                                        size: 112,
-                                      ),
-                                    if (_hintVisible && _glyph != null)
-                                      KanjiVgGlyphView(
-                                        glyph: _glyph,
-                                        fallbackSymbol: q.item.symbol,
-                                        size: 112,
-                                      )
-                                    else
-                                      Text(
-                                        q.item.symbol,
-                                        style: TextStyle(
-                                          fontFamily: 'NotoSerifJP',
-                                          fontSize: 64,
-                                          height: 1.05,
-                                          color: palette.inkPrimary,
-                                        ),
-                                      ),
-                                  ],
                                 ),
-                              const SizedBox(height: 8),
-                              if (_hintVisible) ...<Widget>[
-                                if (q.audioPrompt &&
-                                    _glyph != null) ...<Widget>[
-                                  SizedBox(
-                                    width: 112,
-                                    height: 112,
-                                    child: Stack(
-                                      alignment: Alignment.center,
-                                      children: <Widget>[
+                                const SizedBox(height: 10),
+                                if (q.audioPrompt)
+                                  FilledButton.tonalIcon(
+                                    onPressed: () => c.playItemAudio(q.item),
+                                    icon: const Icon(Icons.volume_up_rounded,
+                                        size: 22),
+                                    label: Text(
+                                      q.item.reading,
+                                      style: const TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  )
+                                else
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: <Widget>[
+                                      if (_hintVisible)
                                         MnemonicVisualOverlay(
                                           symbol: q.item.symbol,
-                                          size: 108,
+                                          size: 112,
                                         ),
+                                      if (_hintVisible && _glyph != null)
                                         KanjiVgGlyphView(
                                           glyph: _glyph,
                                           fallbackSymbol: q.item.symbol,
-                                          size: 108,
+                                          size: 112,
+                                        )
+                                      else
+                                        Text(
+                                          q.item.symbol,
+                                          style: TextStyle(
+                                            fontFamily: 'NotoSerifJP',
+                                            fontSize: 64,
+                                            height: 1.05,
+                                            color: palette.inkPrimary,
+                                          ),
                                         ),
-                                      ],
+                                    ],
+                                  ),
+                                const SizedBox(height: 8),
+                                if (_hintVisible) ...<Widget>[
+                                  if (q.audioPrompt &&
+                                      _glyph != null) ...<Widget>[
+                                    SizedBox(
+                                      width: 112,
+                                      height: 112,
+                                      child: Stack(
+                                        alignment: Alignment.center,
+                                        children: <Widget>[
+                                          MnemonicVisualOverlay(
+                                            symbol: q.item.symbol,
+                                            size: 108,
+                                          ),
+                                          KanjiVgGlyphView(
+                                            glyph: _glyph,
+                                            fallbackSymbol: q.item.symbol,
+                                            size: 108,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                  ],
+                                  Text(
+                                    c.mnemonicForItem(q.item),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 13.5,
+                                      height: 1.42,
+                                      color: palette.inkPrimary,
                                     ),
                                   ),
                                   const SizedBox(height: 8),
                                 ],
-                                Text(
-                                  c.mnemonicForItem(q.item),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 13.5,
-                                    height: 1.42,
-                                    color: palette.inkPrimary,
+                                if (!_confirmed)
+                                  TextButton.icon(
+                                    onPressed: _toggleHint,
+                                    icon: Icon(
+                                      _hintVisible
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.lightbulb_outline_rounded,
+                                      size: 17,
+                                    ),
+                                    label: Text(
+                                      _hintVisible
+                                          ? c.t('sprint.hide_hint')
+                                          : c.t('sprint.hint_button'),
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 8),
                               ],
-                              if (!_confirmed)
-                                TextButton.icon(
-                                  onPressed: _toggleHint,
-                                  icon: Icon(
-                                    _hintVisible
-                                        ? Icons.visibility_off_outlined
-                                        : Icons.lightbulb_outline_rounded,
-                                    size: 17,
-                                  ),
-                                  label: Text(
-                                    _hintVisible
-                                        ? c.t('sprint.hide_hint')
-                                        : c.t('sprint.hint_button'),
-                                  ),
-                                ),
-                            ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        GridView.count(
-                          crossAxisCount: 2,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          mainAxisSpacing: 10,
-                          crossAxisSpacing: 10,
-                          childAspectRatio: 2.35,
-                          children: q.choices.map((opt) {
-                            final isTarget = opt.id == q.item.id;
-                            final isSelected = _selectedOption?.id == opt.id;
-                            Color border = palette.hairline;
-                            Color? fill;
-                            double width = 1;
-                            if (_confirmed) {
-                              if (isTarget) {
-                                border = palette.strokeOverlayMatch;
-                                fill = palette.strokeOverlayMatch
+                          const SizedBox(height: 12),
+                          GridView.count(
+                            crossAxisCount: 2,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 10,
+                            childAspectRatio: 2.35,
+                            children: q.choices.map((opt) {
+                              final isTarget = opt.id == q.item.id;
+                              final isSelected = _selectedOption?.id == opt.id;
+                              Color border = palette.hairline;
+                              Color? fill;
+                              double width = 1;
+                              if (_confirmed) {
+                                if (isTarget) {
+                                  border = palette.strokeOverlayMatch;
+                                  fill = palette.strokeOverlayMatch
+                                      .withValues(alpha: 0.16);
+                                  width = 2;
+                                } else if (isSelected) {
+                                  border = palette.hankoSeal;
+                                  fill =
+                                      palette.hankoSeal.withValues(alpha: 0.16);
+                                  width = 2;
+                                }
+                              } else if (isSelected) {
+                                border = palette.accentIndigo;
+                                fill = palette.accentIndigo
                                     .withValues(alpha: 0.16);
                                 width = 2;
-                              } else if (isSelected) {
-                                border = palette.hankoSeal;
-                                fill =
-                                    palette.hankoSeal.withValues(alpha: 0.16);
-                                width = 2;
                               }
-                            } else if (isSelected) {
-                              border = palette.accentIndigo;
-                              fill =
-                                  palette.accentIndigo.withValues(alpha: 0.16);
-                              width = 2;
-                            }
-                            return Material(
-                              color: fill ?? palette.sheetSurface,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                                side: BorderSide(color: border, width: width),
-                              ),
-                              clipBehavior: Clip.antiAlias,
-                              child: InkWell(
-                                onTap: _confirmed
-                                    ? null
-                                    : () => _selectOption(opt),
-                                child: Center(
-                                  child: Text(
-                                    q.audioPrompt ? opt.symbol : opt.reading,
-                                    style: TextStyle(
-                                      fontFamily:
-                                          q.audioPrompt ? 'NotoSerifJP' : null,
-                                      fontSize: q.audioPrompt ? 38 : 22,
-                                      fontWeight: FontWeight.w600,
-                                      color: palette.inkPrimary,
+                              return Material(
+                                color: fill ?? palette.sheetSurface,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                  side: BorderSide(color: border, width: width),
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: InkWell(
+                                  onTap: _confirmed
+                                      ? null
+                                      : () => _selectOption(opt),
+                                  child: Center(
+                                    child: Text(
+                                      q.audioPrompt ? opt.symbol : opt.reading,
+                                      style: TextStyle(
+                                        fontFamily: q.audioPrompt
+                                            ? 'NotoSerifJP'
+                                            : null,
+                                        fontSize: q.audioPrompt ? 38 : 22,
+                                        fontWeight: FontWeight.w600,
+                                        color: palette.inkPrimary,
+                                      ),
                                     ),
                                   ),
                                 ),
+                              );
+                            }).toList(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
+                    decoration: BoxDecoration(
+                      color: palette.sheetSurface,
+                      border: Border(top: BorderSide(color: palette.hairline)),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        if (_confirmed) ...<Widget>[
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              Icon(
+                                _wasRight == true
+                                    ? Icons.check_circle_rounded
+                                    : Icons.info_outline_rounded,
+                                size: 18,
+                                color: _wasRight == true
+                                    ? palette.strokeOverlayMatch
+                                    : palette.hankoSeal,
                               ),
-                            );
-                          }).toList(),
-                        ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  _wasRight == true
+                                      ? '${c.t('review.recognition_right')} ${q.item.symbol} (${q.item.reading})'
+                                      : c.t(
+                                          'review.recognition_wrong',
+                                          <String, Object>{
+                                              'answer':
+                                                  '${q.item.symbol} (${q.item.reading})',
+                                            }),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 14.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: _wasRight == true
+                                        ? palette.strokeOverlayMatch
+                                        : palette.hankoSeal,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 10),
+                          FilledButton(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(46),
+                            ),
+                            onPressed: _continueNext,
+                            child: Text(c.t('lesson.next')),
+                          ),
+                        ] else
+                          FilledButton(
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size.fromHeight(46),
+                            ),
+                            onPressed: _selectedOption == null
+                                ? null
+                                : _confirmSelection,
+                            child: Text(c.t('lesson.check')),
+                          ),
                       ],
                     ),
                   ),
-                ),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
-                  decoration: BoxDecoration(
-                    color: palette.sheetSurface,
-                    border: Border(top: BorderSide(color: palette.hairline)),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: <Widget>[
-                      if (_confirmed) ...<Widget>[
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Icon(
-                              _wasRight == true
-                                  ? Icons.check_circle_rounded
-                                  : Icons.info_outline_rounded,
-                              size: 18,
-                              color: _wasRight == true
-                                  ? palette.strokeOverlayMatch
-                                  : palette.hankoSeal,
-                            ),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                _wasRight == true
-                                    ? '${c.t('review.recognition_right')} ${q.item.symbol} (${q.item.reading})'
-                                    : c.t(
-                                        'review.recognition_wrong',
-                                        <String, Object>{
-                                            'answer':
-                                                '${q.item.symbol} (${q.item.reading})',
-                                          }),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 14.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: _wasRight == true
-                                      ? palette.strokeOverlayMatch
-                                      : palette.hankoSeal,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(46),
-                          ),
-                          onPressed: _continueNext,
-                          child: Text(c.t('lesson.next')),
-                        ),
-                      ] else
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(46),
-                          ),
-                          onPressed: _selectedOption == null
-                              ? null
-                              : _confirmSelection,
-                          child: Text(c.t('lesson.check')),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
