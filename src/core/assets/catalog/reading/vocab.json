@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "ja:particle:wa",
+      "kind": "particle",
+      "surface": "は",
+      "kana": "わ",
+      "romaji": "wa",
+      "translations": {
+        "en": "marks the topic (read wa)",
+        "pt-BR": "marca o tópico (lê-se wa)",
+        "es": "marca el tema (se lee wa)"
+      }
+    },
+    {
+      "id": "ja:particle:ga",
+      "kind": "particle",
+      "surface": "が",
+      "kana": "が",
+      "romaji": "ga",
+      "translations": {
+        "en": "marks the subject",
+        "pt-BR": "marca o sujeito",
+        "es": "marca el sujeto"
+      }
+    },
+    {
+      "id": "ja:particle:wo",
+      "kind": "particle",
+      "surface": "を",
+      "kana": "お",
+      "romaji": "o",
+      "translations": {
+        "en": "marks what receives the action (read o)",
+        "pt-BR": "marca o objeto da ação (lê-se o)",
+        "es": "marca el objeto de la acción (se lee o)"
+      }
+    },
+    {
+      "id": "ja:particle:no",
+      "kind": "particle",
+      "surface": "の",
+      "kana": "の",
+      "romaji": "no",
+      "translations": {
+        "en": "links two words: of",
+        "pt-BR": "liga duas palavras: de",
+        "es": "une dos palabras: de"
+      }
+    },
+    {
+      "id": "ja:particle:ni",
+      "kind": "particle",
+      "surface": "に",
+      "kana": "に",
+      "romaji": "ni",
+      "translations": {
+        "en": "marks a destination, place, or time",
+        "pt-BR": "marca destino, lugar ou hora",
+        "es": "marca destino, lugar u hora"
+      }
+    },
+    {
+      "id": "ja:particle:de",
+      "kind": "particle",
+      "surface": "で",
+      "kana": "で",
+      "romaji": "de",
+      "translations": {
+        "en": "marks where or how an action happens",
+        "pt-BR": "marca onde ou com o que a ação acontece",
+        "es": "marca dónde o con qué ocurre la acción"
+      }
+    },
+    {
+      "id": "ja:particle:e",
+      "kind": "particle",
+      "surface": "へ",
+      "kana": "え",
+      "romaji": "e",
+      "translations": {
+        "en": "marks direction toward (read e)",
+        "pt-BR": "marca direção (lê-se e)",
+        "es": "marca dirección (se lee e)"
+      }
+    },
+    {
+      "id": "ja:particle:to",
+      "kind": "particle",
+      "surface": "と",
+      "kana": "と",
+      "romaji": "to",
+      "translations": {
+        "en": "and / with / quotes speech",
+        "pt-BR": "e / com / marca fala",
+        "es": "y / con / marca una cita"
+      }
+    },
+    {
+      "id": "ja:particle:mo",
+      "kind": "particle",
+      "surface": "も",
+      "kana": "も",
+      "romaji": "mo",
+      "translations": {
+        "en": "too, also",
+        "pt-BR": "também",
+        "es": "también"
+      }
+    },
+    {
+      "id": "ja:particle:desu",
+      "kind": "particle",
+      "surface": "です",
+      "kana": "です",
+      "romaji": "desu",
+      "forms": ["でした"],
+      "translations": {
+        "en": "is, am, are (polite)",
+        "pt-BR": "é, sou, está (polido)",
+        "es": "es, soy, está (cortés)"
+      }
+    },
+    {
+      "id": "ja:name:pochi",
+      "kind": "properNoun",
+      "surface": "ぽち",
+      "kana": "ぽち",
+      "romaji": "pochi",
+      "translations": {
+        "en": "Pochi (a dog's name)",
+        "pt-BR": "Pochi (nome de cachorro)",
+        "es": "Pochi (nombre de perro)"
+      }
+    },
+    {
+      "id": "ja:word:inu",
+      "kind": "word",
+      "surface": "犬",
+      "kana": "いぬ",
+      "romaji": "inu",
+      "audio": "inu",
+      "forms": ["いぬ"],
+      "translations": {
+        "en": "dog",
+        "pt-BR": "cachorro",
+        "es": "perro"
+      }
+    },
+    {
+      "id": "ja:word:yama",
+      "kind": "word",
+      "surface": "山",
+      "kana": "やま",
+      "romaji": "yama",
+      "audio": "yama",
+      "forms": ["やま"],
+      "translations": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      }
+    },
+    {
+      "id": "ja:word:kawa",
+      "kind": "word",
+      "surface": "川",
+      "kana": "かわ",
+      "romaji": "kawa",
+      "audio": "kawa",
+      "forms": ["かわ"],
+      "translations": {
+        "en": "river",
+        "pt-BR": "rio",
+        "es": "río"
+      }
+    },
+    {
+      "id": "ja:word:sora",
+      "kind": "word",
+      "surface": "空",
+      "kana": "そら",
+      "romaji": "sora",
+      "audio": "sora",
+      "forms": ["そら"],
+      "translations": {
+        "en": "sky",
+        "pt-BR": "céu",
+        "es": "cielo"
+      }
+    },
+    {
+      "id": "ja:word:ookii",
+      "kind": "word",
+      "surface": "大きい",
+      "kana": "おおきい",
+      "romaji": "ookii",
+      "audio": "ookii",
+      "forms": ["おおきい", "大きな", "おおきな"],
+      "translations": {
+        "en": "big, large",
+        "pt-BR": "grande",
+        "es": "grande"
+      }
+    },
+    {
+      "id": "ja:word:kodomo",
+      "kind": "word",
+      "surface": "子ども",
+      "kana": "こども",
+      "romaji": "kodomo",
+      "audio": "kodomo",
+      "forms": ["こども"],
+      "translations": {
+        "en": "child, children",
+        "pt-BR": "criança, crianças",
+        "es": "niño, niños"
+      }
+    },
+    {
+      "id": "ja:word:taberu",
+      "kind": "word",
+      "surface": "たべます",
+      "kana": "たべます",
+      "romaji": "tabemasu",
+      "audio": "taberu",
+      "forms": ["たべる", "たべました", "食べます", "食べました", "食べて", "たべて"],
+      "translations": {
+        "en": "to eat",
+        "pt-BR": "comer",
+        "es": "comer"
+      }
+    },
+    {
+      "id": "ja:word:nomu",
+      "kind": "word",
+      "surface": "のみます",
+      "kana": "のみます",
+      "romaji": "nomimasu",
+      "audio": "nomu",
+      "forms": ["のむ", "のみました"],
+      "translations": {
+        "en": "to drink",
+        "pt-BR": "beber",
+        "es": "beber"
+      }
+    },
+    {
+      "id": "ja:word:iku",
+      "kind": "word",
+      "surface": "行きます",
+      "kana": "いきます",
+      "romaji": "ikimasu",
+      "audio": "iku",
+      "forms": ["いく", "いきます", "いきました", "行きました"],
+      "translations": {
+        "en": "to go",
+        "pt-BR": "ir",
+        "es": "ir"
+      }
+    },
+    {
+      "id": "ja:word:aruku",
+      "kind": "word",
+      "surface": "あるきます",
+      "kana": "あるきます",
+      "romaji": "arukimasu",
+      "audio": "aruku",
+      "forms": ["あるく", "あるきました", "歩きます", "歩きました"],
+      "translations": {
+        "en": "to walk",
+        "pt-BR": "andar, caminhar",
+        "es": "caminar"
+      }
+    },
+    {
+      "id": "ja:word:oyogu",
+      "kind": "word",
+      "surface": "およぎます",
+      "kana": "およぎます",
+      "romaji": "oyogimasu",
+      "audio": "oyogu",
+      "forms": ["およぐ", "およぎました"],
+      "translations": {
+        "en": "to swim",
+        "pt-BR": "nadar",
+        "es": "nadar"
+      }
+    },
+    {
+      "id": "ja:word:imasu",
+      "kind": "word",
+      "surface": "います",
+      "kana": "います",
+      "romaji": "imasu",
+      "audio": "imasu",
+      "forms": ["いました"],
+      "translations": {
+        "en": "to be, exist (people and animals)",
+        "pt-BR": "existir, estar (pessoas e animais)",
+        "es": "estar, haber (personas y animales)"
+      }
+    },
+    {
+      "id": "ja:word:arimasu",
+      "kind": "word",
+      "surface": "あります",
+      "kana": "あります",
+      "romaji": "arimasu",
+      "audio": "arimasu",
+      "forms": ["ありました"],
+      "translations": {
+        "en": "to be, exist (things)",
+        "pt-BR": "haver, existir (coisas)",
+        "es": "haber, existir (cosas)"
+      }
+    },
+    {
+      "id": "ja:word:asobimasu",
+      "kind": "word",
+      "surface": "あそびます",
+      "kana": "あそびます",
+      "romaji": "asobimasu",
+      "audio": "asobimasu",
+      "forms": ["あそびました"],
+      "translations": {
+        "en": "to play",
+        "pt-BR": "brincar",
+        "es": "jugar"
+      }
+    },
+    {
+      "id": "ja:word:kouen",
+      "kind": "word",
+      "surface": "こうえん",
+      "kana": "こうえん",
+      "romaji": "kouen",
+      "audio": "kouen",
+      "translations": {
+        "en": "park",
+        "pt-BR": "parque",
+        "es": "parque"
+      }
+    },
+    {
+      "id": "ja:word:ichiban",
+      "kind": "word",
+      "surface": "いちばん",
+      "kana": "いちばん",
+      "romaji": "ichiban",
+      "audio": "ichiban",
+      "translations": {
+        "en": "most, number one",
+        "pt-BR": "mais, número um",
+        "es": "más, número uno"
+      }
+    },
+    {
+      "id": "ja:word:yonin",
+      "kind": "word",
+      "surface": "よにん",
+      "kana": "よにん",
+      "romaji": "yonin",
+      "audio": "yonin",
+      "translations": {
+        "en": "four people",
+        "pt-BR": "quatro pessoas",
+        "es": "cuatro personas"
+      }
+    },
+    {
+      "id": "ja:word:shiroi",
+      "kind": "word",
+      "surface": "白い",
+      "kana": "しろい",
+      "romaji": "shiroi",
+      "audio": "shiroi",
+      "forms": ["しろい"],
+      "translations": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      }
+    },
+    {
+      "id": "ja:word:aoi",
+      "kind": "word",
+      "surface": "青い",
+      "kana": "あおい",
+      "romaji": "aoi",
+      "audio": "aoi",
+      "forms": ["あおい"],
+      "translations": {
+        "en": "blue",
+        "pt-BR": "azul",
+        "es": "azul"
+      }
+    },
+    {
+      "id": "ja:word:nichiyoubi",
+      "kind": "word",
+      "surface": "にちようび",
+      "kana": "にちようび",
+      "romaji": "nichiyoubi",
+      "audio": "nichiyoubi",
+      "translations": {
+        "en": "Sunday",
+        "pt-BR": "domingo",
+        "es": "domingo"
+      }
+    },
+    {
+      "id": "ja:word:totemo",
+      "kind": "word",
+      "surface": "とても",
+      "kana": "とても",
+      "romaji": "totemo",
+      "audio": "totemo",
+      "translations": {
+        "en": "very",
+        "pt-BR": "muito",
+        "es": "muy"
+      }
+    },
+    {
+      "id": "ja:word:tanoshii",
+      "kind": "word",
+      "surface": "たのしい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "audio": "tanoshii",
+      "forms": ["たのしかった"],
+      "translations": {
+        "en": "fun, enjoyable",
+        "pt-BR": "divertido",
+        "es": "divertido"
+      }
+    },
+    {
+      "id": "ja:word:tenki",
+      "kind": "word",
+      "surface": "天気",
+      "kana": "てんき",
+      "romaji": "tenki",
+      "audio": "tenki",
+      "translations": {
+        "en": "weather",
+        "pt-BR": "tempo, clima",
+        "es": "tiempo, clima"
+      }
+    },
+    {
+      "id": "ja:word:ki",
+      "kind": "word",
+      "surface": "木",
+      "kana": "き",
+      "romaji": "ki",
+      "audio": "ki",
+      "forms": ["き"],
+      "translations": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      }
+    }
+  ]
+}

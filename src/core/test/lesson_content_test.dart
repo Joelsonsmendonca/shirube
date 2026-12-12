@@ -57,7 +57,7 @@ void main() {
 
   test('tapping through an example covers the whole sentence with readings',
       () {
-    final punctuation = RegExp(r'[\s。、？！]');
+    final punctuation = RegExp(r'[\s。、？！「」『』（）]');
     for (final lesson in all) {
       for (final e in lesson.examples) {
         expect(e.tokens.map((t) => t.surface).join(),
@@ -85,14 +85,36 @@ void main() {
   });
 
   group('stage readings', () {
+    final stageReadings =
+        content.readings.where((r) => r.after != null).toList();
+
     test('one closes each stage of the path', () {
-      expect(content.readings.map((r) => r.after), StudyStageKind.values);
+      expect(stageReadings.map((r) => r.after), StudyStageKind.values);
     });
 
-    test('are 3 to 5 sentences with 3 questions about them', () {
-      for (final r in content.readings) {
+    test(
+        'stage readings are 3 to 5 sentences and every reading has 3 questions',
+        () {
+      for (final r in stageReadings) {
         expect(r.examples.length, inInclusiveRange(3, 5), reason: r.id);
+      }
+      for (final r in content.readings) {
         expect(r.exercises, hasLength(3), reason: r.id);
+        expect(r.scenes, isNotEmpty, reason: r.id);
+        expect(r.summary, isNotNull, reason: r.id);
+        expect(r.attribution, isNotNull, reason: r.id);
+        for (final l in _locales) {
+          expect(r.summary![l], isNotEmpty, reason: '${r.id} summary $l');
+          for (final n in r.notes) {
+            expect(n.title[l], isNotEmpty, reason: '${r.id} note title $l');
+            expect(n.body[l], isNotEmpty, reason: '${r.id} note body $l');
+          }
+          for (final s in r.scenes) {
+            if (s.image != null) {
+              expect(s.alt?[l], isNotEmpty, reason: '${r.id} alt $l');
+            }
+          }
+        }
         for (final e in r.exercises) {
           expect(e.srsItemId, startsWith('${r.id}:'));
         }
@@ -115,7 +137,7 @@ void main() {
       };
       final kanji = content.kanji.map((k) => k.symbol).toSet();
       final ignored = RegExp(r'[\s。、？！＿]');
-      for (final r in content.readings) {
+      for (final r in stageReadings) {
         final allowed = <String>{
           ...hiragana,
           if (r.after != StudyStageKind.hiragana) ...katakana,

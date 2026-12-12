@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
 import '../i18n/locale_registry.dart';
+import 'ruby_text.dart';
 import 'study_path.dart';
 
 /// Language- and script-agnostic study item (character, syllable, or kanji).
@@ -234,16 +235,146 @@ class GrammarToken {
     required this.surface,
     required this.gloss,
     this.reading,
+    this.kana,
+    this.ruby = const <RubySegment>[],
+    this.wordId,
+    this.isParticle = false,
+    this.isProperNoun = false,
+    this.leadingPunctuation = '',
+    this.trailingPunctuation = '',
   });
 
   final String surface;
 
   /// Romaji, so a beginner can sound out a word before knowing its kana.
   final String? reading;
+
+  /// Kana reading (hiragana/katakana), e.g. `たべます` or `わ` for topic `は`.
+  final String? kana;
+
+  /// Inline ruby segments when the surface contains kanji.
+  final List<RubySegment> ruby;
+
   final Map<String, String> gloss;
+
+  /// Canonical vocabulary ID (`ja:word:<slug>`) when this token can be saved
+  /// into the learner's spaced-repetition queue.
+  final String? wordId;
+  final bool isParticle;
+  final bool isProperNoun;
+  final String leadingPunctuation;
+  final String trailingPunctuation;
+
+  bool get isSaveable => wordId != null && !isParticle && !isProperNoun;
+
+  List<RubySegment> get effectiveSegments =>
+      ruby.isNotEmpty ? ruby : <RubySegment>[RubySegment(text: surface)];
 
   String glossFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(gloss, locale, fallbackLocale);
+}
+
+enum StoryVocabKind { word, particle, properNoun }
+
+/// Shared vocabulary entry referenced by reading stories. Words reuse the
+/// canonical catalog ID when they also live in `words/*.json`.
+@immutable
+class StoryVocabEntry {
+  const StoryVocabEntry({
+    required this.id,
+    required this.kind,
+    required this.surface,
+    required this.kana,
+    required this.romaji,
+    required this.translations,
+    this.audio,
+    this.forms = const <String>[],
+    this.example,
+  });
+
+  final String id;
+  final StoryVocabKind kind;
+  final String surface;
+  final String kana;
+  final String romaji;
+  final Map<String, String> translations;
+
+  /// Names `assets/audio/word_<audio>.mp3` when present.
+  final String? audio;
+
+  /// Inflected or alternate surface spellings in stories that map back to
+  /// this study form (e.g. `行きました` -> `行きます`).
+  final List<String> forms;
+
+  final WordExample? example;
+
+  bool get isSaveable => kind == StoryVocabKind.word;
+
+  String translationFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(translations, locale, fallbackLocale);
+
+  WordEntry toWordEntry({WordExample? contextExample}) => WordEntry(
+        id: id,
+        language: 'ja',
+        script: RubyText.containsKanji(surface) ? 'kanji' : 'hiragana',
+        text: surface,
+        reading: romaji,
+        translations: translations,
+        example: contextExample ?? example,
+      );
+}
+
+@immutable
+class StoryScene {
+  const StoryScene({
+    required this.lines,
+    this.image,
+    this.alt,
+  });
+
+  /// Asset path like `assets/images/stories/momotaro_1.webp`, or null.
+  final String? image;
+  final Map<String, String>? alt;
+  final List<GrammarExample> lines;
+
+  String? altFor(String locale, {String fallbackLocale = 'en'}) =>
+      alt == null ? null : _localized(alt!, locale, fallbackLocale);
+}
+
+@immutable
+class CulturalNote {
+  const CulturalNote({
+    required this.title,
+    required this.body,
+    required this.sourceUrl,
+    required this.sourceLabel,
+    required this.accessedOn,
+  });
+
+  final Map<String, String> title;
+  final Map<String, String> body;
+  final String sourceUrl;
+  final String sourceLabel;
+  final String accessedOn;
+
+  String titleFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(title, locale, fallbackLocale);
+
+  String bodyFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(body, locale, fallbackLocale);
+}
+
+@immutable
+class StoryAttribution {
+  const StoryAttribution({
+    required this.source,
+    required this.license,
+    this.sourceUrl,
+  });
+
+  final String source;
+  final String? sourceUrl;
+  final String license;
 }
 
 @immutable
@@ -385,6 +516,13 @@ class GrammarLesson {
     this.before,
     this.teaches = const <String>[],
     this.after,
+    this.readingLevel,
+    this.minutes,
+    this.summary,
+    this.beforeReading = const <String>[],
+    this.scenes = const <StoryScene>[],
+    this.notes = const <CulturalNote>[],
+    this.attribution,
   });
 
   final String id;
@@ -404,10 +542,22 @@ class GrammarLesson {
   /// this lesson is finished.
   final List<String> teaches;
 
-  /// For a reading: the stage of the path it closes, opening once that stage
-  /// is finished.
+  /// For a stage-closing reading: the stage of the path it suggests after.
+  /// Library-only stories leave this null.
   final StudyStageKind? after;
+
+  /// Library section (1 = First readings, 2 = Folktales, ...).
+  final int? readingLevel;
+  final int? minutes;
+  final Map<String, String>? summary;
+  final List<String> beforeReading;
+  final List<StoryScene> scenes;
+  final List<CulturalNote> notes;
+  final StoryAttribution? attribution;
 
   String titleFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(titles, locale, fallbackLocale);
+
+  String? summaryFor(String locale, {String fallbackLocale = 'en'}) =>
+      summary == null ? null : _localized(summary!, locale, fallbackLocale);
 }

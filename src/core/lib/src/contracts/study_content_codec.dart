@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../catalog/models.dart';
+import '../catalog/ruby_text.dart';
 import '../catalog/study_path.dart';
 import '../errors/domain_error.dart';
 
@@ -38,6 +39,10 @@ class StudyContentCodec {
   /// and kanji stay on version 1.
   static const int lessonSchemaVersion = 2;
 
+  /// Reading stories moved to version 3 for ruby markup, scenes, shared vocab,
+  /// cultural notes, and attribution.
+  static const int readingSchemaVersion = 3;
+
   static GrammarLesson parseGrammarLesson(String raw) {
     final doc =
         _Obj(_decode(raw), 'root', const <String>{'schemaVersion', 'lesson'});
@@ -54,8 +59,330 @@ class StudyContentCodec {
       'exercises',
       'before',
       'teaches',
-      'after',
     }));
+  }
+
+  static final RegExp _vocabId =
+      RegExp(r'^ja:(word|particle|name):[a-z0-9_]+$');
+  static final RegExp _storyImagePath =
+      RegExp(r'^assets/images/stories/[a-z0-9_]+\.webp$');
+  static final RegExp _isoDate = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+  static final RegExp _leadingPunct = RegExp(r'^[「『（]+');
+  static final RegExp _trailingPunct = RegExp(r'[」』）、。！？]+$');
+
+  static List<StoryVocabEntry> parseReadingVocab(String raw) {
+    final doc = _Obj(
+      _decode(raw),
+      'root',
+      const <String>{'schemaVersion', 'entries'},
+    );
+    _checkVersion(doc);
+    final ids = <String>{};
+    return List<StoryVocabEntry>.unmodifiable(<StoryVocabEntry>[
+      for (final (i, item) in doc.list('entries').indexed)
+        _vocabEntry(
+          _Obj(item, 'entries[$i]', const <String>{
+            'id',
+            'kind',
+            'surface',
+            'kana',
+            'romaji',
+            'translations',
+            'audio',
+            'forms',
+          }),
+          ids,
+        ),
+    ]);
+  }
+
+  static StoryVocabEntry _vocabEntry(_Obj o, Set<String> ids) {
+    final id = o.unique('id', ids);
+    if (!_vocabId.hasMatch(id)) o.fail('id');
+    final kind = switch (o.raw['kind']) {
+      'word' => StoryVocabKind.word,
+      'particle' => StoryVocabKind.particle,
+      'properNoun' => StoryVocabKind.properNoun,
+      _ => o.fail('kind'),
+    };
+    final surface = o.string('surface');
+    final kana = o.string('kana');
+    if (!_kana.hasMatch(kana)) o.fail('kana');
+    final romaji = o.string('romaji');
+    final audio = _audio(o, 'audio', optional: true);
+    final forms =
+        o.raw['forms'] == null ? const <String>[] : _texts(o, 'forms');
+    return StoryVocabEntry(
+      id: id,
+      kind: kind,
+      surface: surface,
+      kana: kana,
+      romaji: romaji,
+      translations: o.localized('translations'),
+      audio: audio,
+      forms: List<String>.unmodifiable(forms),
+    );
+  }
+
+  static GrammarLesson parseReading(
+    String raw, {
+    required Map<String, StoryVocabEntry> vocabById,
+    required Map<String, StoryVocabEntry> vocabBySurface,
+  }) {
+    final doc = _Obj(
+      _decode(raw),
+      'root',
+      const <String>{'schemaVersion', 'reading'},
+    );
+    _checkVersion(doc, readingSchemaVersion);
+    final o = _Obj(doc.raw['reading'], 'reading', const <String>{
+      'id',
+      'language',
+      'level',
+      'readingLevel',
+      'order',
+      'minutes',
+      'titles',
+      'summary',
+      'after',
+      'beforeReading',
+      'scenes',
+      'exercises',
+      'notes',
+      'attribution',
+    });
+
+    final id = o.string('id');
+    if (!id.startsWith('ja:reading:')) o.fail('id');
+    final readingLevel = o.integer('readingLevel');
+    if (readingLevel < 1) o.fail('readingLevel');
+    final order = o.integer('order');
+    if (order < 1) o.fail('order');
+    final minutes = o.integer('minutes');
+    if (minutes < 1) o.fail('minutes');
+
+    final afterRaw = o.raw['after'];
+    final StudyStageKind? after;
+    if (afterRaw == null) {
+      after = null;
+    } else if (afterRaw is String) {
+      after =
+          StudyStageKind.values.where((s) => s.name == afterRaw).firstOrNull ??
+              o.fail('after');
+    } else {
+      o.fail('after');
+    }
+
+    final beforeReading = <String>[];
+    if (o.raw['beforeReading'] != null) {
+      for (final (i, item) in o.list('beforeReading').indexed) {
+        if (item is! String) o.fail('beforeReading[$i]');
+        final entry = vocabById[item];
+        if (entry == null || !entry.isSaveable) o.fail('beforeReading[$i]');
+        beforeReading.add(item);
+      }
+    }
+
+    final rawScenes = o.list('scenes');
+    if (rawScenes.isEmpty) o.fail('scenes');
+    final scenes = <StoryScene>[];
+    final allExamples = <GrammarExample>[];
+    for (final (si, item) in rawScenes.indexed) {
+      final sceneObj = _Obj(
+        item,
+        'reading.scenes[$si]',
+        const <String>{'image', 'alt', 'lines'},
+      );
+      final imageRaw = sceneObj.raw['image'];
+      final String? image;
+      final Map<String, String>? alt;
+      if (imageRaw == null) {
+        if (sceneObj.raw['alt'] != null) sceneObj.fail('alt');
+        image = null;
+        alt = null;
+      } else {
+        image = sceneObj.string('image');
+        if (!_storyImagePath.hasMatch(image)) sceneObj.fail('image');
+        alt = sceneObj.localized('alt');
+      }
+
+      final rawLines = sceneObj.list('lines');
+      if (rawLines.isEmpty) sceneObj.fail('lines');
+      final lines = <GrammarExample>[
+        for (final (li, lineRaw) in rawLines.indexed)
+          _storyLine(
+            _Obj(
+              lineRaw,
+              'reading.scenes[$si].lines[$li]',
+              const <String>{'text', 'audio', 'translations', 'vocab'},
+            ),
+            vocabById: vocabById,
+            vocabBySurface: vocabBySurface,
+          ),
+      ];
+      scenes.add(StoryScene(
+        image: image,
+        alt: alt,
+        lines: List<GrammarExample>.unmodifiable(lines),
+      ));
+      allExamples.addAll(lines);
+    }
+
+    final exerciseIds = <String>{};
+    final exercises = <LessonExercise>[
+      for (final (i, item) in o.list('exercises').indexed)
+        _exercise(item, 'reading.exercises[$i]', exerciseIds),
+    ];
+    if (exercises.isEmpty) o.fail('exercises');
+
+    final notes = <CulturalNote>[];
+    if (o.raw['notes'] != null) {
+      for (final (i, item) in o.list('notes').indexed) {
+        notes.add(_culturalNote(_Obj(
+          item,
+          'reading.notes[$i]',
+          const <String>{
+            'title',
+            'body',
+            'sourceUrl',
+            'sourceLabel',
+            'accessedOn',
+          },
+        )));
+      }
+    }
+
+    final attrObj = _Obj(
+      o.raw['attribution'],
+      'reading.attribution',
+      const <String>{'source', 'sourceUrl', 'license'},
+    );
+    final sourceUrlRaw = attrObj.raw['sourceUrl'];
+    if (sourceUrlRaw != null &&
+        (sourceUrlRaw is! String || !sourceUrlRaw.startsWith('https://'))) {
+      attrObj.fail('sourceUrl');
+    }
+    final attribution = StoryAttribution(
+      source: attrObj.string('source'),
+      sourceUrl: sourceUrlRaw as String?,
+      license: attrObj.string('license'),
+    );
+
+    return GrammarLesson(
+      id: id,
+      language: o.string('language'),
+      kind: LessonKind.reading,
+      level: o.string('level'),
+      order: order,
+      titles: o.localized('titles'),
+      steps: const <LessonStep>[],
+      examples: List<GrammarExample>.unmodifiable(allExamples),
+      exercises: List<LessonExercise>.unmodifiable(exercises),
+      after: after,
+      readingLevel: readingLevel,
+      minutes: minutes,
+      summary: o.localized('summary'),
+      beforeReading: List<String>.unmodifiable(beforeReading),
+      scenes: List<StoryScene>.unmodifiable(scenes),
+      notes: List<CulturalNote>.unmodifiable(notes),
+      attribution: attribution,
+    );
+  }
+
+  static GrammarExample _storyLine(
+    _Obj o, {
+    required Map<String, StoryVocabEntry> vocabById,
+    required Map<String, StoryVocabEntry> vocabBySurface,
+  }) {
+    final text = o.string('text');
+    final audio = _audio(o, 'audio')!;
+    final translations = o.localized('translations');
+
+    final overrides = <String, String>{};
+    if (o.raw['vocab'] != null) {
+      final rawMap = o.raw['vocab'];
+      if (rawMap is! Map<String, Object?>) o.fail('vocab');
+      for (final entry in rawMap.entries) {
+        if (entry.value is! String || !vocabById.containsKey(entry.value)) {
+          o.fail('vocab.${entry.key}');
+        }
+        overrides[entry.key] = entry.value! as String;
+      }
+    }
+
+    final chunks = text.trim().split(RegExp(r'\s+'));
+    final tokens = <GrammarToken>[];
+    final sentenceParts = <String>[];
+
+    for (final (ti, rawChunk) in chunks.indexed) {
+      final lead = _leadingPunct.firstMatch(rawChunk)?.group(0) ?? '';
+      final withoutLead = rawChunk.substring(lead.length);
+      final trail = _trailingPunct.firstMatch(withoutLead)?.group(0) ?? '';
+      final core = withoutLead.substring(0, withoutLead.length - trail.length);
+      if (core.isEmpty) o.fail('text');
+
+      final parsed = RubyText.parse(
+        core,
+        strict: true,
+        fieldPath: '${o.path}.text[$ti]',
+      );
+
+      final overrideId = overrides['$ti'] ?? overrides[parsed.plain];
+      final entry = overrideId != null
+          ? vocabById[overrideId]
+          : (vocabBySurface[parsed.plain] ?? vocabBySurface[parsed.kana]);
+      if (entry == null) {
+        throw DomainError(
+          'CATALOG_INVALID_FIELD',
+          <String, Object?>{'field': '${o.path}.text[$ti]:${parsed.plain}'},
+        );
+      }
+
+      // Particles keep their spoken kana (は -> わ, を -> お, へ -> え), while
+      // inflected words keep the kana of the form written in the sentence.
+      final tokenKana =
+          entry.kind == StoryVocabKind.particle ? entry.kana : parsed.kana;
+      final tokenRomaji = entry.kind == StoryVocabKind.particle ||
+              parsed.plain == entry.surface ||
+              parsed.kana == entry.kana
+          ? entry.romaji
+          : RubyText.moraHint(parsed.kana, romaji: true).replaceAll('-', '');
+
+      tokens.add(GrammarToken(
+        surface: parsed.plain,
+        reading: tokenRomaji,
+        kana: tokenKana,
+        ruby: parsed.segments,
+        gloss: entry.translations,
+        wordId: entry.isSaveable ? entry.id : null,
+        isParticle: entry.kind == StoryVocabKind.particle,
+        isProperNoun: entry.kind == StoryVocabKind.properNoun,
+        leadingPunctuation: lead,
+        trailingPunctuation: trail,
+      ));
+      sentenceParts.add('$lead${parsed.plain}$trail');
+    }
+
+    return GrammarExample(
+      sentence: sentenceParts.join(' '),
+      tokens: List<GrammarToken>.unmodifiable(tokens),
+      translations: translations,
+      audio: audio,
+    );
+  }
+
+  static CulturalNote _culturalNote(_Obj o) {
+    final url = o.string('sourceUrl');
+    if (!url.startsWith('https://')) o.fail('sourceUrl');
+    final accessedOn = o.string('accessedOn');
+    if (!_isoDate.hasMatch(accessedOn)) o.fail('accessedOn');
+    return CulturalNote(
+      title: o.localized('title'),
+      body: o.localized('body'),
+      sourceUrl: url,
+      sourceLabel: o.string('sourceLabel'),
+      accessedOn: accessedOn,
+    );
   }
 
   static final RegExp _hiragana = RegExp(r'^[\u3041-\u3096]+$');
@@ -145,6 +472,7 @@ class StudyContentCodec {
       'grammar',
       'writing',
       'reading',
+      'readingVocab',
       'kanji'
     });
     _checkVersion(doc);
@@ -156,6 +484,17 @@ class StudyContentCodec {
             else
               doc.fail('$key[$i]'),
         ]);
+    final readingVocabRaw = doc.raw['readingVocab'];
+    final String? readingVocab;
+    if (readingVocabRaw == null) {
+      readingVocab = null;
+    } else if (readingVocabRaw is String &&
+        _catalogPath.hasMatch(readingVocabRaw) &&
+        seen.add(readingVocabRaw)) {
+      readingVocab = readingVocabRaw;
+    } else {
+      doc.fail('readingVocab');
+    }
     return StudyContentIndex(
         words: paths('words'),
         grammar: paths('grammar'),
@@ -163,6 +502,7 @@ class StudyContentCodec {
         // Optional, so an index written before readings existed still loads.
         reading:
             doc.raw['reading'] == null ? const <String>[] : paths('reading'),
+        readingVocab: readingVocab,
         kanji: paths('kanji'));
   }
 
@@ -220,7 +560,6 @@ class StudyContentCodec {
     final kind = switch (o.raw['kind']) {
       'grammar' => LessonKind.grammar,
       'writing' => LessonKind.writing,
-      'reading' => LessonKind.reading,
       _ => o.fail('kind'),
     };
     final before = o.raw['before'];
@@ -234,20 +573,12 @@ class StudyContentCodec {
     }
     final teaches =
         o.raw['teaches'] == null ? const <String>[] : _texts(o, 'teaches');
-    final after = switch ((kind, o.raw['after'])) {
-      (LessonKind.reading, final String name) =>
-        StudyStageKind.values.where((s) => s.name == name).firstOrNull ??
-            o.fail('after'),
-      (LessonKind.reading, _) => o.fail('after'),
-      (_, null) => null,
-      _ => o.fail('after'),
-    };
     final steps = <LessonStep>[
       for (final (i, item) in o.list('steps').indexed)
         _step(_Obj(
             item, '${o.path}.steps[$i]', const <String>{'body', 'pattern'})),
     ];
-    if (steps.isEmpty && kind != LessonKind.reading) o.fail('steps');
+    if (steps.isEmpty) o.fail('steps');
     final exerciseIds = <String>{};
     final exercises = <LessonExercise>[
       for (final (i, item) in o.list('exercises').indexed)
@@ -270,7 +601,6 @@ class StudyContentCodec {
       exercises: List<LessonExercise>.unmodifiable(exercises),
       before: before as String?,
       teaches: List<String>.unmodifiable(teaches),
-      after: after,
     );
   }
 
@@ -415,6 +745,7 @@ class StudyContentIndex {
     required this.grammar,
     required this.writing,
     this.reading = const <String>[],
+    this.readingVocab,
     required this.kanji,
   });
 
@@ -422,10 +753,17 @@ class StudyContentIndex {
   final List<String> grammar;
   final List<String> writing;
   final List<String> reading;
+  final String? readingVocab;
   final List<String> kanji;
 
-  List<String> get files =>
-      <String>[...words, ...grammar, ...writing, ...reading, ...kanji];
+  List<String> get files => <String>[
+        ...words,
+        ...grammar,
+        ...writing,
+        if (readingVocab != null) readingVocab!,
+        ...reading,
+        ...kanji,
+      ];
 }
 
 class _Obj {

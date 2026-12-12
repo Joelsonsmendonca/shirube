@@ -1,306 +1,78 @@
 {
-  "schemaVersion": 2,
-  "lesson": {
+  "schemaVersion": 3,
+  "reading": {
     "id": "ja:reading:my_family",
     "language": "ja",
-    "kind": "reading",
     "level": "pre-n5",
+    "readingLevel": 1,
     "order": 3,
+    "minutes": 2,
+    "after": "words",
     "titles": {
       "en": "My family",
       "pt-BR": "Minha família",
       "es": "Mi familia"
     },
-    "steps": [],
-    "examples": [
+    "summary": {
+      "en": "Meet a family of four and the white cat who lives at home.",
+      "pt-BR": "Conheça uma família de quatro pessoas e o gato branco que mora na casa.",
+      "es": "Conoce a una familia de cuatro personas y al gato blanco que vive en casa."
+    },
+    "beforeReading": [
+      "ja:word:kazoku",
+      "ja:word:isha",
+      "ja:word:sensei",
+      "ja:word:neko"
+    ],
+    "scenes": [
       {
-        "sentence": "わたし の かぞく は よにん です。",
-        "audio": "reading_my_family_1",
-        "tokens": [
+        "lines": [
           {
-            "surface": "わたし",
-            "reading": "watashi",
-            "gloss": {
-              "en": "I",
-              "pt-BR": "eu",
-              "es": "yo"
+            "text": "わたし の かぞく は よにん です。",
+            "audio": "reading_my_family_1",
+            "translations": {
+              "en": "There are four of us in my family.",
+              "pt-BR": "Minha família tem quatro pessoas.",
+              "es": "En mi familia somos cuatro."
             }
           },
           {
-            "surface": "の",
-            "reading": "no",
-            "gloss": {
-              "en": "links two words: of",
-              "pt-BR": "liga duas palavras: de",
-              "es": "une dos palabras: de"
+            "text": "ちち は いしゃ です。",
+            "audio": "reading_my_family_2",
+            "translations": {
+              "en": "My father is a doctor.",
+              "pt-BR": "Meu pai é médico.",
+              "es": "Mi padre es médico."
             }
           },
           {
-            "surface": "かぞく",
-            "reading": "kazoku",
-            "gloss": {
-              "en": "family",
-              "pt-BR": "família",
-              "es": "familia"
+            "text": "はは は せんせい です。",
+            "audio": "reading_my_family_3",
+            "translations": {
+              "en": "My mother is a teacher.",
+              "pt-BR": "Minha mãe é professora.",
+              "es": "Mi madre es profesora."
             }
           },
           {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
+            "text": "いもうと は ねこ が すき です。",
+            "audio": "reading_my_family_4",
+            "translations": {
+              "en": "My little sister likes cats.",
+              "pt-BR": "Minha irmã mais nova gosta de gatos.",
+              "es": "A mi hermana menor le gustan los gatos."
             }
           },
           {
-            "surface": "よにん",
-            "reading": "yonin",
-            "gloss": {
-              "en": "four people",
-              "pt-BR": "quatro pessoas",
-              "es": "cuatro personas"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
+            "text": "いえ に しろい ねこ が います。",
+            "audio": "reading_my_family_5",
+            "translations": {
+              "en": "There is a white cat at home.",
+              "pt-BR": "Tem um gato branco em casa.",
+              "es": "Hay un gato blanco en casa."
             }
           }
-        ],
-        "translations": {
-          "en": "There are four of us in my family.",
-          "pt-BR": "Minha família tem quatro pessoas.",
-          "es": "En mi familia somos cuatro."
-        }
-      },
-      {
-        "sentence": "ちち は いしゃ です。",
-        "audio": "reading_my_family_2",
-        "tokens": [
-          {
-            "surface": "ちち",
-            "reading": "chichi",
-            "gloss": {
-              "en": "my father",
-              "pt-BR": "meu pai",
-              "es": "mi padre"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "いしゃ",
-            "reading": "isha",
-            "gloss": {
-              "en": "doctor",
-              "pt-BR": "médico",
-              "es": "médico"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "My father is a doctor.",
-          "pt-BR": "Meu pai é médico.",
-          "es": "Mi padre es médico."
-        }
-      },
-      {
-        "sentence": "はは は せんせい です。",
-        "audio": "reading_my_family_3",
-        "tokens": [
-          {
-            "surface": "はは",
-            "reading": "haha",
-            "gloss": {
-              "en": "my mother",
-              "pt-BR": "minha mãe",
-              "es": "mi madre"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "せんせい",
-            "reading": "sensei",
-            "gloss": {
-              "en": "teacher",
-              "pt-BR": "professor",
-              "es": "profesor"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "My mother is a teacher.",
-          "pt-BR": "Minha mãe é professora.",
-          "es": "Mi madre es profesora."
-        }
-      },
-      {
-        "sentence": "いもうと は ねこ が すき です。",
-        "audio": "reading_my_family_4",
-        "tokens": [
-          {
-            "surface": "いもうと",
-            "reading": "imouto",
-            "gloss": {
-              "en": "my little sister",
-              "pt-BR": "minha irmã mais nova",
-              "es": "mi hermana menor"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "ねこ",
-            "reading": "neko",
-            "gloss": {
-              "en": "cat",
-              "pt-BR": "gato",
-              "es": "gato"
-            }
-          },
-          {
-            "surface": "が",
-            "reading": "ga",
-            "gloss": {
-              "en": "marks the subject",
-              "pt-BR": "marca o sujeito",
-              "es": "marca el sujeto"
-            }
-          },
-          {
-            "surface": "すき",
-            "reading": "suki",
-            "gloss": {
-              "en": "to like",
-              "pt-BR": "gostar",
-              "es": "gustar"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "My little sister likes cats.",
-          "pt-BR": "Minha irmã mais nova gosta de gatos.",
-          "es": "A mi hermana menor le gustan los gatos."
-        }
-      },
-      {
-        "sentence": "いえ に しろい ねこ が います。",
-        "audio": "reading_my_family_5",
-        "tokens": [
-          {
-            "surface": "いえ",
-            "reading": "ie",
-            "gloss": {
-              "en": "house",
-              "pt-BR": "casa",
-              "es": "casa"
-            }
-          },
-          {
-            "surface": "に",
-            "reading": "ni",
-            "gloss": {
-              "en": "marks a destination, place or time",
-              "pt-BR": "marca destino, lugar ou hora",
-              "es": "marca destino, lugar u hora"
-            }
-          },
-          {
-            "surface": "しろい",
-            "reading": "shiroi",
-            "gloss": {
-              "en": "white",
-              "pt-BR": "branco",
-              "es": "blanco"
-            }
-          },
-          {
-            "surface": "ねこ",
-            "reading": "neko",
-            "gloss": {
-              "en": "cat",
-              "pt-BR": "gato",
-              "es": "gato"
-            }
-          },
-          {
-            "surface": "が",
-            "reading": "ga",
-            "gloss": {
-              "en": "marks the subject",
-              "pt-BR": "marca o sujeito",
-              "es": "marca el sujeto"
-            }
-          },
-          {
-            "surface": "います",
-            "reading": "imasu",
-            "gloss": {
-              "en": "to be, exist (people and animals)",
-              "pt-BR": "existir, estar (pessoas e animais)",
-              "es": "estar, haber (personas y animales)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "There is a white cat at home.",
-          "pt-BR": "Tem um gato branco em casa.",
-          "es": "Hay un gato blanco en casa."
-        }
+        ]
       }
     ],
     "exercises": [
@@ -381,6 +153,10 @@
         }
       }
     ],
-    "after": "words"
+    "notes": [],
+    "attribution": {
+      "source": "Original Shirube graded reading",
+      "license": "GPL-3.0-or-later"
+    }
   }
 }

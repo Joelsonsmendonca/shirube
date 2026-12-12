@@ -13,6 +13,7 @@ export 'src/catalog/models.dart';
 export 'src/catalog/placement_quiz.dart';
 export 'src/catalog/review_plan.dart';
 export 'src/catalog/review_session.dart';
+export 'src/catalog/ruby_text.dart';
 export 'src/catalog/study_content.dart';
 export 'src/catalog/study_path.dart';
 export 'src/catalog/word_drill.dart';

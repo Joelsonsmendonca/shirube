@@ -258,7 +258,8 @@ class LearnerProgress {
       for (final lesson in content.readings)
         ReadingStatus(
           lesson: lesson,
-          unlocked: done.contains(lesson.after),
+          unlocked: true,
+          stageReady: lesson.after != null && done.contains(lesson.after),
           completed: GrammarProgress.isCompleted(lesson, right),
         ),
     ]);
@@ -266,7 +267,7 @@ class LearnerProgress {
 
   late final GrammarLesson? suggestedReading = () {
     for (final s in readingStatuses) {
-      if (s.unlocked && !s.completed) return s.lesson;
+      if (s.stageReady && !s.completed) return s.lesson;
     }
     return null;
   }();
@@ -297,9 +298,14 @@ class ReadingStatus {
     required this.lesson,
     required this.unlocked,
     required this.completed,
+    this.stageReady = false,
   });
 
   final GrammarLesson lesson;
   final bool unlocked;
   final bool completed;
+
+  /// True when this reading closes a stage the learner has finished, so home
+  /// can suggest it without locking library access.
+  final bool stageReady;
 }
