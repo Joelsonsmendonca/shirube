@@ -49,6 +49,7 @@
     "writing/05-particle_readings.json"
   ],
   "readingVocab": "reading/vocab.json",
+  "readingDictionary": "reading/dictionary.json",
   "reading": [
     "reading/01-my_dog.json",
     "reading/02-what_i_eat.json",

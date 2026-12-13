@@ -20,7 +20,11 @@ class StoryReader extends StatefulWidget {
   final ValueChanged<GrammarLesson> onNextStory;
   final AppController controller;
   final List<GrammarExample> lines;
-  final ValueChanged<GrammarToken> onSelect;
+  final void Function(
+    GrammarToken token, {
+    GrammarExample? line,
+    bool attachParticle,
+  }) onSelect;
   final GrammarToken? selected;
   final bool withoutHints;
   @override
@@ -209,9 +213,13 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                                   fontFamily: 'NotoSerifJP', fontSize: 17)),
                           onPressed: () {
                             stop();
-                            widget.onSelect(story.examples
-                                .expand((line) => line.tokens)
-                                .firstWhere((t) => t.wordId == id));
+                            final line = story.examples.firstWhere(
+                                (e) => e.tokens.any((t) => t.wordId == id));
+                            widget.onSelect(
+                              line.tokens.firstWhere((t) => t.wordId == id),
+                              line: line,
+                              attachParticle: false,
+                            );
                           }),
                 ]),
               ],
@@ -299,6 +307,7 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                                               for (final token in line.tokens)
                                                 _word(
                                                     token,
+                                                    line,
                                                     RubyText.containsKanji(
                                                         line.sentence),
                                                     mode,
@@ -480,6 +489,7 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
 
   Widget _word(
           GrammarToken token,
+          GrammarExample line,
           bool reserveRuby,
           FuriganaMode mode,
           Set<String> known,
@@ -489,7 +499,7 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
       InkWell(
           onTap: () {
             stop();
-            widget.onSelect(token);
+            widget.onSelect(token, line: line, attachParticle: true);
           },
           child: Container(
             color: identical(token, widget.selected)

@@ -525,17 +525,34 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
               .pushReplacement<void, void>(MaterialPageRoute<void>(
                   builder: (_) =>
                       LessonPlayerScreen(controller: c, lesson: lesson))),
-          onSelect: (t) {
+          onSelect: (t, {line, attachParticle = true}) {
             setState(() => _token = t);
-            unawaited(_showWordDetails(t));
+            unawaited(
+              _showWordDetails(t, line: line, attachParticle: attachParticle),
+            );
           },
           withoutHints: widget.withoutHints);
 
-  Future<void> _showWordDetails(GrammarToken token) async {
+  Future<void> _showWordDetails(
+    GrammarToken token, {
+    GrammarExample? line,
+    bool attachParticle = true,
+  }) async {
     final id = token.wordId;
     final vocab = id == null ? null : c.content.readingVocab[id];
     final word =
         vocab?.toWordEntry() ?? (id == null ? null : c.content.wordById(id));
+    final contextLine = line ??
+        widget.lesson.examples
+            .where((e) => e.tokens.contains(token))
+            .firstOrNull;
+    final detail = WordDetailResolver.resolve(
+      content: c.content,
+      token: token,
+      locale: c.uiLocale,
+      contextLine: contextLine,
+      attachFollowingParticle: attachParticle,
+    );
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -546,12 +563,9 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
       builder: (context) => WordDetailSheet(
         controller: c,
         token: token,
-        example: widget.lesson.examples
-            .firstWhere((line) => line.tokens.contains(token))
-            .asWordExample(),
+        detail: detail,
         word: word,
         readingId: widget.lesson.id,
-        contextNote: vocab?.descriptionFor(c.uiLocale),
       ),
     );
   }

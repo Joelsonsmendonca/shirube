@@ -1,0 +1,4222 @@
+{
+  "schemaVersion": 1,
+  "particleRoles": {
+    "は": {
+      "en": "topic",
+      "pt-BR": "tópico",
+      "es": "tema"
+    },
+    "が": {
+      "en": "subject",
+      "pt-BR": "sujeito",
+      "es": "sujeto"
+    },
+    "を": {
+      "en": "object",
+      "pt-BR": "objeto",
+      "es": "objeto"
+    },
+    "の": {
+      "en": "of",
+      "pt-BR": "de",
+      "es": "de"
+    },
+    "に": {
+      "en": "in / to",
+      "pt-BR": "em / a",
+      "es": "en / a"
+    },
+    "で": {
+      "en": "at / by",
+      "pt-BR": "em / com",
+      "es": "en / con"
+    },
+    "へ": {
+      "en": "toward",
+      "pt-BR": "para",
+      "es": "hacia"
+    },
+    "と": {
+      "en": "and / with",
+      "pt-BR": "e / com",
+      "es": "y / con"
+    },
+    "も": {
+      "en": "also",
+      "pt-BR": "também",
+      "es": "también"
+    },
+    "から": {
+      "en": "from",
+      "pt-BR": "de / desde",
+      "es": "desde"
+    }
+  },
+  "clips": {
+    "あおい": "aoi",
+    "あおかった": "aokatta",
+    "あかい": "akai",
+    "あけないで": "akenaide",
+    "あけます": "akemasu",
+    "あげます": "agemasu",
+    "あさ": "asa",
+    "あさ+は": "reader_0c11f728886d",
+    "あし+は": "reader_fa270a3f1626",
+    "あし+を": "reader_24f1aa6d828e",
+    "あした+は": "reader_65e980b8ba72",
+    "あした+も": "reader_d97cc48d0b23",
+    "あそこ+に": "reader_ee00f23b7e71",
+    "あそびます": "asobimasu",
+    "あたま+に": "reader_f4e87823c071",
+    "あたま+の": "reader_b69fa279e38c",
+    "あつい": "atsui",
+    "あつかった": "atsukatta",
+    "あてて": "reader_b61d9757c908",
+    "あな+から": "reader_84f4352a3f5f",
+    "あな+に": "reader_db8a62913798",
+    "あな+の": "reader_ae73c7306bd7",
+    "あな+を": "reader_f3850143694f",
+    "あまもり": "amamori",
+    "あまもり+の": "reader_24eb6e11dec9",
+    "あらいます": "araimasu",
+    "ありがとう": "arigatou",
+    "あります": "arimasu",
+    "ありません": "arimasen",
+    "ある": "aru",
+    "あるきます": "reader_3fe544267706",
+    "いい": "ii",
+    "いいえ": "iie",
+    "いいます": "iimasu",
+    "いえ+で": "reader_95087398cd05",
+    "いえ+に": "reader_99197df779a0",
+    "いえ+の": "reader_ec53976d51d1",
+    "いえ+は": "reader_455fbb18e295",
+    "いえ+も": "reader_5b6da964ec60",
+    "いきました": "reader_9713c140c803",
+    "いしゃ": "isha",
+    "いそいで": "isoide",
+    "いちばん": "ichiban",
+    "いっしょに": "isshoni",
+    "いつつ": "itsutsu",
+    "いぬ": "inu",
+    "いぬ+が": "reader_559d0e272f4e",
+    "いぬ+は": "reader_d9fe7cebae33",
+    "いま": "ima",
+    "いま+は": "reader_3f055e72809f",
+    "いま+も": "reader_fa797a10a25f",
+    "います": "imasu",
+    "いもうと+の": "reader_4ed41e1bbf40",
+    "いもうと+は": "reader_9f2b1e988e57",
+    "いれます": "iremasu",
+    "うえ+から": "reader_1dedd3037e06",
+    "うえ+に": "reader_4b94453b060c",
+    "うごかします": "ugokashimasu",
+    "うた+が": "reader_b562dc2e1c6c",
+    "うた+を": "reader_34bfa9e3a426",
+    "うたいます": "utaimasu",
+    "うま+が": "reader_9a87789fd5a5",
+    "うま+の": "reader_9555e5f3c6c9",
+    "うま+を": "reader_4ad05c7304a2",
+    "うまれます": "umaremasu",
+    "うみ+で": "reader_442295bc7c7e",
+    "うみ+に": "reader_c34d8889d2dc",
+    "うみ+の": "reader_74d265ee52f4",
+    "うみ+は": "reader_bf50a31b6720",
+    "うみ+へ": "reader_b715240b514e",
+    "うみ+を": "reader_ee46256cbb0d",
+    "うらしまたろう+に": "reader_27ab738b8d18",
+    "うらしまたろう+は": "reader_f3204ed3dbbf",
+    "うらしまたろう+を": "reader_f84733a91a85",
+    "うりましょう": "urimashou",
+    "うれません": "uremasen",
+    "おいしい": "oishii",
+    "おおかみ+が": "reader_1b995c9212a9",
+    "おおかみ+と": "reader_f74b4705a289",
+    "おおかみ+は": "reader_2118c8773943",
+    "おおかみ+も": "reader_eb75d49c8494",
+    "おこめ+が": "reader_5455eab7742c",
+    "おこめ+を": "reader_5df0a58df2d0",
+    "おしょうがつ": "oshougatsu",
+    "おじいさん+が": "reader_3eb992c76375",
+    "おじいさん+と": "reader_97fd80dd501f",
+    "おじいさん+に": "reader_814f3d458ed8",
+    "おじいさん+の": "reader_074dcc1e3e68",
+    "おじいさん+は": "reader_5c4a43445fd3",
+    "おじいさん+も": "reader_1c5f5aca3067",
+    "おじぞうさん+が": "reader_1990ec09473c",
+    "おじぞうさん+に": "reader_41d7d44c20f8",
+    "おじぞうさん+の": "reader_7530baa02270",
+    "おちます": "ochimasu",
+    "おと+が": "reader_575b3e9bd952",
+    "おどりましょう": "odorimashou",
+    "おどります": "odorimasu",
+    "おに+が": "reader_1aa1803f6dd8",
+    "おに+の": "reader_c4385147e685",
+    "おに+は": "reader_332094d43491",
+    "おにろく": "reader_16638588619d",
+    "おにろく+の": "reader_311716bdf5d8",
+    "おばあさん+が": "reader_b8cb945aa8a3",
+    "おばあさん+は": "reader_b49583dc1e4a",
+    "おひさま+が": "reader_b2cc3d23ecff",
+    "おひさま+を": "reader_bf649bce6af8",
+    "おひめさま+が": "reader_2eaf4cb6d8f0",
+    "おひめさま+は": "reader_9fde6d8f0e01",
+    "おふろ+に": "reader_f360c2a844ed",
+    "おふろ+の": "reader_8339124de3d1",
+    "おむこさん+が": "reader_7fa23d626c12",
+    "おむこさん+を": "reader_3c26cd758ce4",
+    "おむすび": "omusubi",
+    "おむすび+が": "reader_d944137febba",
+    "おむすび+は": "reader_3cc384670346",
+    "おむすび+を": "reader_56ca4d78c94a",
+    "おもち+を": "reader_ec697097da4c",
+    "おゆ": "oyu",
+    "おゆ+に": "reader_8c568f6091ec",
+    "おゆ+は": "reader_cf38c4bca4dd",
+    "およぎました": "reader_2675c7f55596",
+    "およぎます": "reader_95357dc6fdc3",
+    "か": "reader_b77180bbbc0f",
+    "かえして": "kaeshite",
+    "かえします": "kaeshimasu",
+    "かえりたい": "kaeritai",
+    "かえります": "kaerimasu",
+    "かえれません": "kaeremasen",
+    "かお+も": "reader_bf52d43962fd",
+    "かお+を": "reader_067f7fc32077",
+    "かくします": "kakushimasu",
+    "かさ+は": "reader_d9666f9db2d9",
+    "かさ+を": "reader_d728a623ebe6",
+    "かぜ+が": "reader_fec74849fcbc",
+    "かぜ+を": "reader_54f9dffc7b8e",
+    "かぞく+は": "reader_123dc761d801",
+    "かばん+の": "reader_eb8677e07ab9",
+    "かばん+も": "reader_d98909a05733",
+    "かぶせます": "kabusemasu",
+    "かべ+が": "reader_121d3b8c0b80",
+    "かべ+に": "reader_cb0e50ecb42b",
+    "かめ+が": "reader_9ec2b94136a2",
+    "かめ+は": "reader_9f34a32cbe77",
+    "かめ+を": "reader_5ebd5b8f8260",
+    "から": "reader_e3efb38e6878",
+    "からだ+を": "reader_568d384b8800",
+    "が": "reader_49b7a90060d4",
+    "がっこう+に": "reader_71a37d44348f",
+    "きえます": "kiemasu",
+    "ききます": "kikimasu",
+    "きこえます": "kikoemasu",
+    "きじ+が": "reader_2876c9f57577",
+    "きじ+に": "reader_c59de1c0daef",
+    "きじ+も": "reader_d2d4184d9440",
+    "きのう+は": "reader_1ce4a415aa00",
+    "きました": "reader_93a59f80aa92",
+    "きます": "kimasu",
+    "きょう+は": "reader_2480dbaf90a4",
+    "きらい": "kirai",
+    "きります": "kirimasu",
+    "ください": "kudasai",
+    "くつ+を": "reader_31df25c05c7b",
+    "くも+が": "reader_129d9f048a2e",
+    "くも+を": "reader_f6e77ccb4b51",
+    "くれて": "kurete",
+    "くろい": "kuroi",
+    "けっこんします": "kekkonshimasu",
+    "けむり+が": "reader_dac14342505e",
+    "こうえん+に": "reader_a54a8e8fac5a",
+    "こうえん+を": "reader_830d44d68ee0",
+    "こえ+が": "reader_45da09c32e47",
+    "ここ+で": "reader_ba274b4c3707",
+    "こと+を": "reader_c73d8e162bb4",
+    "この": "kono",
+    "ころがります": "korogarimasu",
+    "ころりん": "kororin",
+    "こわい": "kowai",
+    "こわい+と": "reader_10f882b7707e",
+    "こんど+は": "reader_88721d044cf7",
+    "ごはん+が": "reader_486958d7d108",
+    "ごぼう+と": "reader_486555af65ef",
+    "ごぼう+は": "reader_67d3e3933aa9",
+    "ごぼう+も": "reader_42d282f77a46",
+    "ごめんなさい": "gomennasai",
+    "さいご+の": "reader_ef096c0caab0",
+    "さかな+が": "reader_34e718a0df28",
+    "さかな+も": "reader_39dbd910a6cc",
+    "さかな+を": "reader_241fabcae6f7",
+    "さがします": "sagashimasu",
+    "さむい": "samui",
+    "さる+が": "reader_ba74933c7235",
+    "さる+と": "reader_7be035aa858e",
+    "しま": "shima",
+    "しま+へ": "reader_70f5226c1fff",
+    "しました": "shimashita",
+    "しましょう": "shimashou",
+    "します": "shimasu",
+    "しゃしん+の": "reader_4f701aa0ce6f",
+    "しゃしん+を": "reader_1165fb87ede8",
+    "しりません": "shirimasen",
+    "しろ+が": "reader_14fb5595f098",
+    "しろ+に": "reader_e0b0789bb0d3",
+    "しろい": "shiroi",
+    "すき": "suki",
+    "すし+を": "reader_3df677e9e219",
+    "すな+の": "reader_c74431ef8e21",
+    "ずっと": "zutto",
+    "せなか+に": "reader_77aaac1cb37a",
+    "せんせい": "sensei",
+    "せんたく+を": "reader_d6d692453507",
+    "その": "sono",
+    "そば+に": "reader_e1f112e978ee",
+    "そら+から": "reader_0c208a1b065a",
+    "そら+を": "reader_12e430cc22b5",
+    "たから+が": "reader_90b58dccb9f2",
+    "たから+を": "reader_a54dde59fe1c",
+    "たくさん": "takusan",
+    "たすけて": "tasukete",
+    "たすけます": "tasukemasu",
+    "たのしい": "tanoshii",
+    "たのしかった": "reader_056ab6bf52d9",
+    "たのみます": "tanomimasu",
+    "たべて": "reader_da48b58e3037",
+    "たべました": "reader_1c0f0211864d",
+    "たべます": "reader_794251a54582",
+    "たまご+を": "reader_2c28f8d784c7",
+    "たりません": "tarimasen",
+    "だいく+に": "reader_4038c5d5b4bb",
+    "だいく+の": "reader_ba8df52b151a",
+    "だいく+は": "reader_6d3dec18f6f8",
+    "だいこん+が": "reader_837348b95c17",
+    "だいこん+は": "reader_cb885bdca887",
+    "だれ+も": "reader_a4f313ed28ed",
+    "だんご+を": "reader_f0fdd0087895",
+    "ちいさい": "chiisai",
+    "ちがいます": "chigaimasu",
+    "ちち+は": "reader_5b90ee61eb13",
+    "つくりましょう": "tsukurimashou",
+    "つくります": "tsukurimasu",
+    "つよい": "tsuyoi",
+    "つれていきます": "tsureteikimasu",
+    "て+の": "reader_62c0d7f06f45",
+    "てぬぐい+を": "reader_8c2036c5cbb4",
+    "で": "reader_a5f389d43193",
+    "でした": "reader_7bd4d3f82db4",
+    "です": "reader_117296599c70",
+    "でて": "dete",
+    "でます": "demasu",
+    "でも": "demo",
+    "と": "reader_424745742f7b",
+    "とき": "toki",
+    "とても": "totemo",
+    "とどけます": "todokemasu",
+    "となり+の": "reader_6848d375cbdf",
+    "とめます": "tomemasu",
+    "ともだち+が": "reader_3024d97cd5c6",
+    "ともだち+と": "reader_bc7b951a3ab2",
+    "ともだち+に": "reader_558078877a48",
+    "ともだち+は": "reader_995ddc167923",
+    "ともだち+も": "reader_978fcc395226",
+    "とり+が": "reader_0f36814c68c8",
+    "とり+に": "reader_0b7f5d17b218",
+    "とり+の": "reader_392312bc3aef",
+    "とり+は": "reader_085d55225872",
+    "とりました": "torimashita",
+    "とります": "torimasu",
+    "どう": "dou",
+    "どこ": "doko",
+    "どこ+へ": "reader_0f18fb020e9f",
+    "どろぼう+が": "reader_e5bc8cc8a9d5",
+    "どろぼう+は": "reader_8c2119e25d92",
+    "どろぼう+も": "reader_f1fa0f47efbe",
+    "なか": "naka",
+    "なか+で": "reader_1f692a6a54e3",
+    "なか+に": "reader_23f8c33363b5",
+    "なか+の": "reader_8a596270d9f2",
+    "なか+を": "reader_081bd29ac248",
+    "ながれ+が": "reader_f95409ee6260",
+    "ながれます": "nagaremasu",
+    "なまえ+は": "reader_2e5f4a2e7a21",
+    "なまえ+を": "reader_bab4eb0c2b64",
+    "なります": "narimasu",
+    "に": "reader_c80c284908e7",
+    "にげます": "nigemasu",
+    "にちようび": "nichiyoubi",
+    "にんじん+と": "reader_c6f783d9e077",
+    "にんじん+の": "reader_7db947746402",
+    "にんじん+は": "reader_4efe4c688545",
+    "ね": "ne",
+    "ねこ+が": "reader_3f1632b3949a",
+    "ねこ+は": "reader_051c9fb6c25f",
+    "ねずみ": "nezumi",
+    "ねずみ+が": "reader_bde76ed4811f",
+    "ねずみ+と": "reader_b33338ff87ed",
+    "ねずみ+の": "reader_2eb4fe26d523",
+    "ねずみ+は": "reader_cfa7b079411f",
+    "の": "reader_fc0e80a7d0e3",
+    "のせます": "nosemasu",
+    "のって": "notte",
+    "のみます": "reader_36ab63b10c63",
+    "のります": "norimasu",
+    "は": "reader_24117429c047",
+    "はいりましょう": "hairimashou",
+    "はいります": "hairimasu",
+    "はいりません": "reader_9d342fe438d8",
+    "はきます": "hakimasu",
+    "はこ+が": "reader_c91cad45d3e2",
+    "はこ+の": "reader_62d6d3f373f9",
+    "はこ+は": "reader_1724d7cf6da5",
+    "はこ+を": "reader_c4426043c91b",
+    "はし+が": "reader_33c4d101aaf6",
+    "はし+を": "reader_495381e0bb91",
+    "はしります": "hashirimasu",
+    "はなし+を": "reader_3aaddc46a748",
+    "はは+は": "reader_f5053d5ab172",
+    "ひ": "hi",
+    "ひとつ": "hitotsu",
+    "ひとつ+も": "reader_46f84d5cae2b",
+    "ひとり+で": "reader_1c18f5d4d360",
+    "ひる+に": "reader_9477db73c15d",
+    "ひる+は": "reader_635595d38629",
+    "ふたつ": "futatsu",
+    "ふたり+は": "reader_c34fc2f6137e",
+    "ふね+で": "reader_ddfcf313ca65",
+    "ふね+に": "reader_b047a7388c97",
+    "ふります": "furimasu",
+    "ふるい": "furui",
+    "ふるやのもり+が": "reader_b85780921410",
+    "ふるやのもり+は": "reader_58c55b381a02",
+    "ふるやのもり+を": "reader_94c46ec7f210",
+    "へ": "reader_0ad1de42ba9c",
+    "ほしい": "hoshii",
+    "ほん+が": "reader_a5e9a814edb5",
+    "ぽたっと": "potatto",
+    "ぽち": "reader_baa9a539d1c9",
+    "ぽち+は": "reader_66b6b034e3c6",
+    "まいにち": "mainichi",
+    "まいにち+が": "reader_26535a2ee9f8",
+    "まち+で": "reader_8d9115eb6f65",
+    "まちます": "machimasu",
+    "まって": "matte",
+    "まど+の": "reader_cf88c7a6639b",
+    "みち+で": "reader_b9127c40ab25",
+    "みち+も": "reader_9eacf8c6d1af",
+    "みつけます": "mitsukemasu",
+    "みます": "mimasu",
+    "みみ+も": "reader_62e7280a5f73",
+    "みみ+を": "reader_a6fa58896a78",
+    "みんな+で": "reader_9b00c8ac6695",
+    "みんな+の": "reader_59b6ae495639",
+    "みんな+は": "reader_d96ea6da5466",
+    "むすめ+が": "reader_268466898347",
+    "むすめ+の": "reader_2e70dd796b08",
+    "むすめ+は": "reader_2958a1929a72",
+    "むら+が": "reader_591c66d894ff",
+    "むら+に": "reader_fe77473b1cfc",
+    "むら+の": "reader_5dddf7dc548a",
+    "も": "reader_8f0bb86ea951",
+    "もう": "mou",
+    "もちます": "mochimasu",
+    "もって": "motte",
+    "もも+から": "reader_c02f2a071dcb",
+    "もも+が": "reader_0af8657d3316",
+    "もも+を": "reader_4fa1261b02f7",
+    "ももたろう": "reader_9fa3e1069a99",
+    "ももたろう+は": "reader_c6ef2195aae2",
+    "ももたろう+を": "reader_27ea79836a8d",
+    "ゆき+が": "reader_56f3ffa05576",
+    "ゆき+の": "reader_e55caea94696",
+    "よく": "yoku",
+    "よこ+で": "reader_c070acc2f177",
+    "よこ+に": "reader_c4d5ab68e906",
+    "よにん": "yonin",
+    "よびます": "yobimasu",
+    "よる": "yoru",
+    "よる+に": "reader_190ba88f604a",
+    "よる+は": "reader_e8f1f6f75622",
+    "よろこびます": "yorokobimasu",
+    "りょうり+が": "reader_bfde86e0bd5b",
+    "ろくたい": "rokutai",
+    "わたし+が": "reader_9c57f2a598de",
+    "わたし+の": "reader_8f79f7d13672",
+    "わたし+は": "reader_e9dce43d7e92",
+    "わたします": "watashimasu",
+    "わたります": "watarimasu",
+    "を": "reader_82e1acf08423",
+    "サラダ": "sarada",
+    "サラダ+に": "reader_1f1a76f7a85e",
+    "トマト+が": "reader_97bf044c14ba",
+    "トマト+は": "reader_dd3f25833320",
+    "ドア+を": "reader_9c3b828d5136",
+    "バナナ+が": "reader_b3b4ba0451b8",
+    "パスタ+と": "reader_7834ffcad40c",
+    "パン+に": "reader_767dc41083ae",
+    "パン+を": "reader_be5ff8453bc9",
+    "ピザ+の": "reader_0fbe2077b8fc",
+    "ピザ+を": "reader_1af1c8f35f6f",
+    "ミルク+も": "reader_946436b5a596",
+    "人+が": "reader_403fb2da8359",
+    "人+は": "reader_be8db6247cf3",
+    "大きい": "ookii",
+    "大きく": "reader_ea4805a4483f",
+    "天気+が": "reader_9838294c0a85",
+    "子ども+が": "reader_832ef07fe24f",
+    "子ども+と": "reader_73a0d0e3939c",
+    "子ども+は": "reader_6f3dd20a2ecc",
+    "子ども+も": "reader_428d7b2b45b0",
+    "山+で": "reader_821a749d550b",
+    "山+に": "reader_363b603350d7",
+    "山+へ": "reader_8f1f37595ed5",
+    "川+から": "reader_f6b4326bdb5d",
+    "川+で": "reader_4549de52267d",
+    "川+に": "reader_90b56cdd6c7e",
+    "川+の": "reader_d1107b7766d7",
+    "川+を": "reader_2485fc515bf4",
+    "木+が": "reader_6ab54d35301a",
+    "木+の": "reader_de42c2c01f9f",
+    "水+が": "reader_ac5f3158a370",
+    "犬+が": "reader_fc345e2c2f17",
+    "犬+と": "reader_48b5dfcc8a4f",
+    "犬+は": "reader_d64b851276ba",
+    "犬+も": "reader_1f310f65afa7",
+    "白い": "shiroi",
+    "白く": "reader_1eeae945c127",
+    "目+が": "reader_7f5e2f24d0fc",
+    "空+は": "reader_bdcda87661f1",
+    "行きましょう": "ikimashou",
+    "行きます": "reader_c1fea8e8ee59",
+    "赤い": "akai",
+    "赤く": "reader_95cc94f90a1b",
+    "雨+の": "reader_afb720dd4f1b",
+    "青い": "aoi"
+  },
+  "kanji": [
+    {
+      "symbol": "一",
+      "meanings": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "radical": "一",
+      "radicalMeaning": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "parts": [],
+      "on": [
+        "イチ"
+      ],
+      "kun": [
+        "ひと.つ"
+      ]
+    },
+    {
+      "symbol": "二",
+      "meanings": {
+        "en": "two",
+        "pt-BR": "dois",
+        "es": "dos"
+      },
+      "radical": "二",
+      "radicalMeaning": {
+        "en": "two",
+        "pt-BR": "dois",
+        "es": "dos"
+      },
+      "parts": [
+        "一"
+      ],
+      "on": [
+        "ニ"
+      ],
+      "kun": [
+        "ふた.つ"
+      ]
+    },
+    {
+      "symbol": "三",
+      "meanings": {
+        "en": "three",
+        "pt-BR": "três",
+        "es": "tres"
+      },
+      "radical": "一",
+      "radicalMeaning": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "parts": [
+        "一",
+        "二"
+      ],
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "み.つ"
+      ]
+    },
+    {
+      "symbol": "四",
+      "meanings": {
+        "en": "four",
+        "pt-BR": "quatro",
+        "es": "cuatro"
+      },
+      "radical": "囗",
+      "radicalMeaning": {
+        "en": "enclosure",
+        "pt-BR": "recinto",
+        "es": "recinto"
+      },
+      "parts": [
+        "囗",
+        "儿"
+      ],
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "よ.つ",
+        "よん"
+      ]
+    },
+    {
+      "symbol": "五",
+      "meanings": {
+        "en": "five",
+        "pt-BR": "cinco",
+        "es": "cinco"
+      },
+      "radical": "二",
+      "radicalMeaning": {
+        "en": "two",
+        "pt-BR": "dois",
+        "es": "dos"
+      },
+      "parts": [
+        "一",
+        "口"
+      ],
+      "on": [
+        "ゴ"
+      ],
+      "kun": [
+        "いつ.つ"
+      ]
+    },
+    {
+      "symbol": "六",
+      "meanings": {
+        "en": "six",
+        "pt-BR": "seis",
+        "es": "seis"
+      },
+      "radical": "八",
+      "radicalMeaning": {
+        "en": "eight",
+        "pt-BR": "oito",
+        "es": "ocho"
+      },
+      "parts": [
+        "亠",
+        "八"
+      ],
+      "on": [
+        "ロク"
+      ],
+      "kun": [
+        "む.つ"
+      ]
+    },
+    {
+      "symbol": "七",
+      "meanings": {
+        "en": "seven",
+        "pt-BR": "sete",
+        "es": "siete"
+      },
+      "radical": "一",
+      "radicalMeaning": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "parts": [
+        "一",
+        "乚"
+      ],
+      "on": [
+        "シチ"
+      ],
+      "kun": [
+        "なな",
+        "なな.つ"
+      ]
+    },
+    {
+      "symbol": "八",
+      "meanings": {
+        "en": "eight",
+        "pt-BR": "oito",
+        "es": "ocho"
+      },
+      "radical": "八",
+      "radicalMeaning": {
+        "en": "eight",
+        "pt-BR": "oito",
+        "es": "ocho"
+      },
+      "parts": [],
+      "on": [
+        "ハチ"
+      ],
+      "kun": [
+        "や.つ"
+      ]
+    },
+    {
+      "symbol": "九",
+      "meanings": {
+        "en": "nine",
+        "pt-BR": "nove",
+        "es": "nueve"
+      },
+      "radical": "乙",
+      "radicalMeaning": {
+        "en": "second",
+        "pt-BR": "segundo",
+        "es": "segundo"
+      },
+      "parts": [
+        "丿",
+        "乙"
+      ],
+      "on": [
+        "キュウ",
+        "ク"
+      ],
+      "kun": [
+        "ここの.つ"
+      ]
+    },
+    {
+      "symbol": "十",
+      "meanings": {
+        "en": "ten",
+        "pt-BR": "dez",
+        "es": "diez"
+      },
+      "radical": "十",
+      "radicalMeaning": {
+        "en": "ten",
+        "pt-BR": "dez",
+        "es": "diez"
+      },
+      "parts": [],
+      "on": [
+        "ジュウ"
+      ],
+      "kun": [
+        "とお"
+      ]
+    },
+    {
+      "symbol": "百",
+      "meanings": {
+        "en": "hundred",
+        "pt-BR": "cem",
+        "es": "cien"
+      },
+      "radical": "白",
+      "radicalMeaning": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      },
+      "parts": [
+        "一",
+        "白"
+      ],
+      "on": [
+        "ヒャク"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "千",
+      "meanings": {
+        "en": "thousand",
+        "pt-BR": "mil",
+        "es": "mil"
+      },
+      "radical": "十",
+      "radicalMeaning": {
+        "en": "ten",
+        "pt-BR": "dez",
+        "es": "diez"
+      },
+      "parts": [
+        "丿",
+        "十"
+      ],
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "ち"
+      ]
+    },
+    {
+      "symbol": "円",
+      "meanings": {
+        "en": "yen, circle",
+        "pt-BR": "iene, círculo",
+        "es": "yen, círculo"
+      },
+      "radical": "冂",
+      "radicalMeaning": {
+        "en": "upside-down box",
+        "pt-BR": "moldura aberta",
+        "es": "marco abierto"
+      },
+      "parts": [
+        "冂",
+        "一",
+        "丨"
+      ],
+      "on": [
+        "エン"
+      ],
+      "kun": [
+        "まる.い"
+      ]
+    },
+    {
+      "symbol": "日",
+      "meanings": {
+        "en": "day, sun",
+        "pt-BR": "dia, sol",
+        "es": "día, sol"
+      },
+      "radical": "日",
+      "radicalMeaning": {
+        "en": "sun, day",
+        "pt-BR": "sol, dia",
+        "es": "sol, día"
+      },
+      "parts": [],
+      "on": [
+        "ニチ",
+        "ジツ"
+      ],
+      "kun": [
+        "ひ"
+      ]
+    },
+    {
+      "symbol": "月",
+      "meanings": {
+        "en": "moon, month",
+        "pt-BR": "lua, mês",
+        "es": "luna, mes"
+      },
+      "radical": "月",
+      "radicalMeaning": {
+        "en": "moon, month",
+        "pt-BR": "lua, mês",
+        "es": "luna, mes"
+      },
+      "parts": [],
+      "on": [
+        "ゲツ",
+        "ガツ"
+      ],
+      "kun": [
+        "つき"
+      ]
+    },
+    {
+      "symbol": "火",
+      "meanings": {
+        "en": "fire",
+        "pt-BR": "fogo",
+        "es": "fuego"
+      },
+      "radical": "火",
+      "radicalMeaning": {
+        "en": "fire",
+        "pt-BR": "fogo",
+        "es": "fuego"
+      },
+      "parts": [],
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "ひ"
+      ]
+    },
+    {
+      "symbol": "水",
+      "meanings": {
+        "en": "water",
+        "pt-BR": "água",
+        "es": "agua"
+      },
+      "radical": "水",
+      "radicalMeaning": {
+        "en": "water",
+        "pt-BR": "água",
+        "es": "agua"
+      },
+      "parts": [],
+      "on": [
+        "スイ"
+      ],
+      "kun": [
+        "みず"
+      ]
+    },
+    {
+      "symbol": "木",
+      "meanings": {
+        "en": "tree, wood",
+        "pt-BR": "árvore, madeira",
+        "es": "árbol, madera"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [],
+      "on": [
+        "モク",
+        "ボク"
+      ],
+      "kun": [
+        "き"
+      ]
+    },
+    {
+      "symbol": "金",
+      "meanings": {
+        "en": "gold, money",
+        "pt-BR": "ouro, dinheiro",
+        "es": "oro, dinero"
+      },
+      "radical": "金",
+      "radicalMeaning": {
+        "en": "metal, gold",
+        "pt-BR": "metal, ouro",
+        "es": "metal, oro"
+      },
+      "parts": [
+        "人",
+        "王",
+        "丶"
+      ],
+      "on": [
+        "キン",
+        "コン"
+      ],
+      "kun": [
+        "かね"
+      ]
+    },
+    {
+      "symbol": "土",
+      "meanings": {
+        "en": "earth, soil",
+        "pt-BR": "terra, solo",
+        "es": "tierra, suelo"
+      },
+      "radical": "土",
+      "radicalMeaning": {
+        "en": "earth",
+        "pt-BR": "terra",
+        "es": "tierra"
+      },
+      "parts": [
+        "十",
+        "一"
+      ],
+      "on": [
+        "ド",
+        "ト"
+      ],
+      "kun": [
+        "つち"
+      ]
+    },
+    {
+      "symbol": "山",
+      "meanings": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      },
+      "radical": "山",
+      "radicalMeaning": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      },
+      "parts": [],
+      "on": [
+        "サン"
+      ],
+      "kun": [
+        "やま"
+      ]
+    },
+    {
+      "symbol": "川",
+      "meanings": {
+        "en": "river",
+        "pt-BR": "rio",
+        "es": "río"
+      },
+      "radical": "川",
+      "radicalMeaning": {
+        "en": "river",
+        "pt-BR": "rio",
+        "es": "río"
+      },
+      "parts": [],
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "かわ"
+      ]
+    },
+    {
+      "symbol": "田",
+      "meanings": {
+        "en": "rice field",
+        "pt-BR": "arrozal",
+        "es": "arrozal"
+      },
+      "radical": "田",
+      "radicalMeaning": {
+        "en": "rice field",
+        "pt-BR": "arrozal",
+        "es": "arrozal"
+      },
+      "parts": [
+        "囗",
+        "十"
+      ],
+      "on": [
+        "デン"
+      ],
+      "kun": [
+        "た"
+      ]
+    },
+    {
+      "symbol": "林",
+      "meanings": {
+        "en": "grove",
+        "pt-BR": "bosque",
+        "es": "arboleda"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "木"
+      ],
+      "on": [
+        "リン"
+      ],
+      "kun": [
+        "はやし"
+      ]
+    },
+    {
+      "symbol": "森",
+      "meanings": {
+        "en": "forest",
+        "pt-BR": "floresta",
+        "es": "bosque"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "林"
+      ],
+      "on": [
+        "シン"
+      ],
+      "kun": [
+        "もり"
+      ]
+    },
+    {
+      "symbol": "人",
+      "meanings": {
+        "en": "person",
+        "pt-BR": "pessoa",
+        "es": "persona"
+      },
+      "radical": "人",
+      "radicalMeaning": {
+        "en": "person",
+        "pt-BR": "pessoa",
+        "es": "persona"
+      },
+      "parts": [],
+      "on": [
+        "ジン",
+        "ニン"
+      ],
+      "kun": [
+        "ひと"
+      ]
+    },
+    {
+      "symbol": "口",
+      "meanings": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      },
+      "radical": "口",
+      "radicalMeaning": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      },
+      "parts": [],
+      "on": [
+        "コウ",
+        "ク"
+      ],
+      "kun": [
+        "くち"
+      ]
+    },
+    {
+      "symbol": "目",
+      "meanings": {
+        "en": "eye",
+        "pt-BR": "olho",
+        "es": "ojo"
+      },
+      "radical": "目",
+      "radicalMeaning": {
+        "en": "eye",
+        "pt-BR": "olho",
+        "es": "ojo"
+      },
+      "parts": [],
+      "on": [
+        "モク"
+      ],
+      "kun": [
+        "め"
+      ]
+    },
+    {
+      "symbol": "耳",
+      "meanings": {
+        "en": "ear",
+        "pt-BR": "orelha",
+        "es": "oreja"
+      },
+      "radical": "耳",
+      "radicalMeaning": {
+        "en": "ear",
+        "pt-BR": "orelha",
+        "es": "oreja"
+      },
+      "parts": [],
+      "on": [
+        "ジ"
+      ],
+      "kun": [
+        "みみ"
+      ]
+    },
+    {
+      "symbol": "手",
+      "meanings": {
+        "en": "hand",
+        "pt-BR": "mão",
+        "es": "mano"
+      },
+      "radical": "手",
+      "radicalMeaning": {
+        "en": "hand",
+        "pt-BR": "mão",
+        "es": "mano"
+      },
+      "parts": [],
+      "on": [
+        "シュ"
+      ],
+      "kun": [
+        "て"
+      ]
+    },
+    {
+      "symbol": "足",
+      "meanings": {
+        "en": "foot, leg",
+        "pt-BR": "pé, perna",
+        "es": "pie, pierna"
+      },
+      "radical": "足",
+      "radicalMeaning": {
+        "en": "foot",
+        "pt-BR": "pé",
+        "es": "pie"
+      },
+      "parts": [
+        "口",
+        "止"
+      ],
+      "on": [
+        "ソク"
+      ],
+      "kun": [
+        "あし",
+        "た.りる"
+      ]
+    },
+    {
+      "symbol": "子",
+      "meanings": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      },
+      "radical": "子",
+      "radicalMeaning": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      },
+      "parts": [],
+      "on": [
+        "シ",
+        "ス"
+      ],
+      "kun": [
+        "こ"
+      ]
+    },
+    {
+      "symbol": "女",
+      "meanings": {
+        "en": "woman",
+        "pt-BR": "mulher",
+        "es": "mujer"
+      },
+      "radical": "女",
+      "radicalMeaning": {
+        "en": "woman",
+        "pt-BR": "mulher",
+        "es": "mujer"
+      },
+      "parts": [],
+      "on": [
+        "ジョ",
+        "ニョ"
+      ],
+      "kun": [
+        "おんな"
+      ]
+    },
+    {
+      "symbol": "男",
+      "meanings": {
+        "en": "man",
+        "pt-BR": "homem",
+        "es": "hombre"
+      },
+      "radical": "田",
+      "radicalMeaning": {
+        "en": "rice field",
+        "pt-BR": "arrozal",
+        "es": "arrozal"
+      },
+      "parts": [
+        "田",
+        "力"
+      ],
+      "on": [
+        "ダン",
+        "ナン"
+      ],
+      "kun": [
+        "おとこ"
+      ]
+    },
+    {
+      "symbol": "力",
+      "meanings": {
+        "en": "power, strength",
+        "pt-BR": "força",
+        "es": "fuerza"
+      },
+      "radical": "力",
+      "radicalMeaning": {
+        "en": "power",
+        "pt-BR": "força",
+        "es": "fuerza"
+      },
+      "parts": [],
+      "on": [
+        "リョク",
+        "リキ"
+      ],
+      "kun": [
+        "ちから"
+      ]
+    },
+    {
+      "symbol": "上",
+      "meanings": {
+        "en": "up, above",
+        "pt-BR": "em cima, acima",
+        "es": "arriba, encima"
+      },
+      "radical": "一",
+      "radicalMeaning": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "parts": [
+        "丨",
+        "一"
+      ],
+      "on": [
+        "ジョウ"
+      ],
+      "kun": [
+        "うえ",
+        "あ.がる"
+      ]
+    },
+    {
+      "symbol": "下",
+      "meanings": {
+        "en": "down, below",
+        "pt-BR": "embaixo, abaixo",
+        "es": "abajo, debajo"
+      },
+      "radical": "一",
+      "radicalMeaning": {
+        "en": "one",
+        "pt-BR": "um",
+        "es": "uno"
+      },
+      "parts": [
+        "一",
+        "丨",
+        "丶"
+      ],
+      "on": [
+        "カ",
+        "ゲ"
+      ],
+      "kun": [
+        "した",
+        "さ.がる"
+      ]
+    },
+    {
+      "symbol": "中",
+      "meanings": {
+        "en": "middle, inside",
+        "pt-BR": "meio, dentro",
+        "es": "medio, dentro"
+      },
+      "radical": "丨",
+      "radicalMeaning": {
+        "en": "line",
+        "pt-BR": "linha vertical",
+        "es": "línea vertical"
+      },
+      "parts": [
+        "口",
+        "丨"
+      ],
+      "on": [
+        "チュウ"
+      ],
+      "kun": [
+        "なか"
+      ]
+    },
+    {
+      "symbol": "大",
+      "meanings": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      },
+      "radical": "大",
+      "radicalMeaning": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      },
+      "parts": [
+        "一",
+        "人"
+      ],
+      "on": [
+        "ダイ",
+        "タイ"
+      ],
+      "kun": [
+        "おお.きい"
+      ]
+    },
+    {
+      "symbol": "小",
+      "meanings": {
+        "en": "small",
+        "pt-BR": "pequeno",
+        "es": "pequeño"
+      },
+      "radical": "小",
+      "radicalMeaning": {
+        "en": "small",
+        "pt-BR": "pequeno",
+        "es": "pequeño"
+      },
+      "parts": [
+        "亅",
+        "八"
+      ],
+      "on": [
+        "ショウ"
+      ],
+      "kun": [
+        "ちい.さい"
+      ]
+    },
+    {
+      "symbol": "左",
+      "meanings": {
+        "en": "left",
+        "pt-BR": "esquerda",
+        "es": "izquierda"
+      },
+      "radical": "工",
+      "radicalMeaning": {
+        "en": "work, craft",
+        "pt-BR": "trabalho, ofício",
+        "es": "trabajo, oficio"
+      },
+      "parts": [
+        "ナ",
+        "工"
+      ],
+      "on": [
+        "サ"
+      ],
+      "kun": [
+        "ひだり"
+      ]
+    },
+    {
+      "symbol": "右",
+      "meanings": {
+        "en": "right",
+        "pt-BR": "direita",
+        "es": "derecha"
+      },
+      "radical": "口",
+      "radicalMeaning": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      },
+      "parts": [
+        "ナ",
+        "口"
+      ],
+      "on": [
+        "ウ",
+        "ユウ"
+      ],
+      "kun": [
+        "みぎ"
+      ]
+    },
+    {
+      "symbol": "入",
+      "meanings": {
+        "en": "enter, put in",
+        "pt-BR": "entrar, colocar",
+        "es": "entrar, meter"
+      },
+      "radical": "入",
+      "radicalMeaning": {
+        "en": "enter",
+        "pt-BR": "entrar",
+        "es": "entrar"
+      },
+      "parts": [],
+      "on": [
+        "ニュウ"
+      ],
+      "kun": [
+        "はい.る",
+        "い.れる"
+      ]
+    },
+    {
+      "symbol": "出",
+      "meanings": {
+        "en": "exit, go out",
+        "pt-BR": "sair, tirar",
+        "es": "salir, sacar"
+      },
+      "radical": "凵",
+      "radicalMeaning": {
+        "en": "open box",
+        "pt-BR": "recipiente aberto",
+        "es": "recipiente abierto"
+      },
+      "parts": [
+        "山",
+        "山"
+      ],
+      "on": [
+        "シュツ"
+      ],
+      "kun": [
+        "で.る",
+        "だ.す"
+      ]
+    },
+    {
+      "symbol": "立",
+      "meanings": {
+        "en": "stand",
+        "pt-BR": "ficar de pé",
+        "es": "estar de pie"
+      },
+      "radical": "立",
+      "radicalMeaning": {
+        "en": "stand",
+        "pt-BR": "ficar de pé",
+        "es": "estar de pie"
+      },
+      "parts": [
+        "亠",
+        "丷",
+        "一"
+      ],
+      "on": [
+        "リツ"
+      ],
+      "kun": [
+        "た.つ"
+      ]
+    },
+    {
+      "symbol": "天",
+      "meanings": {
+        "en": "heaven, sky",
+        "pt-BR": "céu",
+        "es": "cielo"
+      },
+      "radical": "大",
+      "radicalMeaning": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      },
+      "parts": [
+        "一",
+        "大"
+      ],
+      "on": [
+        "テン"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "気",
+      "meanings": {
+        "en": "spirit, air",
+        "pt-BR": "energia, ar",
+        "es": "energía, aire"
+      },
+      "radical": "气",
+      "radicalMeaning": {
+        "en": "steam, air",
+        "pt-BR": "vapor, ar",
+        "es": "vapor, aire"
+      },
+      "parts": [
+        "气",
+        "メ"
+      ],
+      "on": [
+        "キ",
+        "ケ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "雨",
+      "meanings": {
+        "en": "rain",
+        "pt-BR": "chuva",
+        "es": "lluvia"
+      },
+      "radical": "雨",
+      "radicalMeaning": {
+        "en": "rain",
+        "pt-BR": "chuva",
+        "es": "lluvia"
+      },
+      "parts": [
+        "一",
+        "冂",
+        "丨",
+        "丶"
+      ],
+      "on": [
+        "ウ"
+      ],
+      "kun": [
+        "あめ"
+      ]
+    },
+    {
+      "symbol": "空",
+      "meanings": {
+        "en": "sky, empty",
+        "pt-BR": "céu, vazio",
+        "es": "cielo, vacío"
+      },
+      "radical": "穴",
+      "radicalMeaning": {
+        "en": "cave",
+        "pt-BR": "caverna",
+        "es": "cueva"
+      },
+      "parts": [
+        "穴",
+        "工"
+      ],
+      "on": [
+        "クウ"
+      ],
+      "kun": [
+        "そら",
+        "あ.く"
+      ]
+    },
+    {
+      "symbol": "夕",
+      "meanings": {
+        "en": "evening",
+        "pt-BR": "entardecer",
+        "es": "atardecer"
+      },
+      "radical": "夕",
+      "radicalMeaning": {
+        "en": "evening",
+        "pt-BR": "anoitecer",
+        "es": "atardecer"
+      },
+      "parts": [],
+      "on": [
+        "セキ"
+      ],
+      "kun": [
+        "ゆう"
+      ]
+    },
+    {
+      "symbol": "白",
+      "meanings": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      },
+      "radical": "白",
+      "radicalMeaning": {
+        "en": "white",
+        "pt-BR": "branco",
+        "es": "blanco"
+      },
+      "parts": [
+        "丿",
+        "日"
+      ],
+      "on": [
+        "ハク"
+      ],
+      "kun": [
+        "しろ",
+        "しろ.い"
+      ]
+    },
+    {
+      "symbol": "赤",
+      "meanings": {
+        "en": "red",
+        "pt-BR": "vermelho",
+        "es": "rojo"
+      },
+      "radical": "赤",
+      "radicalMeaning": {
+        "en": "red",
+        "pt-BR": "vermelho",
+        "es": "rojo"
+      },
+      "parts": [
+        "土",
+        "小"
+      ],
+      "on": [
+        "セキ"
+      ],
+      "kun": [
+        "あか",
+        "あか.い"
+      ]
+    },
+    {
+      "symbol": "青",
+      "meanings": {
+        "en": "blue, green",
+        "pt-BR": "azul, verde",
+        "es": "azul, verde"
+      },
+      "radical": "青",
+      "radicalMeaning": {
+        "en": "blue, green",
+        "pt-BR": "azul, verde",
+        "es": "azul, verde"
+      },
+      "parts": [
+        "龶",
+        "月"
+      ],
+      "on": [
+        "セイ"
+      ],
+      "kun": [
+        "あお",
+        "あお.い"
+      ]
+    },
+    {
+      "symbol": "花",
+      "meanings": {
+        "en": "flower",
+        "pt-BR": "flor",
+        "es": "flor"
+      },
+      "radical": "艸",
+      "radicalMeaning": {
+        "en": "grass",
+        "pt-BR": "grama, planta",
+        "es": "hierba, planta"
+      },
+      "parts": [
+        "艹",
+        "亻",
+        "匕"
+      ],
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "はな"
+      ]
+    },
+    {
+      "symbol": "草",
+      "meanings": {
+        "en": "grass",
+        "pt-BR": "grama",
+        "es": "hierba"
+      },
+      "radical": "艸",
+      "radicalMeaning": {
+        "en": "grass",
+        "pt-BR": "grama, planta",
+        "es": "hierba, planta"
+      },
+      "parts": [
+        "艹",
+        "早"
+      ],
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "くさ"
+      ]
+    },
+    {
+      "symbol": "犬",
+      "meanings": {
+        "en": "dog",
+        "pt-BR": "cachorro",
+        "es": "perro"
+      },
+      "radical": "犬",
+      "radicalMeaning": {
+        "en": "dog",
+        "pt-BR": "cachorro",
+        "es": "perro"
+      },
+      "parts": [
+        "大",
+        "丶"
+      ],
+      "on": [
+        "ケン"
+      ],
+      "kun": [
+        "いぬ"
+      ]
+    },
+    {
+      "symbol": "虫",
+      "meanings": {
+        "en": "insect",
+        "pt-BR": "inseto",
+        "es": "insecto"
+      },
+      "radical": "虫",
+      "radicalMeaning": {
+        "en": "insect",
+        "pt-BR": "inseto",
+        "es": "insecto"
+      },
+      "parts": [
+        "中",
+        "一",
+        "丶"
+      ],
+      "on": [
+        "チュウ"
+      ],
+      "kun": [
+        "むし"
+      ]
+    },
+    {
+      "symbol": "貝",
+      "meanings": {
+        "en": "shellfish",
+        "pt-BR": "concha",
+        "es": "concha"
+      },
+      "radical": "貝",
+      "radicalMeaning": {
+        "en": "shell",
+        "pt-BR": "concha",
+        "es": "concha"
+      },
+      "parts": [
+        "目",
+        "八"
+      ],
+      "on": [
+        "バイ"
+      ],
+      "kun": [
+        "かい"
+      ]
+    },
+    {
+      "symbol": "竹",
+      "meanings": {
+        "en": "bamboo",
+        "pt-BR": "bambu",
+        "es": "bambú"
+      },
+      "radical": "竹",
+      "radicalMeaning": {
+        "en": "bamboo",
+        "pt-BR": "bambu",
+        "es": "bambú"
+      },
+      "parts": [],
+      "on": [
+        "チク"
+      ],
+      "kun": [
+        "たけ"
+      ]
+    },
+    {
+      "symbol": "石",
+      "meanings": {
+        "en": "stone",
+        "pt-BR": "pedra",
+        "es": "piedra"
+      },
+      "radical": "石",
+      "radicalMeaning": {
+        "en": "stone",
+        "pt-BR": "pedra",
+        "es": "piedra"
+      },
+      "parts": [
+        "厂",
+        "口"
+      ],
+      "on": [
+        "セキ"
+      ],
+      "kun": [
+        "いし"
+      ]
+    },
+    {
+      "symbol": "本",
+      "meanings": {
+        "en": "book, origin",
+        "pt-BR": "livro, origem",
+        "es": "libro, origen"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "一"
+      ],
+      "on": [
+        "ホン"
+      ],
+      "kun": [
+        "もと"
+      ]
+    },
+    {
+      "symbol": "文",
+      "meanings": {
+        "en": "writing, sentence",
+        "pt-BR": "texto, frase",
+        "es": "escrito, frase"
+      },
+      "radical": "文",
+      "radicalMeaning": {
+        "en": "script, writing",
+        "pt-BR": "escrita",
+        "es": "escritura"
+      },
+      "parts": [
+        "亠",
+        "乂"
+      ],
+      "on": [
+        "ブン",
+        "モン"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "字",
+      "meanings": {
+        "en": "letter, character",
+        "pt-BR": "letra, caractere",
+        "es": "letra, carácter"
+      },
+      "radical": "子",
+      "radicalMeaning": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      },
+      "parts": [
+        "宀",
+        "子"
+      ],
+      "on": [
+        "ジ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "学",
+      "meanings": {
+        "en": "study, learning",
+        "pt-BR": "estudo, aprender",
+        "es": "estudio, aprender"
+      },
+      "radical": "子",
+      "radicalMeaning": {
+        "en": "child",
+        "pt-BR": "criança",
+        "es": "niño"
+      },
+      "parts": [
+        "ツ",
+        "冖",
+        "子"
+      ],
+      "on": [
+        "ガク"
+      ],
+      "kun": [
+        "まな.ぶ"
+      ]
+    },
+    {
+      "symbol": "校",
+      "meanings": {
+        "en": "school",
+        "pt-BR": "escola",
+        "es": "escuela"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "交"
+      ],
+      "on": [
+        "コウ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "先",
+      "meanings": {
+        "en": "ahead, previous",
+        "pt-BR": "à frente, antes",
+        "es": "adelante, antes"
+      },
+      "radical": "儿",
+      "radicalMeaning": {
+        "en": "legs",
+        "pt-BR": "pernas",
+        "es": "piernas"
+      },
+      "parts": [
+        "土",
+        "儿"
+      ],
+      "on": [
+        "セン"
+      ],
+      "kun": [
+        "さき"
+      ]
+    },
+    {
+      "symbol": "生",
+      "meanings": {
+        "en": "life, birth",
+        "pt-BR": "vida, nascer",
+        "es": "vida, nacer"
+      },
+      "radical": "生",
+      "radicalMeaning": {
+        "en": "life",
+        "pt-BR": "vida",
+        "es": "vida"
+      },
+      "parts": [
+        "丿",
+        "土",
+        "一"
+      ],
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "い.きる",
+        "う.まれる"
+      ]
+    },
+    {
+      "symbol": "年",
+      "meanings": {
+        "en": "year",
+        "pt-BR": "ano",
+        "es": "año"
+      },
+      "radical": "干",
+      "radicalMeaning": {
+        "en": "dry, shield",
+        "pt-BR": "escudo",
+        "es": "escudo"
+      },
+      "parts": [
+        "丿",
+        "一",
+        "丨"
+      ],
+      "on": [
+        "ネン"
+      ],
+      "kun": [
+        "とし"
+      ]
+    },
+    {
+      "symbol": "早",
+      "meanings": {
+        "en": "early",
+        "pt-BR": "cedo",
+        "es": "temprano"
+      },
+      "radical": "日",
+      "radicalMeaning": {
+        "en": "sun, day",
+        "pt-BR": "sol, dia",
+        "es": "sol, día"
+      },
+      "parts": [
+        "日",
+        "十"
+      ],
+      "on": [
+        "ソウ"
+      ],
+      "kun": [
+        "はや.い"
+      ]
+    },
+    {
+      "symbol": "名",
+      "meanings": {
+        "en": "name",
+        "pt-BR": "nome",
+        "es": "nombre"
+      },
+      "radical": "口",
+      "radicalMeaning": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      },
+      "parts": [
+        "夕",
+        "口"
+      ],
+      "on": [
+        "メイ",
+        "ミョウ"
+      ],
+      "kun": [
+        "な"
+      ]
+    },
+    {
+      "symbol": "見",
+      "meanings": {
+        "en": "see, look",
+        "pt-BR": "ver, olhar",
+        "es": "ver, mirar"
+      },
+      "radical": "見",
+      "radicalMeaning": {
+        "en": "see",
+        "pt-BR": "ver",
+        "es": "ver"
+      },
+      "parts": [
+        "目",
+        "儿"
+      ],
+      "on": [
+        "ケン"
+      ],
+      "kun": [
+        "み.る"
+      ]
+    },
+    {
+      "symbol": "休",
+      "meanings": {
+        "en": "rest",
+        "pt-BR": "descansar",
+        "es": "descansar"
+      },
+      "radical": "人",
+      "radicalMeaning": {
+        "en": "person",
+        "pt-BR": "pessoa",
+        "es": "persona"
+      },
+      "parts": [
+        "亻",
+        "木"
+      ],
+      "on": [
+        "キュウ"
+      ],
+      "kun": [
+        "やす.む"
+      ]
+    },
+    {
+      "symbol": "正",
+      "meanings": {
+        "en": "correct",
+        "pt-BR": "correto",
+        "es": "correcto"
+      },
+      "radical": "止",
+      "radicalMeaning": {
+        "en": "stop",
+        "pt-BR": "parar",
+        "es": "detener"
+      },
+      "parts": [
+        "一",
+        "止"
+      ],
+      "on": [
+        "セイ",
+        "ショウ"
+      ],
+      "kun": [
+        "ただ.しい"
+      ]
+    },
+    {
+      "symbol": "音",
+      "meanings": {
+        "en": "sound",
+        "pt-BR": "som",
+        "es": "sonido"
+      },
+      "radical": "音",
+      "radicalMeaning": {
+        "en": "sound",
+        "pt-BR": "som",
+        "es": "sonido"
+      },
+      "parts": [
+        "立",
+        "日"
+      ],
+      "on": [
+        "オン"
+      ],
+      "kun": [
+        "おと",
+        "ね"
+      ]
+    },
+    {
+      "symbol": "玉",
+      "meanings": {
+        "en": "ball, jewel",
+        "pt-BR": "bola, joia",
+        "es": "bola, joya"
+      },
+      "radical": "玉",
+      "radicalMeaning": {
+        "en": "jade, jewel",
+        "pt-BR": "jade, joia",
+        "es": "jade, joya"
+      },
+      "parts": [
+        "王",
+        "丶"
+      ],
+      "on": [
+        "ギョク"
+      ],
+      "kun": [
+        "たま"
+      ]
+    },
+    {
+      "symbol": "王",
+      "meanings": {
+        "en": "king",
+        "pt-BR": "rei",
+        "es": "rey"
+      },
+      "radical": "玉",
+      "radicalMeaning": {
+        "en": "jade, jewel",
+        "pt-BR": "jade, joia",
+        "es": "jade, joya"
+      },
+      "parts": [
+        "一",
+        "土"
+      ],
+      "on": [
+        "オウ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "車",
+      "meanings": {
+        "en": "car, vehicle",
+        "pt-BR": "carro, veículo",
+        "es": "coche, vehículo"
+      },
+      "radical": "車",
+      "radicalMeaning": {
+        "en": "cart, vehicle",
+        "pt-BR": "carro, veículo",
+        "es": "carro, vehículo"
+      },
+      "parts": [
+        "一",
+        "日",
+        "丨"
+      ],
+      "on": [
+        "シャ"
+      ],
+      "kun": [
+        "くるま"
+      ]
+    },
+    {
+      "symbol": "町",
+      "meanings": {
+        "en": "town",
+        "pt-BR": "cidade",
+        "es": "pueblo"
+      },
+      "radical": "田",
+      "radicalMeaning": {
+        "en": "rice field",
+        "pt-BR": "arrozal",
+        "es": "arrozal"
+      },
+      "parts": [
+        "田",
+        "丁"
+      ],
+      "on": [
+        "チョウ"
+      ],
+      "kun": [
+        "まち"
+      ]
+    },
+    {
+      "symbol": "村",
+      "meanings": {
+        "en": "village",
+        "pt-BR": "vila",
+        "es": "aldea"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "寸"
+      ],
+      "on": [
+        "ソン"
+      ],
+      "kun": [
+        "むら"
+      ]
+    },
+    {
+      "symbol": "糸",
+      "meanings": {
+        "en": "thread",
+        "pt-BR": "fio, linha",
+        "es": "hilo"
+      },
+      "radical": "糸",
+      "radicalMeaning": {
+        "en": "thread",
+        "pt-BR": "fio",
+        "es": "hilo"
+      },
+      "parts": [
+        "幺",
+        "小"
+      ],
+      "on": [
+        "シ"
+      ],
+      "kun": [
+        "いと"
+      ]
+    },
+    {
+      "symbol": "古",
+      "meanings": {
+        "en": "old",
+        "pt-BR": "antigo, velho",
+        "es": "antiguo, viejo"
+      },
+      "radical": "口",
+      "radicalMeaning": {
+        "en": "mouth",
+        "pt-BR": "boca",
+        "es": "boca"
+      },
+      "parts": [
+        "十",
+        "口"
+      ],
+      "on": [
+        "コ"
+      ],
+      "kun": [
+        "ふる.い"
+      ]
+    },
+    {
+      "symbol": "地",
+      "meanings": {
+        "en": "ground, earth",
+        "pt-BR": "terra, chão",
+        "es": "tierra, suelo"
+      },
+      "radical": "土",
+      "radicalMeaning": {
+        "en": "earth",
+        "pt-BR": "terra",
+        "es": "tierra"
+      },
+      "parts": [
+        "土",
+        "也"
+      ],
+      "on": [
+        "チ",
+        "ジ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "太",
+      "meanings": {
+        "en": "thick, plump, great",
+        "pt-BR": "grosso, grande",
+        "es": "grueso, grande"
+      },
+      "radical": "大",
+      "radicalMeaning": {
+        "en": "big",
+        "pt-BR": "grande",
+        "es": "grande"
+      },
+      "parts": [
+        "大",
+        "丶"
+      ],
+      "on": [
+        "タイ",
+        "タ"
+      ],
+      "kun": [
+        "ふと.い"
+      ]
+    },
+    {
+      "symbol": "嫁",
+      "meanings": {
+        "en": "bride, marry into",
+        "pt-BR": "noiva, casamento",
+        "es": "novia, casarse"
+      },
+      "radical": "女",
+      "radicalMeaning": {
+        "en": "woman",
+        "pt-BR": "mulher",
+        "es": "mujer"
+      },
+      "parts": [
+        "女",
+        "家"
+      ],
+      "on": [
+        "カ"
+      ],
+      "kun": [
+        "よめ",
+        "とつ.ぐ"
+      ]
+    },
+    {
+      "symbol": "家",
+      "meanings": {
+        "en": "house, home, family",
+        "pt-BR": "casa, família",
+        "es": "casa, familia"
+      },
+      "radical": "宀",
+      "radicalMeaning": {
+        "en": "roof",
+        "pt-BR": "telhado",
+        "es": "techo"
+      },
+      "parts": [
+        "宀",
+        "豕"
+      ],
+      "on": [
+        "カ",
+        "ケ"
+      ],
+      "kun": [
+        "いえ",
+        "うち"
+      ]
+    },
+    {
+      "symbol": "屋",
+      "meanings": {
+        "en": "roof, shop, house",
+        "pt-BR": "telhado, casa, loja",
+        "es": "techo, casa, tienda"
+      },
+      "radical": "尸",
+      "radicalMeaning": {
+        "en": "body, awning",
+        "pt-BR": "abrigo",
+        "es": "refugio"
+      },
+      "parts": [
+        "尸",
+        "至"
+      ],
+      "on": [
+        "オク"
+      ],
+      "kun": [
+        "や"
+      ]
+    },
+    {
+      "symbol": "島",
+      "meanings": {
+        "en": "island",
+        "pt-BR": "ilha",
+        "es": "isla"
+      },
+      "radical": "山",
+      "radicalMeaning": {
+        "en": "mountain",
+        "pt-BR": "montanha",
+        "es": "montaña"
+      },
+      "parts": [
+        "鳥",
+        "山"
+      ],
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "しま"
+      ]
+    },
+    {
+      "symbol": "工",
+      "meanings": {
+        "en": "craft, construction",
+        "pt-BR": "ofício, obra",
+        "es": "oficio, obra"
+      },
+      "radical": "工",
+      "radicalMeaning": {
+        "en": "work, craft",
+        "pt-BR": "trabalho, ofício",
+        "es": "trabajo, oficio"
+      },
+      "parts": [],
+      "on": [
+        "コウ",
+        "ク"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "族",
+      "meanings": {
+        "en": "family, tribe, clan",
+        "pt-BR": "família, clã",
+        "es": "familia, clan"
+      },
+      "radical": "方",
+      "radicalMeaning": {
+        "en": "direction, square",
+        "pt-BR": "direção",
+        "es": "dirección"
+      },
+      "parts": [
+        "方",
+        "人",
+        "矢"
+      ],
+      "on": [
+        "ゾク"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "曜",
+      "meanings": {
+        "en": "weekday",
+        "pt-BR": "dia da semana",
+        "es": "día de la semana"
+      },
+      "radical": "日",
+      "radicalMeaning": {
+        "en": "sun, day",
+        "pt-BR": "sol, dia",
+        "es": "sol, día"
+      },
+      "parts": [
+        "日",
+        "羽",
+        "隹"
+      ],
+      "on": [
+        "ヨウ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "根",
+      "meanings": {
+        "en": "root",
+        "pt-BR": "raiz",
+        "es": "raíz"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "艮"
+      ],
+      "on": [
+        "コン"
+      ],
+      "kun": [
+        "ね"
+      ]
+    },
+    {
+      "symbol": "桃",
+      "meanings": {
+        "en": "peach",
+        "pt-BR": "pêssego",
+        "es": "melocotón"
+      },
+      "radical": "木",
+      "radicalMeaning": {
+        "en": "tree",
+        "pt-BR": "árvore",
+        "es": "árbol"
+      },
+      "parts": [
+        "木",
+        "兆"
+      ],
+      "on": [
+        "トウ"
+      ],
+      "kun": [
+        "もも"
+      ]
+    },
+    {
+      "symbol": "歩",
+      "meanings": {
+        "en": "walk, step",
+        "pt-BR": "andar, passo",
+        "es": "caminar, paso"
+      },
+      "radical": "止",
+      "radicalMeaning": {
+        "en": "stop",
+        "pt-BR": "parar",
+        "es": "detener"
+      },
+      "parts": [
+        "止",
+        "少"
+      ],
+      "on": [
+        "ホ"
+      ],
+      "kun": [
+        "ある.く",
+        "あゆ.む"
+      ]
+    },
+    {
+      "symbol": "浦",
+      "meanings": {
+        "en": "bay, inlet, shore",
+        "pt-BR": "baía, enseada",
+        "es": "bahía, cala"
+      },
+      "radical": "水",
+      "radicalMeaning": {
+        "en": "water",
+        "pt-BR": "água",
+        "es": "agua"
+      },
+      "parts": [
+        "氵",
+        "甫"
+      ],
+      "on": [
+        "ホ"
+      ],
+      "kun": [
+        "うら"
+      ]
+    },
+    {
+      "symbol": "笠",
+      "meanings": {
+        "en": "bamboo hat, conical hat",
+        "pt-BR": "chapéu de palha",
+        "es": "sombrero de paja"
+      },
+      "radical": "竹",
+      "radicalMeaning": {
+        "en": "bamboo",
+        "pt-BR": "bambu",
+        "es": "bambú"
+      },
+      "parts": [
+        "竹",
+        "立"
+      ],
+      "on": [
+        "リュウ"
+      ],
+      "kun": [
+        "かさ"
+      ]
+    },
+    {
+      "symbol": "蔵",
+      "meanings": {
+        "en": "storehouse, preserve",
+        "pt-BR": "armazém, guardar",
+        "es": "almacén, guardar"
+      },
+      "radical": "艸",
+      "radicalMeaning": {
+        "en": "grass",
+        "pt-BR": "grama, planta",
+        "es": "hierba, planta"
+      },
+      "parts": [
+        "艹",
+        "厂",
+        "臣",
+        "戈"
+      ],
+      "on": [
+        "ゾウ"
+      ],
+      "kun": [
+        "くら"
+      ]
+    },
+    {
+      "symbol": "行",
+      "meanings": {
+        "en": "go, carry out",
+        "pt-BR": "ir, seguir",
+        "es": "ir, seguir"
+      },
+      "radical": "行",
+      "radicalMeaning": {
+        "en": "go, walk",
+        "pt-BR": "ir, caminhar",
+        "es": "ir, caminar"
+      },
+      "parts": [
+        "彳",
+        "亍"
+      ],
+      "on": [
+        "コウ",
+        "ギョウ"
+      ],
+      "kun": [
+        "い.く",
+        "ゆ.く"
+      ]
+    },
+    {
+      "symbol": "郎",
+      "meanings": {
+        "en": "young man, son",
+        "pt-BR": "jovem, filho",
+        "es": "joven, hijo"
+      },
+      "radical": "邑",
+      "radicalMeaning": {
+        "en": "village, city",
+        "pt-BR": "vila, cidade",
+        "es": "pueblo, ciudad"
+      },
+      "parts": [
+        "良",
+        "阝"
+      ],
+      "on": [
+        "ロウ"
+      ],
+      "kun": []
+    },
+    {
+      "symbol": "食",
+      "meanings": {
+        "en": "eat, food",
+        "pt-BR": "comer, comida",
+        "es": "comer, comida"
+      },
+      "radical": "食",
+      "radicalMeaning": {
+        "en": "eat, food",
+        "pt-BR": "comer, comida",
+        "es": "comer, comida"
+      },
+      "parts": [
+        "人",
+        "良"
+      ],
+      "on": [
+        "ショク"
+      ],
+      "kun": [
+        "た.べる",
+        "く.う"
+      ]
+    },
+    {
+      "symbol": "鬼",
+      "meanings": {
+        "en": "ogre, demon",
+        "pt-BR": "ogro, demônio",
+        "es": "ogro, demonio"
+      },
+      "radical": "鬼",
+      "radicalMeaning": {
+        "en": "ghost",
+        "pt-BR": "fantasma",
+        "es": "fantasma"
+      },
+      "parts": [
+        "田",
+        "儿",
+        "匕",
+        "厶"
+      ],
+      "on": [
+        "キ"
+      ],
+      "kun": [
+        "おに"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "text": "ごはん に たまご を のせます。",
+      "audio": "dict_d9d9769e4072",
+      "translations": {
+        "pt-BR": "Ponho um ovo sobre o arroz.",
+        "en": "I put an egg on the rice.",
+        "es": "Pongo un huevo sobre el arroz."
+      }
+    },
+    {
+      "text": "パン に たまご を のせます か。",
+      "audio": "dict_933a79e68c71",
+      "translations": {
+        "pt-BR": "Você põe ovo no pão?",
+        "en": "Do you put egg on bread?",
+        "es": "¿Pones huevo en el pan?"
+      }
+    },
+    {
+      "text": "ひる は かぞく で ごはん を たべます。",
+      "audio": "dict_12f5b13ed5df",
+      "translations": {
+        "pt-BR": "Almoçamos em família.",
+        "en": "We have lunch as a family.",
+        "es": "Almorzamos en familia."
+      }
+    },
+    {
+      "text": "くろい くつ を はきます。",
+      "audio": "dict_af09ec90f510",
+      "translations": {
+        "pt-BR": "Calço os sapatos pretos.",
+        "en": "I put on black shoes.",
+        "es": "Me pongo zapatos negros."
+      }
+    },
+    {
+      "text": "いもうと は {白:しろ}い くつ を はきます。",
+      "audio": "dict_faebcc46aa71",
+      "translations": {
+        "pt-BR": "Minha irmã calça sapatos brancos.",
+        "en": "My little sister puts on white shoes.",
+        "es": "Mi hermana pequeña se pone zapatos blancos."
+      }
+    },
+    {
+      "text": "あさ は ミルク を のみます。",
+      "audio": "dict_7824cc029e6d",
+      "translations": {
+        "pt-BR": "Bebo leite de manhã.",
+        "en": "I drink milk in the morning.",
+        "es": "Bebo leche por la mañana."
+      }
+    },
+    {
+      "text": "あつい ミルク を のみます か。",
+      "audio": "dict_b90e6d44cd97",
+      "translations": {
+        "pt-BR": "Você bebe leite quente?",
+        "en": "Do you drink hot milk?",
+        "es": "¿Bebes leche caliente?"
+      }
+    },
+    {
+      "text": "ちち は パスタ が きらい です。",
+      "audio": "dict_38795eb3e2d3",
+      "translations": {
+        "pt-BR": "Meu pai não gosta de macarrão.",
+        "en": "My father dislikes pasta.",
+        "es": "A mi padre no le gusta la pasta."
+      }
+    },
+    {
+      "text": "パスタ と サラダ を つくりましょう。",
+      "audio": "dict_a29cb2f7226e",
+      "translations": {
+        "pt-BR": "Vamos preparar macarrão e salada.",
+        "en": "Let’s make pasta and salad.",
+        "es": "Preparemos pasta y ensalada."
+      }
+    },
+    {
+      "text": "バナナ が きらい です か。",
+      "audio": "dict_10b3a5113f65",
+      "translations": {
+        "pt-BR": "Você não gosta de banana?",
+        "en": "Do you dislike bananas?",
+        "es": "¿No te gustan los plátanos?"
+      }
+    },
+    {
+      "text": "かばん に バナナ を ふたつ いれます。",
+      "audio": "dict_fb281d049cb5",
+      "translations": {
+        "pt-BR": "Ponho duas bananas na bolsa.",
+        "en": "I put two bananas in my bag.",
+        "es": "Meto dos plátanos en el bolso."
+      }
+    },
+    {
+      "text": "かぞく よにん で しゃしん を とりました。",
+      "audio": "dict_152701a3be99",
+      "translations": {
+        "pt-BR": "Tiramos uma foto em família, nós quatro.",
+        "en": "The four of us took a family photo.",
+        "es": "Los cuatro nos sacamos una foto familiar."
+      }
+    },
+    {
+      "text": "ここ に せんせい が よにん います。",
+      "audio": "dict_6a92dcb0ec3c",
+      "translations": {
+        "pt-BR": "Há quatro professores aqui.",
+        "en": "There are four teachers here.",
+        "es": "Aquí hay cuatro profesores."
+      }
+    },
+    {
+      "text": "はは は いしゃ です。",
+      "audio": "dict_e8ff515b3f83",
+      "translations": {
+        "pt-BR": "Minha mãe é médica.",
+        "en": "My mother is a doctor.",
+        "es": "Mi madre es médica."
+      }
+    },
+    {
+      "text": "いしゃ を よびます。",
+      "audio": "dict_6af466ae9f24",
+      "translations": {
+        "pt-BR": "Vou chamar um médico.",
+        "en": "I’ll call a doctor.",
+        "es": "Llamaré a un médico."
+      }
+    },
+    {
+      "text": "おばあさん の りょうり は おいしい です。",
+      "audio": "dict_d1c843bc7c8c",
+      "translations": {
+        "pt-BR": "A comida da vovó é deliciosa.",
+        "en": "Grandma’s cooking is delicious.",
+        "es": "La comida de la abuela es deliciosa."
+      }
+    },
+    {
+      "text": "りょうり の ほん が ほしい です。",
+      "audio": "dict_bc39e5fa46cf",
+      "translations": {
+        "pt-BR": "Quero um livro de receitas.",
+        "en": "I want a cookbook.",
+        "es": "Quiero un libro de cocina."
+      }
+    },
+    {
+      "text": "せんせい に ほん を かえします。",
+      "audio": "dict_37a0841960a4",
+      "translations": {
+        "pt-BR": "Devolvo o livro ao professor.",
+        "en": "I return the book to my teacher.",
+        "es": "Devuelvo el libro al profesor."
+      }
+    },
+    {
+      "text": "きのう は あつかった です ね。",
+      "audio": "dict_df79c1c6a252",
+      "translations": {
+        "pt-BR": "Ontem fez calor, né?",
+        "en": "It was hot yesterday, wasn’t it?",
+        "es": "Ayer hizo calor, ¿verdad?"
+      }
+    },
+    {
+      "text": "にちようび は とても あつかった です。",
+      "audio": "dict_f24e250d42eb",
+      "translations": {
+        "pt-BR": "Domingo fez muito calor.",
+        "en": "It was very hot on Sunday.",
+        "es": "El domingo hizo mucho calor."
+      }
+    },
+    {
+      "text": "きのう の そら は あおかった です。",
+      "audio": "dict_2a0567ff031a",
+      "translations": {
+        "pt-BR": "O céu estava azul ontem.",
+        "en": "The sky was blue yesterday.",
+        "es": "Ayer el cielo estaba azul."
+      }
+    },
+    {
+      "text": "うみ も そら も あおかった です。",
+      "audio": "dict_677a5a726e05",
+      "translations": {
+        "pt-BR": "O mar e o céu estavam azuis.",
+        "en": "Both sea and sky were blue.",
+        "es": "El mar y el cielo estaban azules."
+      }
+    },
+    {
+      "text": "にちようび に うみ で しゃしん を とりました。",
+      "audio": "dict_0a0a2edf10ff",
+      "translations": {
+        "pt-BR": "No domingo tirei fotos na praia.",
+        "en": "I took pictures at the beach on Sunday.",
+        "es": "El domingo saqué fotos en la playa."
+      }
+    },
+    {
+      "text": "きょう は いい {天気:てんき} です ね。",
+      "audio": "dict_5b7ae72a2f3c",
+      "translations": {
+        "pt-BR": "Que tempo bom hoje, hein?",
+        "en": "Lovely weather today, isn’t it?",
+        "es": "Qué buen tiempo hace hoy, ¿verdad?"
+      }
+    },
+    {
+      "text": "あした の {天気:てんき} は どう です か。",
+      "audio": "dict_e6d8faf11ab0",
+      "translations": {
+        "pt-BR": "Como vai estar o tempo amanhã?",
+        "en": "What will the weather be like tomorrow?",
+        "es": "¿Qué tiempo hará mañana?"
+      }
+    },
+    {
+      "text": "ここ で ひとり で あそびます。",
+      "audio": "dict_bb223ac30d59",
+      "translations": {
+        "pt-BR": "Brinco aqui sozinho.",
+        "en": "I play here alone.",
+        "es": "Juego aquí a solas."
+      }
+    },
+    {
+      "text": "がっこう で ともだち と あそびます。",
+      "audio": "dict_9e65c33f629a",
+      "translations": {
+        "pt-BR": "Brinco com amigos na escola.",
+        "en": "I play with friends at school.",
+        "es": "Juego con amigos en la escuela."
+      }
+    },
+    {
+      "text": "いっしょに がっこう に {行:い}きましょう。",
+      "audio": "dict_3606b9382177",
+      "translations": {
+        "pt-BR": "Vamos à escola juntos.",
+        "en": "Let’s go to school together.",
+        "es": "Vamos juntos a la escuela."
+      }
+    },
+    {
+      "text": "ふね で しま に {行:い}きましょう。",
+      "audio": "dict_353cc1b1d9c5",
+      "translations": {
+        "pt-BR": "Vamos de barco para a ilha.",
+        "en": "Let’s take a boat to the island.",
+        "es": "Vamos en barco a la isla."
+      }
+    },
+    {
+      "text": "おふろ で からだ を あらいます。",
+      "audio": "dict_b28cd3f530e9",
+      "translations": {
+        "pt-BR": "Lavo o corpo no banho.",
+        "en": "I wash my body in the bath.",
+        "es": "Me lavo el cuerpo en el baño."
+      }
+    },
+    {
+      "text": "かお と て を よく あらいます。",
+      "audio": "dict_3004bc937636",
+      "translations": {
+        "pt-BR": "Lavo bem o rosto e as mãos.",
+        "en": "I wash my face and hands well.",
+        "es": "Me lavo bien la cara y las manos."
+      }
+    },
+    {
+      "text": "からだ を よく うごかします。",
+      "audio": "dict_20395f93b93a",
+      "translations": {
+        "pt-BR": "Faço bastante exercício.",
+        "en": "I get plenty of exercise.",
+        "es": "Hago mucho ejercicio."
+      }
+    },
+    {
+      "text": "さむい です。",
+      "audio": "dict_a4a79f3a18ff",
+      "translations": {
+        "pt-BR": "Está frio.",
+        "en": "It is cold.",
+        "es": "Hace frío."
+      }
+    },
+    {
+      "text": "いえ に はいりましょう。",
+      "audio": "dict_abcfa502a6bb",
+      "translations": {
+        "pt-BR": "Vamos entrar em casa.",
+        "en": "Let’s go inside the house.",
+        "es": "Entremos en casa."
+      }
+    },
+    {
+      "text": "いっしょに おふろ に はいりましょう。",
+      "audio": "dict_6e9ca757819a",
+      "translations": {
+        "pt-BR": "Vamos entrar no banho juntos.",
+        "en": "Let’s get into the bath together.",
+        "es": "Entremos juntos en el baño."
+      }
+    },
+    {
+      "text": "あさ から ずっと {雨:あめ} です。",
+      "audio": "dict_215354969336",
+      "translations": {
+        "pt-BR": "Chove desde cedo.",
+        "en": "It has been raining all morning.",
+        "es": "Llueve desde la mañana."
+      }
+    },
+    {
+      "text": "ずっと まど から うみ を みます。",
+      "audio": "dict_e274889d384b",
+      "translations": {
+        "pt-BR": "Fico olhando o mar pela janela.",
+        "en": "I keep watching the sea from the window.",
+        "es": "Me quedo mirando el mar por la ventana."
+      }
+    },
+    {
+      "text": "ふるい いえ の まど を あけます。",
+      "audio": "dict_dd3fee091448",
+      "translations": {
+        "pt-BR": "Abro a janela da casa antiga.",
+        "en": "I open the window of the old house.",
+        "es": "Abro la ventana de la casa vieja."
+      }
+    },
+    {
+      "text": "ふるい いえ は あまもり が します。",
+      "audio": "dict_c8ffe362c05c",
+      "translations": {
+        "pt-BR": "A casa antiga tem uma goteira.",
+        "en": "The old house has a leak.",
+        "es": "La casa vieja tiene una gotera."
+      }
+    },
+    {
+      "text": "{雨:あめ} の なか を はしります。",
+      "audio": "dict_004d591834f4",
+      "translations": {
+        "pt-BR": "Corro na chuva.",
+        "en": "I run through the rain.",
+        "es": "Corro bajo la lluvia."
+      }
+    },
+    {
+      "text": "ねずみ は あな に にげます。",
+      "audio": "dict_c4794b966907",
+      "translations": {
+        "pt-BR": "O rato foge para o buraco.",
+        "en": "The mouse escapes into the hole.",
+        "es": "El ratón escapa al agujero."
+      }
+    },
+    {
+      "text": "どろぼう は いそいで にげます。",
+      "audio": "dict_84b4ff339727",
+      "translations": {
+        "pt-BR": "O ladrão foge às pressas.",
+        "en": "The thief runs away in a hurry.",
+        "es": "El ladrón huye deprisa."
+      }
+    },
+    {
+      "text": "{川:かわ} の ながれ を みます。",
+      "audio": "dict_c82684e20d6f",
+      "translations": {
+        "pt-BR": "Observo a correnteza do rio.",
+        "en": "I watch the river current.",
+        "es": "Observo la corriente del río."
+      }
+    },
+    {
+      "text": "{水:みず} の ながれ が はし を うごかします。",
+      "audio": "dict_7b90141554c6",
+      "translations": {
+        "pt-BR": "A correnteza move a ponte.",
+        "en": "The current moves the bridge.",
+        "es": "La corriente mueve el puente."
+      }
+    },
+    {
+      "text": "だんご を ふたつ たのみます。",
+      "audio": "dict_ffca1a294167",
+      "translations": {
+        "pt-BR": "Peço dois bolinhos.",
+        "en": "I order two dumplings.",
+        "es": "Pido dos bolitas de masa."
+      }
+    },
+    {
+      "text": "すし を たのみます。",
+      "audio": "dict_b57a07c793b3",
+      "translations": {
+        "pt-BR": "Peço sushi.",
+        "en": "I order sushi.",
+        "es": "Pido sushi."
+      }
+    },
+    {
+      "text": "あした は どう しましょう か。",
+      "audio": "dict_26dae36282b0",
+      "translations": {
+        "pt-BR": "O que vamos fazer amanhã?",
+        "en": "What shall we do tomorrow?",
+        "es": "¿Qué hacemos mañana?"
+      }
+    },
+    {
+      "text": "いっしょに せんたく を しましょう。",
+      "audio": "dict_6461273dcd22",
+      "translations": {
+        "pt-BR": "Vamos lavar roupa juntos.",
+        "en": "Let’s do the laundry together.",
+        "es": "Lavemos la ropa juntos."
+      }
+    },
+    {
+      "text": "あさ に せんたく を します。",
+      "audio": "dict_6456b1c6e421",
+      "translations": {
+        "pt-BR": "Lavo roupa de manhã.",
+        "en": "I do the laundry in the morning.",
+        "es": "Lavo la ropa por la mañana."
+      }
+    },
+    {
+      "text": "{目:め} と みみ が {大:おお}きい です。",
+      "audio": "dict_f4c7c8045285",
+      "translations": {
+        "pt-BR": "Os olhos e as orelhas são grandes.",
+        "en": "The eyes and ears are big.",
+        "es": "Los ojos y las orejas son grandes."
+      }
+    },
+    {
+      "text": "ねこ の {目:め} は {青:あお}い です。",
+      "audio": "dict_369da560dd31",
+      "translations": {
+        "pt-BR": "Os olhos do gato são azuis.",
+        "en": "The cat’s eyes are blue.",
+        "es": "Los ojos del gato son azules."
+      }
+    },
+    {
+      "text": "わたし の なまえ を あてて ください。",
+      "audio": "dict_9809bb51ebe8",
+      "translations": {
+        "pt-BR": "Adivinhe meu nome.",
+        "en": "Please guess my name.",
+        "es": "Adivina mi nombre."
+      }
+    },
+    {
+      "text": "だれ の こえ か あてて ください。",
+      "audio": "dict_5d3371aef0bf",
+      "translations": {
+        "pt-BR": "Adivinhe de quem é a voz.",
+        "en": "Guess whose voice it is.",
+        "es": "Adivina de quién es esa voz."
+      }
+    },
+    {
+      "text": "けむり が きえます。",
+      "audio": "dict_815b637979b9",
+      "translations": {
+        "pt-BR": "A fumaça desaparece.",
+        "en": "The smoke disappears.",
+        "es": "El humo desaparece."
+      }
+    },
+    {
+      "text": "しろ が きえます。",
+      "audio": "dict_e284644a2df3",
+      "translations": {
+        "pt-BR": "O castelo desaparece.",
+        "en": "The castle disappears.",
+        "es": "El castillo desaparece."
+      }
+    },
+    {
+      "text": "ふたり で はし を わたります。",
+      "audio": "dict_30de0eb818ef",
+      "translations": {
+        "pt-BR": "Os dois atravessam a ponte.",
+        "en": "The two cross the bridge.",
+        "es": "Los dos cruzan el puente."
+      }
+    },
+    {
+      "text": "ふね で うみ を わたります。",
+      "audio": "dict_10b71a7213bf",
+      "translations": {
+        "pt-BR": "Atravesso o mar de barco.",
+        "en": "I cross the sea by boat.",
+        "es": "Cruzo el mar en barco."
+      }
+    },
+    {
+      "text": "{川:かわ} の {水:みず} が ながれます。",
+      "audio": "dict_e559c2be477c",
+      "translations": {
+        "pt-BR": "A água do rio corre.",
+        "en": "The river water flows.",
+        "es": "Corre el agua del río."
+      }
+    },
+    {
+      "text": "もも が ふたつ ながれます。",
+      "audio": "dict_c08c35452391",
+      "translations": {
+        "pt-BR": "Dois pêssegos flutuam na correnteza.",
+        "en": "Two peaches drift along.",
+        "es": "Dos melocotones flotan en la corriente."
+      }
+    },
+    {
+      "text": "だいこん を きります。",
+      "audio": "dict_fce84242832e",
+      "translations": {
+        "pt-BR": "Corto o nabo.",
+        "en": "I cut the radish.",
+        "es": "Corto el nabo."
+      }
+    },
+    {
+      "text": "にんじん と ごぼう を きります。",
+      "audio": "dict_71182c3ae4b8",
+      "translations": {
+        "pt-BR": "Corto a cenoura e a bardana.",
+        "en": "I cut the carrot and burdock.",
+        "es": "Corto la zanahoria y la bardana."
+      }
+    },
+    {
+      "text": "かめ の {子:こ}ども が うまれます。",
+      "audio": "dict_76d39d3c1023",
+      "translations": {
+        "pt-BR": "Nasce um filhote de tartaruga.",
+        "en": "A baby turtle hatches.",
+        "es": "Nace una tortuguita."
+      }
+    },
+    {
+      "text": "この むら で {子:こ}ども が うまれます。",
+      "audio": "dict_7ec1a67bb8e3",
+      "translations": {
+        "pt-BR": "Uma criança nasce nesta vila.",
+        "en": "A child is born in this village.",
+        "es": "Nace un niño en este pueblo."
+      }
+    },
+    {
+      "text": "ふたり で ふね に のります。",
+      "audio": "dict_1beec7bde5f7",
+      "translations": {
+        "pt-BR": "Os dois sobem no barco.",
+        "en": "The two board the boat.",
+        "es": "Los dos suben al barco."
+      }
+    },
+    {
+      "text": "うま に のります。",
+      "audio": "dict_3ada6af84716",
+      "translations": {
+        "pt-BR": "Monto a cavalo.",
+        "en": "I ride a horse.",
+        "es": "Monto a caballo."
+      }
+    },
+    {
+      "text": "みち で かさ を みつけます。",
+      "audio": "dict_754507e6d569",
+      "translations": {
+        "pt-BR": "Encontro um chapéu no caminho.",
+        "en": "I find a hat on the road.",
+        "es": "Encuentro un sombrero en el camino."
+      }
+    },
+    {
+      "text": "すな の なか に はこ を みつけます。",
+      "audio": "dict_0cbf9fd6d523",
+      "translations": {
+        "pt-BR": "Encontro uma caixa na areia.",
+        "en": "I find a box in the sand.",
+        "es": "Encuentro una caja en la arena."
+      }
+    },
+    {
+      "text": "この ドア を あけないで ください。",
+      "audio": "dict_adfab0aadc15",
+      "translations": {
+        "pt-BR": "Não abra esta porta, por favor.",
+        "en": "Please don’t open this door.",
+        "es": "No abras esta puerta, por favor."
+      }
+    },
+    {
+      "text": "ドア の そば で まって ください。",
+      "audio": "dict_c6607ff5848f",
+      "translations": {
+        "pt-BR": "Espere perto da porta.",
+        "en": "Please wait by the door.",
+        "es": "Espera junto a la puerta."
+      }
+    },
+    {
+      "text": "ほん を かえして ください。",
+      "audio": "dict_2fe0ea922895",
+      "translations": {
+        "pt-BR": "Devolva o livro, por favor.",
+        "en": "Please return the book.",
+        "es": "Devuelve el libro, por favor."
+      }
+    },
+    {
+      "text": "かばん を かえして ください。",
+      "audio": "dict_ee9a0ed2c56e",
+      "translations": {
+        "pt-BR": "Devolva minha bolsa, por favor.",
+        "en": "Please give my bag back.",
+        "es": "Devuélveme el bolso, por favor."
+      }
+    },
+    {
+      "text": "ごめんなさい、 しりません。",
+      "audio": "dict_208a1366cc0a",
+      "translations": {
+        "pt-BR": "Desculpe, não sei.",
+        "en": "Sorry, I don’t know.",
+        "es": "Perdón, no lo sé."
+      }
+    },
+    {
+      "text": "ごめんなさい、 あした かえします。",
+      "audio": "dict_63af7efafb6e",
+      "translations": {
+        "pt-BR": "Desculpe, devolvo amanhã.",
+        "en": "Sorry, I’ll return it tomorrow.",
+        "es": "Perdón, lo devuelvo mañana."
+      }
+    },
+    {
+      "text": "もも が ころりん と ころがります。",
+      "audio": "dict_52ef2157ac77",
+      "translations": {
+        "pt-BR": "O pêssego sai rolando.",
+        "en": "The peach rolls away.",
+        "es": "El melocotón sale rodando."
+      }
+    },
+    {
+      "text": "だんご が ころりん と ころがります。",
+      "audio": "dict_53ff44dbe4d3",
+      "translations": {
+        "pt-BR": "O bolinho sai rolando.",
+        "en": "The dumpling rolls away.",
+        "es": "La bolita sale rodando."
+      }
+    },
+    {
+      "text": "もう ひとつ ください。",
+      "audio": "dict_1d55a0db9dc8",
+      "translations": {
+        "pt-BR": "Mais um, por favor.",
+        "en": "One more, please.",
+        "es": "Otro más, por favor."
+      }
+    },
+    {
+      "text": "もう ひとつ おもち を あげます。",
+      "audio": "dict_2bea114bd5f2",
+      "translations": {
+        "pt-BR": "Dou mais um mochi.",
+        "en": "I give another rice cake.",
+        "es": "Doy otro mochi."
+      }
+    },
+    {
+      "text": "こんど は みんな で おどりましょう。",
+      "audio": "dict_d39711894367",
+      "translations": {
+        "pt-BR": "Desta vez vamos dançar juntos.",
+        "en": "Let’s all dance this time.",
+        "es": "Esta vez bailemos todos."
+      }
+    },
+    {
+      "text": "こんど は わたし が うたいます。",
+      "audio": "dict_7a28f61b4106",
+      "translations": {
+        "pt-BR": "Desta vez eu canto.",
+        "en": "I’ll sing this time.",
+        "es": "Esta vez canto yo."
+      }
+    },
+    {
+      "text": "うみ の そば で おどりましょう。",
+      "audio": "dict_af0a4919a7b3",
+      "translations": {
+        "pt-BR": "Vamos dançar à beira-mar.",
+        "en": "Let’s dance by the sea.",
+        "es": "Bailemos junto al mar."
+      }
+    },
+    {
+      "text": "{人:ひと} が たくさん おどります。",
+      "audio": "dict_1dbdd0a1d4cf",
+      "translations": {
+        "pt-BR": "Muita gente dança.",
+        "en": "Many people dance.",
+        "es": "Baila mucha gente."
+      }
+    },
+    {
+      "text": "たくさん おもち を つくりましょう。",
+      "audio": "dict_3a08c08baea5",
+      "translations": {
+        "pt-BR": "Vamos fazer muito mochi.",
+        "en": "Let’s make lots of mochi.",
+        "es": "Hagamos mucho mochi."
+      }
+    },
+    {
+      "text": "みんな で おいしい りょうり を つくりましょう。",
+      "audio": "dict_44fa91810bff",
+      "translations": {
+        "pt-BR": "Vamos fazer uma comida gostosa juntos.",
+        "en": "Let’s make something delicious together.",
+        "es": "Preparemos algo delicioso juntos."
+      }
+    },
+    {
+      "text": "むすめ の おむこさん を さがします。",
+      "audio": "dict_3ae7d8644877",
+      "translations": {
+        "pt-BR": "Procuro um noivo para minha filha.",
+        "en": "I look for a groom for my daughter.",
+        "es": "Busco un novio para mi hija."
+      }
+    },
+    {
+      "text": "ねこ は あし を かくします。",
+      "audio": "dict_7c99c9b57437",
+      "translations": {
+        "pt-BR": "O gato esconde as patas.",
+        "en": "The cat hides its paws.",
+        "es": "El gato esconde las patas."
+      }
+    },
+    {
+      "text": "くも が おひさま を かくします か。",
+      "audio": "dict_545a14080728",
+      "translations": {
+        "pt-BR": "A nuvem esconde o sol?",
+        "en": "Does the cloud hide the sun?",
+        "es": "¿La nube esconde el sol?"
+      }
+    },
+    {
+      "text": "あそこ で かばん を さがします。",
+      "audio": "dict_04c76821bd83",
+      "translations": {
+        "pt-BR": "Procuro a bolsa ali.",
+        "en": "I look for the bag over there.",
+        "es": "Busco el bolso allí."
+      }
+    },
+    {
+      "text": "あそこ に いえ が あります。",
+      "audio": "dict_78508eb388d9",
+      "translations": {
+        "pt-BR": "Há uma casa ali.",
+        "en": "There is a house over there.",
+        "es": "Hay una casa allí."
+      }
+    },
+    {
+      "text": "この はこ は あけないで ください。",
+      "audio": "dict_4c7e3e40b56b",
+      "translations": {
+        "pt-BR": "Não abra esta caixa, por favor.",
+        "en": "Please do not open this box.",
+        "es": "No abras esta caja, por favor."
+      }
+    },
+    {
+      "text": "ある ひ、 むら に ゆき が ふります。",
+      "audio": "dict_ea6746d89e0f",
+      "translations": {
+        "pt-BR": "Certo dia, neva na vila.",
+        "en": "One day, snow falls in the village.",
+        "es": "Un día nieva en el pueblo."
+      }
+    },
+    {
+      "text": "ある ひ、 みち で ねこ を みつけます。",
+      "audio": "dict_39031217df05",
+      "translations": {
+        "pt-BR": "Certo dia, encontro um gato no caminho.",
+        "en": "One day, I find a cat on the road.",
+        "es": "Un día encuentro un gato en el camino."
+      }
+    },
+    {
+      "text": "きょう は ひる から {雨:あめ} が ふります。",
+      "audio": "dict_af52363b6416",
+      "translations": {
+        "pt-BR": "Hoje chove desde o meio-dia.",
+        "en": "Today it rains from noon.",
+        "es": "Hoy llueve desde el mediodía."
+      }
+    },
+    {
+      "text": "あさ に まち を あるきます。",
+      "audio": "dict_09f55b20bf0b",
+      "translations": {
+        "pt-BR": "Caminho pela cidade de manhã.",
+        "en": "I walk through town in the morning.",
+        "es": "Camino por la ciudad por la mañana."
+      }
+    },
+    {
+      "text": "あした まち で かさ を うりましょう。",
+      "audio": "dict_705e81137166",
+      "translations": {
+        "pt-BR": "Amanhã vamos vender chapéus na cidade.",
+        "en": "Tomorrow let’s sell hats in town.",
+        "es": "Mañana vendamos sombreros en la ciudad."
+      }
+    },
+    {
+      "text": "この パン を みんな で うりましょう。",
+      "audio": "dict_d946393a2dda",
+      "translations": {
+        "pt-BR": "Vamos vender este pão juntos.",
+        "en": "Let’s sell this bread together.",
+        "es": "Vendamos este pan juntos."
+      }
+    },
+    {
+      "text": "{子:こ}ども の あたま に てぬぐい を かぶせます。",
+      "audio": "dict_9f36f42fc42d",
+      "translations": {
+        "pt-BR": "Coloco a toalha na cabeça da criança.",
+        "en": "I put the cotton towel on the child’s head.",
+        "es": "Pongo la toalla de algodón en la cabeza del niño."
+      }
+    },
+    {
+      "text": "わたし の かばん は ちがいます。",
+      "audio": "dict_152e09bc87de",
+      "translations": {
+        "pt-BR": "Minha bolsa é diferente.",
+        "en": "My bag is different.",
+        "es": "Mi bolso es diferente."
+      }
+    },
+    {
+      "text": "その こえ は ちがいます。",
+      "audio": "dict_f1ee08db4d9c",
+      "translations": {
+        "pt-BR": "Essa voz é diferente.",
+        "en": "That voice is different.",
+        "es": "Esa voz es diferente."
+      }
+    },
+    {
+      "text": "その とき、 {雨:あめ} の おと を ききます。",
+      "audio": "dict_dbba2130bba7",
+      "translations": {
+        "pt-BR": "Naquele momento, ouço o som da chuva.",
+        "en": "At that moment, I listen to the sound of rain.",
+        "es": "En ese momento escucho el sonido de la lluvia."
+      }
+    },
+    {
+      "text": "よる の とき、 かぜ の おと が {大:おお}きい です。",
+      "audio": "dict_68eaae682141",
+      "translations": {
+        "pt-BR": "À noite, o som do vento é alto.",
+        "en": "At nighttime, the sound of the wind is loud.",
+        "es": "Por la noche el sonido del viento es fuerte."
+      }
+    },
+    {
+      "text": "だれ が この ほん を ほしい です か。",
+      "audio": "dict_feeb0a0cab6c",
+      "translations": {
+        "pt-BR": "Quem quer este livro?",
+        "en": "Who wants this book?",
+        "es": "¿Quién quiere este libro?"
+      }
+    },
+    {
+      "text": "はこ の なか から けむり が でます。",
+      "audio": "dict_9b10f2e10449",
+      "translations": {
+        "pt-BR": "Sai fumaça de dentro da caixa.",
+        "en": "Smoke comes out from inside the box.",
+        "es": "Sale humo de dentro de la caja."
+      }
+    },
+    {
+      "text": "いえ から でて、 ともだち と あそびます。",
+      "audio": "dict_923052183dd0",
+      "translations": {
+        "pt-BR": "Saio de casa e brinco com meus amigos.",
+        "en": "I go out of the house and play with friends.",
+        "es": "Salgo de casa y juego con mis amigos."
+      }
+    },
+    {
+      "text": "あな から でて、 みち を はしります。",
+      "audio": "dict_cb8b27c3bbb7",
+      "translations": {
+        "pt-BR": "Sai do buraco e corre pela estrada.",
+        "en": "It comes out of the hole and runs down the road.",
+        "es": "Sale del agujero y corre por el camino."
+      }
+    },
+    {
+      "text": "おじいさん の はなし は とても たのしい です。",
+      "audio": "dict_3a43945484d7",
+      "translations": {
+        "pt-BR": "A história do vovô é muito divertida.",
+        "en": "Grandpa’s story is very enjoyable.",
+        "es": "La historia del abuelo es muy divertida."
+      }
+    },
+    {
+      "text": "こわい はなし を ききます か。",
+      "audio": "dict_2b34152040d5",
+      "translations": {
+        "pt-BR": "Você vai ouvir uma história assustadora?",
+        "en": "Will you listen to a scary story?",
+        "es": "¿Vas a escuchar una historia de miedo?"
+      }
+    },
+    {
+      "text": "その こと を はは に いいます。",
+      "audio": "dict_e113218bb8d7",
+      "translations": {
+        "pt-BR": "Conto isso para a minha mãe.",
+        "en": "I tell my mother about that.",
+        "es": "Le cuento eso a mi madre."
+      }
+    },
+    {
+      "text": "たのしい こと が たくさん あります。",
+      "audio": "dict_fa5690e3e0f5",
+      "translations": {
+        "pt-BR": "Há muitas coisas divertidas.",
+        "en": "There are many fun things.",
+        "es": "Hay muchas cosas divertidas."
+      }
+    },
+    {
+      "text": "かさ を いつつ もって いきました。",
+      "audio": "dict_b30bf82dc1f1",
+      "translations": {
+        "pt-BR": "Levou cinco chapéus.",
+        "en": "He took five hats along.",
+        "es": "Se llevó cinco sombreros."
+      }
+    },
+    {
+      "text": "いえ に バナナ が いつつ あります。",
+      "audio": "dict_e1887e0f86a8",
+      "translations": {
+        "pt-BR": "Há cinco bananas em casa.",
+        "en": "There are five bananas at home.",
+        "es": "Hay cinco plátanos en casa."
+      }
+    },
+    {
+      "text": "みち に おじぞうさん が ろくたい あります。",
+      "audio": "dict_2ead274eb9ae",
+      "translations": {
+        "pt-BR": "Há seis estátuas de Jizō na estrada.",
+        "en": "There are six Jizō statues by the road.",
+        "es": "Hay seis estatuas de Jizō en el camino."
+      }
+    },
+    {
+      "text": "むら の みち に ろくたい あります。",
+      "audio": "dict_2227dd3a8157",
+      "translations": {
+        "pt-BR": "Há seis estátuas no caminho da vila.",
+        "en": "There are six statues along the village road.",
+        "es": "Hay seis estatuas en el camino del pueblo."
+      }
+    },
+    {
+      "text": "かさ が ひとつ たりません。",
+      "audio": "dict_5b85c066c0b5",
+      "translations": {
+        "pt-BR": "Falta um chapéu.",
+        "en": "One hat is missing.",
+        "es": "Falta un sombrero."
+      }
+    },
+    {
+      "text": "おもち が ふたつ たりません。",
+      "audio": "dict_32b6332fac28",
+      "translations": {
+        "pt-BR": "Faltam dois bolinhos de arroz.",
+        "en": "Two rice cakes are missing.",
+        "es": "Faltan dos mochis."
+      }
+    },
+    {
+      "text": "{雨:あめ} が {大:おお}きい から いえ に かえれません。",
+      "audio": "dict_34c6a9622756",
+      "translations": {
+        "pt-BR": "Como a chuva está forte, não posso voltar para casa.",
+        "en": "Because the rain is heavy, I cannot go home.",
+        "es": "Como la lluvia es fuerte, no puedo volver a casa."
+      }
+    },
+    {
+      "text": "ふね が ありません から むら に かえれません。",
+      "audio": "dict_a5173bbca3c0",
+      "translations": {
+        "pt-BR": "Como não há barco, não posso voltar à vila.",
+        "en": "Because there is no boat, I cannot return to the village.",
+        "es": "Como no hay barco, no puedo volver al pueblo."
+      }
+    },
+    {
+      "text": "いま いえ に かえりたい です。",
+      "audio": "dict_7d67615c1726",
+      "translations": {
+        "pt-BR": "Quero voltar para casa agora.",
+        "en": "I want to go home soon.",
+        "es": "Quiero volver a casa ahora."
+      }
+    },
+    {
+      "text": "かぞく の むら に かえりたい です。",
+      "audio": "dict_1f905d65f4e8",
+      "translations": {
+        "pt-BR": "Quero voltar para a vila da minha família.",
+        "en": "I want to return to my family’s village.",
+        "es": "Quiero volver al pueblo de mi familia."
+      }
+    },
+    {
+      "text": "いもうと は あした けっこんします。",
+      "audio": "dict_008ff5425a1e",
+      "translations": {
+        "pt-BR": "Minha irmã mais nova se casa amanhã.",
+        "en": "My younger sister is getting married tomorrow.",
+        "es": "Mi hermana menor se casa mañana."
+      }
+    },
+    {
+      "text": "ふたり は むら で けっこんします。",
+      "audio": "dict_b7fe5ef3ac54",
+      "translations": {
+        "pt-BR": "Os dois se casam na vila.",
+        "en": "The two get married in the village.",
+        "es": "Los dos se casan en el pueblo."
+      }
+    },
+    {
+      "text": "おしょうがつ に かぞく で おもち を たべます。",
+      "audio": "dict_5658f7e24ad4",
+      "translations": {
+        "pt-BR": "No Ano-Novo comemos mochi em família.",
+        "en": "At New Year we eat rice cakes as a family.",
+        "es": "En Año Nuevo comemos mochi en familia."
+      }
+    },
+    {
+      "text": "おしょうがつ は とても たのしい です。",
+      "audio": "dict_88801d913513",
+      "translations": {
+        "pt-BR": "O Ano-Novo é muito divertido.",
+        "en": "New Year is very fun.",
+        "es": "El Año Nuevo es muy divertido."
+      }
+    },
+    {
+      "text": "たすけて くれて ありがとう。",
+      "audio": "dict_4d3f99685c3c",
+      "translations": {
+        "pt-BR": "Obrigado por me ajudar.",
+        "en": "Thank you for helping me.",
+        "es": "Gracias por ayudarme."
+      }
+    },
+    {
+      "text": "ほん を かえして くれて ありがとう。",
+      "audio": "dict_7115d62b5d9c",
+      "translations": {
+        "pt-BR": "Obrigado por devolver o livro.",
+        "en": "Thank you for returning the book.",
+        "es": "Gracias por devolver el libro."
+      }
+    },
+    {
+      "text": "「たすけて ください」 と いいます。",
+      "audio": "dict_9e2abe1fdad1",
+      "translations": {
+        "pt-BR": "Ele diz: “Por favor, me ajude”.",
+        "en": "He says, “Please help me.”",
+        "es": "Dice: «Por favor, ayúdame»."
+      }
+    },
+    {
+      "text": "ともだち を たすけます。",
+      "audio": "dict_b9a601ce2e55",
+      "translations": {
+        "pt-BR": "Ajudo meu amigo.",
+        "en": "I help my friend.",
+        "es": "Ayudo a mi amigo."
+      }
+    },
+    {
+      "text": "いぬ が {子:こ}ども を たすけます。",
+      "audio": "dict_f98cc14a3af5",
+      "translations": {
+        "pt-BR": "O cachorro salva a criança.",
+        "en": "The dog rescues the child.",
+        "es": "El perro rescata al niño."
+      }
+    },
+    {
+      "text": "て に かばん を もちます。",
+      "audio": "dict_30c14c140d52",
+      "translations": {
+        "pt-BR": "Seguro a bolsa na mão.",
+        "en": "I hold the bag in my hand.",
+        "es": "Llevo el bolso en la mano."
+      }
+    },
+    {
+      "text": "おじいさん は かさ を もちます。",
+      "audio": "dict_5db8bd12a0d8",
+      "translations": {
+        "pt-BR": "O vovô segura os chapéus.",
+        "en": "Grandpa holds the hats.",
+        "es": "El abuelo sostiene los sombreros."
+      }
+    },
+    {
+      "text": "ともだち に はこ を わたします。",
+      "audio": "dict_715282861aaf",
+      "translations": {
+        "pt-BR": "Entrego a caixa ao meu amigo.",
+        "en": "I hand the box to my friend.",
+        "es": "Entrego la caja a mi amigo."
+      }
+    },
+    {
+      "text": "せんせい に ほん を わたします。",
+      "audio": "dict_35c22a272670",
+      "translations": {
+        "pt-BR": "Entrego o livro ao professor.",
+        "en": "I hand the book to the teacher.",
+        "es": "Entrego el libro al profesor."
+      }
+    },
+    {
+      "text": "かばん から ほん を とります。",
+      "audio": "dict_5d1aa4b39bcb",
+      "translations": {
+        "pt-BR": "Tiro o livro da bolsa.",
+        "en": "I take the book from the bag.",
+        "es": "Saco el libro del bolso."
+      }
+    },
+    {
+      "text": "ふね に のって、 しま へ {行:い}きます。",
+      "audio": "dict_24f46fda82ce",
+      "translations": {
+        "pt-BR": "Subo no barco e vou para a ilha.",
+        "en": "I board the boat and go to the island.",
+        "es": "Subo al barco y voy a la isla."
+      }
+    },
+    {
+      "text": "うま の せなか に のって あるきます。",
+      "audio": "dict_e85377e9d39d",
+      "translations": {
+        "pt-BR": "Subo no lombo do cavalo e sigo andando.",
+        "en": "I ride on the horse’s back.",
+        "es": "Me subo al lomo del caballo y avanzo."
+      }
+    },
+    {
+      "text": "かめ の せなか は {大:おお}きい です。",
+      "audio": "dict_6c0519b07134",
+      "translations": {
+        "pt-BR": "As costas da tartaruga são grandes.",
+        "en": "The turtle’s back is big.",
+        "es": "El caparazón de la tortuga es grande."
+      }
+    },
+    {
+      "text": "おひめさま を しろ へ つれていきます。",
+      "audio": "dict_6911cac774d3",
+      "translations": {
+        "pt-BR": "Levo a princesa até o castelo.",
+        "en": "I take the princess to the castle.",
+        "es": "Llevo a la princesa al castillo."
+      }
+    },
+    {
+      "text": "いぬ を うみ へ つれていきます。",
+      "audio": "dict_ae06f5d11729",
+      "translations": {
+        "pt-BR": "Levo o cachorro para a praia.",
+        "en": "I take the dog to the sea.",
+        "es": "Llevo al perro al mar."
+      }
+    },
+    {
+      "text": "{雨:あめ} が ぽたっと おちます。",
+      "audio": "dict_9b6036aa4a32",
+      "translations": {
+        "pt-BR": "A chuva cai fazendo ploc.",
+        "en": "A drop of rain falls with a plop.",
+        "es": "La lluvia cae haciendo ploc."
+      }
+    },
+    {
+      "text": "うみ の すな は {白:しろ}い です。",
+      "audio": "dict_c9760127117e",
+      "translations": {
+        "pt-BR": "A areia do mar é branca.",
+        "en": "The sea sand is white.",
+        "es": "La arena del mar es blanca."
+      }
+    },
+    {
+      "text": "となり の いえ に ねこ が います。",
+      "audio": "dict_280006d4f305",
+      "translations": {
+        "pt-BR": "Há um gato na casa ao lado.",
+        "en": "There is a cat in the house next door.",
+        "es": "Hay un gato en la casa de al lado."
+      }
+    },
+    {
+      "text": "さいご に みんな で うたいます。",
+      "audio": "dict_0b1e399c2fc2",
+      "translations": {
+        "pt-BR": "Por último, cantamos todos juntos.",
+        "en": "At the end, we all sing together.",
+        "es": "Al final cantamos todos juntos."
+      }
+    },
+    {
+      "text": "さいご の はこ を あけます。",
+      "audio": "dict_55e0a7c93724",
+      "translations": {
+        "pt-BR": "Abro a última caixa.",
+        "en": "I open the last box.",
+        "es": "Abro la última caja."
+      }
+    },
+    {
+      "text": "きのう、 かぞく で せんたく を しました。",
+      "audio": "dict_192f2d9117b8",
+      "translations": {
+        "pt-BR": "Ontem lavamos roupa em família.",
+        "en": "Yesterday we did laundry as a family.",
+        "es": "Ayer lavamos la ropa en familia."
+      }
+    },
+    {
+      "text": "きょう は ともだち と りょうり を しました。",
+      "audio": "dict_1092769cd6d3",
+      "translations": {
+        "pt-BR": "Hoje cozinhei com um amigo.",
+        "en": "Today I cooked with a friend.",
+        "es": "Hoy cociné con un amigo."
+      }
+    },
+    {
+      "text": "おばあさん に だんご を とどけます。",
+      "audio": "dict_cabf987dc065",
+      "translations": {
+        "pt-BR": "Levo bolinhos para a vovó.",
+        "en": "I deliver dumplings to Grandma.",
+        "es": "Llevo bolitas de masa a la abuela."
+      }
+    },
+    {
+      "text": "ともだち の いえ に ほん を とどけます。",
+      "audio": "dict_c6d67595bd12",
+      "translations": {
+        "pt-BR": "Entrego o livro na casa do meu amigo.",
+        "en": "I deliver the book to my friend’s house.",
+        "es": "Entrego el libro en casa de mi amigo."
+      }
+    },
+    {
+      "text": "{雨:あめ} が ふね を とめます。",
+      "audio": "dict_c9dc89496d14",
+      "translations": {
+        "pt-BR": "A chuva faz o barco parar.",
+        "en": "The rain stops the boat.",
+        "es": "La lluvia detiene el barco."
+      }
+    },
+    {
+      "text": "おに は ながれ を とめます。",
+      "audio": "dict_489c8c7c7812",
+      "translations": {
+        "pt-BR": "O ogro detém a correnteza.",
+        "en": "The ogre stops the current.",
+        "es": "El ogro detiene la corriente."
+      }
+    },
+    {
+      "text": "きょう は かさ が うれません。",
+      "audio": "dict_2e2f13ab12f2",
+      "translations": {
+        "pt-BR": "Hoje os chapéus não vendem.",
+        "en": "Today the hats are not selling.",
+        "es": "Hoy no se venden los sombreros."
+      }
+    },
+    {
+      "text": "この まち で パン が うれません。",
+      "audio": "dict_5473e8fcde0a",
+      "translations": {
+        "pt-BR": "Nesta cidade o pão não vende.",
+        "en": "In this town bread does not sell.",
+        "es": "En esta ciudad el pan no se vende."
+      }
+    },
+    {
+      "text": "きのう の {天気:てんき} は {雨:あめ} でした。",
+      "audio": "dict_9872de21a9f2",
+      "translations": {
+        "pt-BR": "Ontem o tempo estava chuvoso.",
+        "en": "Yesterday’s weather was rainy.",
+        "es": "Ayer el tiempo estuvo lluvioso."
+      }
+    }
+  ]
+}

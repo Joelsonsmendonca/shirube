@@ -12,6 +12,7 @@ class StudyContent {
     this.writingLessons = const <GrammarLesson>[],
     this.readings = const <GrammarLesson>[],
     this.readingVocab = const <String, StoryVocabEntry>{},
+    this.readingDictionary = const ReadingDictionary.empty(),
     this.kanji = const <StudyItem>[],
     this.kanjiBatches = const <StudyBatch>[],
   });
@@ -38,6 +39,17 @@ class StudyContent {
             StudyContentCodec.parseReadingVocab,
           );
     final (vocabById, vocabBySurface) = _buildVocabMaps(words, explicitVocab);
+    final readingDictionary = index.readingDictionary == null
+        ? const ReadingDictionary.empty()
+        : _inFile(
+            index.readingDictionary!,
+            files,
+            (raw) => StudyContentCodec.parseReadingDictionary(
+              raw,
+              vocabById: vocabById,
+              vocabBySurface: vocabBySurface,
+            ),
+          );
     final readings = <GrammarLesson>[
       for (final path in index.reading)
         _inFile(
@@ -76,6 +88,7 @@ class StudyContent {
       writingLessons: List<GrammarLesson>.unmodifiable(writing),
       readings: List<GrammarLesson>.unmodifiable(readings),
       readingVocab: Map<String, StoryVocabEntry>.unmodifiable(enrichedVocab),
+      readingDictionary: readingDictionary,
       kanji: List<StudyItem>.unmodifiable(kanji),
       kanjiBatches: List<StudyBatch>.unmodifiable(_batchesOf(kanji)),
     );
@@ -98,6 +111,7 @@ class StudyContent {
   /// Shared reading vocabulary keyed by canonical ID (`ja:word:...`,
   /// `ja:particle:...`, `ja:name:...`).
   final Map<String, StoryVocabEntry> readingVocab;
+  final ReadingDictionary readingDictionary;
   final List<StudyItem> kanji;
   final List<StudyBatch> kanjiBatches;
 

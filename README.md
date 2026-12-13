@@ -69,4 +69,4 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [A
 
 - Source code is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 - Windows installers are currently unsigned. Their SHA-256 hashes are published in the release manifest for download verification.
-- Open-source linguistic and stroke-order datasets (`KanjiVG`, `JMdict`, `KANJIDIC2`) and fonts (`Noto Sans JP`, `Noto Serif JP`) are credited in [CREDITS.md](CREDITS.md).
+- Open-source linguistic and stroke-order datasets (`KanjiVG`, `KANJIDIC2`) and fonts (`Noto Sans JP`, `Noto Serif JP`) are credited in [CREDITS.md](CREDITS.md).

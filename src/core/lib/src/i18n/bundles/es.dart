@@ -17,6 +17,14 @@ const Map<String, String> esBundle = <String, String>{
   'reader.before': 'Antes de leer',
   'reader.word_kanji': 'Kanji de esta palabra',
   'reader.word_examples': 'Ejemplos de uso',
+  'reader.dictionary_form': 'Forma de diccionario: {form}',
+  'reader.dictionary_form_particle':
+      'Forma de diccionario: {form} + {particle} ({role})',
+  'reader.meaning_with_particle': '{meaning} ({role})',
+  'reader.kanji_radical': 'Radical: {radical} ({meaning})',
+  'reader.kanji_radical_parts':
+      'Radical: {radical} ({meaning}) · Partes: {parts}',
+  'reader.listen_sentence': 'Escuchar la frase',
   'reader.about': 'Sobre este cuento',
   'reader.appeal': 'Por qué gusta tanto',
   'reader.lesson': 'Qué enseña',

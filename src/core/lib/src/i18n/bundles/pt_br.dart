@@ -17,6 +17,14 @@ const Map<String, String> ptBrBundle = <String, String>{
   'reader.before': 'Antes de ler',
   'reader.word_kanji': 'Kanji desta palavra',
   'reader.word_examples': 'Exemplos de uso',
+  'reader.dictionary_form': 'Forma de dicionário: {form}',
+  'reader.dictionary_form_particle':
+      'Forma de dicionário: {form} + {particle} ({role})',
+  'reader.meaning_with_particle': '{meaning} ({role})',
+  'reader.kanji_radical': 'Radical: {radical} ({meaning})',
+  'reader.kanji_radical_parts':
+      'Radical: {radical} ({meaning}) · Partes: {parts}',
+  'reader.listen_sentence': 'Ouvir a frase',
   'reader.about': 'Sobre esta história',
   'reader.appeal': 'Por que é tão querida',
   'reader.lesson': 'O que ensina',

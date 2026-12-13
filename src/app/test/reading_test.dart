@@ -33,6 +33,24 @@ class _Voice extends NoopAudioService {
   }
 }
 
+class _RecordingWordAudio extends NoopAudioService {
+  _RecordingWordAudio(this.words, this.sentences);
+  final List<String> words;
+  final List<String> sentences;
+
+  @override
+  Future<bool> playWordId(String wordId) async {
+    words.add(wordId);
+    return true;
+  }
+
+  @override
+  Future<bool> playSentence(String audioId) async {
+    sentences.add(audioId);
+    return true;
+  }
+}
+
 void main() {
   test(
       'every bundled story has a complete localized reader guide and vocabulary',
@@ -222,8 +240,104 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(gobou);
     await tester.pumpAndSettle();
-    expect(find.text('[ごぼう] · gobou'), findsOneWidget);
+    final sheet = find.byType(WordDetailSheet);
+    final sheetWidget = tester.widget<WordDetailSheet>(sheet);
+    expect(sheetWidget.detail.examples, hasLength(3));
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text('Forma de dicionário: ごぼう + は (tópico)'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: sheet, matching: find.text('[ごぼうわ] · go-bo-u-wa')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text(c.t('reader.listen_sentence')),
+      ),
+      findsNWidgets(3),
+    );
     expect(find.text('reader.word_kanji'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'word detail sheet shows ruby header, kanji radical/parts, and 3 examples with exact audio',
+      (tester) async {
+    final playedWords = <String>[];
+    final playedSentences = <String>[];
+    final audio = _RecordingWordAudio(playedWords, playedSentences);
+    final c = AppController(
+        content: testContent(),
+        store: MemoryLocalStore(),
+        audio: audio,
+        reminders: NoopReminderService(),
+        vault: MemorySecureVault());
+    await c.initialize();
+    addTearDown(c.dispose);
+    final tale = c.content.readings
+        .singleWhere((story) => story.id == 'ja:reading:momotaro');
+    await tester.pumpWidget(MaterialApp(
+        theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+        home: LessonPlayerScreen(controller: c, lesson: tale)));
+    await tester.pumpAndSettle();
+
+    final river = find.text('川').first;
+    await tester.ensureVisible(river);
+    await tester.pumpAndSettle();
+    await tester.tap(river);
+    await tester.pumpAndSettle();
+
+    final sheet = find.byType(WordDetailSheet);
+    expect(sheet, findsOneWidget);
+    final sheetWidget = tester.widget<WordDetailSheet>(sheet);
+    expect(sheetWidget.detail.examples, hasLength(3));
+    // Ruby furigana renders directly in the header alongside the attached particle.
+    expect(
+        find.descendant(of: sheet, matching: find.text('かわ')), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.text('川')), findsWidgets);
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.text('Forma de dicionário: 川 + で (em / com)'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: sheet, matching: find.text('[かわで] · ka-wa-de')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.textContaining('Radical: 川 (rio)'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(
+      find.descendant(of: sheet, matching: find.text(c.t('lesson.listen'))),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      playedWords.single,
+      c.content.readingDictionary.clipFor('川', particle: 'で'),
+    );
+
+    final listenSentence = find.descendant(
+      of: sheet,
+      matching: find.text(c.t('reader.listen_sentence')),
+    );
+    expect(listenSentence, findsNWidgets(3));
+    await tester.ensureVisible(listenSentence.first);
+    await tester.pumpAndSettle();
+    await tester.tap(listenSentence.first);
+    await tester.pumpAndSettle();
+    expect(playedSentences, hasLength(1));
     expect(tester.takeException(), isNull);
   });
 

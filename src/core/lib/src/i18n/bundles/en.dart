@@ -16,6 +16,14 @@ const Map<String, String> enBundle = <String, String>{
   'reader.before': 'Before reading',
   'reader.word_kanji': 'Kanji in this word',
   'reader.word_examples': 'Usage examples',
+  'reader.dictionary_form': 'Dictionary form: {form}',
+  'reader.dictionary_form_particle':
+      'Dictionary form: {form} + {particle} ({role})',
+  'reader.meaning_with_particle': '{meaning} ({role})',
+  'reader.kanji_radical': 'Radical: {radical} ({meaning})',
+  'reader.kanji_radical_parts':
+      'Radical: {radical} ({meaning}) · Parts: {parts}',
+  'reader.listen_sentence': 'Listen to sentence',
   'reader.about': 'About this story',
   'reader.appeal': 'Why readers love it',
   'reader.lesson': 'What it teaches',

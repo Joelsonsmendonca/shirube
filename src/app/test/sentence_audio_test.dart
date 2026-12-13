@@ -67,11 +67,18 @@ void main() {
       ],
       for (final word in content.words)
         if (word.example case final example?) example.audio,
+      for (final example in content.readingDictionary.examples) example.audio,
     };
     final missing = <String>[
       for (final id in ids)
         if (!File('assets/audio/sentence_$id.mp3').existsSync()) id,
     ];
     expect(missing, isEmpty);
+
+    final missingWordClips = <String>[
+      for (final clip in content.readingDictionary.clips.values.toSet())
+        if (!File('assets/audio/word_$clip.mp3').existsSync()) clip,
+    ];
+    expect(missingWordClips, isEmpty);
   });
 }

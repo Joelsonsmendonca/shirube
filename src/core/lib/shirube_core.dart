@@ -16,6 +16,7 @@ export 'src/catalog/review_session.dart';
 export 'src/catalog/ruby_text.dart';
 export 'src/catalog/study_content.dart';
 export 'src/catalog/study_path.dart';
+export 'src/catalog/word_detail.dart';
 export 'src/catalog/word_drill.dart';
 export 'src/catalog/word_practice_session.dart';
 export 'src/contracts/anki_export_codec.dart';

@@ -596,3 +596,85 @@ class GrammarLesson {
           ? null
           : _localized(readingAge!, locale, fallbackLocale);
 }
+
+/// Offline kanji reference entry for the reading word detail sheet.
+@immutable
+class KanjiDictionaryEntry {
+  KanjiDictionaryEntry({
+    required this.symbol,
+    required Map<String, String> meanings,
+    required this.radical,
+    required Map<String, String> radicalMeaning,
+    List<String> parts = const <String>[],
+    List<String> onReadings = const <String>[],
+    List<String> kunReadings = const <String>[],
+  })  : meanings = Map<String, String>.unmodifiable(meanings),
+        radicalMeaning = Map<String, String>.unmodifiable(radicalMeaning),
+        parts = List<String>.unmodifiable(parts),
+        onReadings = List<String>.unmodifiable(onReadings),
+        kunReadings = List<String>.unmodifiable(kunReadings);
+
+  final String symbol;
+  final Map<String, String> meanings;
+  final String radical;
+  final Map<String, String> radicalMeaning;
+  final List<String> parts;
+  final List<String> onReadings;
+  final List<String> kunReadings;
+
+  String meaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(meanings, locale, fallbackLocale);
+
+  String radicalMeaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(radicalMeaning, locale, fallbackLocale);
+}
+
+/// Offline dictionary enrichment for reading words: particle role glosses,
+/// exact surface/inflected audio clips, kanji breakdowns, and extra examples.
+@immutable
+class ReadingDictionary {
+  ReadingDictionary({
+    Map<String, Map<String, String>> particleRoles =
+        const <String, Map<String, String>>{},
+    Map<String, String> clips = const <String, String>{},
+    Map<String, KanjiDictionaryEntry> kanjiBySymbol =
+        const <String, KanjiDictionaryEntry>{},
+    List<GrammarExample> examples = const <GrammarExample>[],
+  })  : particleRoles = Map<String, Map<String, String>>.unmodifiable(<String,
+            Map<String, String>>{
+          for (final e in particleRoles.entries)
+            e.key: Map<String, String>.unmodifiable(e.value),
+        }),
+        clips = Map<String, String>.unmodifiable(clips),
+        kanjiBySymbol =
+            Map<String, KanjiDictionaryEntry>.unmodifiable(kanjiBySymbol),
+        examples = List<GrammarExample>.unmodifiable(examples);
+
+  const ReadingDictionary.empty()
+      : particleRoles = const <String, Map<String, String>>{},
+        clips = const <String, String>{},
+        kanjiBySymbol = const <String, KanjiDictionaryEntry>{},
+        examples = const <GrammarExample>[];
+
+  final Map<String, Map<String, String>> particleRoles;
+  final Map<String, String> clips;
+  final Map<String, KanjiDictionaryEntry> kanjiBySymbol;
+  final List<GrammarExample> examples;
+
+  String? particleRoleFor(
+    String surface,
+    String locale, {
+    String fallbackLocale = 'en',
+  }) {
+    final map = particleRoles[surface];
+    return map == null ? null : _localized(map, locale, fallbackLocale);
+  }
+
+  String? clipFor(String surface, {String? particle}) {
+    if (particle != null && particle.isNotEmpty) {
+      final combined = clips['$surface+$particle'];
+      if (combined != null) return combined;
+    }
+    return clips[surface];
+  }
+}

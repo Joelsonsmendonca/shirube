@@ -127,6 +127,113 @@ class StudyContentCodec {
     );
   }
 
+  static ReadingDictionary parseReadingDictionary(
+    String raw, {
+    required Map<String, StoryVocabEntry> vocabById,
+    required Map<String, StoryVocabEntry> vocabBySurface,
+  }) {
+    final doc = _Obj(
+      _decode(raw),
+      'root',
+      const <String>{
+        'schemaVersion',
+        'particleRoles',
+        'clips',
+        'kanji',
+        'examples',
+      },
+    );
+    _checkVersion(doc);
+
+    final rawRoles = doc.raw['particleRoles'];
+    if (rawRoles is! Map<String, Object?>) doc.fail('particleRoles');
+    final particleRoles = <String, Map<String, String>>{};
+    for (final entry in rawRoles.entries) {
+      if (entry.key.trim().isEmpty) doc.fail('particleRoles');
+      final roleObj = _Obj(
+        <String, Object?>{'label': entry.value},
+        'particleRoles.${entry.key}',
+        const <String>{'label'},
+      );
+      particleRoles[entry.key] = roleObj.localized('label');
+    }
+
+    final rawClips = doc.raw['clips'];
+    if (rawClips is! Map<String, Object?>) doc.fail('clips');
+    final clips = <String, String>{};
+    for (final entry in rawClips.entries) {
+      final val = entry.value;
+      if (entry.key.trim().isEmpty ||
+          val is! String ||
+          !_audioId.hasMatch(val)) {
+        doc.fail('clips.${entry.key}');
+      }
+      clips[entry.key] = val;
+    }
+
+    final kanjiBySymbol = <String, KanjiDictionaryEntry>{};
+    final seenSymbols = <String>{};
+    for (final (i, item) in doc.list('kanji').indexed) {
+      final ko = _Obj(item, 'kanji[$i]', const <String>{
+        'symbol',
+        'meanings',
+        'radical',
+        'radicalMeaning',
+        'parts',
+        'on',
+        'kun',
+      });
+      final symbol = ko.unique('symbol', seenSymbols);
+      if (symbol.runes.length != 1 ||
+          !RubyText.isKanjiRune(symbol.runes.first)) {
+        ko.fail('symbol');
+      }
+      final parts = _stringsAllowEmpty(ko, 'parts');
+      final on = _stringsAllowEmpty(ko, 'on');
+      final kun = _stringsAllowEmpty(ko, 'kun');
+      kanjiBySymbol[symbol] = KanjiDictionaryEntry(
+        symbol: symbol,
+        meanings: ko.localized('meanings'),
+        radical: ko.string('radical'),
+        radicalMeaning: ko.localized('radicalMeaning'),
+        parts: parts,
+        onReadings: on,
+        kunReadings: kun,
+      );
+    }
+
+    final examples = <GrammarExample>[
+      for (final (i, item) in doc.list('examples').indexed)
+        _storyLine(
+          _Obj(
+            item,
+            'examples[$i]',
+            const <String>{'text', 'audio', 'translations', 'vocab'},
+          ),
+          vocabById: vocabById,
+          vocabBySurface: vocabBySurface,
+        ),
+    ];
+
+    return ReadingDictionary(
+      particleRoles: particleRoles,
+      clips: clips,
+      kanjiBySymbol: kanjiBySymbol,
+      examples: examples,
+    );
+  }
+
+  static List<String> _stringsAllowEmpty(_Obj o, String key) {
+    final list = o.list(key);
+    return List<String>.unmodifiable(<String>[
+      for (final (i, item) in list.indexed)
+        if (item is String && item.trim().isNotEmpty)
+          item
+        else
+          o.fail('$key[$i]'),
+    ]);
+  }
+
   static GrammarLesson parseReading(
     String raw, {
     required Map<String, StoryVocabEntry> vocabById,
@@ -491,6 +598,7 @@ class StudyContentCodec {
       'writing',
       'reading',
       'readingVocab',
+      'readingDictionary',
       'kanji'
     });
     _checkVersion(doc);
@@ -502,17 +610,19 @@ class StudyContentCodec {
             else
               doc.fail('$key[$i]'),
         ]);
-    final readingVocabRaw = doc.raw['readingVocab'];
-    final String? readingVocab;
-    if (readingVocabRaw == null) {
-      readingVocab = null;
-    } else if (readingVocabRaw is String &&
-        _catalogPath.hasMatch(readingVocabRaw) &&
-        seen.add(readingVocabRaw)) {
-      readingVocab = readingVocabRaw;
-    } else {
-      doc.fail('readingVocab');
+    String? optionalPath(String key) {
+      final rawPath = doc.raw[key];
+      if (rawPath == null) return null;
+      if (rawPath is String &&
+          _catalogPath.hasMatch(rawPath) &&
+          seen.add(rawPath)) {
+        return rawPath;
+      }
+      doc.fail(key);
     }
+
+    final readingVocab = optionalPath('readingVocab');
+    final readingDictionary = optionalPath('readingDictionary');
     return StudyContentIndex(
         words: paths('words'),
         grammar: paths('grammar'),
@@ -521,6 +631,7 @@ class StudyContentCodec {
         reading:
             doc.raw['reading'] == null ? const <String>[] : paths('reading'),
         readingVocab: readingVocab,
+        readingDictionary: readingDictionary,
         kanji: paths('kanji'));
   }
 
@@ -764,6 +875,7 @@ class StudyContentIndex {
     required this.writing,
     this.reading = const <String>[],
     this.readingVocab,
+    this.readingDictionary,
     required this.kanji,
   });
 
@@ -772,6 +884,7 @@ class StudyContentIndex {
   final List<String> writing;
   final List<String> reading;
   final String? readingVocab;
+  final String? readingDictionary;
   final List<String> kanji;
 
   List<String> get files => <String>[
@@ -779,6 +892,7 @@ class StudyContentIndex {
         ...grammar,
         ...writing,
         if (readingVocab != null) readingVocab!,
+        if (readingDictionary != null) readingDictionary!,
         ...reading,
         ...kanji,
       ];
