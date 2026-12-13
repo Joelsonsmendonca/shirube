@@ -92,11 +92,10 @@ void main() {
       expect(stageReadings.map((r) => r.after), StudyStageKind.values);
     });
 
-    test(
-        'stage readings are 3 to 5 sentences and every reading has 3 questions',
+    test('stage readings have 10 sentences and every reading has 3 questions',
         () {
       for (final r in stageReadings) {
-        expect(r.examples.length, inInclusiveRange(3, 5), reason: r.id);
+        expect(r.examples, hasLength(10), reason: r.id);
       }
       for (final r in content.readings) {
         expect(r.exercises, hasLength(3), reason: r.id);

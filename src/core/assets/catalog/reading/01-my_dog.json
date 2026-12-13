@@ -6,7 +6,7 @@
     "level": "pre-n5",
     "readingLevel": 1,
     "order": 1,
-    "minutes": 2,
+    "minutes": 3,
     "after": "hiragana",
     "titles": {
       "en": "My dog",
@@ -64,6 +64,24 @@
             }
           },
           {
+            "text": "あさ、 わたし は くつ を はきます。",
+            "translations": {
+              "pt-BR": "De manhã, calço os sapatos.",
+              "en": "In the morning I put on my shoes.",
+              "es": "Por la mañana me pongo los zapatos."
+            },
+            "audio": "reading_my_dog_extra_1"
+          },
+          {
+            "text": "いぬ は わたし の よこ で まちます。",
+            "translations": {
+              "pt-BR": "O cachorro espera ao meu lado.",
+              "en": "The dog waits beside me.",
+              "es": "El perro espera a mi lado."
+            },
+            "audio": "reading_my_dog_extra_2"
+          },
+          {
             "text": "まいにち こうえん を あるきます。",
             "audio": "reading_my_dog_5",
             "translations": {
@@ -71,6 +89,33 @@
               "pt-BR": "Todo dia a gente anda no parque.",
               "es": "Todos los días caminamos por el parque."
             }
+          },
+          {
+            "text": "こうえん に ともだち が います。",
+            "translations": {
+              "pt-BR": "Tem um amigo no parque.",
+              "en": "A friend is in the park.",
+              "es": "Hay un amigo en el parque."
+            },
+            "audio": "reading_my_dog_extra_3"
+          },
+          {
+            "text": "ともだち も いぬ です！",
+            "translations": {
+              "pt-BR": "O amigo também é um cachorro!",
+              "en": "The friend is a dog too!",
+              "es": "¡El amigo también es un perro!"
+            },
+            "audio": "reading_my_dog_extra_4"
+          },
+          {
+            "text": "いぬ は こうえん を はしります。",
+            "translations": {
+              "pt-BR": "Os cachorros correm pelo parque.",
+              "en": "The dogs run through the park.",
+              "es": "Los perros corren por el parque."
+            },
+            "audio": "reading_my_dog_extra_5"
           }
         ],
         "image": "assets/images/stories/my_dog_1.webp",
@@ -181,9 +226,9 @@
         "es": "Cambia ぽち por el nombre de una mascota que conozcas. ¿Cómo la presentarías?"
       },
       "fact": {
-        "pt-BR": "Na última frase, まいにち indica que o passeio se repete todos os dias.",
-        "en": "In the last sentence, まいにち tells us the walk happens every day.",
-        "es": "En la última frase, まいにち indica que el paseo se repite cada día."
+        "pt-BR": "まいにち indica que o passeio se repete todos os dias. O cachorro já sabe o que significa ver os sapatos!",
+        "en": "まいにち means the walk happens every day. The dog already knows what the shoes mean!",
+        "es": "まいにち indica que el paseo se repite cada día. ¡El perro ya sabe qué significan los zapatos!"
       }
     },
     "nativeTitle": "わたしの犬"

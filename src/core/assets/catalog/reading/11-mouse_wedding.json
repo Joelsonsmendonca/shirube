@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 11,
-    "minutes": 3,
+    "minutes": 5,
     "readingAge": {
       "en": "Ages 5–6",
       "pt-BR": "5 a 6 anos",
@@ -32,6 +32,24 @@
       {
         "lines": [
           {
+            "text": "ちいさい ねずみ の いえ に むすめ が います。",
+            "translations": {
+              "pt-BR": "Numa casinha de ratos mora uma jovem ratinha.",
+              "en": "A young mouse lives in a tiny mouse house.",
+              "es": "En una casita de ratones vive una ratoncita."
+            },
+            "audio": "reading_mouse_wedding_extra_1"
+          },
+          {
+            "text": "むすめ は となり の ねずみ が すき です。",
+            "translations": {
+              "pt-BR": "Ela gosta do ratinho que mora ao lado.",
+              "en": "She likes the mouse next door.",
+              "es": "Le gusta el ratoncito de al lado."
+            },
+            "audio": "reading_mouse_wedding_extra_2"
+          },
+          {
             "text": "ねずみ は むすめ の おむこさん を さがします。",
             "translations": {
               "en": "A mouse looks for a groom for his daughter.",
@@ -39,6 +57,24 @@
               "es": "Un ratón busca novio para su hija."
             },
             "audio": "reading_mouse_wedding_1"
+          },
+          {
+            "text": "「いちばん つよい おむこさん が いい です。」",
+            "translations": {
+              "pt-BR": "“Quero o noivo mais forte de todos”, diz o pai.",
+              "en": "“I want the strongest groom of all,” says her father.",
+              "es": "«Quiero al novio más fuerte de todos», dice el padre."
+            },
+            "audio": "reading_mouse_wedding_extra_3"
+          },
+          {
+            "text": "ねずみ は そら を みます。",
+            "translations": {
+              "pt-BR": "O pai olha para o céu.",
+              "en": "Her father looks up at the sky.",
+              "es": "El padre mira al cielo."
+            },
+            "audio": "reading_mouse_wedding_extra_4"
           },
           {
             "text": "おひさま が いちばん つよい です か。",
@@ -50,6 +86,15 @@
             "audio": "reading_mouse_wedding_2"
           },
           {
+            "text": "「いいえ。 くも が きます。」",
+            "translations": {
+              "pt-BR": "“Não. Lá vem a nuvem.”",
+              "en": "“No. Here comes the cloud.”",
+              "es": "«No. Ahí viene la nube»."
+            },
+            "audio": "reading_mouse_wedding_extra_5"
+          },
+          {
             "text": "くも が おひさま を かくします。",
             "translations": {
               "en": "A cloud hides the sun.",
@@ -57,6 +102,24 @@
               "es": "Una nube oculta el sol."
             },
             "audio": "reading_mouse_wedding_3"
+          },
+          {
+            "text": "「くも が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“Então a nuvem é a mais forte?”",
+              "en": "“Is the cloud the strongest, then?”",
+              "es": "«Entonces, ¿la nube es la más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_6"
+          },
+          {
+            "text": "「いいえ。 かぜ が きます。」",
+            "translations": {
+              "pt-BR": "“Não. Lá vem o vento.”",
+              "en": "“No. Here comes the wind.”",
+              "es": "«No. Ahí viene el viento»."
+            },
+            "audio": "reading_mouse_wedding_extra_7"
           }
         ],
         "image": "assets/images/stories/mouse_wedding_1.webp",
@@ -78,6 +141,24 @@
             "audio": "reading_mouse_wedding_4"
           },
           {
+            "text": "「かぜ が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“O vento é o mais forte?”",
+              "en": "“Is the wind the strongest?”",
+              "es": "«¿Es el viento el más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_8"
+          },
+          {
+            "text": "「いいえ。 あそこ に かべ が あります。」",
+            "translations": {
+              "pt-BR": "“Não. Veja aquela parede ali.”",
+              "en": "“No. Look at that wall over there.”",
+              "es": "«No. Mira aquella pared»."
+            },
+            "audio": "reading_mouse_wedding_extra_9"
+          },
+          {
             "text": "かべ が かぜ を とめます。",
             "translations": {
               "en": "A wall stops the wind.",
@@ -87,6 +168,24 @@
             "audio": "reading_mouse_wedding_5"
           },
           {
+            "text": "「かべ が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“Será que a parede é a mais forte?”",
+              "en": "“Could the wall be the strongest?”",
+              "es": "«¿Será la pared la más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_10"
+          },
+          {
+            "text": "その とき、 ちいさい おと が きこえます。",
+            "translations": {
+              "pt-BR": "Nesse instante, ouve-se um barulhinho.",
+              "en": "Just then there is a tiny sound.",
+              "es": "En ese momento se oye un ruidito."
+            },
+            "audio": "reading_mouse_wedding_extra_11"
+          },
+          {
             "text": "ねずみ が かべ に あな を あけます。",
             "translations": {
               "en": "A mouse makes a hole in the wall.",
@@ -94,6 +193,24 @@
               "es": "Un ratón abre un agujero en la pared."
             },
             "audio": "reading_mouse_wedding_6"
+          },
+          {
+            "text": "となり の ねずみ です！",
+            "translations": {
+              "pt-BR": "É o ratinho do lado!",
+              "en": "It is the mouse next door!",
+              "es": "¡Es el ratoncito de al lado!"
+            },
+            "audio": "reading_mouse_wedding_extra_12"
+          },
+          {
+            "text": "むすめ は とても よろこびます。",
+            "translations": {
+              "pt-BR": "A ratinha fica radiante.",
+              "en": "The young mouse is delighted.",
+              "es": "La ratoncita se alegra muchísimo."
+            },
+            "audio": "reading_mouse_wedding_extra_13"
           },
           {
             "text": "むすめ は ねずみ と けっこんします。",

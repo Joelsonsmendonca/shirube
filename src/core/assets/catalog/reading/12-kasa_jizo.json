@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 12,
-    "minutes": 3,
+    "minutes": 5,
     "readingAge": {
       "en": "Ages 6–7",
       "pt-BR": "6 a 7 anos",
@@ -32,6 +32,15 @@
       {
         "lines": [
           {
+            "text": "あした は おしょうがつ です。",
+            "translations": {
+              "pt-BR": "Amanhã é Ano-Novo.",
+              "en": "Tomorrow is New Year’s Day.",
+              "es": "Mañana es Año Nuevo."
+            },
+            "audio": "reading_kasa_jizo_extra_1"
+          },
+          {
             "text": "ゆき が ふります。",
             "translations": {
               "en": "Snow falls.",
@@ -39,6 +48,24 @@
               "es": "Cae nieve."
             },
             "audio": "reading_kasa_jizo_1"
+          },
+          {
+            "text": "おじいさん の いえ に おこめ が ありません。",
+            "translations": {
+              "pt-BR": "Não há arroz na casa do senhor.",
+              "en": "There is no rice in the old man’s house.",
+              "es": "No queda arroz en casa del anciano."
+            },
+            "audio": "reading_kasa_jizo_extra_2"
+          },
+          {
+            "text": "「まち で かさ を うりましょう。」",
+            "translations": {
+              "pt-BR": "“Vamos vender chapéus na cidade.”",
+              "en": "“Let’s sell hats in town.”",
+              "es": "«Vendamos sombreros en la ciudad»."
+            },
+            "audio": "reading_kasa_jizo_extra_3"
           },
           {
             "text": "おじいさん は かさ を いつつ もちます。",
@@ -50,6 +77,24 @@
             "audio": "reading_kasa_jizo_2"
           },
           {
+            "text": "でも、 かさ は ひとつ も うれません。",
+            "translations": {
+              "pt-BR": "Mas ele não consegue vender nenhum.",
+              "en": "But he cannot sell a single one.",
+              "es": "Pero no consigue vender ni uno."
+            },
+            "audio": "reading_kasa_jizo_extra_4"
+          },
+          {
+            "text": "おじいさん は ゆき の なか を あるきます。",
+            "translations": {
+              "pt-BR": "O senhor caminha pela neve.",
+              "en": "The old man walks through the snow.",
+              "es": "El anciano camina entre la nieve."
+            },
+            "audio": "reading_kasa_jizo_extra_5"
+          },
+          {
             "text": "おじぞうさん が ろくたい あります。",
             "translations": {
               "en": "There are six Jizo statues.",
@@ -57,6 +102,24 @@
               "es": "Hay seis estatuas de Jizō."
             },
             "audio": "reading_kasa_jizo_3"
+          },
+          {
+            "text": "おじぞうさん の あたま に ゆき が あります。",
+            "translations": {
+              "pt-BR": "Há neve sobre a cabeça das estátuas.",
+              "en": "Snow rests on the statues’ heads.",
+              "es": "Hay nieve sobre las cabezas de las estatuas."
+            },
+            "audio": "reading_kasa_jizo_extra_6"
+          },
+          {
+            "text": "「さむい です ね。」",
+            "translations": {
+              "pt-BR": "“Que frio, hein?”",
+              "en": "“Cold, isn’t it?”",
+              "es": "«Qué frío, ¿verdad?»"
+            },
+            "audio": "reading_kasa_jizo_extra_7"
           }
         ],
         "image": "assets/images/stories/kasa_jizo_1.webp",
@@ -78,13 +141,49 @@
             "audio": "reading_kasa_jizo_4"
           },
           {
+            "text": "「ひとつ たりません。」",
+            "translations": {
+              "pt-BR": "“Falta um.”",
+              "en": "“I’m one short.”",
+              "es": "«Falta uno»."
+            },
+            "audio": "reading_kasa_jizo_extra_8"
+          },
+          {
+            "text": "おじいさん は あたま の てぬぐい を とります。",
+            "translations": {
+              "pt-BR": "O senhor tira a toalha que usa na cabeça.",
+              "en": "The old man takes the towel off his head.",
+              "es": "El anciano se quita la toalla de la cabeza."
+            },
+            "audio": "reading_kasa_jizo_extra_9"
+          },
+          {
             "text": "さいご の おじぞうさん に てぬぐい を かぶせます。",
             "translations": {
               "en": "He covers the last statue’s head with his towel.",
-              "pt-BR": "Ele cobre a cabeça de a última estátua com sua toalha.",
+              "pt-BR": "Ele cobre a cabeça da última estátua com sua toalha.",
               "es": "Cubre la cabeza de la última estatua con su paño."
             },
             "audio": "reading_kasa_jizo_5"
+          },
+          {
+            "text": "いえ で おばあさん が はなし を ききます。",
+            "translations": {
+              "pt-BR": "Em casa, a senhora escuta o que aconteceu.",
+              "en": "At home, the old woman listens to his story.",
+              "es": "En casa, la anciana escucha lo ocurrido."
+            },
+            "audio": "reading_kasa_jizo_extra_10"
+          },
+          {
+            "text": "「いい こと を しました ね。」",
+            "translations": {
+              "pt-BR": "“Você fez uma coisa boa.”",
+              "en": "“That was a kind thing to do.”",
+              "es": "«Has hecho algo bueno»."
+            },
+            "audio": "reading_kasa_jizo_extra_11"
           },
           {
             "text": "よる に おじぞうさん が おこめ を とどけます。",
@@ -94,6 +193,15 @@
               "es": "Por la noche las estatuas traen arroz."
             },
             "audio": "reading_kasa_jizo_6"
+          },
+          {
+            "text": "あさ、 ふたり は いっしょに おもち を つくります。",
+            "translations": {
+              "pt-BR": "De manhã, os dois fazem mochi juntos.",
+              "en": "In the morning they make mochi together.",
+              "es": "Por la mañana los dos preparan mochi juntos."
+            },
+            "audio": "reading_kasa_jizo_extra_12"
           },
           {
             "text": "おじいさん は おもち を たべます。",

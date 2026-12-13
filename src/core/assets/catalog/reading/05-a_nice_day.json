@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 1,
     "order": 5,
-    "minutes": 2,
+    "minutes": 3,
     "after": "kanji",
     "titles": {
       "en": "A nice day",
@@ -55,6 +55,24 @@
             }
           },
           {
+            "text": "{木:き} の うえ に とり が います。",
+            "translations": {
+              "pt-BR": "Há um pássaro na árvore.",
+              "en": "There is a bird in the tree.",
+              "es": "Hay un pájaro en el árbol."
+            },
+            "audio": "reading_a_nice_day_extra_1"
+          },
+          {
+            "text": "とり の こえ が きこえます。",
+            "translations": {
+              "pt-BR": "Dá para ouvir o canto do pássaro.",
+              "en": "You can hear the bird singing.",
+              "es": "Se oye el canto del pájaro."
+            },
+            "audio": "reading_a_nice_day_extra_2"
+          },
+          {
             "text": "{川:かわ} で {子:こ}ども が あそびます。",
             "audio": "reading_a_nice_day_4",
             "translations": {
@@ -71,6 +89,33 @@
               "pt-BR": "Também tem um cachorro branco.",
               "es": "También hay un perro blanco."
             }
+          },
+          {
+            "text": "{犬:いぬ} は {川:かわ} に はいります。",
+            "translations": {
+              "pt-BR": "O cachorro entra no rio.",
+              "en": "The dog steps into the river.",
+              "es": "El perro entra en el río."
+            },
+            "audio": "reading_a_nice_day_extra_3"
+          },
+          {
+            "text": "{子:こ}ども と いっしょに およぎます。",
+            "translations": {
+              "pt-BR": "Ele nada com as crianças.",
+              "en": "It swims with the children.",
+              "es": "Nada con los niños."
+            },
+            "audio": "reading_a_nice_day_extra_4"
+          },
+          {
+            "text": "とり は {木:き} の うえ から みます。",
+            "translations": {
+              "pt-BR": "O pássaro observa tudo do alto da árvore.",
+              "en": "The bird watches from the tree.",
+              "es": "El pájaro observa desde el árbol."
+            },
+            "audio": "reading_a_nice_day_extra_5"
           }
         ],
         "image": "assets/images/stories/a_nice_day_1.webp",
@@ -171,9 +216,9 @@
         "es": "Imagina que vas a dibujar la escena. ¿Qué colores necesitas?"
       },
       "appeal": {
-        "pt-BR": "O olhar desce do céu até o rio e termina num detalhe inesperado, um cachorro branco.",
-        "en": "Your gaze travels from the sky to the river and ends on a surprise, a white dog.",
-        "es": "La mirada baja del cielo al río y acaba en una sorpresa, un perro blanco."
+        "pt-BR": "O olhar desce da árvore até o rio. Na última frase, descobrimos quem tinha a melhor vista para a brincadeira.",
+        "en": "Our eyes travel from the tree to the river. The last line reveals who had the best view of the fun.",
+        "es": "La mirada baja del árbol al río. La última frase revela quién tenía la mejor vista del juego."
       },
       "lesson": {
         "pt-BR": "Junte cada descrição ao que ela modifica. O céu é azul, a árvore é grande e o cachorro é branco.",

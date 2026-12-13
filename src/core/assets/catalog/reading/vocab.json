@@ -1955,6 +1955,825 @@
         "es": "se alegra"
       },
       "audio": "yorokobimasu"
+    },
+    {
+      "id": "ja:word:aokatta",
+      "kind": "word",
+      "surface": "あおかった",
+      "kana": "あおかった",
+      "romaji": "aokatta",
+      "translations": {
+        "pt-BR": "era azul",
+        "en": "was blue",
+        "es": "era azul"
+      },
+      "audio": "aokatta"
+    },
+    {
+      "id": "ja:word:akenaide",
+      "kind": "word",
+      "surface": "あけないで",
+      "kana": "あけないで",
+      "romaji": "akenaide",
+      "translations": {
+        "pt-BR": "não abra",
+        "en": "do not open",
+        "es": "no abras"
+      },
+      "audio": "akenaide"
+    },
+    {
+      "id": "ja:word:asoko",
+      "kind": "word",
+      "surface": "あそこ",
+      "kana": "あそこ",
+      "romaji": "asoko",
+      "translations": {
+        "pt-BR": "ali, lá",
+        "en": "over there",
+        "es": "allí"
+      },
+      "audio": "asoko"
+    },
+    {
+      "id": "ja:word:atsukatta",
+      "kind": "word",
+      "surface": "あつかった",
+      "kana": "あつかった",
+      "romaji": "atsukatta",
+      "translations": {
+        "pt-BR": "estava quente",
+        "en": "was hot",
+        "es": "hacía calor"
+      },
+      "audio": "atsukatta"
+    },
+    {
+      "id": "ja:word:arimasen",
+      "kind": "word",
+      "surface": "ありません",
+      "kana": "ありません",
+      "romaji": "arimasen",
+      "translations": {
+        "pt-BR": "não há",
+        "en": "there is no",
+        "es": "no hay"
+      },
+      "audio": "arimasen"
+    },
+    {
+      "id": "ja:word:aru",
+      "kind": "word",
+      "surface": "ある",
+      "kana": "ある",
+      "romaji": "aru",
+      "translations": {
+        "pt-BR": "certo, um determinado",
+        "en": "a certain",
+        "es": "cierto, un determinado"
+      },
+      "audio": "aru"
+    },
+    {
+      "id": "ja:word:iremasu",
+      "kind": "word",
+      "surface": "いれます",
+      "kana": "いれます",
+      "romaji": "iremasu",
+      "translations": {
+        "pt-BR": "coloca dentro",
+        "en": "puts in",
+        "es": "mete"
+      },
+      "audio": "iremasu"
+    },
+    {
+      "id": "ja:word:urimashou",
+      "kind": "word",
+      "surface": "うりましょう",
+      "kana": "うりましょう",
+      "romaji": "urimashou",
+      "translations": {
+        "pt-BR": "vamos vender",
+        "en": "let’s sell",
+        "es": "vendamos"
+      },
+      "audio": "urimashou"
+    },
+    {
+      "id": "ja:word:uremasen",
+      "kind": "word",
+      "surface": "うれません",
+      "kana": "うれません",
+      "romaji": "uremasen",
+      "translations": {
+        "pt-BR": "não se vende",
+        "en": "does not sell",
+        "es": "no se vende"
+      },
+      "audio": "uremasen"
+    },
+    {
+      "id": "ja:word:oshougatsu",
+      "kind": "word",
+      "surface": "おしょうがつ",
+      "kana": "おしょうがつ",
+      "romaji": "oshougatsu",
+      "translations": {
+        "pt-BR": "Ano-Novo",
+        "en": "New Year",
+        "es": "Año Nuevo"
+      },
+      "audio": "oshougatsu"
+    },
+    {
+      "id": "ja:word:oto",
+      "kind": "word",
+      "surface": "おと",
+      "kana": "おと",
+      "romaji": "oto",
+      "translations": {
+        "pt-BR": "som, ruído",
+        "en": "sound, noise",
+        "es": "sonido, ruido"
+      },
+      "audio": "oto"
+    },
+    {
+      "id": "ja:word:odorimashou",
+      "kind": "word",
+      "surface": "おどりましょう",
+      "kana": "おどりましょう",
+      "romaji": "odorimashou",
+      "translations": {
+        "pt-BR": "vamos dançar",
+        "en": "let’s dance",
+        "es": "bailemos"
+      },
+      "audio": "odorimashou"
+    },
+    {
+      "id": "ja:word:kaeshite",
+      "kind": "word",
+      "surface": "かえして",
+      "kana": "かえして",
+      "romaji": "kaeshite",
+      "translations": {
+        "pt-BR": "devolva",
+        "en": "give back",
+        "es": "devuelve"
+      },
+      "audio": "kaeshite"
+    },
+    {
+      "id": "ja:word:kaeritai",
+      "kind": "word",
+      "surface": "かえりたい",
+      "kana": "かえりたい",
+      "romaji": "kaeritai",
+      "translations": {
+        "pt-BR": "quer voltar para casa",
+        "en": "wants to go home",
+        "es": "quiere volver a casa"
+      },
+      "audio": "kaeritai"
+    },
+    {
+      "id": "ja:word:kaeremasen",
+      "kind": "word",
+      "surface": "かえれません",
+      "kana": "かえれません",
+      "romaji": "kaeremasen",
+      "translations": {
+        "pt-BR": "não consegue voltar",
+        "en": "cannot go back",
+        "es": "no puede volver"
+      },
+      "audio": "kaeremasen"
+    },
+    {
+      "id": "ja:word:gakkou",
+      "kind": "word",
+      "surface": "がっこう",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "translations": {
+        "pt-BR": "escola",
+        "en": "school",
+        "es": "escuela"
+      },
+      "audio": "gakkou"
+    },
+    {
+      "id": "ja:word:kikimasu",
+      "kind": "word",
+      "surface": "ききます",
+      "kana": "ききます",
+      "romaji": "kikimasu",
+      "translations": {
+        "pt-BR": "escuta ou pergunta",
+        "en": "listens or asks",
+        "es": "escucha o pregunta"
+      },
+      "audio": "kikimasu"
+    },
+    {
+      "id": "ja:word:kurete",
+      "kind": "word",
+      "surface": "くれて",
+      "kana": "くれて",
+      "romaji": "kurete",
+      "translations": {
+        "pt-BR": "por fazer algo por mim",
+        "en": "for doing something for me",
+        "es": "por hacer algo por mí"
+      },
+      "audio": "kurete"
+    },
+    {
+      "id": "ja:word:koe",
+      "kind": "word",
+      "surface": "こえ",
+      "kana": "こえ",
+      "romaji": "koe",
+      "translations": {
+        "pt-BR": "voz, canto de um animal",
+        "en": "voice, animal call",
+        "es": "voz, canto de un animal"
+      },
+      "audio": "koe"
+    },
+    {
+      "id": "ja:word:koko",
+      "kind": "word",
+      "surface": "ここ",
+      "kana": "ここ",
+      "romaji": "koko",
+      "translations": {
+        "pt-BR": "aqui",
+        "en": "here",
+        "es": "aquí"
+      },
+      "audio": "koko"
+    },
+    {
+      "id": "ja:word:koto",
+      "kind": "word",
+      "surface": "こと",
+      "kana": "こと",
+      "romaji": "koto",
+      "translations": {
+        "pt-BR": "coisa, ato",
+        "en": "thing, deed",
+        "es": "cosa, acto"
+      },
+      "audio": "koto"
+    },
+    {
+      "id": "ja:word:kono",
+      "kind": "word",
+      "surface": "この",
+      "kana": "この",
+      "romaji": "kono",
+      "translations": {
+        "pt-BR": "este, esta",
+        "en": "this",
+        "es": "este, esta"
+      },
+      "audio": "kono"
+    },
+    {
+      "id": "ja:word:kororin",
+      "kind": "word",
+      "surface": "ころりん",
+      "kana": "ころりん",
+      "romaji": "kororin",
+      "translations": {
+        "pt-BR": "som de algo rolando",
+        "en": "sound of something rolling",
+        "es": "sonido de algo que rueda"
+      },
+      "audio": "kororin"
+    },
+    {
+      "id": "ja:word:kondo",
+      "kind": "word",
+      "surface": "こんど",
+      "kana": "こんど",
+      "romaji": "kondo",
+      "translations": {
+        "pt-BR": "desta vez",
+        "en": "this time",
+        "es": "esta vez"
+      },
+      "audio": "kondo"
+    },
+    {
+      "id": "ja:word:shimashita",
+      "kind": "word",
+      "surface": "しました",
+      "kana": "しました",
+      "romaji": "shimashita",
+      "translations": {
+        "pt-BR": "fez",
+        "en": "did",
+        "es": "hizo"
+      },
+      "audio": "shimashita"
+    },
+    {
+      "id": "ja:word:shimashou",
+      "kind": "word",
+      "surface": "しましょう",
+      "kana": "しましょう",
+      "romaji": "shimashou",
+      "translations": {
+        "pt-BR": "vamos fazer",
+        "en": "let’s do",
+        "es": "hagamos"
+      },
+      "audio": "shimashou"
+    },
+    {
+      "id": "ja:word:suna",
+      "kind": "word",
+      "surface": "すな",
+      "kana": "すな",
+      "romaji": "suna",
+      "translations": {
+        "pt-BR": "areia",
+        "en": "sand",
+        "es": "arena"
+      },
+      "audio": "suna"
+    },
+    {
+      "id": "ja:word:senaka",
+      "kind": "word",
+      "surface": "せなか",
+      "kana": "せなか",
+      "romaji": "senaka",
+      "translations": {
+        "pt-BR": "costas",
+        "en": "back of the body",
+        "es": "espalda"
+      },
+      "audio": "senaka"
+    },
+    {
+      "id": "ja:word:sono",
+      "kind": "word",
+      "surface": "その",
+      "kana": "その",
+      "romaji": "sono",
+      "translations": {
+        "pt-BR": "esse, essa",
+        "en": "that",
+        "es": "ese, esa"
+      },
+      "audio": "sono"
+    },
+    {
+      "id": "ja:word:soba",
+      "kind": "word",
+      "surface": "そば",
+      "kana": "そば",
+      "romaji": "soba",
+      "translations": {
+        "pt-BR": "perto, ao lado",
+        "en": "near, beside",
+        "es": "cerca, al lado"
+      },
+      "audio": "soba"
+    },
+    {
+      "id": "ja:word:takusan",
+      "kind": "word",
+      "surface": "たくさん",
+      "kana": "たくさん",
+      "romaji": "takusan",
+      "translations": {
+        "pt-BR": "muito, em grande quantidade",
+        "en": "a lot",
+        "es": "mucho"
+      },
+      "audio": "takusan"
+    },
+    {
+      "id": "ja:word:tasukete",
+      "kind": "word",
+      "surface": "たすけて",
+      "kana": "たすけて",
+      "romaji": "tasukete",
+      "translations": {
+        "pt-BR": "salvar, ajudar (forma em て)",
+        "en": "save, help (て form)",
+        "es": "salvar, ayudar (forma en て)"
+      },
+      "audio": "tasukete"
+    },
+    {
+      "id": "ja:word:tarimasen",
+      "kind": "word",
+      "surface": "たりません",
+      "kana": "たりません",
+      "romaji": "tarimasen",
+      "translations": {
+        "pt-BR": "falta, não é suficiente",
+        "en": "is missing, is not enough",
+        "es": "falta, no es suficiente"
+      },
+      "audio": "tarimasen"
+    },
+    {
+      "id": "ja:word:dare",
+      "kind": "word",
+      "surface": "だれ",
+      "kana": "だれ",
+      "romaji": "dare",
+      "translations": {
+        "pt-BR": "quem (com も e negação, ninguém)",
+        "en": "who (with も and a negative, nobody)",
+        "es": "quién (con も y negación, nadie)"
+      },
+      "audio": "dare"
+    },
+    {
+      "id": "ja:word:chigaimasu",
+      "kind": "word",
+      "surface": "ちがいます",
+      "kana": "ちがいます",
+      "romaji": "chigaimasu",
+      "translations": {
+        "pt-BR": "é diferente",
+        "en": "is different",
+        "es": "es diferente"
+      },
+      "audio": "chigaimasu"
+    },
+    {
+      "id": "ja:word:tsukurimashou",
+      "kind": "word",
+      "surface": "つくりましょう",
+      "kana": "つくりましょう",
+      "romaji": "tsukurimashou",
+      "translations": {
+        "pt-BR": "vamos fazer",
+        "en": "let’s make",
+        "es": "hagamos"
+      },
+      "audio": "tsukurimashou"
+    },
+    {
+      "id": "ja:word:te",
+      "kind": "word",
+      "surface": "て",
+      "kana": "て",
+      "romaji": "te",
+      "translations": {
+        "pt-BR": "mão",
+        "en": "hand",
+        "es": "mano"
+      },
+      "audio": "te"
+    },
+    {
+      "id": "ja:word:dete",
+      "kind": "word",
+      "surface": "でて",
+      "kana": "でて",
+      "romaji": "dete",
+      "translations": {
+        "pt-BR": "saindo (forma em て de sair)",
+        "en": "coming out (て form)",
+        "es": "saliendo (forma en て)"
+      },
+      "audio": "dete"
+    },
+    {
+      "id": "ja:word:toki",
+      "kind": "word",
+      "surface": "とき",
+      "kana": "とき",
+      "romaji": "toki",
+      "translations": {
+        "pt-BR": "momento",
+        "en": "moment",
+        "es": "momento"
+      },
+      "audio": "toki"
+    },
+    {
+      "id": "ja:word:tonari",
+      "kind": "word",
+      "surface": "となり",
+      "kana": "となり",
+      "romaji": "tonari",
+      "translations": {
+        "pt-BR": "ao lado, vizinho",
+        "en": "next door, neighbor",
+        "es": "al lado, vecino"
+      },
+      "audio": "tonari"
+    },
+    {
+      "id": "ja:word:torimashita",
+      "kind": "word",
+      "surface": "とりました",
+      "kana": "とりました",
+      "romaji": "torimashita",
+      "translations": {
+        "pt-BR": "tirou uma foto",
+        "en": "took a picture",
+        "es": "sacó una foto"
+      },
+      "audio": "torimashita"
+    },
+    {
+      "id": "ja:word:dou",
+      "kind": "word",
+      "surface": "どう",
+      "kana": "どう",
+      "romaji": "dou",
+      "translations": {
+        "pt-BR": "como, de que maneira",
+        "en": "how",
+        "es": "cómo"
+      },
+      "audio": "dou"
+    },
+    {
+      "id": "ja:word:doko",
+      "kind": "word",
+      "surface": "どこ",
+      "kana": "どこ",
+      "romaji": "doko",
+      "translations": {
+        "pt-BR": "onde",
+        "en": "where",
+        "es": "dónde"
+      },
+      "audio": "doko"
+    },
+    {
+      "id": "ja:particle:ne",
+      "kind": "particle",
+      "surface": "ね",
+      "kana": "ね",
+      "romaji": "ne",
+      "translations": {
+        "pt-BR": "pede concordância, como “né?”",
+        "en": "invites agreement, like “isn’t it?”",
+        "es": "busca acuerdo, como «¿verdad?»"
+      },
+      "audio": "ne"
+    },
+    {
+      "id": "ja:word:nosemasu",
+      "kind": "word",
+      "surface": "のせます",
+      "kana": "のせます",
+      "romaji": "nosemasu",
+      "translations": {
+        "pt-BR": "coloca em cima",
+        "en": "puts on top",
+        "es": "pone encima"
+      },
+      "audio": "nosemasu"
+    },
+    {
+      "id": "ja:word:notte",
+      "kind": "word",
+      "surface": "のって",
+      "kana": "のって",
+      "romaji": "notte",
+      "translations": {
+        "pt-BR": "suba, embarque",
+        "en": "get on, board",
+        "es": "sube, embarca"
+      },
+      "audio": "notte"
+    },
+    {
+      "id": "ja:word:hairimashou",
+      "kind": "word",
+      "surface": "はいりましょう",
+      "kana": "はいりましょう",
+      "romaji": "hairimashou",
+      "translations": {
+        "pt-BR": "vamos entrar",
+        "en": "let’s go in",
+        "es": "entremos"
+      },
+      "audio": "hairimashou"
+    },
+    {
+      "id": "ja:word:hakimasu",
+      "kind": "word",
+      "surface": "はきます",
+      "kana": "はきます",
+      "romaji": "hakimasu",
+      "translations": {
+        "pt-BR": "calça, põe nos pés",
+        "en": "puts on footwear",
+        "es": "se calza"
+      },
+      "audio": "hakimasu"
+    },
+    {
+      "id": "ja:word:hashirimasu",
+      "kind": "word",
+      "surface": "はしります",
+      "kana": "はしります",
+      "romaji": "hashirimasu",
+      "translations": {
+        "pt-BR": "corre",
+        "en": "runs",
+        "es": "corre"
+      },
+      "audio": "hashirimasu"
+    },
+    {
+      "id": "ja:word:hanashi",
+      "kind": "word",
+      "surface": "はなし",
+      "kana": "はなし",
+      "romaji": "hanashi",
+      "translations": {
+        "pt-BR": "história, relato",
+        "en": "story, account",
+        "es": "historia, relato"
+      },
+      "audio": "hanashi"
+    },
+    {
+      "id": "ja:word:hi",
+      "kind": "word",
+      "surface": "ひ",
+      "kana": "ひ",
+      "romaji": "hi",
+      "translations": {
+        "pt-BR": "dia",
+        "en": "day",
+        "es": "día"
+      },
+      "audio": "hi"
+    },
+    {
+      "id": "ja:word:hitori",
+      "kind": "word",
+      "surface": "ひとり",
+      "kana": "ひとり",
+      "romaji": "hitori",
+      "translations": {
+        "pt-BR": "uma pessoa, sozinho",
+        "en": "one person, alone",
+        "es": "una persona, solo"
+      },
+      "audio": "hitori"
+    },
+    {
+      "id": "ja:word:futatsu",
+      "kind": "word",
+      "surface": "ふたつ",
+      "kana": "ふたつ",
+      "romaji": "futatsu",
+      "translations": {
+        "pt-BR": "dois objetos",
+        "en": "two things",
+        "es": "dos cosas"
+      },
+      "audio": "futatsu"
+    },
+    {
+      "id": "ja:word:futari",
+      "kind": "word",
+      "surface": "ふたり",
+      "kana": "ふたり",
+      "romaji": "futari",
+      "translations": {
+        "pt-BR": "duas pessoas",
+        "en": "two people",
+        "es": "dos personas"
+      },
+      "audio": "futari"
+    },
+    {
+      "id": "ja:word:machimasu",
+      "kind": "word",
+      "surface": "まちます",
+      "kana": "まちます",
+      "romaji": "machimasu",
+      "translations": {
+        "pt-BR": "espera",
+        "en": "waits",
+        "es": "espera"
+      },
+      "audio": "machimasu"
+    },
+    {
+      "id": "ja:word:matte",
+      "kind": "word",
+      "surface": "まって",
+      "kana": "まって",
+      "romaji": "matte",
+      "translations": {
+        "pt-BR": "espere",
+        "en": "wait",
+        "es": "espera"
+      },
+      "audio": "matte"
+    },
+    {
+      "id": "ja:word:mitsukemasu",
+      "kind": "word",
+      "surface": "みつけます",
+      "kana": "みつけます",
+      "romaji": "mitsukemasu",
+      "translations": {
+        "pt-BR": "encontra, avista",
+        "en": "finds, spots",
+        "es": "encuentra, descubre"
+      },
+      "audio": "mitsukemasu"
+    },
+    {
+      "id": "ja:word:mimasu",
+      "kind": "word",
+      "surface": "みます",
+      "kana": "みます",
+      "romaji": "mimasu",
+      "translations": {
+        "pt-BR": "olha, vê",
+        "en": "looks, sees",
+        "es": "mira, ve"
+      },
+      "audio": "mimasu"
+    },
+    {
+      "id": "ja:word:mou",
+      "kind": "word",
+      "surface": "もう",
+      "kana": "もう",
+      "romaji": "mou",
+      "translations": {
+        "pt-BR": "mais, outro",
+        "en": "more, another",
+        "es": "más, otro"
+      },
+      "audio": "mou"
+    },
+    {
+      "id": "ja:word:yoko",
+      "kind": "word",
+      "surface": "よこ",
+      "kana": "よこ",
+      "romaji": "yoko",
+      "translations": {
+        "pt-BR": "lado",
+        "en": "side",
+        "es": "lado"
+      },
+      "audio": "yoko"
+    },
+    {
+      "id": "ja:word:ryouri",
+      "kind": "word",
+      "surface": "りょうり",
+      "kana": "りょうり",
+      "romaji": "ryouri",
+      "translations": {
+        "pt-BR": "culinária, cozinhar",
+        "en": "cooking",
+        "es": "cocina, cocinar"
+      },
+      "audio": "ryouri"
+    },
+    {
+      "id": "ja:word:watarimasu",
+      "kind": "word",
+      "surface": "わたります",
+      "kana": "わたります",
+      "romaji": "watarimasu",
+      "translations": {
+        "pt-BR": "atravessa",
+        "en": "crosses",
+        "es": "cruza"
+      },
+      "audio": "watarimasu"
+    },
+    {
+      "id": "ja:word:ikimashou",
+      "kind": "word",
+      "surface": "いきましょう",
+      "kana": "いきましょう",
+      "romaji": "ikimashou",
+      "translations": {
+        "pt-BR": "vamos",
+        "en": "let’s go",
+        "es": "vamos"
+      },
+      "audio": "ikimashou"
     }
   ]
 }

@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 9,
-    "minutes": 5,
+    "minutes": 6,
     "readingAge": {
       "en": "Ages 5–6",
       "pt-BR": "5 a 6 anos",
@@ -103,6 +103,33 @@
               "es": "Momotarō crece."
             },
             "audio": "reading_momotaro_12"
+          },
+          {
+            "text": "むら の たから が ありません。",
+            "translations": {
+              "pt-BR": "O tesouro da vila sumiu.",
+              "en": "The village treasure is missing.",
+              "es": "Ha desaparecido el tesoro del pueblo."
+            },
+            "audio": "reading_momotaro_extra_1"
+          },
+          {
+            "text": "「おに が たから を もって いきました。」",
+            "translations": {
+              "pt-BR": "“Os ogros levaram o tesouro.”",
+              "en": "“The ogres took the treasure away.”",
+              "es": "«Los ogros se llevaron el tesoro»."
+            },
+            "audio": "reading_momotaro_extra_2"
+          },
+          {
+            "text": "「わたし が とり に {行:い}きます。」",
+            "translations": {
+              "pt-BR": "“Eu vou buscar!”",
+              "en": "“I’ll go get it!”",
+              "es": "«¡Iré a buscarlo!»"
+            },
+            "audio": "reading_momotaro_extra_3"
           }
         ],
         "image": "assets/images/stories/momotaro_1.webp",
@@ -122,6 +149,42 @@
               "es": "La anciana prepara bolitas de masa."
             },
             "audio": "reading_momotaro_13"
+          },
+          {
+            "text": "みち で {犬:いぬ} が ききます。",
+            "translations": {
+              "pt-BR": "No caminho, um cachorro pergunta.",
+              "en": "On the road, a dog asks a question.",
+              "es": "En el camino, un perro pregunta."
+            },
+            "audio": "reading_momotaro_extra_4"
+          },
+          {
+            "text": "「どこ へ {行:い}きます か。」",
+            "translations": {
+              "pt-BR": "“Aonde você vai?”",
+              "en": "“Where are you going?”",
+              "es": "«¿Adónde vas?»"
+            },
+            "audio": "reading_momotaro_extra_5"
+          },
+          {
+            "text": "「おに の しま です。」",
+            "translations": {
+              "pt-BR": "“À ilha dos ogros.”",
+              "en": "“To the ogres’ island.”",
+              "es": "«A la isla de los ogros»."
+            },
+            "audio": "reading_momotaro_extra_6"
+          },
+          {
+            "text": "さる と きじ も きます。",
+            "translations": {
+              "pt-BR": "Um macaco e um faisão também se aproximam.",
+              "en": "A monkey and a pheasant come over too.",
+              "es": "También se acercan un mono y un faisán."
+            },
+            "audio": "reading_momotaro_extra_7"
           },
           {
             "text": "ももたろう は {犬:いぬ} と さる と きじ に だんご を あげます。",
@@ -158,6 +221,42 @@
               "es": "Todos van juntos a la isla de los ogros."
             },
             "audio": "reading_momotaro_5"
+          },
+          {
+            "text": "きじ が そら から たから を みつけます。",
+            "translations": {
+              "pt-BR": "Do céu, o faisão avista o tesouro.",
+              "en": "The pheasant spots the treasure from the sky.",
+              "es": "Desde el cielo, el faisán descubre el tesoro."
+            },
+            "audio": "reading_momotaro_extra_8"
+          },
+          {
+            "text": "さる が おに の いえ の ドア を あけます。",
+            "translations": {
+              "pt-BR": "O macaco abre a porta da casa dos ogros.",
+              "en": "The monkey opens the door of the ogres’ house.",
+              "es": "El mono abre la puerta de la casa de los ogros."
+            },
+            "audio": "reading_momotaro_extra_9"
+          },
+          {
+            "text": "{犬:いぬ} が ももたろう を よびます。",
+            "translations": {
+              "pt-BR": "O cachorro chama Momotarō.",
+              "en": "The dog calls Momotarō.",
+              "es": "El perro llama a Momotarō."
+            },
+            "audio": "reading_momotaro_extra_10"
+          },
+          {
+            "text": "「むら の たから を かえして ください。」",
+            "translations": {
+              "pt-BR": "“Por favor, devolvam o tesouro da vila.”",
+              "en": "“Please give back the village treasure.”",
+              "es": "«Devuelvan el tesoro del pueblo, por favor»."
+            },
+            "audio": "reading_momotaro_extra_11"
           },
           {
             "text": "おに は 「ごめんなさい」 と いいます。",

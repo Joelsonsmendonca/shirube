@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 7,
-    "minutes": 3,
+    "minutes": 5,
     "titles": {
       "en": "The Leak in the Old House",
       "pt-BR": "A goteira da casa velha",
@@ -36,6 +36,24 @@
             "audio": "reading_furuya_1"
           },
           {
+            "text": "ふるい いえ に おじいさん と おばあさん が います。",
+            "translations": {
+              "pt-BR": "Um casal de velhinhos mora numa casa antiga.",
+              "en": "An elderly couple live in an old house.",
+              "es": "Una pareja de ancianos vive en una casa vieja."
+            },
+            "audio": "reading_furuya_extra_1"
+          },
+          {
+            "text": "いえ の よこ に うま が います。",
+            "translations": {
+              "pt-BR": "Ao lado da casa há um cavalo.",
+              "en": "There is a horse beside the house.",
+              "es": "Hay un caballo junto a la casa."
+            },
+            "audio": "reading_furuya_extra_2"
+          },
+          {
             "text": "おおかみ と どろぼう が うま を とり に きます。",
             "translations": {
               "en": "A wolf and a thief come to take the horse.",
@@ -46,6 +64,51 @@
             "vocab": {
               "6": "ja:word:torimasu"
             }
+          },
+          {
+            "text": "おおかみ は まど の よこ で まちます。",
+            "translations": {
+              "pt-BR": "O lobo espera junto à janela.",
+              "en": "The wolf waits by the window.",
+              "es": "El lobo espera junto a la ventana."
+            },
+            "audio": "reading_furuya_extra_3"
+          },
+          {
+            "text": "どろぼう は うま の よこ に います。",
+            "translations": {
+              "pt-BR": "O ladrão está ao lado do cavalo.",
+              "en": "The thief stands beside the horse.",
+              "es": "El ladrón está junto al caballo."
+            },
+            "audio": "reading_furuya_extra_4"
+          },
+          {
+            "text": "「おおかみ が こわい です か。」",
+            "translations": {
+              "pt-BR": "“Você tem medo de lobos?”",
+              "en": "“Are you afraid of wolves?”",
+              "es": "«¿Te dan miedo los lobos?»"
+            },
+            "audio": "reading_furuya_extra_5"
+          },
+          {
+            "text": "「いいえ。」",
+            "translations": {
+              "pt-BR": "“Não.”",
+              "en": "“No.”",
+              "es": "«No»."
+            },
+            "audio": "reading_furuya_extra_6"
+          },
+          {
+            "text": "「どろぼう は？」",
+            "translations": {
+              "pt-BR": "“E de ladrões?”",
+              "en": "“What about thieves?”",
+              "es": "«¿Y los ladrones?»"
+            },
+            "audio": "reading_furuya_extra_7"
           },
           {
             "text": "おじいさん は ふるやのもり が いちばん こわい と いいます。",
@@ -76,6 +139,24 @@
             "audio": "reading_furuya_4"
           },
           {
+            "text": "「ふるやのもり は どこ です か。」",
+            "translations": {
+              "pt-BR": "“Onde está esse tal de furuya no mori?”",
+              "en": "“Where is this furuya no mori?”",
+              "es": "«¿Dónde está ese furuya no mori?»"
+            },
+            "audio": "reading_furuya_extra_8"
+          },
+          {
+            "text": "おおかみ は みみ を うごかします。",
+            "translations": {
+              "pt-BR": "O lobo mexe as orelhas.",
+              "en": "The wolf twitches its ears.",
+              "es": "El lobo mueve las orejas."
+            },
+            "audio": "reading_furuya_extra_9"
+          },
+          {
             "text": "あまもり の {水:みず} が ぽたっと おちます。",
             "translations": {
               "en": "Plop! Water from the roof leak drips down.",
@@ -85,6 +166,15 @@
             "audio": "reading_furuya_5"
           },
           {
+            "text": "「きました！」",
+            "translations": {
+              "pt-BR": "“Chegou!”",
+              "en": "“It’s here!”",
+              "es": "«¡Ya llegó!»"
+            },
+            "audio": "reading_furuya_extra_10"
+          },
+          {
             "text": "おおかみ と どろぼう は いそいで にげます。",
             "translations": {
               "en": "The wolf and the thief run away in a hurry.",
@@ -92,6 +182,24 @@
               "es": "El lobo y el ladrón huyen a toda prisa."
             },
             "audio": "reading_furuya_6"
+          },
+          {
+            "text": "おばあさん は はこ を ひとつ もって きます。",
+            "translations": {
+              "pt-BR": "A senhora traz uma caixa.",
+              "en": "The old woman brings a box.",
+              "es": "La anciana trae una caja."
+            },
+            "audio": "reading_furuya_extra_11"
+          },
+          {
+            "text": "はこ の なか に {水:みず} が ぽたっと おちます。",
+            "translations": {
+              "pt-BR": "Plic! Uma gota cai dentro da caixa.",
+              "en": "Plop! A drop lands in the box.",
+              "es": "¡Ploc! Una gota cae dentro de la caja."
+            },
+            "audio": "reading_furuya_extra_12"
           },
           {
             "text": "ふるやのもり は あまもり でした。",

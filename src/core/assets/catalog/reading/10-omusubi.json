@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 10,
-    "minutes": 3,
+    "minutes": 5,
     "readingAge": {
       "en": "Ages 5–6",
       "pt-BR": "5 a 6 anos",
@@ -32,6 +32,24 @@
       {
         "lines": [
           {
+            "text": "あさ、 おばあさん が おむすび を つくります。",
+            "translations": {
+              "pt-BR": "De manhã, a senhora prepara bolinhos de arroz.",
+              "en": "In the morning the old woman makes rice balls.",
+              "es": "Por la mañana la anciana prepara bolas de arroz."
+            },
+            "audio": "reading_omusubi_extra_1"
+          },
+          {
+            "text": "おじいさん は おむすび を ふたつ もって {山:やま} へ {行:い}きます。",
+            "translations": {
+              "pt-BR": "O senhor leva dois bolinhos para a montanha.",
+              "en": "The old man takes two rice balls up the mountain.",
+              "es": "El anciano lleva dos bolas de arroz a la montaña."
+            },
+            "audio": "reading_omusubi_extra_2"
+          },
+          {
             "text": "おじいさん は {山:やま} で おむすび を たべます。",
             "translations": {
               "en": "An old man eats rice balls on a mountain.",
@@ -48,6 +66,24 @@
               "es": "Una bola sale rodando."
             },
             "audio": "reading_omusubi_2"
+          },
+          {
+            "text": "「まって、 まって！」",
+            "translations": {
+              "pt-BR": "“Espere, espere!”",
+              "en": "“Wait, wait!”",
+              "es": "«¡Espera, espera!»"
+            },
+            "audio": "reading_omusubi_extra_3"
+          },
+          {
+            "text": "おじいさん も いそいで はしります。",
+            "translations": {
+              "pt-BR": "O senhor sai correndo atrás dele.",
+              "en": "The old man runs after it.",
+              "es": "El anciano corre detrás."
+            },
+            "audio": "reading_omusubi_extra_4"
           },
           {
             "text": "おむすび は あな に おちます。",
@@ -78,6 +114,42 @@
             "audio": "reading_omusubi_4"
           },
           {
+            "text": "「おむすび、 ころりん。 おいしい、 おいしい！」",
+            "translations": {
+              "pt-BR": "“Rola, bolinho! Que delícia!”",
+              "en": "“Roll, little rice ball! How delicious!”",
+              "es": "«¡Rueda, bolita! ¡Qué rica!»"
+            },
+            "audio": "reading_omusubi_extra_5"
+          },
+          {
+            "text": "おじいさん は もう ひとつ おむすび を あな に いれます。",
+            "translations": {
+              "pt-BR": "O senhor põe o outro bolinho no buraco.",
+              "en": "The old man puts the other rice ball into the hole.",
+              "es": "El anciano mete la otra bola en el agujero."
+            },
+            "audio": "reading_omusubi_extra_6"
+          },
+          {
+            "text": "こんど は {大:おお}きい こえ が きこえます。",
+            "translations": {
+              "pt-BR": "Dessa vez ele ouve uma voz bem alta.",
+              "en": "This time he hears a loud voice.",
+              "es": "Esta vez oye una voz muy fuerte."
+            },
+            "audio": "reading_omusubi_extra_7"
+          },
+          {
+            "text": "「ありがとう！ いっしょに おどりましょう。」",
+            "translations": {
+              "pt-BR": "“Obrigado! Vamos dançar juntos!”",
+              "en": "“Thank you! Come dance with us!”",
+              "es": "«¡Gracias! Bailemos juntos»."
+            },
+            "audio": "reading_omusubi_extra_8"
+          },
+          {
             "text": "ねずみ が うたいます。",
             "translations": {
               "en": "Mice are singing.",
@@ -85,6 +157,15 @@
               "es": "Los ratones están cantando."
             },
             "audio": "reading_omusubi_5"
+          },
+          {
+            "text": "ねずみ の いえ は あな の なか に あります。",
+            "translations": {
+              "pt-BR": "A casa dos camundongos fica dentro do buraco.",
+              "en": "The mice live inside the hole.",
+              "es": "La casa de los ratones está en el agujero."
+            },
+            "audio": "reading_omusubi_extra_9"
           },
           {
             "text": "おじいさん も いっしょに おどります。",
@@ -103,6 +184,33 @@
               "es": "Los ratones le dan una cajita al anciano."
             },
             "audio": "reading_omusubi_7"
+          },
+          {
+            "text": "いえ で おばあさん が はこ を あけます。",
+            "translations": {
+              "pt-BR": "Em casa, a senhora abre a caixinha.",
+              "en": "Back home, the old woman opens the box.",
+              "es": "En casa, la anciana abre la cajita."
+            },
+            "audio": "reading_omusubi_extra_10"
+          },
+          {
+            "text": "なか に おこめ が たくさん あります。",
+            "translations": {
+              "pt-BR": "Dentro há um monte de arroz.",
+              "en": "Inside is a great heap of rice.",
+              "es": "Dentro hay un montón de arroz."
+            },
+            "audio": "reading_omusubi_extra_11"
+          },
+          {
+            "text": "「あした も おむすび を つくりましょう。」",
+            "translations": {
+              "pt-BR": "“Amanhã vamos fazer mais bolinhos!”",
+              "en": "“Let’s make more rice balls tomorrow!”",
+              "es": "«¡Mañana haremos más bolas de arroz!»"
+            },
+            "audio": "reading_omusubi_extra_12"
           }
         ],
         "image": "assets/images/stories/omusubi_2.webp",

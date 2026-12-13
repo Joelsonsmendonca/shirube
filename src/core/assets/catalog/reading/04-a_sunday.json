@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 1,
     "order": 4,
-    "minutes": 2,
+    "minutes": 3,
     "after": "grammar",
     "titles": {
       "en": "A Sunday",
@@ -37,6 +37,15 @@
             }
           },
           {
+            "text": "あさ は とても あつかった です。",
+            "translations": {
+              "pt-BR": "De manhã estava muito quente.",
+              "en": "It was very hot in the morning.",
+              "es": "Por la mañana hacía mucho calor."
+            },
+            "audio": "reading_a_sunday_extra_1"
+          },
+          {
             "text": "ともだち と うみ へ いきました。",
             "audio": "reading_a_sunday_2",
             "translations": {
@@ -44,6 +53,15 @@
               "pt-BR": "Fui à praia com um amigo.",
               "es": "Fui a la playa con un amigo."
             }
+          },
+          {
+            "text": "うみ は とても あおかった です。",
+            "translations": {
+              "pt-BR": "O mar estava muito azul.",
+              "en": "The sea was very blue.",
+              "es": "El mar estaba muy azul."
+            },
+            "audio": "reading_a_sunday_extra_2"
           },
           {
             "text": "うみ で およぎました。",
@@ -55,6 +73,15 @@
             }
           },
           {
+            "text": "ちいさい さかな も いっしょに およぎました。",
+            "translations": {
+              "pt-BR": "Peixinhos também nadaram com a gente.",
+              "en": "Little fish swam alongside us too.",
+              "es": "También nadaron pececitos con nosotros."
+            },
+            "audio": "reading_a_sunday_extra_3"
+          },
+          {
             "text": "ひる に すし を たべました。",
             "audio": "reading_a_sunday_4",
             "translations": {
@@ -62,6 +89,24 @@
               "pt-BR": "Ao meio-dia comemos sushi.",
               "es": "Al mediodía comimos sushi."
             }
+          },
+          {
+            "text": "ともだち は しゃしん を とりました。",
+            "translations": {
+              "pt-BR": "Meu amigo tirou uma foto.",
+              "en": "My friend took a picture.",
+              "es": "Mi amigo sacó una foto."
+            },
+            "audio": "reading_a_sunday_extra_4"
+          },
+          {
+            "text": "しゃしん の なか で わたし は すし を たべて います。",
+            "translations": {
+              "pt-BR": "Na foto, estou comendo sushi.",
+              "en": "In the picture I am eating sushi.",
+              "es": "En la foto estoy comiendo sushi."
+            },
+            "audio": "reading_a_sunday_extra_5"
           },
           {
             "text": "とても たのしかった です。",

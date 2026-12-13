@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 13,
-    "minutes": 3,
+    "minutes": 6,
     "readingAge": {
       "en": "Ages 8–9",
       "pt-BR": "8 a 9 anos",
@@ -32,6 +32,42 @@
       {
         "lines": [
           {
+            "text": "うみ の そば に ちいさい むら が あります。",
+            "translations": {
+              "pt-BR": "À beira do mar fica uma pequena vila.",
+              "en": "A little village stands by the sea.",
+              "es": "Junto al mar hay un pequeño pueblo."
+            },
+            "audio": "reading_urashima_extra_1"
+          },
+          {
+            "text": "うらしまたろう は まいにち うみ で さかな を とります。",
+            "translations": {
+              "pt-BR": "Todos os dias Urashima Tarō pesca no mar.",
+              "en": "Every day Urashima Tarō catches fish in the sea.",
+              "es": "Urashima Tarō pesca en el mar todos los días."
+            },
+            "audio": "reading_urashima_extra_2"
+          },
+          {
+            "text": "ある ひ、 すな の うえ に かめ が います。",
+            "translations": {
+              "pt-BR": "Um dia, há uma tartaruga na areia.",
+              "en": "One day there is a turtle on the sand.",
+              "es": "Un día hay una tortuga en la arena."
+            },
+            "audio": "reading_urashima_extra_3"
+          },
+          {
+            "text": "かめ は うみ に かえれません。",
+            "translations": {
+              "pt-BR": "Ela não consegue voltar ao mar.",
+              "en": "It cannot get back to the sea.",
+              "es": "No puede volver al mar."
+            },
+            "audio": "reading_urashima_extra_4"
+          },
+          {
             "text": "うらしまたろう は かめ を たすけます。",
             "translations": {
               "en": "Urashima Taro rescues a turtle.",
@@ -39,6 +75,24 @@
               "es": "Urashima Tarō rescata a una tortuga."
             },
             "audio": "reading_urashima_1"
+          },
+          {
+            "text": "「ありがとう。 わたし の せなか に のって ください。」",
+            "translations": {
+              "pt-BR": "“Obrigada. Suba nas minhas costas.”",
+              "en": "“Thank you. Please climb onto my back.”",
+              "es": "«Gracias. Sube a mi espalda»."
+            },
+            "audio": "reading_urashima_extra_5"
+          },
+          {
+            "text": "あおい うみ の なか に あかい しろ が あります。",
+            "translations": {
+              "pt-BR": "Nas águas azuis há um castelo vermelho.",
+              "en": "There is a red castle beneath the blue sea.",
+              "es": "Bajo las aguas azules hay un castillo rojo."
+            },
+            "audio": "reading_urashima_extra_6"
           },
           {
             "text": "かめ は うらしまたろう を うみ の なか の しろ に つれていきます。",
@@ -50,6 +104,24 @@
             "audio": "reading_urashima_2"
           },
           {
+            "text": "おひめさま が でて きます。",
+            "translations": {
+              "pt-BR": "A princesa vem recebê-lo.",
+              "en": "The princess comes out to greet him.",
+              "es": "La princesa sale a recibirlo."
+            },
+            "audio": "reading_urashima_extra_7"
+          },
+          {
+            "text": "「かめ を たすけて くれて、 ありがとう。」",
+            "translations": {
+              "pt-BR": "“Obrigada por salvar a tartaruga.”",
+              "en": "“Thank you for saving the turtle.”",
+              "es": "«Gracias por salvar a la tortuga»."
+            },
+            "audio": "reading_urashima_extra_8"
+          },
+          {
             "text": "さかな が おどります。",
             "translations": {
               "en": "Fish dance.",
@@ -57,6 +129,24 @@
               "es": "Los peces bailan."
             },
             "audio": "reading_urashima_3"
+          },
+          {
+            "text": "まいにち が とても たのしい です。",
+            "translations": {
+              "pt-BR": "Todos os dias são uma alegria.",
+              "en": "Every day is a delight.",
+              "es": "Cada día es una alegría."
+            },
+            "audio": "reading_urashima_extra_9"
+          },
+          {
+            "text": "でも、 うらしまたろう は いえ に かえりたい です。",
+            "translations": {
+              "pt-BR": "Mas Urashima Tarō sente vontade de voltar para casa.",
+              "en": "But Urashima Tarō wants to go home.",
+              "es": "Pero Urashima Tarō quiere volver a casa."
+            },
+            "audio": "reading_urashima_extra_10"
           }
         ],
         "image": "assets/images/stories/urashima_1.webp",
@@ -78,6 +168,15 @@
             "audio": "reading_urashima_4"
           },
           {
+            "text": "「この はこ は あけないで ください。」",
+            "translations": {
+              "pt-BR": "“Por favor, não abra esta caixa.”",
+              "en": "“Please do not open this box.”",
+              "es": "«Por favor, no abras esta caja»."
+            },
+            "audio": "reading_urashima_extra_11"
+          },
+          {
             "text": "うらしまたろう は むら に かえります。",
             "translations": {
               "en": "Urashima Taro returns to his village.",
@@ -85,6 +184,51 @@
               "es": "Urashima Tarō vuelve a la aldea."
             },
             "audio": "reading_urashima_5"
+          },
+          {
+            "text": "むら の みち も いえ も ちがいます。",
+            "translations": {
+              "pt-BR": "As ruas e as casas da vila estão diferentes.",
+              "en": "The village streets and houses look different.",
+              "es": "Las calles y las casas del pueblo son distintas."
+            },
+            "audio": "reading_urashima_extra_12"
+          },
+          {
+            "text": "「わたし の いえ は どこ です か。」",
+            "translations": {
+              "pt-BR": "“Onde fica a minha casa?”",
+              "en": "“Where is my house?”",
+              "es": "«¿Dónde está mi casa?»"
+            },
+            "audio": "reading_urashima_extra_13"
+          },
+          {
+            "text": "だれ も うらしまたろう を しりません。",
+            "translations": {
+              "pt-BR": "Ninguém conhece Urashima Tarō.",
+              "en": "Nobody knows Urashima Tarō.",
+              "es": "Nadie conoce a Urashima Tarō."
+            },
+            "audio": "reading_urashima_extra_14"
+          },
+          {
+            "text": "うらしまたろう は ひとり で うみ を みます。",
+            "translations": {
+              "pt-BR": "Sozinho, Urashima Tarō olha para o mar.",
+              "en": "Alone, Urashima Tarō looks out to sea.",
+              "es": "Solo, Urashima Tarō mira el mar."
+            },
+            "audio": "reading_urashima_extra_15"
+          },
+          {
+            "text": "て の なか に はこ が あります。",
+            "translations": {
+              "pt-BR": "Nas mãos, ele ainda segura a caixa.",
+              "en": "He still holds the box in his hands.",
+              "es": "Aún tiene la caja en las manos."
+            },
+            "audio": "reading_urashima_extra_16"
           },
           {
             "text": "はこ を あけます。",

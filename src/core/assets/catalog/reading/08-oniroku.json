@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 8,
-    "minutes": 3,
+    "minutes": 5,
     "titles": {
       "en": "The Carpenter and Oniroku",
       "pt-BR": "O carpinteiro e Oniroku",
@@ -36,6 +36,24 @@
             "audio": "reading_oniroku_1"
           },
           {
+            "text": "{川:かわ} に はし が ありません。",
+            "translations": {
+              "pt-BR": "Não há ponte sobre o rio.",
+              "en": "There is no bridge across the river.",
+              "es": "No hay puente sobre el río."
+            },
+            "audio": "reading_oniroku_extra_1"
+          },
+          {
+            "text": "{子:こ}ども は ふね で がっこう に {行:い}きます。",
+            "translations": {
+              "pt-BR": "As crianças vão de barco à escola.",
+              "en": "The children go to school by boat.",
+              "es": "Los niños van en barco a la escuela."
+            },
+            "audio": "reading_oniroku_extra_2"
+          },
+          {
             "text": "むら の {人:ひと} が だいく に はし を たのみます。",
             "translations": {
               "en": "The villagers ask a carpenter for a bridge.",
@@ -43,6 +61,24 @@
               "es": "La gente del pueblo le pide un puente a un carpintero."
             },
             "audio": "reading_oniroku_2"
+          },
+          {
+            "text": "だいく は まいにち {川:かわ} を みます。",
+            "translations": {
+              "pt-BR": "Todo dia o carpinteiro observa o rio.",
+              "en": "The carpenter watches the river every day.",
+              "es": "El carpintero observa el río todos los días."
+            },
+            "audio": "reading_oniroku_extra_3"
+          },
+          {
+            "text": "「どう しましょう。」",
+            "translations": {
+              "pt-BR": "“O que vou fazer?”",
+              "en": "“What shall I do?”",
+              "es": "«¿Qué voy a hacer?»"
+            },
+            "audio": "reading_oniroku_extra_4"
           },
           {
             "text": "おに が {川:かわ} から でます。",
@@ -54,6 +90,15 @@
             "audio": "reading_oniroku_3"
           },
           {
+            "text": "「わたし が はし を つくります。」",
+            "translations": {
+              "pt-BR": "“Eu construo a ponte.”",
+              "en": "“I’ll build the bridge.”",
+              "es": "«Yo construiré el puente»."
+            },
+            "audio": "reading_oniroku_extra_5"
+          },
+          {
             "text": "おに は はし を つくります。",
             "translations": {
               "en": "The ogre builds the bridge.",
@@ -63,6 +108,15 @@
             "audio": "reading_oniroku_4"
           },
           {
+            "text": "むら の {人:ひと} は とても よろこびます。",
+            "translations": {
+              "pt-BR": "Os moradores ficam muito felizes.",
+              "en": "The villagers are delighted.",
+              "es": "Los vecinos se alegran mucho."
+            },
+            "audio": "reading_oniroku_extra_6"
+          },
+          {
             "text": "でも おに は だいく の {目:め} が ほしい です。",
             "translations": {
               "en": "But the ogre wants the carpenter’s eyes.",
@@ -70,6 +124,15 @@
               "es": "Pero el ogro quiere los ojos del carpintero."
             },
             "audio": "reading_oniroku_5"
+          },
+          {
+            "text": "「まって ください！」",
+            "translations": {
+              "pt-BR": "“Espere, por favor!”",
+              "en": "“Please wait!”",
+              "es": "«¡Espere, por favor!»"
+            },
+            "audio": "reading_oniroku_extra_7"
           }
         ],
         "image": "assets/images/stories/oniroku_1.webp",
@@ -91,6 +154,24 @@
             "audio": "reading_oniroku_6"
           },
           {
+            "text": "だいく は ひとり で {山:やま} に {行:い}きます。",
+            "translations": {
+              "pt-BR": "O carpinteiro vai sozinho até a montanha.",
+              "en": "The carpenter goes up the mountain alone.",
+              "es": "El carpintero va solo a la montaña."
+            },
+            "audio": "reading_oniroku_extra_8"
+          },
+          {
+            "text": "うた が きこえます。",
+            "translations": {
+              "pt-BR": "Ele ouve uma canção.",
+              "en": "He hears a song.",
+              "es": "Oye una canción."
+            },
+            "audio": "reading_oniroku_extra_9"
+          },
+          {
             "text": "{山:やま} で {子:こ}ども が おにろく の うた を うたいます。",
             "translations": {
               "en": "In the mountains, children sing a song about Oniroku.",
@@ -98,6 +179,24 @@
               "es": "En la montaña, unos niños cantan una canción sobre Oniroku."
             },
             "audio": "reading_oniroku_7"
+          },
+          {
+            "text": "「おにろく、 おにろく、 はし を つくります。」",
+            "translations": {
+              "pt-BR": "“Oniroku, Oniroku, faz uma ponte!”",
+              "en": "“Oniroku, Oniroku, building a bridge!”",
+              "es": "«¡Oniroku, Oniroku, construye un puente!»"
+            },
+            "audio": "reading_oniroku_extra_10"
+          },
+          {
+            "text": "だいく は いそいで {川:かわ} に かえります。",
+            "translations": {
+              "pt-BR": "O carpinteiro corre de volta ao rio.",
+              "en": "The carpenter hurries back to the river.",
+              "es": "El carpintero vuelve deprisa al río."
+            },
+            "audio": "reading_oniroku_extra_11"
           },
           {
             "text": "だいく は おにろく の なまえ を よびます。",
@@ -116,6 +215,15 @@
               "es": "El ogro desaparece."
             },
             "audio": "reading_oniroku_9"
+          },
+          {
+            "text": "いま は {子:こ}ども も はし を わたります。",
+            "translations": {
+              "pt-BR": "Agora até as crianças atravessam a ponte.",
+              "en": "Now even the children cross the bridge.",
+              "es": "Ahora hasta los niños cruzan el puente."
+            },
+            "audio": "reading_oniroku_extra_12"
           }
         ],
         "image": "assets/images/stories/oniroku_2.webp",

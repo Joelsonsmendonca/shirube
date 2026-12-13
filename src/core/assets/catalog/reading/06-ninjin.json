@@ -6,7 +6,7 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 6,
-    "minutes": 2,
+    "minutes": 5,
     "titles": {
       "en": "Carrot, Burdock and Radish",
       "pt-BR": "Cenoura, bardana e nabo",
@@ -27,6 +27,24 @@
       {
         "lines": [
           {
+            "text": "きょう は とても さむい です。",
+            "translations": {
+              "pt-BR": "Hoje está muito frio.",
+              "en": "It is very cold today.",
+              "es": "Hoy hace mucho frío."
+            },
+            "audio": "reading_ninjin_extra_1"
+          },
+          {
+            "text": "「おふろ に {行:い}きましょう。」",
+            "translations": {
+              "pt-BR": "“Vamos tomar um banho?”",
+              "en": "“Let’s take a bath.”",
+              "es": "«Vamos a darnos un baño»."
+            },
+            "audio": "reading_ninjin_extra_2"
+          },
+          {
             "text": "にんじん と ごぼう と だいこん が おふろ に {行:い}きます。",
             "translations": {
               "en": "The carrot, the burdock and the radish go to the bath.",
@@ -34,6 +52,15 @@
               "es": "La zanahoria, la bardana y el rábano van al baño."
             },
             "audio": "reading_ninjin_1"
+          },
+          {
+            "text": "みんな の あし は くろい です。",
+            "translations": {
+              "pt-BR": "Os pés dos três estão pretos de sujeira.",
+              "en": "All three have dirty black feet.",
+              "es": "Los tres tienen los pies negros de suciedad."
+            },
+            "audio": "reading_ninjin_extra_3"
           },
           {
             "text": "おふろ の おゆ は とても あつい です。",
@@ -45,6 +72,24 @@
             "audio": "reading_ninjin_2"
           },
           {
+            "text": "ごぼう は あし を おゆ に いれます。",
+            "translations": {
+              "pt-BR": "A bardana põe um pé na água.",
+              "en": "The burdock dips a foot in the water.",
+              "es": "La bardana mete un pie en el agua."
+            },
+            "audio": "reading_ninjin_extra_4"
+          },
+          {
+            "text": "「あつい、 あつい！」",
+            "translations": {
+              "pt-BR": "“Ai, que quente!”",
+              "en": "“Hot, hot!”",
+              "es": "«¡Quema, quema!»"
+            },
+            "audio": "reading_ninjin_extra_5"
+          },
+          {
             "text": "ごぼう は おふろ に はいりません。",
             "translations": {
               "en": "The burdock does not get in the bath.",
@@ -52,6 +97,15 @@
               "es": "La bardana no entra en el baño."
             },
             "audio": "reading_ninjin_3"
+          },
+          {
+            "text": "「わたし は ここ で まちます。」",
+            "translations": {
+              "pt-BR": "“Vou esperar aqui.”",
+              "en": "“I’ll wait here.”",
+              "es": "«Voy a esperar aquí»."
+            },
+            "audio": "reading_ninjin_extra_6"
           }
         ],
         "image": "assets/images/stories/ninjin_1.webp",
@@ -73,6 +127,15 @@
             "audio": "reading_ninjin_4"
           },
           {
+            "text": "「いい おゆ です。」",
+            "translations": {
+              "pt-BR": "“Que banho gostoso!”",
+              "en": "“The water feels lovely.”",
+              "es": "«¡Qué bien se está en el agua!»"
+            },
+            "audio": "reading_ninjin_extra_7"
+          },
+          {
             "text": "にんじん は {赤:あか}く なります。",
             "translations": {
               "en": "The carrot turns red.",
@@ -80,6 +143,24 @@
               "es": "La zanahoria se pone roja."
             },
             "audio": "reading_ninjin_5"
+          },
+          {
+            "text": "だいこん は にんじん の かお を みます。",
+            "translations": {
+              "pt-BR": "O nabo olha para o rosto da cenoura.",
+              "en": "The radish looks at the carrot’s face.",
+              "es": "El nabo mira la cara de la zanahoria."
+            },
+            "audio": "reading_ninjin_extra_8"
+          },
+          {
+            "text": "「かお も みみ も {赤:あか}い です！」",
+            "translations": {
+              "pt-BR": "“Até o rosto e as orelhas estão vermelhos!”",
+              "en": "“Even your face and ears are red!”",
+              "es": "«¡Hasta la cara y las orejas están rojas!»"
+            },
+            "audio": "reading_ninjin_extra_9"
           },
           {
             "text": "だいこん は からだ を よく あらいます。",
@@ -98,6 +179,24 @@
               "es": "El rábano se pone blanco."
             },
             "audio": "reading_ninjin_7"
+          },
+          {
+            "text": "「ごぼう も いっしょに はいりましょう。」",
+            "translations": {
+              "pt-BR": "“Bardana, venha tomar banho com a gente!”",
+              "en": "“Come join us in the bath, Burdock!”",
+              "es": "«¡Bardana, ven a bañarte con nosotros!»"
+            },
+            "audio": "reading_ninjin_extra_10"
+          },
+          {
+            "text": "「いいえ、 ありがとう。」",
+            "translations": {
+              "pt-BR": "“Não, obrigada.”",
+              "en": "“No, thank you.”",
+              "es": "«No, gracias»."
+            },
+            "audio": "reading_ninjin_extra_11"
           },
           {
             "text": "ごぼう は いま も くろい です。",

@@ -6,7 +6,7 @@
     "level": "pre-n5",
     "readingLevel": 1,
     "order": 2,
-    "minutes": 2,
+    "minutes": 3,
     "after": "katakana",
     "titles": {
       "en": "What I eat",
@@ -46,6 +46,15 @@
             }
           },
           {
+            "text": "パン に たまご を のせます。",
+            "translations": {
+              "pt-BR": "Ponho um ovo sobre o pão.",
+              "en": "I put an egg on my bread.",
+              "es": "Pongo un huevo sobre el pan."
+            },
+            "audio": "reading_what_i_eat_extra_1"
+          },
+          {
             "text": "ひる は パスタ と サラダ です。",
             "audio": "reading_what_i_eat_3",
             "translations": {
@@ -55,6 +64,24 @@
             }
           },
           {
+            "text": "サラダ に トマト が あります。",
+            "translations": {
+              "pt-BR": "Tem tomate na salada.",
+              "en": "There are tomatoes in the salad.",
+              "es": "Hay tomate en la ensalada."
+            },
+            "audio": "reading_what_i_eat_extra_2"
+          },
+          {
+            "text": "トマト は きらい です。",
+            "translations": {
+              "pt-BR": "Não gosto de tomate.",
+              "en": "I don’t like tomatoes.",
+              "es": "No me gusta el tomate."
+            },
+            "audio": "reading_what_i_eat_extra_3"
+          },
+          {
             "text": "よる は ピザ を たべます。",
             "audio": "reading_what_i_eat_4",
             "translations": {
@@ -62,6 +89,24 @@
               "pt-BR": "À noite eu como pizza.",
               "es": "Por la noche como pizza."
             }
+          },
+          {
+            "text": "ピザ の うえ に も トマト が あります！",
+            "translations": {
+              "pt-BR": "Tem tomate até em cima da pizza!",
+              "en": "There are tomatoes on the pizza too!",
+              "es": "¡También hay tomate encima de la pizza!"
+            },
+            "audio": "reading_what_i_eat_extra_4"
+          },
+          {
+            "text": "でも、 ピザ の トマト は すき です。",
+            "translations": {
+              "pt-BR": "Mas de tomate na pizza eu gosto.",
+              "en": "But I like tomatoes on pizza.",
+              "es": "Pero me gusta el tomate de la pizza."
+            },
+            "audio": "reading_what_i_eat_extra_5"
           },
           {
             "text": "バナナ が いちばん すき です。",
