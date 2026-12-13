@@ -9,9 +9,55 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 
+import 'package:shirube_core/shirube_core.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
 import 'support/test_content.dart';
 
 void main() {
+  test('v3 upgrade retains progress and saved words survive stale sync',
+      () async {
+    final tmp = Directory.systemTemp.createTempSync('shirube_upgrade_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final path = p.join(tmp.path, 'legacy.db');
+    sqfliteFfiInit();
+    final db = await databaseFactoryFfi.openDatabase(path);
+    await db.execute(
+        'CREATE TABLE batch_progress(batch_id TEXT PRIMARY KEY, completed INTEGER)');
+    await db.execute("INSERT INTO batch_progress VALUES ('legacy',1)");
+    await db.execute('CREATE TABLE prefs(key TEXT PRIMARY KEY,value TEXT)');
+    await db.execute('CREATE TABLE anki_exports(item_id TEXT PRIMARY KEY)');
+    await db.execute('CREATE TABLE reviews(review_id TEXT PRIMARY KEY)');
+    await db.execute('CREATE TABLE custom_mnemonics(item_id TEXT PRIMARY KEY)');
+    await db.setVersion(3);
+    await db.close();
+    final store = await SqliteLocalStore.open(overridePath: path);
+    final state = await store.loadState();
+    expect(state.completedBatchIds, contains('legacy'));
+    expect(state.savedWords, isEmpty);
+    final controller = AppController(
+        content: testContent(),
+        store: store,
+        audio: NoopAudioService(),
+        reminders: NoopReminderService(),
+        vault: MemorySecureVault());
+    addTearDown(controller.dispose);
+    await controller.initialize();
+    final word = controller.content.allWords
+        .firstWhere((w) => !controller.content.words.any((c) => c.id == w.id));
+    await controller.saveWord(word);
+    final snapshot = controller.buildLocalSyncPayload();
+    await controller.removeSavedWord(word.id);
+    await controller.applyLocalSyncPayload(snapshot);
+    expect(controller.savedWords.single.removed, isTrue);
+    await controller.saveWord(word);
+    expect(
+        controller.reviewTasks.whereType<WordTask>().single.word.id, word.id);
+    expect(controller.pendingAnkiNotes.single.itemId, word.id);
+    await controller.importBackupJson(controller.exportBackupJson());
+    expect(controller.savedWords.single.wordId, word.id);
+  });
+
   group('Backup export/import preserves winding path progress (SQLite)', () {
     test('round-trips completed batches and mastered scripts through SQLite',
         () async {

@@ -67,6 +67,50 @@ class AppController extends ChangeNotifier {
   bool _followSystemTheme = false;
   bool _stylusOnly = false;
   bool _leftHanded = false;
+  FuriganaMode _furigana = FuriganaMode.all;
+  int _readerSize = 1;
+  bool? _readerRomaji;
+  FuriganaMode get furigana => _furigana;
+  int get readerSize => _readerSize;
+  bool get hiraganaComplete => progress.studyPath.stages
+      .firstWhere((s) => s.kind == StudyStageKind.hiragana)
+      .completed;
+  bool get readerRomaji => _readerRomaji ?? !hiraganaComplete;
+  Map<String, int> _readerScenes = {};
+  int sceneFor(GrammarLesson lesson) {
+    final scene = _readerScenes[lesson.id] ?? 0;
+    return scene >= 0 && scene < lesson.scenes.length ? scene : 0;
+  }
+
+  Future<void> rememberScene(GrammarLesson lesson, int scene) async {
+    if (sceneFor(lesson) == scene) return;
+    await _store.savePref('scene.${lesson.id}', scene.toString());
+    _readerScenes[lesson.id] = scene;
+    notifyListeners();
+  }
+
+  Future<void> setFurigana(FuriganaMode mode) async {
+    await _store.savePref('furigana', mode.name);
+    _furigana = mode;
+    notifyListeners();
+  }
+
+  Future<void> setReaderSize(int size) async {
+    final value = size.clamp(0, 3);
+    await _store.savePref('readerSize', value.toString());
+    _readerSize = value;
+    notifyListeners();
+  }
+
+  Future<void> setReaderRomaji(bool value) async {
+    await _store.savePref('readerRomaji', value.toString());
+    _readerRomaji = value;
+    notifyListeners();
+  }
+
+  Future<bool> narrate(String id) => _audio.narrate(id);
+  Future<void> stopNarration() => _audio.stopNarration();
+
   bool _audioSlow = false;
   Set<String> _masteredScripts = const <String>{};
   List<SavedNotebookPage> _savedNotebookPages = const <SavedNotebookPage>[];
@@ -93,6 +137,8 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> openNoteSource(CulturalNote note) => _links.open(note.sourceUrl);
+
   Future<void> openPlaylist() async {
     final url = playlistUrl;
     if (url == null) return;
@@ -106,6 +152,7 @@ class AppController extends ChangeNotifier {
     unlockedBatchIds: const <String>{'ja:hiragana:row_a'},
   );
   List<ReviewEvent> _reviews = const <ReviewEvent>[];
+  List<SavedWordEntry> _savedWords = const <SavedWordEntry>[];
   Map<String, FsrsCard> _cards = const <String, FsrsCard>{};
   List<CustomMnemonicEntry> _customMnemonics = const <CustomMnemonicEntry>[];
   Set<String> _exportedAnkiIds = const <String>{};
@@ -123,6 +170,7 @@ class AppController extends ChangeNotifier {
   double get audioPlaybackRate => _audioSlow ? 0.75 : 1.0;
   Set<String> get masteredScripts => _masteredScripts;
   List<SavedNotebookPage> get savedNotebookPages => _savedNotebookPages;
+  List<SavedWordEntry> get savedWords => _savedWords;
   bool isScriptMastered(String script) => _masteredScripts.contains(script);
   bool get reminderEnabled => _reminderEnabled;
   int get reminderHour => _reminderHour;
@@ -208,6 +256,7 @@ class AppController extends ChangeNotifier {
         batchesPerDay: _batchesPerDay,
         writingOnly: _writingOnly,
         masteredScripts: _masteredScripts,
+        savedWords: _savedWords,
       );
 
   StreakSummary get streak => progress.streak;
@@ -225,7 +274,8 @@ class AppController extends ChangeNotifier {
       learnedItems: p.learnedItems,
       cards: _cards,
       reviews: _reviews,
-      words: content.words,
+      words: p.reviewWords,
+      savedWords: _savedWords,
       lessons: <GrammarLesson>[...content.lessons, ...content.writingLessons],
       today: todayLocal,
       writingOnly: _writingOnly && filter == ReviewCategoryFilter.all,
@@ -240,7 +290,8 @@ class AppController extends ChangeNotifier {
     return ReviewPlan.weakPoints(
       learnedItems: p.learnedItems,
       cards: _cards,
-      words: content.words,
+      words: p.reviewWords,
+      savedWords: _savedWords,
       distractorPool: catalog.items,
       includeRecognition: !_writingOnly,
       limit: limit,
@@ -368,6 +419,47 @@ class AppController extends ChangeNotifier {
           itemId: word.id,
           rating: correct ? FsrsRating.good : FsrsRating.again);
 
+  Future<void> saveWord(WordEntry word, {String? sourceReadingId}) async {
+    final existing = _savedWords.where((entry) => entry.wordId == word.id);
+    if (existing.isNotEmpty && !existing.first.removed) return;
+    final now = _clock();
+    final entry = SavedWordEntry(
+      wordId: word.id,
+      savedLocalDate: CivilDate.fromLocalDateTime(now),
+      updatedAtUtc: now.toUtc(),
+      sourceReadingId: sourceReadingId,
+    );
+    await _store.saveSavedWord(entry);
+    _savedWords = <SavedWordEntry>[
+      for (final saved in _savedWords)
+        if (saved.wordId != word.id) saved,
+      entry,
+    ];
+    notifyListeners();
+  }
+
+  Future<void> removeSavedWord(String wordId) async {
+    final index = _savedWords.indexWhere(
+      (entry) => entry.wordId == wordId && !entry.removed,
+    );
+    if (index == -1) return;
+    final current = _savedWords[index];
+    final entry = SavedWordEntry(
+      wordId: current.wordId,
+      savedLocalDate: current.savedLocalDate,
+      updatedAtUtc: _clock().toUtc(),
+      removed: true,
+      sourceReadingId: current.sourceReadingId,
+    );
+    await _store.saveSavedWord(entry);
+    _savedWords = <SavedWordEntry>[
+      for (final saved in _savedWords)
+        if (saved.wordId != wordId) saved,
+      entry,
+    ];
+    notifyListeners();
+  }
+
   Future<void> recordWordPracticeCompleted(
     WordEntry word, {
     required bool hadMistake,
@@ -420,7 +512,7 @@ class AppController extends ChangeNotifier {
       alreadyExportedIds: _exportedAnkiIds,
     );
     final wordNotes = AnkiExportCodec.buildNotesForWords(
-      words: unlockedMiniWords,
+      words: progress.exportableWords,
       locale: _uiLocale,
       alreadyExportedIds: _exportedAnkiIds,
     );
@@ -428,7 +520,7 @@ class AppController extends ChangeNotifier {
   }
 
   int get totalExportableAnkiCount =>
-      learnedStudyItems.length + unlockedMiniWords.length;
+      learnedStudyItems.length + progress.exportableWords.length;
 
   Set<String> get knownSymbols => progress.knownSymbols;
 
@@ -466,12 +558,17 @@ class AppController extends ChangeNotifier {
       completedBatchIds: state.completedBatchIds,
     );
     _customMnemonics = state.customMnemonics;
+    _savedWords = state.savedWords;
     _exportedAnkiIds = state.exportedAnkiIds;
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
     _writingOnly = state.writingOnly;
     _leftHanded = state.leftHanded;
+    _furigana = state.furigana;
+    _readerScenes = state.readerScenes;
+    _readerSize = state.readerSize;
+    _readerRomaji = state.readerRomaji;
     _audioSlow = state.audioSlow;
     await _audio.setPlaybackRate(audioPlaybackRate);
     _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
@@ -742,6 +839,7 @@ class AppController extends ChangeNotifier {
       completedBatchIds: _batchProgress.completedBatchIds.toList(),
       reviews: _reviews,
       customMnemonics: _customMnemonics,
+      savedWords: _savedWords,
     );
   }
 
@@ -813,12 +911,17 @@ class AppController extends ChangeNotifier {
       masteredScripts: _masteredScripts.toList(),
       customMnemonics: mnemonicsMap,
       reviews: _reviews,
+      savedWords: _savedWords,
     );
     return encodePrettyBackup(backup);
   }
 
   Future<void> importBackupJson(String rawJson) async {
     var validated = BackupCodec.decode(rawJson);
+    BackupCodec.validateKnownSavedWords(
+      validated,
+      content.allWords.map((word) => word.id).toSet(),
+    );
     if (validated.schemaVersion == 1 && validated.completedBatchIds.isEmpty) {
       validated = validated.withCompletedBatchIds(
         validated.inferLegacyCompletedBatchIds(catalog),
@@ -916,7 +1019,7 @@ class AppController extends ChangeNotifier {
               customMnemonics: _customMnemonicMapForLocale(),
             ),
             ...AnkiExportCodec.buildNotesForWords(
-              words: unlockedMiniWords,
+              words: progress.exportableWords,
               locale: _uiLocale,
             ),
           ];

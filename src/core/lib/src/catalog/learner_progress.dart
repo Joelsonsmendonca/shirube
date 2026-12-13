@@ -2,6 +2,7 @@ import '../srs/civil_date.dart';
 import '../srs/daily_goal.dart';
 import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
+import '../srs/saved_words.dart';
 import '../srs/streak_calculator.dart';
 import 'grammar_progress.dart';
 import 'kana_coverage.dart';
@@ -25,8 +26,10 @@ class LearnerProgress {
     required this.batchesPerDay,
     this.writingOnly = false,
     Set<String> masteredScripts = const <String>{},
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
   })  : completedBatchIds = Set<String>.unmodifiable(completedBatchIds),
-        masteredScripts = Set<String>.unmodifiable(masteredScripts);
+        masteredScripts = Set<String>.unmodifiable(masteredScripts),
+        savedWords = List<SavedWordEntry>.unmodifiable(savedWords);
 
   factory LearnerProgress.fromReviews({
     required StudyCatalog catalog,
@@ -37,6 +40,7 @@ class LearnerProgress {
     required int batchesPerDay,
     bool writingOnly = false,
     Set<String> masteredScripts = const <String>{},
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
   }) {
     final merged = SyncReducer.mergeLogs(reviews, const <ReviewEvent>[]);
     return LearnerProgress(
@@ -49,6 +53,7 @@ class LearnerProgress {
       batchesPerDay: batchesPerDay,
       writingOnly: writingOnly,
       masteredScripts: masteredScripts,
+      savedWords: savedWords,
     );
   }
 
@@ -70,6 +75,7 @@ class LearnerProgress {
   /// Scripts the learner marked as already known (directly or via placement
   /// quiz), unlocking Kanji and words without blocking practice later.
   final Set<String> masteredScripts;
+  final List<SavedWordEntry> savedWords;
 
   late final Map<String, StudyItem> _itemsById = <String, StudyItem>{
     for (final item in catalog.items) item.id: item,
@@ -151,11 +157,57 @@ class LearnerProgress {
     reviews: reviews,
   );
 
+  late final Map<String, TokenStudyHighlight> wordHighlights = () {
+    final states = <String, TokenStudyHighlight>{};
+    for (final review in reviews) {
+      states[review.itemId] = review.rating == FsrsRating.again
+          ? TokenStudyHighlight.missed
+          : TokenStudyHighlight.studying;
+    }
+    for (final entry in savedWords) {
+      if (entry.removed) {
+        states.remove(entry.wordId);
+      } else {
+        states.putIfAbsent(entry.wordId, () => TokenStudyHighlight.studying);
+      }
+    }
+    return Map<String, TokenStudyHighlight>.unmodifiable(states);
+  }();
+
+  WordExample? _sourceExample(SavedWordEntry entry) {
+    for (final story in content.readings) {
+      if (story.id != entry.sourceReadingId) continue;
+      for (final line in story.examples) {
+        if (line.tokens.any((t) => t.wordId == entry.wordId)) {
+          return line.asWordExample();
+        }
+      }
+    }
+    return null;
+  }
+
+  late final List<WordEntry> reviewWords = {
+    for (final word in [...content.allWords, ...savedVocabulary]) word.id: word,
+  }.values.toList();
+
+  late final List<WordEntry> savedVocabulary = [
+    for (final entry in savedWords)
+      if (!entry.removed &&
+          content.readingVocab[entry.wordId]?.isSaveable == true)
+        content.readingVocab[entry.wordId]!
+            .toWordEntry(contextExample: _sourceExample(entry)),
+  ];
+
+  late final List<WordEntry> exportableWords = {
+    for (final word in [...unlockedWords, ...savedVocabulary]) word.id: word,
+  }.values.toList();
+
   late final ReviewPlan reviewPlan = ReviewPlan.build(
     learnedItems: learnedItems,
     cards: cards,
     reviews: reviews,
-    words: content.words,
+    words: reviewWords,
+    savedWords: savedWords,
     lessons: <GrammarLesson>[...content.lessons, ...content.writingLessons],
     today: today,
     writingOnly: writingOnly,

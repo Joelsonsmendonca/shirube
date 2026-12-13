@@ -93,7 +93,7 @@ class WordPracticeSession {
           seed: seed,
         ),
       ),
-      if (WordDrill.morae(word.text).length >= 2)
+      if (WordDrill.moraeForWord(word).length >= 2)
         WordDrillStep(
           word,
           WordDrill.ofKind(
@@ -148,7 +148,7 @@ class WordPracticeSession {
           ),
         ),
       for (var i = 0; i < selected.length; i++)
-        if (WordDrill.morae(selected[i].text).length >= 2)
+        if (WordDrill.moraeForWord(selected[i]).length >= 2)
           WordDrillStep(
             selected[i],
             WordDrill.ofKind(

@@ -7,6 +7,7 @@ import '../errors/domain_error.dart';
 import '../srs/civil_date.dart';
 import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
+import '../srs/saved_words.dart';
 
 /// Ephemeral 6-digit PIN guard with lockout and idle expiration for local sync sessions.
 class PinGuard {
@@ -128,13 +129,15 @@ class LocalSyncPayload {
     required List<String> completedBatchIds,
     required List<ReviewEvent> reviews,
     required List<CustomMnemonicEntry> customMnemonics,
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
   })  : unlockedBatchIds = List<String>.unmodifiable(unlockedBatchIds),
         completedBatchIds = List<String>.unmodifiable(completedBatchIds),
         reviews = List<ReviewEvent>.unmodifiable(reviews),
         customMnemonics =
-            List<CustomMnemonicEntry>.unmodifiable(customMnemonics);
+            List<CustomMnemonicEntry>.unmodifiable(customMnemonics),
+        savedWords = List<SavedWordEntry>.unmodifiable(savedWords);
 
-  static const int currentProtocolVersion = 1;
+  static const int currentProtocolVersion = 2;
   static const int defaultPort = 45821;
   static const Duration defaultTimeout = Duration(seconds: 8);
 
@@ -149,6 +152,7 @@ class LocalSyncPayload {
     'completedBatchIds',
     'reviews',
     'customMnemonics',
+    'savedWords',
   };
 
   static const Set<String> _allowedReviewKeys = <String>{
@@ -174,6 +178,7 @@ class LocalSyncPayload {
   final List<String> completedBatchIds;
   final List<ReviewEvent> reviews;
   final List<CustomMnemonicEntry> customMnemonics;
+  final List<SavedWordEntry> savedWords;
 
   String encodeJson() {
     return jsonEncode(<String, Object?>{
@@ -184,6 +189,8 @@ class LocalSyncPayload {
       'completedBatchIds': completedBatchIds,
       'reviews': reviews.map((r) => r.toJson()).toList(),
       'customMnemonics': customMnemonics.map((m) => m.toJson()).toList(),
+      if (protocolVersion >= 2)
+        'savedWords': savedWords.map((s) => s.toJson()).toList(),
     });
   }
 
@@ -244,6 +251,21 @@ class LocalSyncPayload {
     final mnemonics = <CustomMnemonicEntry>[
       for (final raw in mnemonicsRaw) _parseMnemonic(raw),
     ];
+    final savedRaw = parsed['savedWords'];
+    final savedWords = <SavedWordEntry>[];
+    if (version == 2 && savedRaw is! List<Object?>) {
+      throw const DomainError(
+          'SYNC_INVALID_FIELD', <String, Object?>{'field': 'savedWords'});
+    }
+    if (savedRaw != null) {
+      if (version < 2 || savedRaw is! List<Object?>) {
+        throw const DomainError(
+            'SYNC_INVALID_FIELD', <String, Object?>{'field': 'savedWords'});
+      }
+      for (final raw in savedRaw) {
+        savedWords.add(_parseSavedWord(raw));
+      }
+    }
 
     return LocalSyncPayload(
       protocolVersion: version,
@@ -253,8 +275,16 @@ class LocalSyncPayload {
       completedBatchIds: completedRaw.cast<String>(),
       reviews: reviews,
       customMnemonics: mnemonics,
+      savedWords: savedWords,
     );
   }
+
+  static SavedWordEntry _parseSavedWord(Object? raw) =>
+      SavedWordEntry.parseJson(
+        raw,
+        unknownFieldCode: 'SYNC_UNKNOWN_FIELD',
+        invalidFieldCode: 'SYNC_INVALID_FIELD',
+      );
 
   static ReviewEvent _parseReview(Object? raw) {
     if (raw is! Map<String, Object?>) {
@@ -382,6 +412,8 @@ class LocalSyncEngine {
       ..sort((a, b) =>
           '${a.itemId}|${a.locale}'.compareTo('${b.itemId}|${b.locale}'));
 
+    final mergedSavedWords =
+        SavedWordsMerger.merge(local.savedWords, remote.savedWords);
     return LocalSyncPayload(
       protocolVersion: LocalSyncPayload.currentProtocolVersion,
       deviceId: local.deviceId,
@@ -390,6 +422,7 @@ class LocalSyncEngine {
       completedBatchIds: completed,
       reviews: mergedReviews,
       customMnemonics: mergedMnemonics,
+      savedWords: mergedSavedWords,
     );
   }
 }

@@ -38,6 +38,7 @@ export 'src/srs/daily_goal.dart';
 export 'src/srs/fsrs.dart';
 export 'src/srs/review_forecast.dart';
 export 'src/srs/review_log.dart';
+export 'src/srs/saved_words.dart';
 export 'src/srs/streak_calculator.dart';
 export 'src/stroke/kanjivg_parser.dart';
 export 'src/stroke/point.dart';

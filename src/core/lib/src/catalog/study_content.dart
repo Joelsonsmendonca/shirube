@@ -180,12 +180,7 @@ class StudyContent {
         for (final token in line.tokens) {
           final id = token.wordId;
           if (id == null || firstContext.containsKey(id)) continue;
-          firstContext[id] = WordExample(
-            sentence: line.sentence,
-            reading: line.tokens.map((t) => t.reading ?? t.surface).join(' '),
-            translations: line.translations,
-            audio: line.audio,
-          );
+          firstContext[id] = line.asWordExample();
         }
       }
     }

@@ -182,6 +182,20 @@ class LocalSyncService {
       if (response.statusCode == 410) {
         throw const DomainError('SYNC_PIN_EXPIRED');
       }
+      if (response.statusCode == 400) {
+        final Object? error;
+        try {
+          error = jsonDecode(response.body);
+        } on FormatException {
+          throw const DomainError('SYNC_CORRUPT_JSON');
+        }
+        if (error is Map<String, Object?> &&
+            error.length == 1 &&
+            (error['code'] == 'SYNC_UNKNOWN_FIELD' ||
+                error['code'] == 'SYNC_UNSUPPORTED_VERSION')) {
+          throw const DomainError('SYNC_UNSUPPORTED_VERSION');
+        }
+      }
       if (response.statusCode != 200) {
         throw DomainError('SYNC_HTTP_ERROR', <String, Object?>{
           'status': response.statusCode,

@@ -188,6 +188,7 @@ class WordEntry {
     required this.text,
     required this.reading,
     required this.translations,
+    this.kana,
     this.example,
   });
 
@@ -197,6 +198,7 @@ class WordEntry {
   final String text;
   final String reading;
   final Map<String, String> translations;
+  final String? kana;
   final WordExample? example;
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
@@ -319,6 +321,7 @@ class StoryVocabEntry {
         script: RubyText.containsKanji(surface) ? 'kanji' : 'hiragana',
         text: surface,
         reading: romaji,
+        kana: kana,
         translations: translations,
         example: contextExample ?? example,
       );
@@ -392,6 +395,13 @@ class GrammarExample {
 
   /// Names assets/audio/sentence_<audio>.mp3.
   final String audio;
+
+  WordExample asWordExample() => WordExample(
+        sentence: sentence,
+        reading: tokens.map((t) => t.reading ?? t.surface).join(' '),
+        translations: translations,
+        audio: audio,
+      );
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(translations, locale, fallbackLocale);

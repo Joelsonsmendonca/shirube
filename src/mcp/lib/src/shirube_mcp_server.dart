@@ -59,6 +59,12 @@ base class ShirubeMcpServer extends MCPServer
       (r) => r.unlockedContent(),
     );
     _tool(
+      'suggest_next_reading',
+      'Next reading',
+      'Suggest an unfinished story and list saved vocabulary.',
+      (r) => r.readingSuggestions(),
+    );
+    _tool(
       'get_daily_goal',
       'Daily goal',
       "Today's goal: due reviews and new items to learn.",

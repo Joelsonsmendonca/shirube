@@ -7,6 +7,8 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/exercise_view.dart';
+import '../widgets/saved_word_button.dart';
+import '../widgets/story_reader.dart';
 import 'ai_tutor_dialog.dart';
 
 const String _jp = 'NotoSerifJP';
@@ -16,10 +18,12 @@ class LessonPlayerScreen extends StatefulWidget {
     super.key,
     required this.controller,
     required this.lesson,
+    this.withoutHints = false,
   });
 
   final AppController controller;
   final GrammarLesson lesson;
+  final bool withoutHints;
 
   @override
   State<LessonPlayerScreen> createState() => _LessonPlayerScreenState();
@@ -28,7 +32,7 @@ class LessonPlayerScreen extends StatefulWidget {
 class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
   late final LessonSession _session = LessonSession(widget.lesson);
   GrammarToken? _token;
-  bool _translated = false;
+  final _reader = GlobalKey<StoryReaderState>();
   int _direction = 1;
   String? _playingAudioId;
   int _audioToken = 0;
@@ -76,23 +80,37 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
     if (_session.finished) return;
     if (_session.current is ExerciseScreen && _session.answered == null) return;
     unawaited(HapticFeedback.selectionClick());
+    _reader.currentState?.stop();
     setState(() {
       _direction = 1;
       _session.next();
       _token = null;
-      _translated = false;
     });
+    if (_session.finished && widget.lesson.kind == LessonKind.reading) {
+      unawaited(_clearScene());
+    }
     _maybeAutoPlayCurrent();
+  }
+
+  Future<void> _clearScene() async {
+    try {
+      await c.rememberScene(widget.lesson, 0);
+    } on Exception {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(c.t('reader.error'))));
+      }
+    }
   }
 
   void _previous() {
     if (!_session.canGoBack) return;
     unawaited(HapticFeedback.selectionClick());
+    _reader.currentState?.stop();
     setState(() {
       _direction = -1;
       _session.previous();
       _token = null;
-      _translated = false;
     });
     _maybeAutoPlayCurrent();
   }
@@ -245,46 +263,57 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
                           children: <Widget>[
                             _header(palette),
                             Expanded(
-                              child: SingleChildScrollView(
-                                padding:
-                                    const EdgeInsets.fromLTRB(24, 16, 24, 24),
-                                child: AnimatedSwitcher(
-                                  duration: disableAnim
-                                      ? Duration.zero
-                                      : const Duration(milliseconds: 180),
-                                  switchInCurve: Curves.easeOutCubic,
-                                  switchOutCurve: Curves.easeInCubic,
-                                  transitionBuilder: (child, anim) {
-                                    final slide = Tween<Offset>(
-                                      begin: Offset(0.03 * _direction, 0),
-                                      end: Offset.zero,
-                                    ).animate(anim);
-                                    return FadeTransition(
-                                      opacity: anim,
-                                      child: SlideTransition(
-                                        position: slide,
-                                        child: child,
-                                      ),
-                                    );
+                              child: NotificationListener<
+                                      ScrollEndNotification>(
+                                  onNotification: (event) {
+                                    if (event.depth == 0 &&
+                                        !_session.finished &&
+                                        _session.current is ReadingScreen) {
+                                      _reader.currentState
+                                          ?.rememberVisibleScene(event.metrics);
+                                    }
+                                    return false;
                                   },
-                                  child: KeyedSubtree(
-                                    key: ValueKey<int>(_session.position),
-                                    child: switch (_session.current) {
-                                      StepScreen(:final step) =>
-                                        _step(palette, step),
-                                      ExampleScreen(:final example) =>
-                                        _example(palette, example),
-                                      ReadingScreen(:final examples) =>
-                                        _reading(palette, examples),
-                                      ExerciseScreen(
-                                        :final exercise,
-                                        :final retry,
-                                      ) =>
-                                        _exercise(palette, exercise, retry),
-                                    },
-                                  ),
-                                ),
-                              ),
+                                  child: SingleChildScrollView(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        24, 16, 24, 24),
+                                    child: AnimatedSwitcher(
+                                      duration: disableAnim
+                                          ? Duration.zero
+                                          : const Duration(milliseconds: 180),
+                                      switchInCurve: Curves.easeOutCubic,
+                                      switchOutCurve: Curves.easeInCubic,
+                                      transitionBuilder: (child, anim) {
+                                        final slide = Tween<Offset>(
+                                          begin: Offset(0.03 * _direction, 0),
+                                          end: Offset.zero,
+                                        ).animate(anim);
+                                        return FadeTransition(
+                                          opacity: anim,
+                                          child: SlideTransition(
+                                            position: slide,
+                                            child: child,
+                                          ),
+                                        );
+                                      },
+                                      child: KeyedSubtree(
+                                        key: ValueKey<int>(_session.position),
+                                        child: switch (_session.current) {
+                                          StepScreen(:final step) =>
+                                            _step(palette, step),
+                                          ExampleScreen(:final example) =>
+                                            _example(palette, example),
+                                          ReadingScreen(:final examples) =>
+                                            _reading(palette, examples),
+                                          ExerciseScreen(
+                                            :final exercise,
+                                            :final retry,
+                                          ) =>
+                                            _exercise(palette, exercise, retry),
+                                        },
+                                      ),
+                                    ),
+                                  )),
                             ),
                             _footer(palette),
                           ],
@@ -436,22 +465,29 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
         ],
       );
 
-  // A fixed-height line, so nothing around it moves when a word is tapped.
   Widget _tokenLine(ShirubePalette palette) {
     final token = _token;
-    return SizedBox(
-      height: 52,
+    final kana = token?.kana;
+    final reading = widget.lesson.kind != LessonKind.reading
+        ? token?.reading
+        : kana != null && c.readerRomaji && token?.reading != null
+            ? kana == token!.surface
+                ? token.reading
+                : c.t('reader.both', {'kana': kana, 'romaji': token.reading!})
+            : kana;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
       child: Text(
         token == null
             ? c.t('lesson.tap_word')
-            : token.reading == null
+            : reading == null || reading == token.surface
                 ? c.t('lesson.word_meaning', <String, Object>{
                     'surface': token.surface,
                     'meaning': token.glossFor(c.uiLocale),
                   })
                 : c.t('lesson.word_reading', <String, Object>{
                     'surface': token.surface,
-                    'reading': token.reading!,
+                    'reading': reading,
                     'meaning': token.glossFor(c.uiLocale),
                   }),
         style: TextStyle(
@@ -478,59 +514,15 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
         ],
       );
 
-  /// The translation stays hidden until asked for, so the learner reads the
-  /// Japanese first; the tapped word shows in the footer, always in reach
-  /// however far the text is scrolled.
   Widget _reading(ShirubePalette palette, List<GrammarExample> examples) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(c.t('lesson.reading_hint'),
-              style: TextStyle(fontSize: 17, color: palette.inkSecondary)),
-          const SizedBox(height: 20),
-          for (final e in examples)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 18),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        _tokens(palette, e.tokens, size: 24),
-                        if (_translated) ...<Widget>[
-                          const SizedBox(height: 6),
-                          Text(e.translationFor(c.uiLocale),
-                              style: TextStyle(
-                                  fontSize: 15, color: palette.inkSecondary)),
-                        ],
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: c.t('lesson.listen'),
-                    onPressed: () => _playSentence(e.audio),
-                    icon: Icon(
-                      _playingAudioId == e.audio
-                          ? Icons.graphic_eq_rounded
-                          : Icons.volume_up_rounded,
-                      color: _playingAudioId == e.audio
-                          ? palette.accentIndigo
-                          : palette.inkSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          TextButton(
-            onPressed: () => setState(() => _translated = !_translated),
-            child: Text(c.t(_translated
-                ? 'lesson.hide_translation'
-                : 'lesson.show_translation')),
-          ),
-        ],
-      );
+      StoryReader(
+          key: _reader,
+          lesson: widget.lesson,
+          controller: c,
+          lines: examples,
+          selected: _token,
+          onSelect: (t) => setState(() => _token = t),
+          withoutHints: widget.withoutHints);
 
   Widget _exercise(
       ShirubePalette palette, LessonExercise exercise, bool retry) {
@@ -605,6 +597,12 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               _tokenLine(palette),
+              if (c.content.readingVocab[_token?.wordId] case final vocab?
+                  when vocab.isSaveable)
+                ListenableBuilder(
+                    listenable: c,
+                    builder: (_, __) => SavedWordButton(c, vocab.toWordEntry(),
+                        readingId: widget.lesson.id)),
               _navButtons(palette),
             ],
           ),
@@ -615,7 +613,11 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
 
   Widget _finished(ShirubePalette palette) {
     final total = widget.lesson.exercises.length;
-    return Padding(
+    final stories = c.content.readings;
+    final index = stories.indexWhere((story) => story.id == widget.lesson.id);
+    final next =
+        index >= 0 && index + 1 < stories.length ? stories[index + 1] : null;
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -641,6 +643,23 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
             }),
             style: TextStyle(fontSize: 17, color: palette.inkPrimary),
           ),
+          if (next != null)
+            TextButton(
+                onPressed: () => Navigator.of(context)
+                    .pushReplacement<void, void>(MaterialPageRoute<void>(
+                        builder: (_) =>
+                            LessonPlayerScreen(controller: c, lesson: next))),
+                child: Text(
+                    c.t('library.next', {'title': next.titleFor(c.uiLocale)}))),
+          if (widget.lesson.kind == LessonKind.reading)
+            TextButton(
+                onPressed: () => Navigator.of(context)
+                    .pushReplacement<void, void>(MaterialPageRoute<void>(
+                        builder: (_) => LessonPlayerScreen(
+                            controller: c,
+                            lesson: widget.lesson,
+                            withoutHints: true))),
+                child: Text(c.t('reader.reread'))),
           const SizedBox(height: 32),
           FilledButton(
             style:

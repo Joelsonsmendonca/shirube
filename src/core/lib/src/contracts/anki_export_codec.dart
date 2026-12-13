@@ -93,14 +93,21 @@ class AnkiExportCodec {
         AnkiNoteDraft(
           itemId: word.id,
           front: word.text,
-          reading: word.reading,
-          mnemonic: word.translationFor(locale),
+          reading: word.kana ?? word.reading,
+          mnemonic: _wordContext(word, locale),
           deckName: deckName,
           uniqueTag: uniqueTagForItem(word.id),
         ),
       );
     }
     return drafts;
+  }
+
+  static String _wordContext(WordEntry word, String locale) {
+    final translation = word.translationFor(locale);
+    final example = word.example?.sentence;
+    if (example == null || example.trim().isEmpty) return translation;
+    return '$translation — $example';
   }
 
   static String encodeTsv(

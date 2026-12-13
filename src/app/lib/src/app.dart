@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/grammar_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/mini_words_screen.dart';
+import 'screens/reading_library.dart';
 import 'screens/review_session_screen.dart';
 import 'screens/settings_screen.dart';
 import 'state/app_controller.dart';
@@ -71,10 +72,11 @@ class _ShirubeAppState extends State<ShirubeApp> {
                     final body = switch (_tabIndex) {
                       0 => HomeScreen(
                           controller: c,
-                          onOpenSettings: () => setState(() => _tabIndex = 3),
+                          onOpenSettings: () => setState(() => _tabIndex = 4),
                         ),
                       1 => MiniWordsScreen(controller: c),
                       2 => GrammarScreen(controller: c),
+                      3 => ReadingLibrary(controller: c),
                       _ => SettingsScreen(controller: c),
                     };
 
@@ -130,6 +132,15 @@ class _ShirubeAppState extends State<ShirubeApp> {
                                               ),
                                             ),
                                             NavigationRailDestination(
+                                                icon: const Icon(Icons
+                                                    .auto_stories_outlined),
+                                                selectedIcon: const Icon(
+                                                    Icons.auto_stories),
+                                                label: FittedBox(
+                                                    fit: BoxFit.scaleDown,
+                                                    child: Text(c.t(
+                                                        'lessons.reading_title')))),
+                                            NavigationRailDestination(
                                               icon: Badge(
                                                 isLabelVisible: hasUpdate,
                                                 child: const Icon(
@@ -183,6 +194,10 @@ class _ShirubeAppState extends State<ShirubeApp> {
                             selectedIcon: const Icon(Icons.school_rounded),
                             label: c.t('nav.grammar'),
                           ),
+                          NavigationDestination(
+                              icon: const Icon(Icons.auto_stories_outlined),
+                              selectedIcon: const Icon(Icons.auto_stories),
+                              label: c.t('lessons.reading_title')),
                           NavigationDestination(
                             icon: Badge(
                               isLabelVisible: hasUpdate,
