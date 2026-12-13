@@ -257,6 +257,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. CiNii",
       "sourceUrl": "https://cir.nii.ac.jp/crid/1130000796265944960",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Imagine três legumes entrando num banho muito quente. Qual deles vai desistir primeiro?",
+        "en": "Picture three vegetables facing a very hot bath. Which one will give up first?",
+        "es": "Imagina tres verduras ante un baño muy caliente. ¿Cuál se rendirá primero?"
+      },
+      "appeal": {
+        "pt-BR": "A graça é reconhecer as cores da feira no fim de um banho desastroso. Cada legume tem um jeito próprio de lidar com a água.",
+        "en": "The fun is spotting familiar colors after a disastrous bath. Each vegetable handles the water differently.",
+        "es": "La gracia está en reconocer los colores del mercado tras un baño desastroso. Cada verdura reacciona de forma distinta."
+      },
+      "lesson": {
+        "pt-BR": "Compare as escolhas dos três. O que muda quando um evita a água, outro fica nela e outro se esfrega?",
+        "en": "Compare their choices. What happens when one avoids the water, one stays in and one scrubs?",
+        "es": "Compara sus decisiones. ¿Qué pasa cuando uno evita el agua, otro se queda y otro se frota?"
+      },
+      "fact": {
+        "pt-BR": "赤く なります descreve uma mudança de cor. A cenoura fica vermelha, como uma pessoa num banho quente.",
+        "en": "赤く なります describes a color change. The carrot turns red like someone in a hot bath.",
+        "es": "赤く なります describe un cambio de color. La zanahoria se pone roja como alguien en un baño caliente."
+      }
+    },
+    "nativeTitle": "にんじんとごぼうと大根"
   }
 }

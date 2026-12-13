@@ -163,6 +163,29 @@
     "attribution": {
       "source": "Original Shirube graded reading",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Procure ぽち. Qual é a primeira coisa que descobrimos sobre ele?",
+        "en": "Look for ぽち. What do we learn about him first?",
+        "es": "Busca ぽち. ¿Qué descubrimos primero sobre él?"
+      },
+      "appeal": {
+        "pt-BR": "O pequeno Pochi ganha personalidade em três detalhes. Sabemos do que gosta, como é e até onde passeia.",
+        "en": "Three details bring little Pochi to life. We learn what he likes, what he looks like and where he walks.",
+        "es": "Tres detalles dan vida al pequeño Pochi. Sabemos qué le gusta, cómo es y dónde pasea."
+      },
+      "lesson": {
+        "pt-BR": "Experimente trocar ぽち pelo nome de um animal que você conhece. Como você o apresentaria?",
+        "en": "Try replacing ぽち with the name of a pet you know. How would you introduce it?",
+        "es": "Cambia ぽち por el nombre de una mascota que conozcas. ¿Cómo la presentarías?"
+      },
+      "fact": {
+        "pt-BR": "Na última frase, まいにち indica que o passeio se repete todos os dias.",
+        "en": "In the last sentence, まいにち tells us the walk happens every day.",
+        "es": "En la última frase, まいにち indica que el paseo se repite cada día."
+      }
+    },
+    "nativeTitle": "わたしの犬"
   }
 }

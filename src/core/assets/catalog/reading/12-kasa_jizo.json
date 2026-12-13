@@ -253,6 +253,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
       "sourceUrl": "https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Conte os chapéus e as estátuas. O que você faria com o que falta?",
+        "en": "Count the hats and statues. How would you make up the difference?",
+        "es": "Cuenta los sombreros y las estatuas. ¿Cómo resolverías la diferencia?"
+      },
+      "appeal": {
+        "pt-BR": "Falta um chapéu. Esse pequeno problema faz a gente olhar com outros olhos para a toalha do senhor.",
+        "en": "One hat is missing. Suddenly the old man’s towel takes on a new importance.",
+        "es": "Falta un sombrero. De pronto la toalla del anciano cobra otra importancia."
+      },
+      "lesson": {
+        "pt-BR": "O senhor oferece algo que ele mesmo usa. Como as estátuas retribuem o gesto naquela noite?",
+        "en": "The man offers something he uses himself. How do the statues return the kindness that night?",
+        "es": "El anciano ofrece algo que él mismo usa. ¿Cómo le devuelven el favor esa noche?"
+      },
+      "fact": {
+        "pt-BR": "いつつ conta cinco coisas. Para as seis estátuas, o texto usa ろくたい, com um contador próprio para figuras.",
+        "en": "いつつ counts five things. For six statues the text uses ろくたい, with a counter for figures.",
+        "es": "いつつ cuenta cinco cosas. Para seis estatuas se usa ろくたい, con un contador para figuras."
+      }
+    },
+    "nativeTitle": "笠地蔵"
   }
 }

@@ -251,6 +251,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Wikipedia",
       "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Preste atenção aos sons da chuva. O que o lobo e o ladrão acham que estão ouvindo?",
+        "en": "Listen to the rain. What do the wolf and the thief think they hear?",
+        "es": "Escucha la lluvia. ¿Qué creen oír el lobo y el ladrón?"
+      },
+      "appeal": {
+        "pt-BR": "Dois visitantes que deveriam dar medo saem correndo de uma gota de água. A piada só se completa na última frase.",
+        "en": "Two supposedly scary visitors run from a drop of water. The joke lands in the very last line.",
+        "es": "Dos visitantes que deberían dar miedo huyen de una gota de agua. La última frase completa el chiste."
+      },
+      "lesson": {
+        "pt-BR": "Os dois fogem antes de conferir o que ouviram. Que pista teria evitado o susto?",
+        "en": "Both flee before checking what they heard. Which clue could have spared them the fright?",
+        "es": "Ambos huyen sin comprobar qué oyeron. ¿Qué pista les habría ahorrado el susto?"
+      },
+      "fact": {
+        "pt-BR": "ぽたっと imita o som de uma gota caindo. Ao ouvir a frase de novo, tente perceber a pausa antes do と.",
+        "en": "ぽたっと mimics a falling drop. Listen again for the brief pause before と.",
+        "es": "ぽたっと imita una gota que cae. Vuelve a escuchar la breve pausa antes de と."
+      }
+    },
+    "nativeTitle": "古屋のもり"
   }
 }

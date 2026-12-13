@@ -163,6 +163,29 @@
     "attribution": {
       "source": "Original Shirube graded reading",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Encontre きのう. A pessoa está fazendo planos ou lembrando de um passeio?",
+        "en": "Find きのう. Is the narrator making plans or remembering a trip?",
+        "es": "Busca きのう. ¿Se hacen planes o se recuerda una salida?"
+      },
+      "appeal": {
+        "pt-BR": "Em poucas linhas dá para imaginar a água do mar e a fome depois de nadar.",
+        "en": "A few lines evoke the sea and the appetite that follows a swim.",
+        "es": "En pocas líneas se siente el mar y el hambre después de nadar."
+      },
+      "lesson": {
+        "pt-BR": "Reconstrua o passeio na ordem dos verbos. Primeiro ir, depois nadar e por fim comer.",
+        "en": "Rebuild the outing from the verbs. First go, then swim, then eat.",
+        "es": "Reconstruye la salida con los verbos. Primero ir, luego nadar y al final comer."
+      },
+      "fact": {
+        "pt-BR": "いきました, およぎました e たべました terminam em ました. Aqui essa terminação indica ações passadas.",
+        "en": "いきました, およぎました and たべました end in ました. Here it marks past actions.",
+        "es": "いきました, およぎました y たべました terminan en ました. Aquí indica acciones pasadas."
+      }
+    },
+    "nativeTitle": "日曜日"
   }
 }

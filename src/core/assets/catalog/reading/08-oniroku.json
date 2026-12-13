@@ -266,6 +266,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Ehon Navi",
       "sourceUrl": "https://www.ehonnavi.net/ehon00.asp?no=990",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "O carpinteiro precisa descobrir um nome. Fique de ouvido na canção das crianças.",
+        "en": "The carpenter needs a name. Listen closely to the children’s song.",
+        "es": "El carpintero necesita un nombre. Presta atención a la canción infantil."
+      },
+      "appeal": {
+        "pt-BR": "Uma ponte parece impossível de construir. Quando fica pronta, surge um desafio ainda maior, descobrir o nome de quem a fez.",
+        "en": "A bridge seems impossible to build. Once it stands, an even trickier task begins, finding its builder’s name.",
+        "es": "Parece imposible construir el puente. Una vez terminado, queda un reto mayor, descubrir el nombre de su constructor."
+      },
+      "lesson": {
+        "pt-BR": "Uma canção infantil resolve o enigma do carpinteiro. Às vezes a pista vem de quem nem sabe que está ajudando.",
+        "en": "A children’s song solves the riddle. Sometimes the people who help have no idea they hold the answer.",
+        "es": "Una canción infantil resuelve el enigma. A veces quien ayuda ni sabe que tiene la respuesta."
+      },
+      "fact": {
+        "pt-BR": "O nome おにろく começa com おに, a palavra que o conto usa para “ogro”.",
+        "en": "おにろく starts with おに, the story’s word for “ogre”.",
+        "es": "おにろく empieza con おに, la palabra que usa el cuento para «ogro»."
+      }
+    },
+    "nativeTitle": "大工と鬼六"
   }
 }

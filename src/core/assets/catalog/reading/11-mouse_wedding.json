@@ -253,6 +253,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
       "sourceUrl": "https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Faça uma aposta antes de ler. Quem consegue deter o vento?",
+        "en": "Make a guess before reading. Who can stop the wind?",
+        "es": "Adivina antes de leer. ¿Quién puede detener el viento?"
+      },
+      "appeal": {
+        "pt-BR": "Cada novo candidato parece invencível por uma frase. A surpresa é o caminho de volta ao ponto de partida.",
+        "en": "Each candidate seems unbeatable for one line. The surprise is how the search comes full circle.",
+        "es": "Cada candidato parece invencible durante una frase. La sorpresa es cómo la búsqueda vuelve al inicio."
+      },
+      "lesson": {
+        "pt-BR": "Uma parede segura o vento, mas cede a um ratinho. A força depende do desafio.",
+        "en": "A wall stops the wind but gives way to a mouse. Strength depends on the task.",
+        "es": "Una pared detiene el viento, pero cede ante un ratón. La fuerza depende del reto."
+      },
+      "fact": {
+        "pt-BR": "Procure が e を. Quem sofre a ação numa frase logo pode virar quem age na próxima.",
+        "en": "Look for が and を. The one affected in one line can become the one acting in the next.",
+        "es": "Busca が y を. Quien recibe la acción en una frase puede realizarla en la siguiente."
+      }
+    },
+    "nativeTitle": "ねずみの嫁入り"
   }
 }

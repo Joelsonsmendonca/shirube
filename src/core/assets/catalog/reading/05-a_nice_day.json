@@ -163,6 +163,29 @@
     "attribution": {
       "source": "Original Shirube graded reading",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Imagine que vai desenhar a cena. Que cores vai precisar usar?",
+        "en": "Imagine drawing the scene. Which colors will you need?",
+        "es": "Imagina que vas a dibujar la escena. ¿Qué colores necesitas?"
+      },
+      "appeal": {
+        "pt-BR": "O olhar desce do céu até o rio e termina num detalhe inesperado, um cachorro branco.",
+        "en": "Your gaze travels from the sky to the river and ends on a surprise, a white dog.",
+        "es": "La mirada baja del cielo al río y acaba en una sorpresa, un perro blanco."
+      },
+      "lesson": {
+        "pt-BR": "Junte cada descrição ao que ela modifica. O céu é azul, a árvore é grande e o cachorro é branco.",
+        "en": "Match each description to its subject. The sky is blue, the tree is big and the dog is white.",
+        "es": "Relaciona cada descripción con su referente. El cielo es azul, el árbol grande y el perro blanco."
+      },
+      "fact": {
+        "pt-BR": "A árvore aparece com あります e o cachorro com います. Aqui o verbo muda porque o cachorro é um animal.",
+        "en": "The tree takes あります and the dog takes います. The verb changes because the dog is an animal.",
+        "es": "El árbol aparece con あります y el perro con います. El verbo cambia porque el perro es un animal."
+      }
+    },
+    "nativeTitle": "いい天気"
   }
 }

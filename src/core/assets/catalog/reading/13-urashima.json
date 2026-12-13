@@ -262,6 +262,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
       "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Acompanhe a caixa desde o momento em que muda de mãos. Onde ela é aberta?",
+        "en": "Follow the box from the moment it changes hands. Where is it opened?",
+        "es": "Sigue la caja desde que cambia de manos. ¿Dónde se abre?"
+      },
+      "appeal": {
+        "pt-BR": "O fundo do mar tem um castelo e peixes que dançam. Mesmo assim, a maior surpresa espera o jovem em terra firme.",
+        "en": "Under the sea are a castle and dancing fish. Yet the biggest surprise awaits on land.",
+        "es": "Bajo el mar hay un castillo y peces que bailan. Aun así, la mayor sorpresa espera en tierra firme."
+      },
+      "lesson": {
+        "pt-BR": "Compare o rapaz que parte com quem fica depois que a fumaça passa. Como a história mostra a passagem do tempo sem contar os anos?",
+        "en": "Compare the traveler at the start with the figure left after the smoke clears. How does the tale show time passing without counting years?",
+        "es": "Compara al joven que parte con quien queda al disiparse el humo. ¿Cómo muestra el cuento el paso del tiempo sin contar años?"
+      },
+      "fact": {
+        "pt-BR": "Em うみ の なか, の liga o mar ao seu interior. A expressão leva você para dentro da água.",
+        "en": "In うみ の なか, の links the sea to its interior. The phrase takes you beneath the surface.",
+        "es": "En うみ の なか, の une el mar con su interior. La expresión te lleva bajo el agua."
+      }
+    },
+    "nativeTitle": "浦島太郎"
   }
 }

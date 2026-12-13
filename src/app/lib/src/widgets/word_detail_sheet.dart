@@ -10,6 +10,7 @@ class WordDetailSheet extends StatelessWidget {
     super.key,
     required this.controller,
     required this.token,
+    required this.example,
     required this.word,
     required this.readingId,
     this.contextNote,
@@ -17,6 +18,7 @@ class WordDetailSheet extends StatelessWidget {
 
   final AppController controller;
   final GrammarToken token;
+  final WordExample example;
   final WordEntry? word;
   final String readingId;
   final String? contextNote;
@@ -25,9 +27,9 @@ class WordDetailSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final palette = context.palette;
-    final text = word?.text ?? token.surface;
-    final kana = word?.kana ?? token.kana;
-    final reading = word?.reading ?? token.reading;
+    final text = token.surface;
+    final kana = token.kana ?? word?.kana;
+    final reading = token.reading ?? word?.reading;
     final audioId = word?.id ?? token.wordId;
     final meaning =
         word?.translationFor(c.uiLocale) ?? token.glossFor(c.uiLocale);
@@ -128,7 +130,7 @@ class WordDetailSheet extends StatelessWidget {
               const SizedBox(height: 8),
               for (final item in kanji) _kanjiCard(palette, item),
             ],
-            if (word?.example case final example?) ...[
+            ...[
               const SizedBox(height: 24),
               Text(
                 c.t('reader.word_examples'),
@@ -239,11 +241,13 @@ class WordDetailSheet extends StatelessWidget {
                 color: palette.inkPrimary,
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              example.reading,
-              style: TextStyle(color: palette.inkSecondary, fontSize: 13),
-            ),
+            if (controller.readerRomaji) ...[
+              const SizedBox(height: 6),
+              Text(
+                example.reading,
+                style: TextStyle(color: palette.inkSecondary, fontSize: 13),
+              ),
+            ],
             const SizedBox(height: 6),
             Text(
               example.translationFor(controller.uiLocale),

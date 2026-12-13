@@ -131,9 +131,9 @@
       "kana": "ぽち",
       "romaji": "pochi",
       "translations": {
-        "en": "Pochi (a dog's name)",
-        "pt-BR": "Pochi (nome de cachorro)",
-        "es": "Pochi (nombre de perro)"
+        "pt-BR": "Pochi, o cachorrinho da família",
+        "en": "Pochi, the family dog",
+        "es": "Pochi, el perrito de la familia"
       }
     },
     {
@@ -210,6 +210,7 @@
       "forms": [
         "おおきい",
         "大きな",
+        "大きく",
         "おおきな"
       ],
       "translations": {
@@ -615,9 +616,9 @@
       "kana": "ももたろう",
       "romaji": "momotarou",
       "translations": {
-        "en": "Momotaro",
-        "pt-BR": "Momotarō",
-        "es": "Momotarō"
+        "pt-BR": "Momotarō, o menino que nasceu de um pêssego",
+        "en": "Momotarō, the boy born from a peach",
+        "es": "Momotarō, el niño que nació de un melocotón"
       }
     },
     {
@@ -1108,9 +1109,9 @@
       "kana": "うらしまたろう",
       "romaji": "urashimatarou",
       "translations": {
-        "en": "Urashima Taro",
-        "pt-BR": "Urashima Tarō",
-        "es": "Urashima Tarō"
+        "pt-BR": "Urashima Tarō, o jovem que salva uma tartaruga",
+        "en": "Urashima Tarō, the young man who saves a turtle",
+        "es": "Urashima Tarō, el joven que salva a una tortuga"
       }
     },
     {
@@ -1643,9 +1644,9 @@
       "kana": "ふるやのもり",
       "romaji": "furuya no mori",
       "translations": {
-        "en": "furuya no mori (the “monster”)",
-        "pt-BR": "furuya no mori (o “monstro”)",
-        "es": "furuya no mori (el «monstruo»)"
+        "pt-BR": "Furuya no mori, o barulho que parece um monstro",
+        "en": "Furuya no mori, the noise mistaken for a monster",
+        "es": "Furuya no mori, el ruido que parece un monstruo"
       }
     },
     {
@@ -1846,10 +1847,114 @@
       "kana": "おにろく",
       "romaji": "oniroku",
       "translations": {
-        "en": "Oniroku (the ogre’s name)",
-        "pt-BR": "Oniroku (nome do ogro)",
-        "es": "Oniroku (nombre del ogro)"
+        "pt-BR": "Oniroku, o ogro que constrói a ponte",
+        "en": "Oniroku, the ogre who builds the bridge",
+        "es": "Oniroku, el ogro que construye el puente"
       }
+    },
+    {
+      "id": "ja:word:obaasan",
+      "kind": "word",
+      "surface": "おばあさん",
+      "kana": "おばあさん",
+      "romaji": "obaasan",
+      "translations": {
+        "pt-BR": "senhora idosa, avó",
+        "en": "elderly woman, grandmother",
+        "es": "anciana, abuela"
+      },
+      "audio": "obaasan"
+    },
+    {
+      "id": "ja:word:sentaku",
+      "kind": "word",
+      "surface": "せんたく",
+      "kana": "せんたく",
+      "romaji": "sentaku",
+      "translations": {
+        "pt-BR": "lavagem de roupa",
+        "en": "laundry",
+        "es": "lavado de ropa"
+      },
+      "audio": "sentaku"
+    },
+    {
+      "id": "ja:word:shimasu",
+      "kind": "word",
+      "surface": "します",
+      "kana": "します",
+      "romaji": "shimasu",
+      "translations": {
+        "pt-BR": "faz",
+        "en": "does",
+        "es": "hace"
+      },
+      "audio": "shimasu"
+    },
+    {
+      "id": "ja:word:motte",
+      "kind": "word",
+      "surface": "もって",
+      "kana": "もって",
+      "romaji": "motte",
+      "translations": {
+        "pt-BR": "levando na mão",
+        "en": "carrying",
+        "es": "llevando"
+      },
+      "audio": "motte"
+    },
+    {
+      "id": "ja:word:kirimasu",
+      "kind": "word",
+      "surface": "きります",
+      "kana": "きります",
+      "romaji": "kirimasu",
+      "translations": {
+        "pt-BR": "corta",
+        "en": "cuts",
+        "es": "corta"
+      },
+      "audio": "kirimasu"
+    },
+    {
+      "id": "ja:word:norimasu",
+      "kind": "word",
+      "surface": "のります",
+      "kana": "のります",
+      "romaji": "norimasu",
+      "translations": {
+        "pt-BR": "sobe a bordo",
+        "en": "gets on board",
+        "es": "sube a bordo"
+      },
+      "audio": "norimasu"
+    },
+    {
+      "id": "ja:word:gomennasai",
+      "kind": "word",
+      "surface": "ごめんなさい",
+      "kana": "ごめんなさい",
+      "romaji": "gomennasai",
+      "translations": {
+        "pt-BR": "desculpe",
+        "en": "sorry",
+        "es": "lo siento"
+      },
+      "audio": "gomennasai"
+    },
+    {
+      "id": "ja:word:yorokobimasu",
+      "kind": "word",
+      "surface": "よろこびます",
+      "kana": "よろこびます",
+      "romaji": "yorokobimasu",
+      "translations": {
+        "pt-BR": "fica feliz",
+        "en": "is delighted",
+        "es": "se alegra"
+      },
+      "audio": "yorokobimasu"
     }
   ]
 }

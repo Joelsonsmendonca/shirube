@@ -253,6 +253,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Japan Foundation, Sydney",
       "sourceUrl": "https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Siga o bolinho. Quando ele desaparece de vista, que som toma o lugar dele?",
+        "en": "Follow the rice ball. What sound takes its place when it disappears?",
+        "es": "Sigue la bola de arroz. ¿Qué sonido la sustituye al desaparecer?"
+      },
+      "appeal": {
+        "pt-BR": "O que começa como um almoço perdido vira um convite para dançar com os camundongos.",
+        "en": "A lost lunch turns into an invitation to dance with mice.",
+        "es": "Un almuerzo perdido se convierte en una invitación a bailar con los ratones."
+      },
+      "lesson": {
+        "pt-BR": "O senhor para para escutar e acaba entrando na dança. Que surpresa ele teria perdido se fosse embora?",
+        "en": "The man stops to listen and joins the dance. What would he have missed by walking away?",
+        "es": "El señor se detiene a escuchar y termina bailando. ¿Qué se habría perdido si se hubiera ido?"
+      },
+      "fact": {
+        "pt-BR": "うた é a canção. Em うたいます, você reencontra esses dois sons no verbo cantar.",
+        "en": "うた means song. You hear those same two sounds in うたいます, to sing.",
+        "es": "うた significa canción. Esos dos sonidos reaparecen en うたいます, cantar."
+      }
+    },
+    "nativeTitle": "おむすびころりん"
   }
 }

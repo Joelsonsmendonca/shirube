@@ -147,7 +147,9 @@ class StudyContentCodec {
       'minutes',
       'titles',
       'summary',
+      'nativeTitle',
       'readingAge',
+      'guide',
       'after',
       'beforeReading',
       'scenes',
@@ -266,6 +268,10 @@ class StudyContentCodec {
         (sourceUrlRaw is! String || !sourceUrlRaw.startsWith('https://'))) {
       attrObj.fail('sourceUrl');
     }
+    const sections = {'prompt', 'appeal', 'lesson', 'fact'};
+    final guide = o.raw['guide'] == null
+        ? null
+        : _Obj(o.raw['guide'], 'reading.guide', sections);
     final attribution = StoryAttribution(
       source: attrObj.string('source'),
       sourceUrl: sourceUrlRaw as String?,
@@ -286,6 +292,12 @@ class StudyContentCodec {
       readingLevel: readingLevel,
       minutes: minutes,
       summary: o.localized('summary'),
+      guide: Map.unmodifiable({
+        if (guide != null)
+          for (final key in sections) key: guide.localized(key)
+      }),
+      nativeTitle:
+          o.raw['nativeTitle'] == null ? null : o.string('nativeTitle'),
       readingAge:
           o.raw['readingAge'] == null ? null : o.localized('readingAge'),
       beforeReading: List<String>.unmodifiable(beforeReading),

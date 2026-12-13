@@ -6,24 +6,25 @@
     "level": "n5",
     "readingLevel": 2,
     "order": 9,
-    "minutes": 3,
+    "minutes": 5,
     "readingAge": {
       "en": "Ages 5–6",
       "pt-BR": "5 a 6 anos",
       "es": "De 5 a 6 años"
     },
     "titles": {
-      "en": "Momotaro",
-      "pt-BR": "Momotarō",
-      "es": "Momotarō"
+      "pt-BR": "Momotarō, o menino do pêssego",
+      "en": "Momotarō, the Peach Boy",
+      "es": "Momotarō, el niño del melocotón"
     },
     "summary": {
-      "en": "A peach floats down the river. Who is inside?",
-      "pt-BR": "Um pêssego desce o rio. Quem está lá dentro?",
-      "es": "Un melocotón baja por el río. ¿Quién está dentro?"
+      "pt-BR": "Uma senhora encontra um pêssego enorme no rio. Anos depois, o menino que saiu dele embarca com três amigos rumo à ilha dos ogros.",
+      "en": "An old woman finds a huge peach in the river. Years later, the boy who came out of it sets sail with three friends for the ogres’ island.",
+      "es": "Una anciana encuentra un melocotón enorme en el río. Años después, el niño que salió de él zarpa con tres amigos rumbo a la isla de los ogros."
     },
     "beforeReading": [
       "ja:word:momo",
+      "ja:word:obaasan",
       "ja:word:dango",
       "ja:word:oni",
       "ja:word:takara"
@@ -32,6 +33,24 @@
       {
         "lines": [
           {
+            "text": "おじいさん と おばあさん が います。",
+            "translations": {
+              "pt-BR": "Era uma vez um casal de velhinhos.",
+              "en": "Once there lived an elderly couple.",
+              "es": "Había una vez una pareja de ancianos."
+            },
+            "audio": "reading_momotaro_8"
+          },
+          {
+            "text": "おばあさん は {川:かわ} で せんたく を します。",
+            "translations": {
+              "pt-BR": "A senhora lava roupa no rio.",
+              "en": "The woman washes clothes in the river.",
+              "es": "La anciana lava la ropa en el río."
+            },
+            "audio": "reading_momotaro_9"
+          },
+          {
             "text": "{川:かわ} に {大:おお}きい もも が ながれます。",
             "translations": {
               "en": "A big peach floats down the river.",
@@ -39,6 +58,24 @@
               "es": "Un melocotón grande baja por el río."
             },
             "audio": "reading_momotaro_1"
+          },
+          {
+            "text": "おばあさん は もも を いえ に もって かえります。",
+            "translations": {
+              "pt-BR": "Ela leva o pêssego para casa.",
+              "en": "She takes the peach home.",
+              "es": "Se lleva el melocotón a casa."
+            },
+            "audio": "reading_momotaro_10"
+          },
+          {
+            "text": "おじいさん が もも を きります。",
+            "translations": {
+              "pt-BR": "O senhor corta o pêssego.",
+              "en": "The old man cuts the peach open.",
+              "es": "El anciano corta el melocotón."
+            },
+            "audio": "reading_momotaro_11"
           },
           {
             "text": "もも から {子:こ}ども が うまれます。",
@@ -57,6 +94,15 @@
               "es": "Se llama Momotarō."
             },
             "audio": "reading_momotaro_3"
+          },
+          {
+            "text": "ももたろう は {大:おお}きく なります。",
+            "translations": {
+              "pt-BR": "Momotarō cresce.",
+              "en": "Momotarō grows up.",
+              "es": "Momotarō crece."
+            },
+            "audio": "reading_momotaro_12"
           }
         ],
         "image": "assets/images/stories/momotaro_1.webp",
@@ -69,6 +115,15 @@
       {
         "lines": [
           {
+            "text": "おばあさん は だんご を つくります。",
+            "translations": {
+              "pt-BR": "A senhora prepara bolinhos.",
+              "en": "The woman makes dumplings.",
+              "es": "La anciana prepara bolitas de masa."
+            },
+            "audio": "reading_momotaro_13"
+          },
+          {
             "text": "ももたろう は {犬:いぬ} と さる と きじ に だんご を あげます。",
             "translations": {
               "en": "Momotaro gives dumplings to a dog, a monkey and a pheasant.",
@@ -78,6 +133,24 @@
             "audio": "reading_momotaro_4"
           },
           {
+            "text": "みんな は ともだち に なります。",
+            "translations": {
+              "pt-BR": "Todos ficam amigos.",
+              "en": "They all become friends.",
+              "es": "Todos se hacen amigos."
+            },
+            "audio": "reading_momotaro_14"
+          },
+          {
+            "text": "みんな で ふね に のります。",
+            "translations": {
+              "pt-BR": "Todos sobem juntos no barco.",
+              "en": "They all board the boat together.",
+              "es": "Todos suben juntos al barco."
+            },
+            "audio": "reading_momotaro_15"
+          },
+          {
             "text": "みんな で おに の しま へ {行:い}きます。",
             "translations": {
               "en": "Together they go to the ogres’ island.",
@@ -85,6 +158,15 @@
               "es": "Todos van juntos a la isla de los ogros."
             },
             "audio": "reading_momotaro_5"
+          },
+          {
+            "text": "おに は 「ごめんなさい」 と いいます。",
+            "translations": {
+              "pt-BR": "Os ogros pedem desculpas.",
+              "en": "The ogres say they are sorry.",
+              "es": "Los ogros piden perdón."
+            },
+            "audio": "reading_momotaro_16"
           },
           {
             "text": "おに は たから を かえします。",
@@ -103,6 +185,15 @@
               "es": "Momotarō vuelve a la aldea."
             },
             "audio": "reading_momotaro_7"
+          },
+          {
+            "text": "おじいさん と おばあさん は とても よろこびます。",
+            "translations": {
+              "pt-BR": "O casal fica muito feliz.",
+              "en": "The couple are overjoyed.",
+              "es": "Los ancianos se alegran mucho."
+            },
+            "audio": "reading_momotaro_17"
           }
         ],
         "image": "assets/images/stories/momotaro_2.webp",
@@ -225,9 +316,9 @@
           "es": "Un nombre"
         },
         "body": {
-          "en": "The first part of Momotaro’s name, momo, means peach.",
-          "pt-BR": "Momo, o começo do nome Momotarō, significa pêssego.",
-          "es": "Momo, el inicio del nombre Momotarō, significa melocotón."
+          "pt-BR": "O nome 桃太郎 junta 桃, “pêssego”, e 太郎, “Tarō”. Ele lembra como o menino chegou à família.",
+          "en": "The name 桃太郎 combines 桃, “peach”, and 太郎, “Tarō”. It recalls how the boy joined the family.",
+          "es": "El nombre 桃太郎 une 桃, «melocotón», y 太郎, «Tarō». Recuerda cómo llegó el niño a la familia."
         },
         "sourceUrl": "https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html",
         "sourceLabel": "Kids Web Japan",
@@ -253,6 +344,29 @@
       "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
       "sourceUrl": "https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Procure もも no nome ももたろう. Depois conte quantos companheiros sobem no barco com o menino.",
+        "en": "Find もも in ももたろう. Then count how many friends board the boat with the boy.",
+        "es": "Busca もも en ももたろう. Luego cuenta cuántos amigos suben al barco con el niño."
+      },
+      "appeal": {
+        "pt-BR": "O dia começa com roupa para lavar e um pêssego boiando no rio. Quando o velhinho corta a fruta, uma tarefa comum vira uma aventura de família. Depois é a vez do menino reunir sua própria turma.",
+        "en": "The day starts with laundry and a peach drifting downriver. When the old man cuts it open, an ordinary chore becomes a family adventure. Then the boy gathers a crew of his own.",
+        "es": "El día empieza con ropa por lavar y un melocotón flotando en el río. Al abrir la fruta, una tarea cotidiana se convierte en una aventura familiar. Luego el niño reúne a su propio grupo."
+      },
+      "lesson": {
+        "pt-BR": "Antes de enfrentar os ogros, Momotarō divide o que recebeu em casa. Repare na sequência dos verbos. Ele dá os bolinhos, os quatro se tornam amigos e só então embarcam juntos. O que teria acontecido se guardasse tudo para si?",
+        "en": "Before facing the ogres, Momotarō shares what he received at home. Notice the verbs in order. He gives away dumplings, the four become friends and only then do they board together. What if he had kept everything?",
+        "es": "Antes de enfrentarse a los ogros, Momotarō comparte lo que recibió en casa. Fíjate en el orden de los verbos. Reparte las bolitas, los cuatro se hacen amigos y solo entonces embarcan juntos. ¿Qué habría pasado si se lo hubiera guardado todo?"
+      },
+      "fact": {
+        "pt-BR": "Leia ももたろう em voz alta. O う final prolonga o som de お. É por isso que escrevemos Momotarō com um traço sobre o último o.",
+        "en": "Say ももたろう aloud. The final う lengthens the o sound, which is why Momotarō has a line over its last o.",
+        "es": "Lee ももたろう en voz alta. La う final alarga el sonido de la o, de ahí la raya sobre la última o de Momotarō."
+      }
+    },
+    "nativeTitle": "桃太郎"
   }
 }

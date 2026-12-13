@@ -34,6 +34,37 @@ class _Voice extends NoopAudioService {
 }
 
 void main() {
+  test(
+      'every bundled story has a complete localized reader guide and vocabulary',
+      () {
+    for (final story in testContent().readings) {
+      expect(story.nativeTitle, isNotEmpty);
+      expect(story.beforeReading, isNotEmpty);
+      expect(story.scenes, isNotEmpty);
+      for (final scene in story.scenes) {
+        expect(scene.image, isNotEmpty);
+        expect(scene.lines, isNotEmpty);
+        for (final line in scene.lines) {
+          expect(line.audio, isNotEmpty);
+          for (final token in line.tokens) {
+            expect(token.gloss.keys, containsAll(['pt-BR', 'en', 'es']));
+          }
+        }
+      }
+      expect(
+          story.examples
+              .expand((line) => line.tokens)
+              .map((token) => token.wordId),
+          containsAll(story.beforeReading),
+          reason: story.id);
+      for (final key in ['prompt', 'appeal', 'lesson', 'fact']) {
+        for (final locale in ['pt-BR', 'en', 'es']) {
+          expect(story.guide[key]?[locale], isNotEmpty, reason: story.id);
+        }
+      }
+    }
+  });
+
   test('saved words use their source story for practice and export', () async {
     final c = AppController(
         content: testContent(),
@@ -80,6 +111,30 @@ void main() {
     expect(before, findsOneWidget);
     expect(find.text(c.content.readingVocab[tale.beforeReading.first]!.surface),
         findsWidgets);
+    final ordered = [
+      find.text(tale.titleFor(c.uiLocale)),
+      find.text(tale.nativeTitle!),
+      find.text(tale.summaryFor(c.uiLocale)!),
+      before,
+      find.byType(ActionChip).first,
+      find.byType(Image).first,
+      find.text(c.t('reader.scene')).first,
+      find.text(c.t('lesson.show_translation')).first,
+      find.byType(Image).last,
+      find.text(c.t('reader.about')),
+      for (final key in ['appeal', 'lesson', 'fact'])
+        find.text(c.t('reader.$key')),
+      find.text(c.t('reader.next')),
+    ];
+    for (var i = 1; i < ordered.length; i++) {
+      expect(tester.getTopLeft(ordered[i]).dy,
+          greaterThan(tester.getTopLeft(ordered[i - 1]).dy));
+    }
+    final chip = find.byType(ActionChip).first;
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
     final save = find.text(c.t('words.save_reading')).first;
     await tester.ensureVisible(save);
     await tester.pumpAndSettle();
@@ -88,6 +143,49 @@ void main() {
     expect(c.savedWords.single.wordId, tale.beforeReading.first);
     expect(find.text(tale.notes.first.bodyFor(c.uiLocale)), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('names and particles explain the tapped sentence without romaji',
+      (tester) async {
+    final c = AppController(
+        content: testContent(),
+        store: MemoryLocalStore(),
+        audio: NoopAudioService(),
+        reminders: NoopReminderService(),
+        vault: MemorySecureVault());
+    await c.initialize();
+    addTearDown(c.dispose);
+    await c.setReaderRomaji(false);
+    final tale = c.content.readings
+        .singleWhere((story) => story.id == 'ja:reading:momotaro');
+    final line =
+        tale.examples.firstWhere((e) => e.audio == 'reading_momotaro_3');
+    await tester.pumpWidget(MaterialApp(
+        theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+        home: LessonPlayerScreen(controller: c, lesson: tale)));
+    await tester.pumpAndSettle();
+    for (final token in ['ももたろう', 'は']) {
+      final target = find.text(token).at(token == 'は' ? 2 : 0);
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      final sheet = find.byType(WordDetailSheet);
+      expect(sheet, findsOneWidget);
+      expect(find.descendant(of: sheet, matching: find.text(line.sentence)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: sheet, matching: find.text('Ele se chama Momotarō.')),
+          findsOneWidget);
+      expect(find.text(line.asWordExample().reading), findsNothing);
+      if (token == 'ももたろう') {
+        expect(find.textContaining('menino que nasceu de um pêssego'),
+            findsOneWidget);
+      }
+      Navigator.pop(tester.element(sheet));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('explains unfamiliar vocabulary and opens the word detail sheet',
@@ -107,11 +205,18 @@ void main() {
         home: LessonPlayerScreen(controller: c, lesson: tale)));
     await tester.pumpAndSettle();
 
+    final preview = find.text('ごぼう').first;
+    await tester.ensureVisible(preview);
+    await tester.pumpAndSettle();
+    await tester.tap(preview);
+    await tester.pumpAndSettle();
     expect(
       find.text(
           'Bardana é uma raiz comprida e escura, usada como alimento. No Japão, é chamada gobō e aparece em pratos salgados.'),
       findsOneWidget,
     );
+    Navigator.pop(tester.element(find.byType(WordDetailSheet)));
+    await tester.pumpAndSettle();
     final gobou = find.text('ごぼう').last;
     await tester.ensureVisible(gobou);
     await tester.pumpAndSettle();
@@ -155,7 +260,10 @@ void main() {
     }
 
     await open();
-    await tester.tap(find.text(c.t('lesson.show_translation')));
+    final translation = find.text(c.t('lesson.show_translation')).first;
+    await tester.ensureVisible(translation);
+    await tester.pumpAndSettle();
+    await tester.tap(translation);
     await tester.pumpAndSettle();
     await tester.drag(
         find.byType(SingleChildScrollView).first, const Offset(0, -3000));
@@ -256,11 +364,18 @@ void main() {
       final columns =
           (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
               .crossAxisCount;
-      expect(columns, width >= 1200 ? 3 : width >= 400 ? 2 : 1);
+      expect(
+          columns,
+          width >= 1200
+              ? 3
+              : width >= 400
+                  ? 2
+                  : 1);
       await tester
           .tap(find.text(c.content.readings.first.titleFor(c.uiLocale)));
       await tester.pumpAndSettle();
-      expect(find.text(c.t('lesson.reading_hint')), findsOneWidget);
+      expect(find.text(c.content.readings.first.summaryFor(c.uiLocale)!),
+          findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -289,13 +404,15 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('Leia o texto com calma.'), findsOneWidget);
+      expect(find.text(reading.summaryFor(c.uiLocale)!), findsOneWidget);
       expect(reading.readingAgeFor(c.uiLocale), isNull);
       expect(find.text('ぽち'), findsNWidgets(3),
           reason: 'every sentence is on the one screen');
       final translation = reading.examples.first.translationFor('pt-BR');
       expect(find.text(translation), findsNothing,
           reason: 'the learner reads before seeing the translation');
+      await tester.ensureVisible(find.text('Mostrar tradução'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mostrar tradução'));
       await tester.pumpAndSettle();
       expect(find.text(translation), findsOneWidget);

@@ -163,6 +163,29 @@
     "attribution": {
       "source": "Original Shirube graded reading",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Quais comidas você reconhece só pelo som? Procure as palavras em katakana.",
+        "en": "Which foods can you recognize by sound alone? Look for katakana.",
+        "es": "¿Qué alimentos reconoces solo por el sonido? Busca las palabras en katakana."
+      },
+      "appeal": {
+        "pt-BR": "O cardápio muda a cada linha e o prato favorito fica para o fim. Você acertou qual era?",
+        "en": "The menu changes with each line. Did you guess the favorite before the last line?",
+        "es": "El menú cambia en cada línea. ¿Adivinaste el favorito antes del final?"
+      },
+      "lesson": {
+        "pt-BR": "Acompanhe o dia por あさ, ひる e よる. Essas palavras organizam as refeições da manhã, do meio-dia e da noite.",
+        "en": "Follow the day through あさ, ひる and よる. They mark morning, midday and evening meals.",
+        "es": "Sigue el día con あさ, ひる y よる. Marcan las comidas de la mañana, el mediodía y la noche."
+      },
+      "fact": {
+        "pt-BR": "Em ミルク も, a partícula も inclui o leite no café da manhã. É o nosso “também”.",
+        "en": "In ミルク も, the particle も adds milk to breakfast. It means “too”.",
+        "es": "En ミルク も, la partícula も añade leche al desayuno. Significa «también»."
+      }
+    },
+    "nativeTitle": "わたしのごはん"
   }
 }

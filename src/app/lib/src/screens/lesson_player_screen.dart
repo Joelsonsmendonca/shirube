@@ -521,6 +521,10 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
           controller: c,
           lines: examples,
           selected: _token,
+          onNextStory: (lesson) => Navigator.of(context)
+              .pushReplacement<void, void>(MaterialPageRoute<void>(
+                  builder: (_) =>
+                      LessonPlayerScreen(controller: c, lesson: lesson))),
           onSelect: (t) {
             setState(() => _token = t);
             unawaited(_showWordDetails(t));
@@ -542,6 +546,9 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
       builder: (context) => WordDetailSheet(
         controller: c,
         token: token,
+        example: widget.lesson.examples
+            .firstWhere((line) => line.tokens.contains(token))
+            .asWordExample(),
         word: word,
         readingId: widget.lesson.id,
         contextNote: vocab?.descriptionFor(c.uiLocale),

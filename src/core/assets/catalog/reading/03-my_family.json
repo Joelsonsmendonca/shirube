@@ -163,6 +163,29 @@
     "attribution": {
       "source": "Original Shirube graded reading",
       "license": "GPL-3.0-or-later"
-    }
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Conte as pessoas da família. Quem mora na casa e fica fora da conta?",
+        "en": "Count the people in the family. Who else lives there?",
+        "es": "Cuenta las personas de la familia. ¿Quién más vive en casa?"
+      },
+      "appeal": {
+        "pt-BR": "A irmã gosta de gatos. A última frase revela por que talvez ela goste tanto de estar em casa.",
+        "en": "The little sister loves cats. The last line hints at why she might love being home.",
+        "es": "A la hermana pequeña le gustan los gatos. La última frase sugiere por qué le gusta estar en casa."
+      },
+      "lesson": {
+        "pt-BR": "Compare as frases sobre o pai e a mãe. Trocando apenas duas palavras, você apresenta outra pessoa e sua profissão.",
+        "en": "Compare the sentences about the parents. Changing just two words introduces another person and their job.",
+        "es": "Compara las frases sobre los padres. Con solo cambiar dos palabras presentas a otra persona y su profesión."
+      },
+      "fact": {
+        "pt-BR": "よにん conta quatro pessoas. O gato branco mora com elas, mas não entra nessa conta.",
+        "en": "よにん counts four people. The white cat lives with them but is outside that count.",
+        "es": "よにん cuenta cuatro personas. El gato blanco vive con ellas, pero queda fuera de la cuenta."
+      }
+    },
+    "nativeTitle": "わたしの家族"
   }
 }

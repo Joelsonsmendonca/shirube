@@ -539,6 +539,8 @@ class GrammarLesson {
     this.minutes,
     this.summary,
     this.readingAge,
+    this.nativeTitle,
+    this.guide = const {},
     this.beforeReading = const <String>[],
     this.scenes = const <StoryScene>[],
     this.notes = const <CulturalNote>[],
@@ -570,7 +572,14 @@ class GrammarLesson {
   final int? readingLevel;
   final int? minutes;
   final Map<String, String>? summary;
+  final String? nativeTitle;
   final Map<String, String>? readingAge;
+  final Map<String, Map<String, String>> guide;
+  String? guideFor(String section, String locale) {
+    final entry = guide[section];
+    return entry == null ? null : _localized(entry, locale, 'en');
+  }
+
   final List<String> beforeReading;
   final List<StoryScene> scenes;
   final List<CulturalNote> notes;
