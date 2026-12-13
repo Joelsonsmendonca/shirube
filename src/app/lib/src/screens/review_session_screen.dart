@@ -1173,7 +1173,8 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                               child: Column(
                                 children: <Widget>[
                                   if (MnemonicVisualOverlay
-                                      .hasCustomIllustration(item.symbol)) ...<Widget>[
+                                      .hasCustomIllustration(
+                                          item.symbol)) ...<Widget>[
                                     SizedBox(
                                       width: 96,
                                       height: 96,
@@ -1191,7 +1192,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                         height: 1.4,
                                         color: palette.inkPrimary,
                                       ),
-                                  ),
+                                    ),
                                 ],
                               ),
                             ),

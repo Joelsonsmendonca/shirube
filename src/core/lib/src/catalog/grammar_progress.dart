@@ -39,11 +39,11 @@ class GrammarProgress {
       final missingKana = coverage.missing(_textOf(lesson), knownSymbols);
       final completed = isCompleted(lesson, answeredRight);
       statuses.add(GrammarLessonStatus(
-          lesson: lesson,
-          missingKana: missingKana,
-          unlocked: missingKana.isEmpty || completed || previousCompleted,
-          completed: completed,
-        ));
+        lesson: lesson,
+        missingKana: missingKana,
+        unlocked: missingKana.isEmpty || completed || previousCompleted,
+        completed: completed,
+      ));
       previousCompleted = completed;
     }
     return List<GrammarLessonStatus>.unmodifiable(statuses);

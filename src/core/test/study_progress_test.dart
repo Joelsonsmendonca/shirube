@@ -206,7 +206,9 @@ void main() {
       expect(done[1].completed, isFalse);
     });
 
-    test('a completed grammar lesson unlocks the next lesson without kana gating', () {
+    test(
+        'a completed grammar lesson unlocks the next lesson without kana gating',
+        () {
       final lessons = loadTestContent().lessons;
       final first = lessons.first;
       final coverage =
