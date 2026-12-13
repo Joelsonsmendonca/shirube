@@ -376,6 +376,13 @@
       border-radius: 14px;
       padding: 24px;
     }
+    .story-card {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 160ms ease;
+    }
+    .story-card:hover { border-color: var(--hairline-strong); }
     .path-glyph {
       font-size: 28px;
       line-height: 1;
@@ -998,6 +1005,72 @@
             <p class="block" data-lang="es">¡Sí! El núcleo usa un registro abierto BCP-47 con pruebas automáticas de paridad. Añadir francés, alemán, coreano o italiano solo requiere un archivo de traducción por pull request en GitHub.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- Free story sample (generated pages under stories/) -->
+    <section id="stories">
+      <h2 class="serif">
+        <span data-lang="en">Read a Japanese story now, right here</span>
+        <span data-lang="pt">Leia um conto japonês agora, aqui mesmo</span>
+        <span data-lang="es">Lee un cuento japonés ahora, aquí mismo</span>
+      </h2>
+      <p class="section-sub block" data-lang="en">
+        Three folktales from the app, free and without sign-up: furigana you can switch off, native audio, and a meaning for every word you tap. The app has thirteen stories and lets you save any word for review.
+      </p>
+      <p class="section-sub block" data-lang="pt">
+        Três contos do app, grátis e sem cadastro: furigana que você pode desligar, áudio nativo e o significado de cada palavra que você tocar. O app tem treze histórias e deixa você salvar qualquer palavra para revisar.
+      </p>
+      <p class="section-sub block" data-lang="es">
+        Tres cuentos de la app, gratis y sin registro: furigana que puedes desactivar, audio nativo y el significado de cada palabra que toques. La app tiene trece historias y te deja guardar cualquier palabra para repasar.
+      </p>
+
+      <div class="path-grid">
+        <a class="path-item story-card block" data-lang="en" href="stories/ninjin/">
+          <span class="path-glyph serif" aria-hidden="true">赤</span>
+          <h3>Carrot, Burdock and Radish</h3>
+          <p>Three vegetables take a bath. Why is each one a different colour?</p>
+        </a>
+        <a class="path-item story-card block" data-lang="pt" href="stories/ninjin/pt-br/">
+          <span class="path-glyph serif" aria-hidden="true">赤</span>
+          <h3>Cenoura, bardana e nabo</h3>
+          <p>Três legumes vão ao banho. Por que cada um tem uma cor?</p>
+        </a>
+        <a class="path-item story-card block" data-lang="es" href="stories/ninjin/es/">
+          <span class="path-glyph serif" aria-hidden="true">赤</span>
+          <h3>Zanahoria, bardana y rábano</h3>
+          <p>Tres verduras van al baño. ¿Por qué cada una tiene un color?</p>
+        </a>
+        <a class="path-item story-card block" data-lang="en" href="stories/furuya/">
+          <span class="path-glyph serif" aria-hidden="true">雨</span>
+          <h3>The Leak in the Old House</h3>
+          <p>A wolf and a thief fear a monster nobody has ever seen.</p>
+        </a>
+        <a class="path-item story-card block" data-lang="pt" href="stories/furuya/pt-br/">
+          <span class="path-glyph serif" aria-hidden="true">雨</span>
+          <h3>A goteira da casa velha</h3>
+          <p>Um lobo e um ladrão temem um monstro que ninguém nunca viu.</p>
+        </a>
+        <a class="path-item story-card block" data-lang="es" href="stories/furuya/es/">
+          <span class="path-glyph serif" aria-hidden="true">雨</span>
+          <h3>La gotera de la casa vieja</h3>
+          <p>Un lobo y un ladrón temen a un monstruo que nadie ha visto nunca.</p>
+        </a>
+        <a class="path-item story-card block" data-lang="en" href="stories/oniroku/">
+          <span class="path-glyph serif" aria-hidden="true">橋</span>
+          <h3>The Carpenter and Oniroku</h3>
+          <p>An ogre builds a bridge, but asks for a strange price.</p>
+        </a>
+        <a class="path-item story-card block" data-lang="pt" href="stories/oniroku/pt-br/">
+          <span class="path-glyph serif" aria-hidden="true">橋</span>
+          <h3>O carpinteiro e Oniroku</h3>
+          <p>Um ogro constrói uma ponte, mas pede um preço estranho.</p>
+        </a>
+        <a class="path-item story-card block" data-lang="es" href="stories/oniroku/es/">
+          <span class="path-glyph serif" aria-hidden="true">橋</span>
+          <h3>El carpintero y Oniroku</h3>
+          <p>Un ogro construye un puente, pero pide un precio extraño.</p>
+        </a>
       </div>
     </section>
 
