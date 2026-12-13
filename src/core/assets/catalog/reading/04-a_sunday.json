@@ -72,7 +72,13 @@
               "es": "Fue muy divertido."
             }
           }
-        ]
+        ],
+        "image": "assets/images/stories/a_sunday_1.webp",
+        "alt": {
+          "en": "Two friends enjoy Sunday at the beach; one swims while the other prepares a sushi picnic.",
+          "pt-BR": "Dois amigos aproveitam um domingo na praia; um nada e o outro prepara um piquenique com sushi.",
+          "es": "Dos amigos disfrutan del domingo en la playa; uno nada y el otro prepara un pícnic con sushi."
+        }
       }
     ],
     "exercises": [

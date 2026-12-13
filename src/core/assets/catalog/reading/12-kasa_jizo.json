@@ -7,6 +7,11 @@
     "readingLevel": 2,
     "order": 12,
     "minutes": 3,
+    "readingAge": {
+      "en": "Ages 6–7",
+      "pt-BR": "6 a 7 anos",
+      "es": "De 6 a 7 años"
+    },
     "titles": {
       "en": "Hats for Jizo",
       "pt-BR": "Chapéus para Jizō",

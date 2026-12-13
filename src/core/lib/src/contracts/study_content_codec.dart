@@ -88,6 +88,7 @@ class StudyContentCodec {
             'kana',
             'romaji',
             'translations',
+            'descriptions',
             'audio',
             'forms',
           }),
@@ -119,6 +120,8 @@ class StudyContentCodec {
       kana: kana,
       romaji: romaji,
       translations: o.localized('translations'),
+      descriptions:
+          o.raw['descriptions'] == null ? null : o.localized('descriptions'),
       audio: audio,
       forms: List<String>.unmodifiable(forms),
     );
@@ -144,6 +147,7 @@ class StudyContentCodec {
       'minutes',
       'titles',
       'summary',
+      'readingAge',
       'after',
       'beforeReading',
       'scenes',
@@ -282,6 +286,8 @@ class StudyContentCodec {
       readingLevel: readingLevel,
       minutes: minutes,
       summary: o.localized('summary'),
+      readingAge:
+          o.raw['readingAge'] == null ? null : o.localized('readingAge'),
       beforeReading: List<String>.unmodifiable(beforeReading),
       scenes: List<StoryScene>.unmodifiable(scenes),
       notes: List<CulturalNote>.unmodifiable(notes),

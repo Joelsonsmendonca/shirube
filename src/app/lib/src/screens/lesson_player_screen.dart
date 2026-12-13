@@ -7,8 +7,8 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/exercise_view.dart';
-import '../widgets/saved_word_button.dart';
 import '../widgets/story_reader.dart';
+import '../widgets/word_detail_sheet.dart';
 import 'ai_tutor_dialog.dart';
 
 const String _jp = 'NotoSerifJP';
@@ -521,8 +521,33 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
           controller: c,
           lines: examples,
           selected: _token,
-          onSelect: (t) => setState(() => _token = t),
+          onSelect: (t) {
+            setState(() => _token = t);
+            unawaited(_showWordDetails(t));
+          },
           withoutHints: widget.withoutHints);
+
+  Future<void> _showWordDetails(GrammarToken token) async {
+    final id = token.wordId;
+    final vocab = id == null ? null : c.content.readingVocab[id];
+    final word =
+        vocab?.toWordEntry() ?? (id == null ? null : c.content.wordById(id));
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: context.palette.sheetSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (context) => WordDetailSheet(
+        controller: c,
+        token: token,
+        word: word,
+        readingId: widget.lesson.id,
+        contextNote: vocab?.descriptionFor(c.uiLocale),
+      ),
+    );
+  }
 
   Widget _exercise(
       ShirubePalette palette, LessonExercise exercise, bool retry) {
@@ -595,16 +620,7 @@ class _LessonPlayerScreenState extends State<LessonPlayerScreen> {
         (ReadingScreen(), _) => Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              _tokenLine(palette),
-              if (c.content.readingVocab[_token?.wordId] case final vocab?
-                  when vocab.isSaveable)
-                ListenableBuilder(
-                    listenable: c,
-                    builder: (_, __) => SavedWordButton(c, vocab.toWordEntry(),
-                        readingId: widget.lesson.id)),
-              _navButtons(palette),
-            ],
+            children: <Widget>[_navButtons(palette)],
           ),
         _ => _navButtons(palette),
       },

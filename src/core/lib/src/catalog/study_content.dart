@@ -196,6 +196,7 @@ class StudyContent {
                 romaji: e.value.romaji,
                 translations: e.value.translations,
                 audio: e.value.audio,
+                descriptions: e.value.descriptions,
                 forms: e.value.forms,
                 example: firstContext[e.key],
               ),

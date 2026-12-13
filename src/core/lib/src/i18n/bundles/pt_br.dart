@@ -6,13 +6,17 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.queued_saved': 'Na fila',
   'words.save_failed': 'Não foi possível salvar a alteração.',
   'library.level': 'Nível {level}',
+  'library.section.first': 'Primeiras histórias',
+  'library.section.readers': 'Para quem já lê um pouco',
   'library.minutes': '{minutes} min',
   'library.hint':
       'Você pode ler agora. Conhecer o hiragana facilita a leitura.',
   'library.next': 'Próxima leitura: {title}',
   'library.resume': 'Retomar na cena {scene}',
   'reader.audio_error': 'Não foi possível reproduzir o áudio.',
-  'reader.before': 'Palavras-chave',
+  'reader.before': 'Antes de ler',
+  'reader.word_kanji': 'Kanji desta palavra',
+  'reader.word_examples': 'Exemplos de uso',
   'reader.notes': 'Nota cultural',
   'reader.source': '{source} · {date}',
   'reader.all': 'Furigana: todos',
@@ -22,8 +26,6 @@ const Map<String, String> ptBrBundle = <String, String>{
   'reader.larger': 'Aumentar texto',
   'reader.play': 'Ouvir tudo',
   'reader.stop': 'Parar',
-  'reader.beats': 'Pronúncia',
-  'reader.count': '{count} moras · {beats}',
   'reader.romaji': 'Mostrar romaji nas leituras',
   'reader.reread': 'Reler sem furigana',
   'reader.error': 'Não foi possível guardar a preferência.',
@@ -118,6 +120,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'settings.ai_provider_none': 'Desativado',
   'settings.ai_endpoint': 'URL do endpoint da API',
   'settings.ai_model': 'Nome do modelo',
+  'settings.ai_ollama_help':
+      'No PC: use http://127.0.0.1:11434. Instale o modelo no Ollama, por exemplo com `ollama pull qwen3:8b`. No celular, informe o IP do PC e permita conexões de rede no Ollama.',
   'settings.ai_api_key':
       'Chave da API (salva no cofre seguro do SO)', // pragma: allowlist secret -- UI translation label
   'settings.ai_save': 'Salvar ajustes de IA',
@@ -348,6 +352,8 @@ const Map<String, String> ptBrBundle = <String, String>{
       'A revisão deixa de lado palavras e exercícios das aulas.',
   'settings.goal_caption': 'Lotes novos por dia (5 kanas cada)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
+  'grammar.available_missing':
+      'Disponível; inclui kana ainda não estudados: {kana}',
   'lessons.writing_title': 'Como a escrita funciona',
   'lessons.grammar_title': 'Gramática',
   'lessons.reading_title': 'Leituras',

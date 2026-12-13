@@ -7,6 +7,11 @@
     "readingLevel": 2,
     "order": 13,
     "minutes": 3,
+    "readingAge": {
+      "en": "Ages 8–9",
+      "pt-BR": "8 a 9 anos",
+      "es": "De 8 a 9 años"
+    },
     "titles": {
       "en": "Urashima Taro",
       "pt-BR": "Urashima Tarō",

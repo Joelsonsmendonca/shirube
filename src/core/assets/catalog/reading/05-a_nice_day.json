@@ -72,7 +72,13 @@
               "es": "También hay un perro blanco."
             }
           }
-        ]
+        ],
+        "image": "assets/images/stories/a_nice_day_1.webp",
+        "alt": {
+          "en": "A child looks up at the blue sky and clouds on a beautiful day in the countryside.",
+          "pt-BR": "Uma criança observa o céu azul e as nuvens em um dia bonito no campo.",
+          "es": "Un niño contempla el cielo azul y las nubes en un día bonito en el campo."
+        }
       }
     ],
     "exercises": [

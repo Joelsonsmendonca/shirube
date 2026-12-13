@@ -940,7 +940,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                     onChanged: (value) {
                       if (value != null) {
-                        setState(() => _aiProvider = value);
+                        setState(() {
+                          _aiProvider = value;
+                          if (value == AiProviderKind.ollama) {
+                            if (_endpointCtrl.text.trim().isEmpty) {
+                              _endpointCtrl.text = 'http://127.0.0.1:11434';
+                            }
+                            if (_modelCtrl.text.trim().isEmpty) {
+                              _modelCtrl.text = 'qwen3:8b';
+                            }
+                          }
+                        });
                       }
                     },
                   ),
@@ -961,6 +971,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         border: const OutlineInputBorder(),
                       ),
                     ),
+                    if (_aiProvider == AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 8),
+                      Text(
+                        c.t('settings.ai_ollama_help'),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
                     if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
                       const SizedBox(height: 10),
                       TextField(

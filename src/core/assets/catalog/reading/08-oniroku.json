@@ -71,7 +71,13 @@
             },
             "audio": "reading_oniroku_5"
           }
-        ]
+        ],
+        "image": "assets/images/stories/oniroku_1.webp",
+        "alt": {
+          "en": "A carpenter meets an ogre in the river while building a bridge for the village.",
+          "pt-BR": "Um carpinteiro encontra um ogro no rio enquanto constrói uma ponte para a vila.",
+          "es": "Un carpintero se encuentra con un ogro en el río mientras construye un puente para la aldea."
+        }
       },
       {
         "lines": [
@@ -111,7 +117,13 @@
             },
             "audio": "reading_oniroku_9"
           }
-        ]
+        ],
+        "image": "assets/images/stories/oniroku_2.webp",
+        "alt": {
+          "en": "The carpenter guesses the ogre's name; children sing in the distance as the ogre fades away.",
+          "pt-BR": "O carpinteiro adivinha o nome do ogro; crianças cantam ao fundo enquanto ele desaparece.",
+          "es": "El carpintero adivina el nombre del ogro; unos niños cantan a lo lejos mientras desaparece."
+        }
       }
     ],
     "exercises": [

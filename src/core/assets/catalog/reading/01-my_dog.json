@@ -72,7 +72,13 @@
               "es": "Todos los días caminamos por el parque."
             }
           }
-        ]
+        ],
+        "image": "assets/images/stories/my_dog_1.webp",
+        "alt": {
+          "en": "Pochi walks with a child toward the park.",
+          "pt-BR": "Pochi passeia com uma criança a caminho do parque.",
+          "es": "Pochi pasea con un niño rumbo al parque."
+        }
       }
     ],
     "exercises": [

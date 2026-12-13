@@ -251,6 +251,7 @@ void main() {
         uiLocale: 'pt-BR',
         targetLanguage: 'ja',
         userQuestion: 'Qual a diferença entre は e が?',
+        lessonContext: 'は marca o tópico; が marca o sujeito específico.',
         knownSymbols: const <String>{'あ', 'い', 'う', 'え', 'お', 'は', 'が'},
         weakItemIds: const <String>['ja:grammar:wa_vs_ga'],
         currentLessonId: 'ja:grammar:wa_vs_ga',
@@ -259,6 +260,20 @@ void main() {
       expect(request.uiLocale, equals('pt-BR'));
       expect(request.knownSymbols, containsAll(<String>['あ', 'は', 'が']));
       expect(request.weakItemIds, contains('ja:grammar:wa_vs_ga'));
+      expect(request.lessonContext, contains('marca o tópico'));
+    });
+
+    test('bounds lesson context before it reaches an AI provider', () {
+      final request = TutorContextBuilder.buildQuestion(
+        uiLocale: 'pt-BR',
+        targetLanguage: 'ja',
+        userQuestion: 'Explique esta lição',
+        lessonContext: List<String>.filled(5000, 'x').join(),
+        knownSymbols: const <String>{'は'},
+        weakItemIds: const <String>[],
+      );
+
+      expect(request.lessonContext.length, equals(4000));
     });
 
     test('validates structured AI tutor response strictly', () {

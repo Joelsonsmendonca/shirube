@@ -587,7 +587,7 @@ class AppController extends ChangeNotifier {
       provider: provider,
       endpointUrl: state.aiEndpoint,
       model: state.aiModel,
-      timeout: const Duration(seconds: 15),
+      timeout: _aiTimeout(provider),
       hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
     );
 
@@ -1062,7 +1062,7 @@ class AppController extends ChangeNotifier {
       provider: provider,
       endpointUrl: endpointUrl.trim(),
       model: model.trim(),
-      timeout: const Duration(seconds: 15),
+      timeout: _aiTimeout(provider),
       hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
     );
     notifyListeners();
@@ -1076,12 +1076,49 @@ class AppController extends ChangeNotifier {
       uiLocale: _uiLocale,
       targetLanguage: 'ja',
       userQuestion: question,
+      lessonContext: _aiLessonContext(currentLessonId),
       knownSymbols: knownSymbols,
       weakItemIds: weakItemIds,
       currentLessonId: currentLessonId,
     );
     final client = ByokAiTutorHttpClient(config: _aiConfig, vault: _vault);
     return client.ask(request);
+  }
+
+  Duration _aiTimeout(AiProviderKind provider) =>
+      provider == AiProviderKind.ollama
+          ? const Duration(seconds: 90)
+          : const Duration(seconds: 15);
+
+  String _aiLessonContext(String? lessonId) {
+    if (lessonId == null) return '';
+    final lessons = <GrammarLesson>[
+      ...content.lessons,
+      ...content.writingLessons,
+      ...content.readings,
+    ];
+    GrammarLesson? lesson;
+    for (final candidate in lessons) {
+      if (candidate.id == lessonId) {
+        lesson = candidate;
+        break;
+      }
+    }
+    if (lesson == null) return '';
+
+    final parts = <String>[
+      'Title: ${lesson.titleFor(_uiLocale)}',
+      if (lesson.summaryFor(_uiLocale) case final summary?) 'Summary: $summary',
+      for (final step in lesson.steps)
+        if (step.bodyFor(_uiLocale).isNotEmpty)
+          'Teaching point: ${step.bodyFor(_uiLocale)}${step.pattern == null ? '' : ' Pattern: ${step.pattern}'}',
+      for (final example in lesson.examples.take(12))
+        'Example: ${example.sentence} — ${example.translationFor(_uiLocale)}',
+      for (final scene in lesson.scenes)
+        for (final line in scene.lines.take(12))
+          'Story line: ${line.sentence} — ${line.translationFor(_uiLocale)}',
+    ];
+    return parts.join('\n');
   }
 
   @override

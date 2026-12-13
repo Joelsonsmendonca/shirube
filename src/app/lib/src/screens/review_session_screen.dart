@@ -629,7 +629,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                     symbol: task.item.symbol,
                                     size: 132,
                                   ),
-                                if (_visualHintVisible && _glyph != null)
+                                if (_visualHintVisible &&
+                                    _glyph != null &&
+                                    !hasIllustration)
                                   KanjiVgGlyphView(
                                     glyph: _glyph,
                                     fallbackSymbol: task.item.symbol,
@@ -670,15 +672,16 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                               ),
                               const SizedBox(height: 8),
                             ],
-                            Text(
-                              c.mnemonicForItem(task.item),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                height: 1.42,
-                                color: palette.inkPrimary,
+                            if (!hasIllustration)
+                              Text(
+                                c.mnemonicForItem(task.item),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.42,
+                                  color: palette.inkPrimary,
+                                ),
                               ),
-                            ),
                           ],
                           if (!_recognitionConfirmed) ...<Widget>[
                             const SizedBox(height: 8),
@@ -1170,36 +1173,24 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                               child: Column(
                                 children: <Widget>[
                                   if (MnemonicVisualOverlay
-                                      .hasCustomIllustration(
-                                          item.symbol)) ...<Widget>[
+                                      .hasCustomIllustration(item.symbol)) ...<Widget>[
                                     SizedBox(
                                       width: 96,
                                       height: 96,
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: <Widget>[
-                                          MnemonicVisualOverlay(
-                                            symbol: item.symbol,
-                                            size: 92,
-                                          ),
-                                          KanjiVgGlyphView(
-                                            glyph: _glyph,
-                                            fallbackSymbol: item.symbol,
-                                            size: 92,
-                                          ),
-                                        ],
+                                      child: MnemonicVisualOverlay(
+                                        symbol: item.symbol,
+                                        size: 92,
                                       ),
                                     ),
-                                    const SizedBox(height: 6),
-                                  ],
-                                  Text(
-                                    c.mnemonicForItem(item),
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      height: 1.4,
-                                      color: palette.inkPrimary,
-                                    ),
+                                  ] else
+                                    Text(
+                                      c.mnemonicForItem(item),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        height: 1.4,
+                                        color: palette.inkPrimary,
+                                      ),
                                   ),
                                 ],
                               ),

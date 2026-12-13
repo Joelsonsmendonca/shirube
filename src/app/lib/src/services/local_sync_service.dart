@@ -105,7 +105,7 @@ class LocalSyncService {
     final usbTunnelActive = (!Platform.isAndroid && !Platform.isIOS)
         ? await _trySetupAdbReverse(server.port)
         : false;
-    _usbReversePort = usbTunnelActive ? server.port : null;
+    _usbReversePort = usbTunnelActive ? LocalSyncPayload.defaultPort : null;
 
     final ips = await _discoverLanIpv4Addresses();
     return LocalSyncHostInfo(
@@ -760,6 +760,12 @@ while True:
     }
   }
 
+  static List<String> adbReverseSetupArgs(int hostPort) => <String>[
+        'reverse',
+        'tcp:${LocalSyncPayload.defaultPort}',
+        'tcp:$hostPort',
+      ];
+
   Future<bool> _trySetupAdbReverse(int port) async {
     final home = Platform.environment['HOME'] ?? '';
     final candidates = <String>[
@@ -772,7 +778,7 @@ while True:
       try {
         final result = await Process.run(
           bin,
-          <String>['reverse', 'tcp:$port', 'tcp:$port'],
+          adbReverseSetupArgs(port),
         ).timeout(const Duration(seconds: 3));
         if (result.exitCode == 0) {
           return true;

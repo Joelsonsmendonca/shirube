@@ -53,7 +53,13 @@
             },
             "audio": "reading_ninjin_3"
           }
-        ]
+        ],
+        "image": "assets/images/stories/ninjin_1.webp",
+        "alt": {
+          "en": "Carrot, burdock and daikon reach a hot bath; burdock hesitates to get in.",
+          "pt-BR": "Cenoura, bardana e nabo chegam a um banho quente; a bardana hesita em entrar.",
+          "es": "Zanahoria, bardana y daikon llegan a un baño caliente; la bardana duda en entrar."
+        }
       },
       {
         "lines": [
@@ -102,7 +108,13 @@
             },
             "audio": "reading_ninjin_8"
           }
-        ]
+        ],
+        "image": "assets/images/stories/ninjin_2.webp",
+        "alt": {
+          "en": "Carrot turns red in the bath, daikon washes, and burdock stays dark outside.",
+          "pt-BR": "A cenoura fica vermelha no banho, o nabo se lava e a bardana permanece escura do lado de fora.",
+          "es": "La zanahoria se pone roja en el baño, el daikon se lava y la bardana sigue oscura afuera."
+        }
       }
     ],
     "exercises": [

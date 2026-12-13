@@ -6,6 +6,7 @@ content added there only needs this script run again.
 
 Usage:
     python3 tool/generate_kana_audio.py [--force]
+    python3 tool/generate_kana_audio.py --kana-only
 """
 from __future__ import annotations
 
@@ -59,6 +60,10 @@ CATALOG = Path("../core/assets/catalog")
 def spoken(text: str) -> str:
     # The voice skips or clips a lone kana; a trailing comma makes it say it.
     return text + "、" if len(text) == 1 else text
+
+
+def kana_items() -> list[tuple[str, str]]:
+    return [(key, spoken(text)) for key, text in KANA_ITEMS]
 
 
 def catalog_items() -> list[tuple[str, str]]:
@@ -130,11 +135,16 @@ async def generate_one(out_dir: Path, key: str, text: str, force: bool, sem: asy
 
 
 async def main() -> None:
-    force = "--force" in sys.argv
+    kana_only = "--kana-only" in sys.argv
+    force = "--force" in sys.argv or kana_only
     out_dir = Path("assets/audio")
     out_dir.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(6)
-    items = KANA_ITEMS + catalog_items() + lesson_items()
+    sem = asyncio.Semaphore(2 if kana_only else 6)
+    items = (
+        kana_items()
+        if kana_only
+        else kana_items() + catalog_items() + lesson_items()
+    )
     results = await asyncio.gather(
         *(generate_one(out_dir, k, t, force, sem) for k, t in items)
     )

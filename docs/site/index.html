@@ -989,9 +989,9 @@
               <span data-lang="pt">Como manter o app atualizado no Android?</span>
               <span data-lang="es">¿Cómo mantengo actualizada la app en Android?</span>
             </summary>
-            <p class="block" data-lang="en">Shirube checks signed GitHub Releases right inside Settings (verified by SHA-256), or you can track releases through Obtainium. F-Droid / IzzyOnDroid packaging is also prepared in the repository.</p>
-            <p class="block" data-lang="pt">O próprio Shirube verifica novas versões assinadas em Ajustes (com conferência SHA-256), ou você pode acompanhar pelo Obtainium. Os metadados para IzzyOnDroid e F-Droid já estão prontos no repositório.</p>
-            <p class="block" data-lang="es">Shirube comprueba nuevas versiones firmadas desde Ajustes (verificadas por SHA-256), o puedes seguirlas con Obtainium. Los metadatos para IzzyOnDroid y F-Droid ya están listos en el repositorio.</p>
+            <p class="block" data-lang="en">Shirube checks GitHub Releases in Settings and compares each downloaded file with its SHA-256 hash in the release manifest. You can also add the GitHub repository to Obtainium to track Android APK releases. Windows installers are currently unsigned.</p>
+            <p class="block" data-lang="pt">O Shirube verifica as versões do GitHub Releases em Ajustes e compara cada arquivo baixado com o SHA-256 do manifesto da versão. Você também pode adicionar o repositório do GitHub ao Obtainium para acompanhar os APKs de Android. Os instaladores do Windows ainda não têm assinatura digital.</p>
+            <p class="block" data-lang="es">Shirube comprueba las versiones de GitHub Releases desde Ajustes y compara cada archivo descargado con su hash SHA-256 del manifiesto. También puedes añadir el repositorio de GitHub a Obtainium para seguir las versiones APK de Android. Los instaladores de Windows aún no están firmados.</p>
           </details>
 
           <details class="faq">
@@ -1082,13 +1082,13 @@
         <span data-lang="es">Descargar Shirube</span>
       </h2>
       <p class="section-sub block" data-lang="en">
-        Built automatically in GitHub Actions with SHA-256 integrity verification on every release.
+        GitHub Actions builds each release. The app updater checks downloaded files against the release SHA-256 manifest.
       </p>
       <p class="section-sub block" data-lang="pt">
-        Compilado automaticamente no GitHub Actions com verificação de integridade SHA-256 em todas as versões.
+        Compilado no GitHub Actions. O atualizador do app compara os arquivos baixados com o manifesto SHA-256 da versão.
       </p>
       <p class="section-sub block" data-lang="es">
-        Compilado automáticamente en GitHub Actions con verificación de integridad SHA-256 en cada versión.
+        Compilado en GitHub Actions. El actualizador compara los archivos descargados con el manifiesto SHA-256 de la versión.
       </p>
 
       <div class="downloads">
@@ -1117,9 +1117,9 @@
           <span data-lang="es">¿Usas gestor FOSS en Android?</span>
         </span>
         <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Joelsonsmendonca/shirube" rel="noopener">
-          <span data-lang="en">Add to Obtainium</span>
-          <span data-lang="pt">Adicionar ao Obtainium</span>
-          <span data-lang="es">Añadir a Obtainium</span>
+          <span data-lang="en">Import GitHub releases into Obtainium</span>
+          <span data-lang="pt">Adicionar versões do GitHub ao Obtainium</span>
+          <span data-lang="es">Añadir versiones de GitHub a Obtainium</span>
         </a>
         <span>·</span>
         <a href="https://github.com/Joelsonsmendonca/shirube/releases" target="_blank" rel="noopener">
@@ -1130,16 +1130,9 @@
       </div>
       <p class="dl-extra" style="margin-top:10px;">
         <span>
-          <span data-lang="en">Free code signing for Windows installers provided by <a href="https://about.signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificate by <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a> (<a href="https://github.com/Joelsonsmendonca/shirube/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">Code Signing Policy</a>).</span>
-          <span data-lang="pt">Assinatura gratuita dos instaladores Windows fornecida por <a href="https://about.signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificado pela <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a> (<a href="https://github.com/Joelsonsmendonca/shirube/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">Política de Assinatura</a>).</span>
-          <span data-lang="es">Firma gratuita de instaladores Windows provista por <a href="https://about.signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, certificado por <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a> (<a href="https://github.com/Joelsonsmendonca/shirube/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">Política de Firma</a>).</span>
-        </span>
-      </p>
-      <p class="dl-extra" style="margin-top:10px;">
-        <span>
-          <span data-lang="en">Shirube is 100% free and ad-free. Want to help fund the iOS App Store ($99/yr) &amp; infrastructure? <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">Sponsor on GitHub</a> · <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">Join r/shirube</a>.</span>
-          <span data-lang="pt">O Shirube é 100% grátis e sem anúncios. Quer ajudar a bancar a App Store iOS (US$ 99/ano) e infraestrutura? <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">Apoie no GitHub Sponsors</a> · <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">Participe do r/shirube</a>.</span>
-          <span data-lang="es">Shirube es 100% gratis y sin anuncios. ¿Quieres ayudar a financiar la App Store de iOS (US$ 99/año) e infraestructura? <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">Apoya en GitHub Sponsors</a> · <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">Únete a r/shirube</a>.</span>
+          <span data-lang="en">Shirube is free and ad-free. Help fund iOS distribution and infrastructure through <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">GitHub Sponsors</a> · Join <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">r/shirube</a>.</span>
+          <span data-lang="pt">O Shirube é grátis e sem anúncios. Ajude a financiar a distribuição no iOS e a infraestrutura pelo <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">GitHub Sponsors</a> · Participe do <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">r/shirube</a>.</span>
+          <span data-lang="es">Shirube es gratis y sin anuncios. Ayuda a financiar la distribución en iOS y la infraestructura en <a href="https://github.com/sponsors/Joelsonsmendonca" target="_blank" rel="noopener">GitHub Sponsors</a> · Únete a <a href="https://www.reddit.com/r/shirube" target="_blank" rel="noopener">r/shirube</a>.</span>
         </span>
       </p>
     </section>

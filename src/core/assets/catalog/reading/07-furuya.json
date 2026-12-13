@@ -56,7 +56,13 @@
             },
             "audio": "reading_furuya_3"
           }
-        ]
+        ],
+        "image": "assets/images/stories/furuya_1.webp",
+        "alt": {
+          "en": "On a rainy night, a wolf and a thief approach an old house and a horse.",
+          "pt-BR": "Em uma noite chuvosa, um lobo e um ladrão se aproximam de uma casa velha e de um cavalo.",
+          "es": "En una noche lluviosa, un lobo y un ladrón se acercan a una casa vieja y a un caballo."
+        }
       },
       {
         "lines": [
@@ -96,7 +102,13 @@
             },
             "audio": "reading_furuya_7"
           }
-        ]
+        ],
+        "image": "assets/images/stories/furuya_2.webp",
+        "alt": {
+          "en": "A roof leak drips into a bucket and frightens the wolf and thief into running away.",
+          "pt-BR": "Uma goteira pinga em um balde e assusta o lobo e o ladrão, que fogem.",
+          "es": "Una gotera cae en un cubo y asusta al lobo y al ladrón, que salen huyendo."
+        }
       }
     ],
     "exercises": [

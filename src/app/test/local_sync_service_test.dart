@@ -101,4 +101,11 @@ void main() {
     );
     expect(ranked.first, equals('192.168.0.15'));
   });
+
+  test('USB reverse keeps the phone preset port and forwards to host port', () {
+    expect(
+      LocalSyncService.adbReverseSetupArgs(43127),
+      <String>['reverse', 'tcp:${LocalSyncPayload.defaultPort}', 'tcp:43127'],
+    );
+  });
 }

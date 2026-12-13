@@ -31,7 +31,6 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
   late final keys = [for (final _ in widget.lines) GlobalKey()];
   final missing = <int>{};
   int? active;
-  int? pronunciation;
   int generation = 0;
   bool translated = false;
   late bool withoutHints = widget.withoutHints;
@@ -141,6 +140,44 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
         final highlights = progress.wordHighlights;
         final romaji = c.readerRomaji;
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(
+            c.t(widget.lesson.readingLevel == 1
+                ? 'library.section.first'
+                : 'library.section.readers'),
+            style: TextStyle(
+              color: palette.accentIndigo,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            widget.lesson.titleFor(c.uiLocale),
+            style: TextStyle(
+              color: palette.inkPrimary,
+              fontSize: 25,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (widget.lesson.readingAgeFor(c.uiLocale) case final age?) ...[
+            const SizedBox(height: 5),
+            Text(
+              age,
+              style: TextStyle(color: palette.inkSecondary, fontSize: 13),
+            ),
+          ],
+          if (widget.lesson.summaryFor(c.uiLocale) case final summary?) ...[
+            const SizedBox(height: 8),
+            Text(
+              summary,
+              style: TextStyle(
+                color: palette.inkSecondary,
+                fontSize: 16,
+                height: 1.5,
+              ),
+            ),
+          ],
+          const SizedBox(height: 16),
           Text(c.t('lesson.reading_hint'),
               style: TextStyle(fontSize: 17, color: palette.inkSecondary)),
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
@@ -187,25 +224,47 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                     ? 'lesson.hide_translation'
                     : 'lesson.show_translation'))),
           ]),
-          if (widget.lesson.beforeReading.isNotEmpty)
-            ExpansionTile(title: Text(c.t('reader.before')), children: [
-              for (final id in widget.lesson.beforeReading)
-                if (c.content.readingVocab[id] case final word?)
-                  ListTile(
-                    title: Text(word.surface),
-                    subtitle: Wrap(spacing: 8, children: [
-                      if (word.surface != word.kana) Text(word.kana),
-                      Text(word.translationFor(c.uiLocale)),
-                      SavedWordButton(c, word.toWordEntry(),
-                          readingId: widget.lesson.id),
-                    ]),
-                    trailing: IconButton(
-                        tooltip: c.t('lesson.listen'),
-                        icon: const Icon(Icons.volume_up_rounded),
-                        onPressed: () => _hearWord(word)),
-                    onTap: () => _hearWord(word),
-                  ),
-            ]),
+          if (widget.lesson.beforeReading.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            ExpansionTile(
+                initiallyExpanded: true,
+                title: Text(c.t('reader.before')),
+                children: [
+                  for (final id in widget.lesson.beforeReading)
+                    if (c.content.readingVocab[id] case final word?)
+                      ListTile(
+                        title: Text(word.surface),
+                        subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Wrap(spacing: 8, children: [
+                                if (word.surface != word.kana) Text(word.kana),
+                                Text(word.translationFor(c.uiLocale)),
+                              ]),
+                              if (word.descriptionFor(c.uiLocale)
+                                  case final description?)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 6),
+                                  child: Text(
+                                    description,
+                                    style: TextStyle(
+                                      color: palette.inkSecondary,
+                                      fontSize: 13,
+                                      height: 1.4,
+                                    ),
+                                  ),
+                                ),
+                              SavedWordButton(c, word.toWordEntry(),
+                                  readingId: widget.lesson.id),
+                            ]),
+                        trailing: IconButton(
+                            tooltip: c.t('lesson.listen'),
+                            icon: const Icon(Icons.volume_up_rounded),
+                            onPressed: () => _hearWord(word)),
+                        onTap: () => _hearWord(word),
+                      ),
+                ]),
+          ],
           for (final (i, line) in widget.lines.indexed)
             Container(
                 key: keys[i],
@@ -254,35 +313,73 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                                 icon: Icon(active == i
                                     ? Icons.stop
                                     : Icons.volume_up_rounded)),
-                            TextButton(
-                                onPressed: () => setState(() => pronunciation =
-                                    pronunciation == i ? null : i),
-                                child: Text(c.t('reader.beats'))),
                           ]),
-                      if (pronunciation == i) Text(_beats(line, romaji)),
+                      if (romaji)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 10, bottom: 6),
+                          child: Text(
+                            _pronunciation(line),
+                            style: TextStyle(
+                              color: palette.inkSecondary,
+                              fontSize: 13,
+                              height: 1.4,
+                            ),
+                          ),
+                        ),
                       if (translated)
                         Text(line.translationFor(c.uiLocale),
                             style: TextStyle(
                                 fontSize: 15, color: palette.inkSecondary)),
                     ])),
-          if (widget.lesson.notes.isNotEmpty)
-            ExpansionTile(title: Text(c.t('reader.notes')), children: [
-              for (final note in widget.lesson.notes)
-                ListTile(
-                    title: Text(note.titleFor(c.uiLocale)),
-                    subtitle: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(note.bodyFor(c.uiLocale)),
-                          TextButton.icon(
-                              onPressed: () => _source(note),
-                              icon: const Icon(Icons.open_in_new),
-                              label: Text(c.t('reader.source', {
-                                'source': note.sourceLabel,
-                                'date': note.accessedOn
-                              }))),
-                        ])),
-            ]),
+          if (widget.lesson.notes.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text(
+              c.t('reader.notes'),
+              style: TextStyle(
+                color: palette.inkPrimary,
+                fontSize: 19,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            for (final note in widget.lesson.notes)
+              Container(
+                margin: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: palette.elevatedSurface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: palette.hairline),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      note.titleFor(c.uiLocale),
+                      style: TextStyle(
+                        color: palette.inkPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      note.bodyFor(c.uiLocale),
+                      style: TextStyle(
+                        color: palette.inkSecondary,
+                        height: 1.45,
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => _source(note),
+                      icon: const Icon(Icons.open_in_new),
+                      label: Text(c.t('reader.source', {
+                        'source': note.sourceLabel,
+                        'date': note.accessedOn,
+                      })),
+                    ),
+                  ],
+                ),
+              ),
+          ],
         ]);
       });
 
@@ -363,12 +460,11 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                     ])),
           ));
 
-  String _beats(GrammarExample line, bool romaji) {
-    final kana = [for (final token in line.tokens) token.kana ?? token.surface];
-    if (kana.any(RubyText.containsKanji)) return kana.join(' ');
-    return c.t('reader.count', {
-      'count': kana.fold<int>(0, (n, k) => n + RubyText.splitMoras(k).length),
-      'beats': kana.map((k) => RubyText.moraHint(k, romaji: romaji)).join(' ')
-    });
-  }
+  String _pronunciation(GrammarExample line) => line.tokens
+      .map((token) =>
+          token.reading ??
+          (token.kana == null
+              ? token.surface
+              : RubyText.moraHint(token.kana!, romaji: true)))
+      .join(' ');
 }

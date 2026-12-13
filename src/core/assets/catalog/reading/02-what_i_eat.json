@@ -72,7 +72,13 @@
               "es": "Lo que más me gusta es el plátano."
             }
           }
-        ]
+        ],
+        "image": "assets/images/stories/what_i_eat_1.webp",
+        "alt": {
+          "en": "A child enjoys a Japanese home meal with rice, soup, fish, vegetables and a lunch box.",
+          "pt-BR": "Uma criança faz uma refeição japonesa em casa, com arroz, sopa, peixe, legumes e marmita.",
+          "es": "Un niño disfruta de una comida japonesa en casa con arroz, sopa, pescado, verduras y una fiambrera."
+        }
       }
     ],
     "exercises": [

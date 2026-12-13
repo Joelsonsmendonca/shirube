@@ -290,6 +290,7 @@ class StoryVocabEntry {
     required this.romaji,
     required this.translations,
     this.audio,
+    this.descriptions,
     this.forms = const <String>[],
     this.example,
   });
@@ -304,6 +305,9 @@ class StoryVocabEntry {
   /// Names `assets/audio/word_<audio>.mp3` when present.
   final String? audio;
 
+  /// Optional localized context for unfamiliar cultural or food terms.
+  final Map<String, String>? descriptions;
+
   /// Inflected or alternate surface spellings in stories that map back to
   /// this study form (e.g. `行きました` -> `行きます`).
   final List<String> forms;
@@ -314,6 +318,11 @@ class StoryVocabEntry {
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(translations, locale, fallbackLocale);
+
+  String? descriptionFor(String locale, {String fallbackLocale = 'en'}) =>
+      descriptions == null
+          ? null
+          : _localized(descriptions!, locale, fallbackLocale);
 
   WordEntry toWordEntry({WordExample? contextExample}) => WordEntry(
         id: id,
@@ -529,6 +538,7 @@ class GrammarLesson {
     this.readingLevel,
     this.minutes,
     this.summary,
+    this.readingAge,
     this.beforeReading = const <String>[],
     this.scenes = const <StoryScene>[],
     this.notes = const <CulturalNote>[],
@@ -560,6 +570,7 @@ class GrammarLesson {
   final int? readingLevel;
   final int? minutes;
   final Map<String, String>? summary;
+  final Map<String, String>? readingAge;
   final List<String> beforeReading;
   final List<StoryScene> scenes;
   final List<CulturalNote> notes;
@@ -570,4 +581,9 @@ class GrammarLesson {
 
   String? summaryFor(String locale, {String fallbackLocale = 'en'}) =>
       summary == null ? null : _localized(summary!, locale, fallbackLocale);
+
+  String? readingAgeFor(String locale, {String fallbackLocale = 'en'}) =>
+      readingAge == null
+          ? null
+          : _localized(readingAge!, locale, fallbackLocale);
 }

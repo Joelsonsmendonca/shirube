@@ -6,13 +6,17 @@ const Map<String, String> esBundle = <String, String>{
   'words.queued_saved': 'En cola',
   'words.save_failed': 'No se pudo guardar el cambio.',
   'library.level': 'Nivel {level}',
+  'library.section.first': 'Primeras historias',
+  'library.section.readers': 'Para quienes ya leen un poco',
   'library.minutes': '{minutes} min',
   'library.hint':
       'Puedes empezar ahora. Conocer el hiragana facilita la lectura.',
   'library.next': 'Siguiente lectura: {title}',
   'library.resume': 'Retomar en la escena {scene}',
   'reader.audio_error': 'No se pudo reproducir el audio.',
-  'reader.before': 'Palabras clave',
+  'reader.before': 'Antes de leer',
+  'reader.word_kanji': 'Kanji de esta palabra',
+  'reader.word_examples': 'Ejemplos de uso',
   'reader.notes': 'Nota cultural',
   'reader.source': '{source} · {date}',
   'reader.all': 'Furigana: todos',
@@ -22,8 +26,6 @@ const Map<String, String> esBundle = <String, String>{
   'reader.larger': 'Ampliar texto',
   'reader.play': 'Escuchar todo',
   'reader.stop': 'Parar',
-  'reader.beats': 'Pronunciación',
-  'reader.count': '{count} moras · {beats}',
   'reader.romaji': 'Mostrar romaji en las lecturas',
   'reader.reread': 'Volver a leer sin furigana',
   'reader.error': 'No se pudo guardar la preferencia.',
@@ -117,6 +119,8 @@ const Map<String, String> esBundle = <String, String>{
   'settings.ai_provider_none': 'Desactivado',
   'settings.ai_endpoint': 'URL del endpoint API',
   'settings.ai_model': 'Nombre del modelo',
+  'settings.ai_ollama_help':
+      'En el PC, usa http://127.0.0.1:11434. Instala un modelo en Ollama, por ejemplo con `ollama pull qwen3:8b`. En el móvil, indica la IP del PC y permite conexiones de red en Ollama.',
   'settings.ai_api_key':
       'Clave API (guardada en el almacén seguro del SO)', // pragma: allowlist secret -- UI translation label
   'settings.ai_save': 'Guardar ajustes de IA',
@@ -349,6 +353,8 @@ const Map<String, String> esBundle = <String, String>{
       'El repaso deja fuera las palabras y los ejercicios de las clases.',
   'settings.goal_caption': 'Lotes nuevos por día (5 kanas cada uno)',
   'grammar.locked_missing': 'Falta aprender: {kana}',
+  'grammar.available_missing':
+      'Disponible; incluye kana aún no aprendidos: {kana}',
   'lessons.writing_title': 'Cómo funciona la escritura',
   'lessons.grammar_title': 'Gramática',
   'lessons.reading_title': 'Lecturas',

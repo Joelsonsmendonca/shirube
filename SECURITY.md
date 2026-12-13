@@ -14,4 +14,4 @@ Do not open public issues for undisclosed vulnerabilities. We aim to acknowledge
 
 - Every GitHub Release includes a `latest.json` manifest with SHA-256 checksums for all native installers.
 - Android APKs are signed with one persistent release keystore managed in GitHub Actions secrets.
-- Windows installers follow our [Code Signing Policy](CODE_SIGNING_POLICY.md) (free code signing provided by SignPath.io, certificate by SignPath Foundation).
+- Windows installers are currently unsigned. Release SHA-256 hashes are checksums, not publisher signatures; verify that downloads come from this repository's official Releases page.

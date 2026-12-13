@@ -10,6 +10,7 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
+import 'package:shirube_app/src/widgets/word_detail_sheet.dart';
 
 import 'package:shirube_core/shirube_core.dart';
 
@@ -60,7 +61,7 @@ void main() {
   });
 
   testWidgets(
-      'folktales offer vocabulary before reading and sourced notes after it',
+      'folktales show vocabulary before reading and sourced notes after it',
       (tester) async {
     final c = AppController(
         content: testContent(),
@@ -76,20 +77,48 @@ void main() {
         home: LessonPlayerScreen(controller: c, lesson: tale)));
     await tester.pumpAndSettle();
     final before = find.text(c.t('reader.before'));
-    await tester.tap(before);
-    await tester.pumpAndSettle();
+    expect(before, findsOneWidget);
+    expect(find.text(c.content.readingVocab[tale.beforeReading.first]!.surface),
+        findsWidgets);
     final save = find.text(c.t('words.save_reading')).first;
     await tester.ensureVisible(save);
     await tester.pumpAndSettle();
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(c.savedWords.single.wordId, tale.beforeReading.first);
-    final notes = find.text(c.t('reader.notes'));
-    await tester.ensureVisible(notes);
-    await tester.pumpAndSettle();
-    await tester.tap(notes);
-    await tester.pumpAndSettle();
     expect(find.text(tale.notes.first.bodyFor(c.uiLocale)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('explains unfamiliar vocabulary and opens the word detail sheet',
+      (tester) async {
+    final c = AppController(
+        content: testContent(),
+        store: MemoryLocalStore(),
+        audio: NoopAudioService(),
+        reminders: NoopReminderService(),
+        vault: MemorySecureVault());
+    await c.initialize();
+    addTearDown(c.dispose);
+    final tale = c.content.readings
+        .singleWhere((story) => story.id == 'ja:reading:ninjin');
+    await tester.pumpWidget(MaterialApp(
+        theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+        home: LessonPlayerScreen(controller: c, lesson: tale)));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+          'Bardana é uma raiz comprida e escura, usada como alimento. No Japão, é chamada gobō e aparece em pratos salgados.'),
+      findsOneWidget,
+    );
+    final gobou = find.text('ごぼう').last;
+    await tester.ensureVisible(gobou);
+    await tester.pumpAndSettle();
+    await tester.tap(gobou);
+    await tester.pumpAndSettle();
+    expect(find.text('[ごぼう] · gobou'), findsOneWidget);
+    expect(find.text('reader.word_kanji'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -186,9 +215,8 @@ void main() {
     expect(c.readerSize, 2);
     expect(c.readerRomaji, isFalse);
     expect(c.furigana, FuriganaMode.none);
-    await tester.tap(find.text('Pronúncia').first);
-    await tester.pumpAndSettle();
-    expect(find.textContaining('て・ん'), findsOneWidget);
+    expect(find.text('Pronúncia'), findsNothing,
+        reason: 'the pronunciation guide follows the romaji preference');
     await tester.tap(find.text('Ouvir tudo'));
     await tester.pumpAndSettle();
     expect(audio.calls, [reading.examples.first.audio]);
@@ -203,7 +231,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final width in [360.0, 1200.0]) {
+  for (final width in [360.0, 412.0, 1200.0]) {
     testWidgets('library opens before hiragana at $width', (tester) async {
       tester.view.physicalSize = Size(width, 850);
       tester.view.devicePixelRatio = 1;
@@ -221,7 +249,14 @@ void main() {
       await tester.tap(find.byIcon(Icons.auto_stories_outlined).first);
       await tester.pumpAndSettle();
       expect(find.text(c.t('library.hint')), findsOneWidget);
-      expect(find.text('Nível 1'), findsOneWidget);
+      expect(find.text('Primeiras histórias'), findsOneWidget);
+      expect(find.byKey(const ValueKey<String>('reading-library-grid')),
+          findsOneWidget);
+      final grid = tester.widget<SliverGrid>(find.byType(SliverGrid).first);
+      final columns =
+          (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+              .crossAxisCount;
+      expect(columns, width >= 1200 ? 3 : width >= 400 ? 2 : 1);
       await tester
           .tap(find.text(c.content.readings.first.titleFor(c.uiLocale)));
       await tester.pumpAndSettle();
@@ -255,6 +290,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Leia o texto com calma.'), findsOneWidget);
+      expect(reading.readingAgeFor(c.uiLocale), isNull);
       expect(find.text('ぽち'), findsNWidgets(3),
           reason: 'every sentence is on the one screen');
       final translation = reading.examples.first.translationFor('pt-BR');
@@ -264,17 +300,30 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(translation), findsOneWidget);
 
-      await tester.tap(find.text('いぬ').first);
+      final kanaWord = find.text('いぬ').last;
+      await tester.ensureVisible(kanaWord);
       await tester.pumpAndSettle();
-      expect(find.textContaining(RegExp(r'\binu\b')), findsOneWidget);
+      await tester.tap(kanaWord);
+      await tester.pumpAndSettle();
+      expect(find.byType(WordDetailSheet), findsOneWidget,
+          reason: 'tapping a word opens its detailed information sheet');
 
-      await tester.tap(find.text('Salvar palavra'));
+      final save = find.descendant(
+        of: find.byType(WordDetailSheet),
+        matching: find.text(c.t('words.save_reading')),
+      );
+      await tester.tap(save);
       await tester.pumpAndSettle();
       expect(c.progress.savedVocabulary.single.text, '犬');
       expect(c.progress.savedVocabulary.single.kana, 'いぬ');
-      expect(find.text('Salva'), findsOneWidget);
-      TextStyle? wordStyle() =>
-          tester.widget<Text>(find.text('いぬ').first).style;
+      expect(
+          find.descendant(
+              of: find.byType(WordDetailSheet),
+              matching: find.text(c.t('words.saved_reading'))),
+          findsOneWidget);
+      await tester.tap(find.byTooltip(c.t('lesson.exit')).last);
+      await tester.pumpAndSettle();
+      TextStyle? wordStyle() => tester.widget<Text>(find.text('いぬ').last).style;
       expect(wordStyle()?.decorationStyle, TextDecorationStyle.dotted);
       final saved = c.progress.savedVocabulary.single;
       await c.recordWordAnswer(saved, correct: false);

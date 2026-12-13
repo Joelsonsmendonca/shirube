@@ -50,6 +50,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
               _tile(
                 palette,
                 lesson: s.lesson,
+                missingKana: const <String>[],
                 unlocked: s.unlocked,
                 completed: s.completed,
                 lockedText: c.t('lessons.writing_locked'),
@@ -61,6 +62,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
               _tile(
                 palette,
                 lesson: s.lesson,
+                missingKana: s.missingKana,
                 unlocked: s.unlocked,
                 completed: s.completed,
                 lockedText: c.t('grammar.locked_missing', <String, Object>{
@@ -76,6 +78,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
   Widget _tile(
     ShirubePalette palette, {
     required GrammarLesson lesson,
+    required List<String> missingKana,
     required bool unlocked,
     required bool completed,
     required String lockedText,
@@ -117,7 +120,11 @@ class _GrammarScreenState extends State<GrammarScreen> {
                 ? lockedText
                 : completed
                     ? c.t('grammar.completed')
-                    : lesson.level,
+                    : missingKana.isEmpty
+                        ? lesson.level
+                        : c.t('grammar.available_missing', <String, Object>{
+                            'kana': missingKana.join(' '),
+                          }),
             style: TextStyle(fontSize: 12, color: palette.inkSecondary),
           ),
           trailing: unlocked

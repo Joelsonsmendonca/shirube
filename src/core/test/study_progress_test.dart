@@ -205,5 +205,26 @@ void main() {
       expect(done.first.completed, isTrue);
       expect(done[1].completed, isFalse);
     });
+
+    test('a completed grammar lesson unlocks the next lesson without kana gating', () {
+      final lessons = loadTestContent().lessons;
+      final first = lessons.first;
+      final coverage =
+          KanaCoverage(JapaneseKanaCatalog.build().items.map((i) => i.symbol));
+      final statuses = GrammarProgress.compute(
+        lessons: lessons,
+        coverage: coverage,
+        knownSymbols: const <String>{},
+        reviews: <ReviewEvent>[
+          for (final exercise in first.exercises)
+            _review(exercise.srsItemId, today),
+        ],
+      );
+
+      expect(statuses.first.completed, isTrue);
+      expect(statuses[1].missingKana, isNotEmpty);
+      expect(statuses[1].unlocked, isTrue);
+      expect(statuses[2].unlocked, isFalse);
+    });
   });
 }

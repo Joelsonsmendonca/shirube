@@ -197,6 +197,17 @@ void main() {
     }
     await c.markBatchCompleted(rowA);
     now = DateTime(2026, 12, 11, 10);
+    final firstReviewTask = c
+        .reviewTasksFor(
+          filter: ReviewCategoryFilter.all,
+          includeRecognition: true,
+        )
+        .first;
+    final hintItem = switch (firstReviewTask) {
+      WritingTask(:final item) => item,
+      RecognitionTask(:final item) => item,
+      _ => throw StateError('The row A review should contain kana tasks.'),
+    };
 
     await tester.pumpWidget(
       _wrap(
@@ -214,6 +225,7 @@ void main() {
     await tester.tap(find.text('Ver dica visual'));
     await tester.pumpAndSettle();
     expect(find.text('Esconder dica'), findsOneWidget);
+    expect(find.text(c.mnemonicForItem(hintItem)), findsNothing);
   });
 
   testWidgets(

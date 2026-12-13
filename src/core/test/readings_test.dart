@@ -17,6 +17,7 @@ Map<String, Object?> _vocabDoc() => <String, Object?>{
           'romaji': 'inu',
           'forms': <String>['いぬ'],
           'translations': _loc('dog'),
+          'descriptions': _loc('A familiar animal.'),
         },
         <String, Object?>{
           'id': 'ja:word:neko',
@@ -65,6 +66,7 @@ Map<String, Object?> _reading(
   int readingLevel = 1,
   List<Object?>? scenes,
   List<String> beforeReading = const <String>['ja:word:inu'],
+  Map<String, String>? readingAge,
   Map<String, Object?>? extra,
 }) =>
     <String, Object?>{
@@ -78,6 +80,7 @@ Map<String, Object?> _reading(
         'minutes': 2,
         'titles': _loc(slug),
         'summary': _loc('Summary.'),
+        if (readingAge != null) 'readingAge': _loc(readingAge['en']!),
         if (after != null) 'after': after,
         'beforeReading': beforeReading,
         'scenes': scenes ??
@@ -141,12 +144,16 @@ void main() {
   group('reading v3 codec', () {
     test('parses scenes, ruby tokens, shared vocab, and optional stage gate',
         () {
-      final content = _content(_reading('dog'));
+      final content =
+          _content(_reading('dog', readingAge: const {'en': 'Ages 5–6'}));
       final r = content.readings.single;
       expect(r.kind, LessonKind.reading);
       expect(r.after, StudyStageKind.hiragana);
       expect(r.readingLevel, 1);
       expect(r.minutes, 2);
+      expect(r.readingAgeFor('pt-BR'), 'Ages 5–6');
+      expect(content.readingVocab['ja:word:inu']!.descriptionFor('pt-BR'),
+          'A familiar animal.');
       expect(r.steps, isEmpty);
       expect(r.scenes, hasLength(1));
       expect(r.examples, hasLength(3));

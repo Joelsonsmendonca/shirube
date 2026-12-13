@@ -61,6 +61,7 @@ class AiTutorRequest {
     required this.uiLocale,
     required this.targetLanguage,
     required this.userQuestion,
+    this.lessonContext = '',
     required Set<String> knownSymbols,
     required List<String> weakItemIds,
     required this.currentLessonId,
@@ -70,6 +71,7 @@ class AiTutorRequest {
   final String uiLocale;
   final String targetLanguage;
   final String userQuestion;
+  final String lessonContext;
   final Set<String> knownSymbols;
   final List<String> weakItemIds;
   final String? currentLessonId;
@@ -78,12 +80,14 @@ class AiTutorRequest {
 class TutorContextBuilder {
   static const int _maxQuestionChars = 600;
   static const int _maxWeakItems = 15;
+  static const int _maxLessonContextChars = 4000;
 
   /// Builds a zero-PII prompt context bounded strictly to learner study metadata.
   static AiTutorRequest buildQuestion({
     required String uiLocale,
     required String targetLanguage,
     required String userQuestion,
+    String lessonContext = '',
     required Set<String> knownSymbols,
     required List<String> weakItemIds,
     String? currentLessonId,
@@ -100,6 +104,9 @@ class TutorContextBuilder {
       uiLocale: uiLocale,
       targetLanguage: targetLanguage,
       userQuestion: boundedQuestion,
+      lessonContext: lessonContext.length > _maxLessonContextChars
+          ? lessonContext.substring(0, _maxLessonContextChars)
+          : lessonContext,
       knownSymbols: knownSymbols,
       weakItemIds: weakItemIds.take(_maxWeakItems).toList(),
       currentLessonId: currentLessonId,

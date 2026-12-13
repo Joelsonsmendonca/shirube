@@ -72,7 +72,13 @@
               "es": "Hay un gato blanco en casa."
             }
           }
-        ]
+        ],
+        "image": "assets/images/stories/my_family_1.webp",
+        "alt": {
+          "en": "A family of four sits with their white cat on the veranda.",
+          "pt-BR": "Uma família de quatro pessoas posa com o gato branco na varanda de casa.",
+          "es": "Una familia de cuatro personas posa con su gato blanco en la galería."
+        }
       }
     ],
     "exercises": [

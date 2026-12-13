@@ -1,0 +1,26 @@
+{
+  "version": "0.5.1",
+  "notes": {
+    "pt-BR": [
+      "Ilustra as histórias e organiza as leituras em grade com categorias e idades disponíveis.",
+      "Fichas de palavras trazem leitura, significado, áudio, kanji e exemplos; bardana agora é explicada.",
+      "O controle de romaji também controla a pronúncia; notas culturais aparecem após a história.",
+      "Corrige áudios de kana, dicas visuais, sync USB, atualização no Linux e progressão da gramática.",
+      "O Tutor IA recebe o contexto da aula e Ollama ganha mais tempo para responder."
+    ],
+    "en": [
+      "Illustrates the stories and adds a visual reading grid with categories and available age ranges.",
+      "Word cards include readings, meanings, audio, kanji and examples; burdock is now explained.",
+      "The romaji setting also controls pronunciation; cultural notes appear after the story.",
+      "Fixes kana audio, visual hints, USB sync, Linux updates and grammar progression.",
+      "The AI Tutor receives lesson context, and Ollama gets more time to respond."
+    ],
+    "es": [
+      "Ilustra los relatos y añade una cuadrícula con categorías y edades disponibles.",
+      "Las fichas incluyen lectura, significado, audio, kanji y ejemplos; ahora se explica la bardana.",
+      "El ajuste de romaji también controla la pronunciación; las notas culturales aparecen al final.",
+      "Corrige audios de kana, pistas visuales, sync USB, actualización Linux y progreso de gramática.",
+      "El Tutor IA recibe el contexto de la lección y Ollama tiene más tiempo para responder."
+    ]
+  }
+}
