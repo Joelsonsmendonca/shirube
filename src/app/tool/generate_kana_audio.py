@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -66,6 +67,12 @@ def catalog_items() -> list[tuple[str, str]]:
     for path in index["words"]:
         for word in json.loads((CATALOG / path).read_text(encoding="utf-8"))["words"]:
             items.append((f"word_{word['id'].split(':')[-1]}", spoken(word["text"])))
+    known = {key for key, _ in items}
+    vocab = json.loads((CATALOG / index["readingVocab"]).read_text(encoding="utf-8"))
+    for entry in vocab["entries"]:
+        key = "word_" + entry.get("audio", entry["id"].split(":")[-1])
+        if entry["kind"] == "word" and key not in known:
+            items.append((key, spoken(entry["kana"])))
     for path in index["kanji"]:
         for kanji in json.loads((CATALOG / path).read_text(encoding="utf-8"))["kanji"]:
             items.append((f"kanji_{ord(kanji['symbol']):x}", spoken(kanji["reading"])))
@@ -82,7 +89,13 @@ def sentence_text(sentence: str) -> str:
 def lesson_items() -> list[tuple[str, str]]:
     index = json.loads((CATALOG / "index.json").read_text(encoding="utf-8"))
     items: dict[str, str] = {}
-    for path in index["grammar"] + index["writing"] + index.get("reading", []):
+    for path in index["reading"]:
+        story = json.loads((CATALOG / path).read_text(encoding="utf-8"))["reading"]
+        for scene in story["scenes"]:
+            for line in scene["lines"]:
+                text = re.sub(r"{[^{}:]+:([^{}]+)}", r"\1", line["text"])
+                items[line["audio"]] = sentence_text(text)
+    for path in index["grammar"] + index["writing"]:
         lesson = json.loads((CATALOG / path).read_text(encoding="utf-8"))["lesson"]
         for example in lesson["examples"]:
             items[example["audio"]] = sentence_text(example["sentence"])
@@ -107,7 +120,12 @@ async def generate_one(out_dir: Path, key: str, text: str, force: bool, sem: asy
         return "skipped"
     async with sem:
         communicate = edge_tts.Communicate(text, VOICE, rate=RATE)
-        await communicate.save(str(target))
+        temporary = target.with_suffix(".mp3.part")
+        try:
+            await asyncio.wait_for(communicate.save(str(temporary)), timeout=45)
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
         return "generated"
 
 

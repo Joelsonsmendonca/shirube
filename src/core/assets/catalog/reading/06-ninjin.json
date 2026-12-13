@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:ninjin",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 6,
+    "minutes": 2,
+    "titles": {
+      "en": "Carrot, Burdock and Radish",
+      "pt-BR": "Cenoura, bardana e nabo",
+      "es": "Zanahoria, bardana y rábano"
+    },
+    "summary": {
+      "en": "Three vegetables take a bath. Why is each one a different colour?",
+      "pt-BR": "Três legumes vão ao banho. Por que cada um tem uma cor?",
+      "es": "Tres verduras van al baño. ¿Por qué cada una tiene un color?"
+    },
+    "beforeReading": [
+      "ja:word:ninjin",
+      "ja:word:gobou",
+      "ja:word:daikon",
+      "ja:word:ofuro"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "にんじん と ごぼう と だいこん が おふろ に {行:い}きます。",
+            "translations": {
+              "en": "The carrot, the burdock and the radish go to the bath.",
+              "pt-BR": "A cenoura, a bardana e o nabo vão ao banho.",
+              "es": "La zanahoria, la bardana y el rábano van al baño."
+            },
+            "audio": "reading_ninjin_1"
+          },
+          {
+            "text": "おふろ の おゆ は とても あつい です。",
+            "translations": {
+              "en": "The bath water is very hot.",
+              "pt-BR": "A água do banho está muito quente.",
+              "es": "El agua del baño está muy caliente."
+            },
+            "audio": "reading_ninjin_2"
+          },
+          {
+            "text": "ごぼう は おふろ に はいりません。",
+            "translations": {
+              "en": "The burdock does not get in the bath.",
+              "pt-BR": "A bardana não entra no banho.",
+              "es": "La bardana no entra en el baño."
+            },
+            "audio": "reading_ninjin_3"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "にんじん は ずっと おゆ に はいります。",
+            "translations": {
+              "en": "The carrot stays in the hot water the whole time.",
+              "pt-BR": "A cenoura fica na água quente o tempo todo.",
+              "es": "La zanahoria se queda en el agua caliente todo el rato."
+            },
+            "audio": "reading_ninjin_4"
+          },
+          {
+            "text": "にんじん は {赤:あか}く なります。",
+            "translations": {
+              "en": "The carrot turns red.",
+              "pt-BR": "A cenoura fica vermelha.",
+              "es": "La zanahoria se pone roja."
+            },
+            "audio": "reading_ninjin_5"
+          },
+          {
+            "text": "だいこん は からだ を よく あらいます。",
+            "translations": {
+              "en": "The radish washes its body carefully.",
+              "pt-BR": "O nabo lava o corpo com cuidado.",
+              "es": "El rábano se lava el cuerpo con cuidado."
+            },
+            "audio": "reading_ninjin_6"
+          },
+          {
+            "text": "だいこん は {白:しろ}く なります。",
+            "translations": {
+              "en": "The radish turns white.",
+              "pt-BR": "O nabo fica branco.",
+              "es": "El rábano se pone blanco."
+            },
+            "audio": "reading_ninjin_7"
+          },
+          {
+            "text": "ごぼう は いま も くろい です。",
+            "translations": {
+              "en": "The burdock is still dark today.",
+              "pt-BR": "A bardana continua escura até hoje.",
+              "es": "La bardana sigue oscura hasta hoy."
+            },
+            "audio": "reading_ninjin_8"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:ninjin:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ごぼう は おふろ に はいりません。",
+        "options": [
+          {
+            "en": "The carrot, the burdock and the radish go to the bath.",
+            "pt-BR": "A cenoura, a bardana e o nabo vão ao banho.",
+            "es": "La zanahoria, la bardana y el rábano van al baño."
+          },
+          {
+            "en": "The bath water is very hot.",
+            "pt-BR": "A água do banho está muito quente.",
+            "es": "El agua del baño está muy caliente."
+          },
+          {
+            "en": "The burdock does not get in the bath.",
+            "pt-BR": "A bardana não entra no banho.",
+            "es": "La bardana no entra en el baño."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_ninjin_3",
+        "why": {
+          "en": "The burdock does not get in the bath.",
+          "pt-BR": "A bardana não entra no banho.",
+          "es": "La bardana no entra en el baño."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:ninjin:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "にんじん は 赤く なります。",
+        "options": [
+          {
+            "en": "The carrot turns red.",
+            "pt-BR": "A cenoura fica vermelha.",
+            "es": "La zanahoria se pone roja."
+          },
+          {
+            "en": "The radish turns white.",
+            "pt-BR": "O nabo fica branco.",
+            "es": "El rábano se pone blanco."
+          },
+          {
+            "en": "The carrot stays in the hot water the whole time.",
+            "pt-BR": "A cenoura fica na água quente o tempo todo.",
+            "es": "La zanahoria se queda en el agua caliente todo el rato."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_ninjin_5",
+        "why": {
+          "en": "The carrot turns red.",
+          "pt-BR": "A cenoura fica vermelha.",
+          "es": "La zanahoria se pone roja."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:ninjin:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ごぼう は いま も くろい です。",
+        "options": [
+          {
+            "en": "The bath water is very hot.",
+            "pt-BR": "A água do banho está muito quente.",
+            "es": "El agua del baño está muy caliente."
+          },
+          {
+            "en": "The burdock is still dark today.",
+            "pt-BR": "A bardana continua escura até hoje.",
+            "es": "La bardana sigue oscura hasta hoy."
+          },
+          {
+            "en": "The radish washes its body carefully.",
+            "pt-BR": "O nabo lava o corpo com cuidado.",
+            "es": "El rábano se lava el cuerpo con cuidado."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_ninjin_8",
+        "why": {
+          "en": "The burdock is still dark today.",
+          "pt-BR": "A bardana continua escura até hoje.",
+          "es": "La bardana sigue oscura hasta hoy."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "Big root",
+          "pt-BR": "Raiz grande",
+          "es": "Raíz grande"
+        },
+        "body": {
+          "en": "Daikon is written 大根: big root.",
+          "pt-BR": "Daikon se escreve 大根: raiz grande.",
+          "es": "Daikon se escribe 大根: raíz grande."
+        },
+        "sourceUrl": "https://en.wikipedia.org/wiki/Daikon",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Burdock at the table",
+          "pt-BR": "Bardana à mesa",
+          "es": "Bardana en la mesa"
+        },
+        "body": {
+          "en": "In Japan, burdock root is cooked in dishes like kinpira gobō.",
+          "pt-BR": "No Japão, a raiz de bardana vai em pratos como o kinpira gobō.",
+          "es": "En Japón, la raíz de bardana se cocina en platos como el kinpira gobō."
+        },
+        "sourceUrl": "https://en.wikipedia.org/wiki/Arctium_lappa",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. CiNii",
+      "sourceUrl": "https://cir.nii.ac.jp/crid/1130000796265944960",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}

@@ -25,3 +25,17 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 - **[Flutter & Dart](https://flutter.dev/):** Cross-platform native GPU UI framework and language powering Android, iOS, Linux, Windows, macOS, and Web.
 - **[AnkiDroid API](https://github.com/ankidroid/Anki-Android):** Official Android ContentProvider API (`AddContentApi`) for offline Anki integration.
 - **[Go](https://go.dev/), [chi](https://github.com/go-chi/chi), [Huma](https://huma.rocks/), [sqlc](https://sqlc.dev/), [pgx](https://github.com/jackc/pgx):** Open-source backend ecosystem powering Shirube's optional self-hostable sync server.
+
+## Level 2 readings
+
+Original graded retellings of traditional Japanese tales. Plot references accessed December 12, 2026. No source illustrations or recordings are bundled.
+
+- Kids Web Japan — [Momotaro](https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html), [Nezumi no Yomeiri](https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html), [Kasajizo](https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html) and [Urashima Taro](https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html).
+- Japan Foundation, Sydney — [Omusubi Kororin](https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/).
+- CiNii — [Ninjin to Gobō to Daikon](https://cir.nii.ac.jp/crid/1130000796265944960) (catalogued as a Japanese folktale).
+- Wikipedia (ja) — [Furuya no Mori](https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A).
+- Ehon Navi — [Daiku to Oniroku](https://www.ehonnavi.net/ehon00.asp?no=990).
+
+The ten original sumi-e scene illustrations were generated with OpenAI ImageGen and released under CC0 1.0. See the [artwork provenance and prompts](src/app/assets/images/stories/ART.md).
+
+Story pronunciation uses the same NanamiNeural voice via edge-tts. Redistribution rights for this service still require confirmation before release.

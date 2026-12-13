@@ -54,7 +54,15 @@
     "reading/02-what_i_eat.json",
     "reading/03-my_family.json",
     "reading/04-a_sunday.json",
-    "reading/05-a_nice_day.json"
+    "reading/05-a_nice_day.json",
+    "reading/06-ninjin.json",
+    "reading/07-furuya.json",
+    "reading/08-oniroku.json",
+    "reading/09-momotaro.json",
+    "reading/10-omusubi.json",
+    "reading/11-mouse_wedding.json",
+    "reading/12-kasa_jizo.json",
+    "reading/13-urashima.json"
   ],
   "kanji": [
     "kanji/grade1.json"

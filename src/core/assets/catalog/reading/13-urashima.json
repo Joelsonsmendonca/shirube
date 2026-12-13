@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:urashima",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 13,
+    "minutes": 3,
+    "titles": {
+      "en": "Urashima Taro",
+      "pt-BR": "Urashima Tarō",
+      "es": "Urashima Tarō"
+    },
+    "summary": {
+      "en": "A turtle takes a young man under the sea.",
+      "pt-BR": "Uma tartaruga leva um jovem ao fundo do mar.",
+      "es": "Una tortuga lleva a un joven al fondo del mar."
+    },
+    "beforeReading": [
+      "ja:word:kame",
+      "ja:word:umi",
+      "ja:word:hako",
+      "ja:word:kemuri"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "うらしまたろう は かめ を たすけます。",
+            "translations": {
+              "en": "Urashima Taro rescues a turtle.",
+              "pt-BR": "Urashima Tarō salva uma tartaruga.",
+              "es": "Urashima Tarō rescata a una tortuga."
+            },
+            "audio": "reading_urashima_1"
+          },
+          {
+            "text": "かめ は うらしまたろう を うみ の なか の しろ に つれていきます。",
+            "translations": {
+              "en": "The turtle takes him to a castle under the sea.",
+              "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+              "es": "La tortuga lo lleva a un castillo bajo el mar."
+            },
+            "audio": "reading_urashima_2"
+          },
+          {
+            "text": "さかな が おどります。",
+            "translations": {
+              "en": "Fish dance.",
+              "pt-BR": "Os peixes dançam.",
+              "es": "Los peces bailan."
+            },
+            "audio": "reading_urashima_3"
+          }
+        ],
+        "image": "assets/images/stories/urashima_1.webp",
+        "alt": {
+          "en": "Urashima rides a turtle toward an underwater palace.",
+          "pt-BR": "Urashima vai até um palácio submarino nas costas de uma tartaruga.",
+          "es": "Urashima va hacia un palacio submarino a lomos de una tortuga."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "おひめさま は うらしまたろう に はこ を わたします。",
+            "translations": {
+              "en": "The princess hands him a box.",
+              "pt-BR": "A princesa lhe entrega uma caixa.",
+              "es": "La princesa le entrega una caja."
+            },
+            "audio": "reading_urashima_4"
+          },
+          {
+            "text": "うらしまたろう は むら に かえります。",
+            "translations": {
+              "en": "Urashima Taro returns to his village.",
+              "pt-BR": "Urashima Tarō volta à vila.",
+              "es": "Urashima Tarō vuelve a la aldea."
+            },
+            "audio": "reading_urashima_5"
+          },
+          {
+            "text": "はこ を あけます。",
+            "translations": {
+              "en": "He opens the box.",
+              "pt-BR": "Ele abre a caixa.",
+              "es": "Abre la caja."
+            },
+            "audio": "reading_urashima_6"
+          },
+          {
+            "text": "{白:しろ}い けむり が でます。",
+            "translations": {
+              "en": "White smoke comes out.",
+              "pt-BR": "Sai uma fumaça branca.",
+              "es": "Sale humo blanco."
+            },
+            "audio": "reading_urashima_7"
+          },
+          {
+            "text": "うらしまたろう は おじいさん に なります。",
+            "translations": {
+              "en": "Urashima Taro becomes an old man.",
+              "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+              "es": "Urashima Tarō se convierte en anciano."
+            },
+            "audio": "reading_urashima_8"
+          }
+        ],
+        "image": "assets/images/stories/urashima_2.webp",
+        "alt": {
+          "en": "White smoke rises from the open box in front of an aged Urashima.",
+          "pt-BR": "Uma fumaça branca sobe da caixa aberta diante de Urashima envelhecido.",
+          "es": "Sale humo blanco de la caja abierta ante Urashima envejecido."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "うらしまたろう は かめ を たすけます。",
+        "options": [
+          {
+            "en": "The turtle takes him to a castle under the sea.",
+            "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+            "es": "La tortuga lo lleva a un castillo bajo el mar."
+          },
+          {
+            "en": "Urashima Taro rescues a turtle.",
+            "pt-BR": "Urashima Tarō salva uma tartaruga.",
+            "es": "Urashima Tarō rescata a una tortuga."
+          },
+          {
+            "en": "Fish dance.",
+            "pt-BR": "Os peixes dançam.",
+            "es": "Los peces bailan."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_urashima_1",
+        "why": {
+          "en": "Urashima Taro rescues a turtle.",
+          "pt-BR": "Urashima Tarō salva uma tartaruga.",
+          "es": "Urashima Tarō rescata a una tortuga."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おひめさま は うらしまたろう に はこ を わたします。",
+        "options": [
+          {
+            "en": "Urashima Taro returns to his village.",
+            "pt-BR": "Urashima Tarō volta à vila.",
+            "es": "Urashima Tarō vuelve a la aldea."
+          },
+          {
+            "en": "He opens the box.",
+            "pt-BR": "Ele abre a caixa.",
+            "es": "Abre la caja."
+          },
+          {
+            "en": "The princess hands him a box.",
+            "pt-BR": "A princesa lhe entrega uma caixa.",
+            "es": "La princesa le entrega una caja."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_urashima_4",
+        "why": {
+          "en": "The princess hands him a box.",
+          "pt-BR": "A princesa lhe entrega uma caixa.",
+          "es": "La princesa le entrega una caja."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "うらしまたろう は おじいさん に なります。",
+        "options": [
+          {
+            "en": "Urashima Taro becomes an old man.",
+            "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+            "es": "Urashima Tarō se convierte en anciano."
+          },
+          {
+            "en": "Urashima Taro rescues a turtle.",
+            "pt-BR": "Urashima Tarō salva uma tartaruga.",
+            "es": "Urashima Tarō rescata a una tortuga."
+          },
+          {
+            "en": "The turtle takes him to a castle under the sea.",
+            "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+            "es": "La tortuga lo lleva a un castillo bajo el mar."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_urashima_8",
+        "why": {
+          "en": "Urashima Taro becomes an old man.",
+          "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+          "es": "Urashima Tarō se convierte en anciano."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "The palace",
+          "pt-BR": "O palácio",
+          "es": "El palacio"
+        },
+        "body": {
+          "en": "The underwater palace is called Ryugu-jo in Japanese.",
+          "pt-BR": "O palácio submarino é chamado de Ryūgū-jō em japonês.",
+          "es": "El palacio submarino se llama Ryūgū-jō en japonés."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "The box",
+          "pt-BR": "A caixa",
+          "es": "La caja"
+        },
+        "body": {
+          "en": "The princess’s mysterious gift is known as a tamatebako.",
+          "pt-BR": "O presente misterioso da princesa é conhecido como tamatebako.",
+          "es": "El misterioso regalo de la princesa se conoce como tamatebako."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
+      "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}

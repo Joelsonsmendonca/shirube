@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:furuya",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 7,
+    "minutes": 3,
+    "titles": {
+      "en": "The Leak in the Old House",
+      "pt-BR": "A goteira da casa velha",
+      "es": "La gotera de la casa vieja"
+    },
+    "summary": {
+      "en": "A wolf and a thief fear a monster nobody has ever seen.",
+      "pt-BR": "Um lobo e um ladrão temem um monstro que ninguém nunca viu.",
+      "es": "Un lobo y un ladrón temen a un monstruo que nadie ha visto nunca."
+    },
+    "beforeReading": [
+      "ja:word:ookami",
+      "ja:word:dorobou",
+      "ja:word:uma",
+      "ja:word:amamori"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "{雨:あめ} の よる です。",
+            "translations": {
+              "en": "It is a rainy night.",
+              "pt-BR": "É uma noite de chuva.",
+              "es": "Es una noche de lluvia."
+            },
+            "audio": "reading_furuya_1"
+          },
+          {
+            "text": "おおかみ と どろぼう が うま を とり に きます。",
+            "translations": {
+              "en": "A wolf and a thief come to take the horse.",
+              "pt-BR": "Um lobo e um ladrão vêm levar o cavalo.",
+              "es": "Un lobo y un ladrón vienen a llevarse el caballo."
+            },
+            "audio": "reading_furuya_2",
+            "vocab": {
+              "6": "ja:word:torimasu"
+            }
+          },
+          {
+            "text": "おじいさん は ふるやのもり が いちばん こわい と いいます。",
+            "translations": {
+              "en": "The old man says the furuya no mori is the scariest thing of all.",
+              "pt-BR": "O velhinho diz que o furuya no mori é a coisa mais assustadora de todas.",
+              "es": "El anciano dice que el furuya no mori es lo que más miedo da."
+            },
+            "audio": "reading_furuya_3"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "おおかみ も どろぼう も ふるやのもり を しりません。",
+            "translations": {
+              "en": "Neither the wolf nor the thief knows the furuya no mori.",
+              "pt-BR": "Nem o lobo nem o ladrão conhecem o furuya no mori.",
+              "es": "Ni el lobo ni el ladrón conocen el furuya no mori."
+            },
+            "audio": "reading_furuya_4"
+          },
+          {
+            "text": "あまもり の {水:みず} が ぽたっと おちます。",
+            "translations": {
+              "en": "Plop! Water from the roof leak drips down.",
+              "pt-BR": "Plic! A água da goteira cai.",
+              "es": "¡Plic! Cae el agua de la gotera."
+            },
+            "audio": "reading_furuya_5"
+          },
+          {
+            "text": "おおかみ と どろぼう は いそいで にげます。",
+            "translations": {
+              "en": "The wolf and the thief run away in a hurry.",
+              "pt-BR": "O lobo e o ladrão fogem às pressas.",
+              "es": "El lobo y el ladrón huyen a toda prisa."
+            },
+            "audio": "reading_furuya_6"
+          },
+          {
+            "text": "ふるやのもり は あまもり でした。",
+            "translations": {
+              "en": "The furuya no mori was the roof leak.",
+              "pt-BR": "O furuya no mori era a goteira.",
+              "es": "El furuya no mori era la gotera."
+            },
+            "audio": "reading_furuya_7"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:furuya:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おおかみ と どろぼう が うま を とり に きます。",
+        "options": [
+          {
+            "en": "A wolf and a thief come to take the horse.",
+            "pt-BR": "Um lobo e um ladrão vêm levar o cavalo.",
+            "es": "Un lobo y un ladrón vienen a llevarse el caballo."
+          },
+          {
+            "en": "It is a rainy night.",
+            "pt-BR": "É uma noite de chuva.",
+            "es": "Es una noche de lluvia."
+          },
+          {
+            "en": "The wolf and the thief run away in a hurry.",
+            "pt-BR": "O lobo e o ladrão fogem às pressas.",
+            "es": "El lobo y el ladrón huyen a toda prisa."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_furuya_2",
+        "why": {
+          "en": "A wolf and a thief come to take the horse.",
+          "pt-BR": "Um lobo e um ladrão vêm levar o cavalo.",
+          "es": "Un lobo y un ladrón vienen a llevarse el caballo."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:furuya:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "あまもり の 水 が ぽたっと おちます。",
+        "options": [
+          {
+            "en": "The old man says the furuya no mori is the scariest thing of all.",
+            "pt-BR": "O velhinho diz que o furuya no mori é a coisa mais assustadora de todas.",
+            "es": "El anciano dice que el furuya no mori es lo que más miedo da."
+          },
+          {
+            "en": "Neither the wolf nor the thief knows the furuya no mori.",
+            "pt-BR": "Nem o lobo nem o ladrão conhecem o furuya no mori.",
+            "es": "Ni el lobo ni el ladrón conocen el furuya no mori."
+          },
+          {
+            "en": "Plop! Water from the roof leak drips down.",
+            "pt-BR": "Plic! A água da goteira cai.",
+            "es": "¡Plic! Cae el agua de la gotera."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_furuya_5",
+        "why": {
+          "en": "Plop! Water from the roof leak drips down.",
+          "pt-BR": "Plic! A água da goteira cai.",
+          "es": "¡Plic! Cae el agua de la gotera."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:furuya:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ふるやのもり は あまもり でした。",
+        "options": [
+          {
+            "en": "A wolf and a thief come to take the horse.",
+            "pt-BR": "Um lobo e um ladrão vêm levar o cavalo.",
+            "es": "Un lobo y un ladrón vienen a llevarse el caballo."
+          },
+          {
+            "en": "The furuya no mori was the roof leak.",
+            "pt-BR": "O furuya no mori era a goteira.",
+            "es": "El furuya no mori era la gotera."
+          },
+          {
+            "en": "The wolf and the thief run away in a hurry.",
+            "pt-BR": "O lobo e o ladrão fogem às pressas.",
+            "es": "El lobo y el ladrón huyen a toda prisa."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_furuya_7",
+        "why": {
+          "en": "The furuya no mori was the roof leak.",
+          "pt-BR": "O furuya no mori era a goteira.",
+          "es": "El furuya no mori era la gotera."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A leak, not a monster",
+          "pt-BR": "Uma goteira, não um monstro",
+          "es": "Una gotera, no un monstruo"
+        },
+        "body": {
+          "en": "The scare starts with a rain leak in an old house. The animals think the word means a monster.",
+          "pt-BR": "O susto começa com uma goteira numa casa velha. Os bichos acham que a palavra é um monstro.",
+          "es": "El susto empieza con una gotera en una casa vieja. Los animales creen que la palabra es un monstruo."
+        },
+        "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Other versions",
+          "pt-BR": "Outras versões",
+          "es": "Otras versiones"
+        },
+        "body": {
+          "en": "In other versions of the tale, a monkey and a tiger also appear.",
+          "pt-BR": "Em outras versões do conto, também aparecem um macaco e um tigre.",
+          "es": "En otras versiones del cuento también aparecen un mono y un tigre."
+        },
+        "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Wikipedia",
+      "sourceUrl": "https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}

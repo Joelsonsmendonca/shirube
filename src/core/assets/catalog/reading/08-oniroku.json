@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:oniroku",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 8,
+    "minutes": 3,
+    "titles": {
+      "en": "The Carpenter and Oniroku",
+      "pt-BR": "O carpinteiro e Oniroku",
+      "es": "El carpintero y Oniroku"
+    },
+    "summary": {
+      "en": "An ogre builds a bridge, but asks for a strange price.",
+      "pt-BR": "Um ogro constrói uma ponte, mas pede um preço estranho.",
+      "es": "Un ogro construye un puente, pero pide un precio extraño."
+    },
+    "beforeReading": [
+      "ja:word:daiku",
+      "ja:word:bridge",
+      "ja:word:me",
+      "ja:word:oni"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "{川:かわ} の ながれ が とても つよい です。",
+            "translations": {
+              "en": "The river current is very strong.",
+              "pt-BR": "A correnteza do rio é muito forte.",
+              "es": "La corriente del río es muy fuerte."
+            },
+            "audio": "reading_oniroku_1"
+          },
+          {
+            "text": "むら の {人:ひと} が だいく に はし を たのみます。",
+            "translations": {
+              "en": "The villagers ask a carpenter for a bridge.",
+              "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+              "es": "La gente del pueblo le pide un puente a un carpintero."
+            },
+            "audio": "reading_oniroku_2"
+          },
+          {
+            "text": "おに が {川:かわ} から でます。",
+            "translations": {
+              "en": "An ogre comes out of the river.",
+              "pt-BR": "Um ogro sai do rio.",
+              "es": "Un ogro sale del río."
+            },
+            "audio": "reading_oniroku_3"
+          },
+          {
+            "text": "おに は はし を つくります。",
+            "translations": {
+              "en": "The ogre builds the bridge.",
+              "pt-BR": "O ogro constrói a ponte.",
+              "es": "El ogro construye el puente."
+            },
+            "audio": "reading_oniroku_4"
+          },
+          {
+            "text": "でも おに は だいく の {目:め} が ほしい です。",
+            "translations": {
+              "en": "But the ogre wants the carpenter’s eyes.",
+              "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+              "es": "Pero el ogro quiere los ojos del carpintero."
+            },
+            "audio": "reading_oniroku_5"
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "text": "おに は 「なまえ を あてて ください」 と いいます。",
+            "translations": {
+              "en": "The ogre says: “Guess my name.”",
+              "pt-BR": "O ogro diz: “Adivinhe o meu nome.”",
+              "es": "El ogro dice: «Adivina mi nombre.»"
+            },
+            "audio": "reading_oniroku_6"
+          },
+          {
+            "text": "{山:やま} で {子:こ}ども が おにろく の うた を うたいます。",
+            "translations": {
+              "en": "In the mountains, children sing a song about Oniroku.",
+              "pt-BR": "Na montanha, crianças cantam uma canção sobre o Oniroku.",
+              "es": "En la montaña, unos niños cantan una canción sobre Oniroku."
+            },
+            "audio": "reading_oniroku_7"
+          },
+          {
+            "text": "だいく は おにろく の なまえ を よびます。",
+            "translations": {
+              "en": "The carpenter calls out Oniroku’s name.",
+              "pt-BR": "O carpinteiro chama o Oniroku pelo nome.",
+              "es": "El carpintero llama a Oniroku por su nombre."
+            },
+            "audio": "reading_oniroku_8"
+          },
+          {
+            "text": "おに は きえます。",
+            "translations": {
+              "en": "The ogre vanishes.",
+              "pt-BR": "O ogro desaparece.",
+              "es": "El ogro desaparece."
+            },
+            "audio": "reading_oniroku_9"
+          }
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "むら の 人 が だいく に はし を たのみます。",
+        "options": [
+          {
+            "en": "The river current is very strong.",
+            "pt-BR": "A correnteza do rio é muito forte.",
+            "es": "La corriente del río es muy fuerte."
+          },
+          {
+            "en": "The villagers ask a carpenter for a bridge.",
+            "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+            "es": "La gente del pueblo le pide un puente a un carpintero."
+          },
+          {
+            "en": "An ogre comes out of the river.",
+            "pt-BR": "Um ogro sai do rio.",
+            "es": "Un ogro sale del río."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_oniroku_2",
+        "why": {
+          "en": "The villagers ask a carpenter for a bridge.",
+          "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+          "es": "La gente del pueblo le pide un puente a un carpintero."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "でも おに は だいく の 目 が ほしい です。",
+        "options": [
+          {
+            "en": "But the ogre wants the carpenter’s eyes.",
+            "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+            "es": "Pero el ogro quiere los ojos del carpintero."
+          },
+          {
+            "en": "The ogre builds the bridge.",
+            "pt-BR": "O ogro constrói a ponte.",
+            "es": "El ogro construye el puente."
+          },
+          {
+            "en": "In the mountains, children sing a song about Oniroku.",
+            "pt-BR": "Na montanha, crianças cantam uma canção sobre o Oniroku.",
+            "es": "En la montaña, unos niños cantan una canción sobre Oniroku."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_oniroku_5",
+        "why": {
+          "en": "But the ogre wants the carpenter’s eyes.",
+          "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+          "es": "Pero el ogro quiere los ojos del carpintero."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おに は きえます。",
+        "options": [
+          {
+            "en": "The ogre says: “Guess my name.”",
+            "pt-BR": "O ogro diz: “Adivinhe o meu nome.”",
+            "es": "El ogro dice: «Adivina mi nombre.»"
+          },
+          {
+            "en": "The ogre builds the bridge.",
+            "pt-BR": "O ogro constrói a ponte.",
+            "es": "El ogro construye el puente."
+          },
+          {
+            "en": "The ogre vanishes.",
+            "pt-BR": "O ogro desaparece.",
+            "es": "El ogro desaparece."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_oniroku_9",
+        "why": {
+          "en": "The ogre vanishes.",
+          "pt-BR": "O ogro desaparece.",
+          "es": "El ogro desaparece."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A classic picture book",
+          "pt-BR": "Um livro ilustrado clássico",
+          "es": "Un libro ilustrado clásico"
+        },
+        "body": {
+          "en": "The best-known picture book of this tale is by Tadashi Matsui, with art by Suekichi Akaba.",
+          "pt-BR": "O livro ilustrado mais conhecido deste conto é de Tadashi Matsui, com arte de Suekichi Akaba.",
+          "es": "El libro ilustrado más conocido de este cuento es de Tadashi Matsui, con arte de Suekichi Akaba."
+        },
+        "sourceUrl": "https://www.ehonnavi.net/ehon00.asp?no=990",
+        "sourceLabel": "Ehon Navi",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Oni",
+          "pt-BR": "Oni",
+          "es": "Oni"
+        },
+        "body": {
+          "en": "Oni are big, strong creatures from Japanese folklore, often drawn with horns.",
+          "pt-BR": "Os oni são criaturas grandes e fortes do folclore japonês, muitas vezes desenhadas com chifres.",
+          "es": "Los oni son criaturas grandes y fuertes del folclore japonés, a menudo dibujadas con cuernos."
+        },
+        "sourceUrl": "https://en.wikipedia.org/wiki/Oni",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Ehon Navi",
+      "sourceUrl": "https://www.ehonnavi.net/ehon00.asp?no=990",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}

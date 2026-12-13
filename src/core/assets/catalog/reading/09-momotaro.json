@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:momotaro",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 9,
+    "minutes": 3,
+    "titles": {
+      "en": "Momotaro",
+      "pt-BR": "Momotarō",
+      "es": "Momotarō"
+    },
+    "summary": {
+      "en": "A peach floats down the river. Who is inside?",
+      "pt-BR": "Um pêssego desce o rio. Quem está lá dentro?",
+      "es": "Un melocotón baja por el río. ¿Quién está dentro?"
+    },
+    "beforeReading": [
+      "ja:word:momo",
+      "ja:word:dango",
+      "ja:word:oni",
+      "ja:word:takara"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "{川:かわ} に {大:おお}きい もも が ながれます。",
+            "translations": {
+              "en": "A big peach floats down the river.",
+              "pt-BR": "Um pêssego grande desce o rio.",
+              "es": "Un melocotón grande baja por el río."
+            },
+            "audio": "reading_momotaro_1"
+          },
+          {
+            "text": "もも から {子:こ}ども が うまれます。",
+            "translations": {
+              "en": "A child is born from the peach.",
+              "pt-BR": "Do pêssego nasce uma criança.",
+              "es": "Del melocotón nace un niño."
+            },
+            "audio": "reading_momotaro_2"
+          },
+          {
+            "text": "なまえ は ももたろう です。",
+            "translations": {
+              "en": "His name is Momotaro.",
+              "pt-BR": "Ele se chama Momotarō.",
+              "es": "Se llama Momotarō."
+            },
+            "audio": "reading_momotaro_3"
+          }
+        ],
+        "image": "assets/images/stories/momotaro_1.webp",
+        "alt": {
+          "en": "An elderly woman reaches for a peach in the river.",
+          "pt-BR": "Uma senhora estende a mão para um pêssego no rio.",
+          "es": "Una anciana intenta alcanzar un melocotón en el río."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "ももたろう は {犬:いぬ} と さる と きじ に だんご を あげます。",
+            "translations": {
+              "en": "Momotaro gives dumplings to a dog, a monkey and a pheasant.",
+              "pt-BR": "Momotarō dá bolinhos a um cachorro, um macaco e um faisão.",
+              "es": "Momotarō da bolitas de masa a un perro, un mono y un faisán."
+            },
+            "audio": "reading_momotaro_4"
+          },
+          {
+            "text": "みんな で おに の しま へ {行:い}きます。",
+            "translations": {
+              "en": "Together they go to the ogres’ island.",
+              "pt-BR": "Todos vão juntos à ilha dos ogros.",
+              "es": "Todos van juntos a la isla de los ogros."
+            },
+            "audio": "reading_momotaro_5"
+          },
+          {
+            "text": "おに は たから を かえします。",
+            "translations": {
+              "en": "The ogres give back the treasure.",
+              "pt-BR": "Os ogros devolvem o tesouro.",
+              "es": "Los ogros devuelven el tesoro."
+            },
+            "audio": "reading_momotaro_6"
+          },
+          {
+            "text": "ももたろう は むら に かえります。",
+            "translations": {
+              "en": "Momotaro returns to his village.",
+              "pt-BR": "Momotarō volta à vila.",
+              "es": "Momotarō vuelve a la aldea."
+            },
+            "audio": "reading_momotaro_7"
+          }
+        ],
+        "image": "assets/images/stories/momotaro_2.webp",
+        "alt": {
+          "en": "Momotaro offers dumplings to a dog, a monkey and a pheasant.",
+          "pt-BR": "Momotarō oferece bolinhos a um cachorro, um macaco e um faisão.",
+          "es": "Momotarō ofrece bolitas de mijo a un perro, un mono y un faisán."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:momotaro:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "川 に 大きい もも が ながれます。",
+        "options": [
+          {
+            "en": "A big peach floats down the river.",
+            "pt-BR": "Um pêssego grande desce o rio.",
+            "es": "Un melocotón grande baja por el río."
+          },
+          {
+            "en": "A child is born from the peach.",
+            "pt-BR": "Do pêssego nasce uma criança.",
+            "es": "Del melocotón nace un niño."
+          },
+          {
+            "en": "His name is Momotaro.",
+            "pt-BR": "Ele se chama Momotarō.",
+            "es": "Se llama Momotarō."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_momotaro_1",
+        "why": {
+          "en": "A big peach floats down the river.",
+          "pt-BR": "Um pêssego grande desce o rio.",
+          "es": "Un melocotón grande baja por el río."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:momotaro:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ももたろう は 犬 と さる と きじ に だんご を あげます。",
+        "options": [
+          {
+            "en": "Together they go to the ogres’ island.",
+            "pt-BR": "Todos vão juntos à ilha dos ogros.",
+            "es": "Todos van juntos a la isla de los ogros."
+          },
+          {
+            "en": "Momotaro gives dumplings to a dog, a monkey and a pheasant.",
+            "pt-BR": "Momotarō dá bolinhos a um cachorro, um macaco e um faisão.",
+            "es": "Momotarō da bolitas de masa a un perro, un mono y un faisán."
+          },
+          {
+            "en": "The ogres give back the treasure.",
+            "pt-BR": "Os ogros devolvem o tesouro.",
+            "es": "Los ogros devuelven el tesoro."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_momotaro_4",
+        "why": {
+          "en": "Momotaro gives dumplings to a dog, a monkey and a pheasant.",
+          "pt-BR": "Momotarō dá bolinhos a um cachorro, um macaco e um faisão.",
+          "es": "Momotarō da bolitas de masa a un perro, un mono y un faisán."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:momotaro:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ももたろう は むら に かえります。",
+        "options": [
+          {
+            "en": "A big peach floats down the river.",
+            "pt-BR": "Um pêssego grande desce o rio.",
+            "es": "Un melocotón grande baja por el río."
+          },
+          {
+            "en": "A child is born from the peach.",
+            "pt-BR": "Do pêssego nasce uma criança.",
+            "es": "Del melocotón nace un niño."
+          },
+          {
+            "en": "Momotaro returns to his village.",
+            "pt-BR": "Momotarō volta à vila.",
+            "es": "Momotarō vuelve a la aldea."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_momotaro_7",
+        "why": {
+          "en": "Momotaro returns to his village.",
+          "pt-BR": "Momotarō volta à vila.",
+          "es": "Momotarō vuelve a la aldea."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A name",
+          "pt-BR": "Um nome",
+          "es": "Un nombre"
+        },
+        "body": {
+          "en": "The first part of Momotaro’s name, momo, means peach.",
+          "pt-BR": "Momo, o começo do nome Momotarō, significa pêssego.",
+          "es": "Momo, el inicio del nombre Momotarō, significa melocotón."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Travel food",
+          "pt-BR": "Comida de viagem",
+          "es": "Comida de viaje"
+        },
+        "body": {
+          "en": "The dumplings in this tale are called kibi dango, made with millet.",
+          "pt-BR": "Os bolinhos deste conto são os kibi dango, feitos com painço.",
+          "es": "Las bolitas del cuento son kibi dango, hechas con mijo."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
+      "sourceUrl": "https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html",
+      "license": "GPL-3.0-or-later"
+    }
+  }
+}
