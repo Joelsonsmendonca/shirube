@@ -72,21 +72,21 @@ void _capture(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final recorded = <String, List<String>>{};
+  final scenarios = PainterScenarios();
 
   for (final entry in _glyphFiles.entries) {
     final glyph = _load(entry.value);
     for (final showOrder in [false, true]) {
       final flags = 'order=$showOrder';
 
-      testWidgets('${entry.key} static $flags', (tester) async {
+      scenarios.add('${entry.key} static $flags', (tester, recorded) async {
         await tester.pumpWidget(
           _host(glyph, animate: false, showStrokeOrder: showOrder),
         );
         _capture(tester, recorded, '${entry.key} animate=false $flags');
       });
 
-      testWidgets('${entry.key} animated $flags', (tester) async {
+      scenarios.add('${entry.key} animated $flags', (tester, recorded) async {
         await tester.pumpWidget(
           _host(glyph, animate: true, showStrokeOrder: showOrder),
         );
@@ -106,7 +106,7 @@ void main() {
     }
   }
 
-  testWidgets('thick stroke factor, static', (tester) async {
+  scenarios.add('thick stroke factor, static', (tester, recorded) async {
     await tester.pumpWidget(
       _host(
         _load(_glyphFiles['gaku']!),
@@ -118,7 +118,8 @@ void main() {
     _capture(tester, recorded, 'gaku animate=false width=1.6');
   });
 
-  testWidgets('replay token restarts the animation', (tester) async {
+  scenarios.add('replay token restarts the animation',
+      (tester, recorded) async {
     final glyph = _load(_glyphFiles['a']!);
     await tester.pumpWidget(
       _host(glyph, animate: true, showStrokeOrder: true),
@@ -133,14 +134,16 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  test('every case records at least one draw call', () {
+  testWidgets('every case records at least one draw call', (tester) async {
+    final recorded = await scenarios.recordAll(tester);
     expect(recorded, isNotEmpty);
     for (final entry in recorded.entries) {
       expect(entry.value, isNotEmpty, reason: entry.key);
     }
   });
 
-  test('draw calls match the recorded snapshot', () {
+  testWidgets('draw calls match the recorded snapshot', (tester) async {
+    final recorded = await scenarios.recordAll(tester);
     expectMatchesFixture(
       actual: formatSnapshot(recorded),
       fixturePath: _fixturePath,

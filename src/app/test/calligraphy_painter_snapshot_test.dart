@@ -114,7 +114,7 @@ void _capture(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final recorded = <String, List<String>>{};
+  final scenarios = PainterScenarios();
   final realReference = _glyph.strokes;
 
   final cases = <String, Widget>{
@@ -228,14 +228,14 @@ void main() {
   };
 
   for (final entry in cases.entries) {
-    testWidgets(entry.key, (tester) async {
+    scenarios.add(entry.key, (tester, recorded) async {
       await tester.pumpWidget(entry.value);
       _capture(tester, recorded, entry.key);
     });
   }
 
-  testWidgets('in-progress stroke is painted along with completed ones',
-      (tester) async {
+  scenarios.add('in-progress stroke is painted along with completed ones',
+      (tester, recorded) async {
     await tester.pumpWidget(_host(strokes: [_flatStroke]));
     final origin = tester.getTopLeft(find.byType(CalligraphyCanvas));
     final gesture = await tester.startGesture(origin + const Offset(60, 60));
@@ -247,8 +247,8 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('active stroke with a single point is not painted',
-      (tester) async {
+  scenarios.add('active stroke with a single point is not painted',
+      (tester, recorded) async {
     await tester.pumpWidget(_host());
     final origin = tester.getTopLeft(find.byType(CalligraphyCanvas));
     final gesture = await tester.startGesture(origin + const Offset(60, 60));
@@ -258,14 +258,16 @@ void main() {
     await tester.pump();
   });
 
-  test('every case records at least one draw call', () {
+  testWidgets('every case records at least one draw call', (tester) async {
+    final recorded = await scenarios.recordAll(tester);
     expect(recorded, isNotEmpty);
     for (final entry in recorded.entries) {
       expect(entry.value, isNotEmpty, reason: entry.key);
     }
   });
 
-  test('draw calls match the recorded snapshot', () {
+  testWidgets('draw calls match the recorded snapshot', (tester) async {
+    final recorded = await scenarios.recordAll(tester);
     expectMatchesFixture(
       actual: formatSnapshot(recorded),
       fixturePath: _fixturePath,

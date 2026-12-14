@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 
 double _r(num v) {
@@ -115,5 +116,32 @@ void expectMatchesFixture({
   if (expectedLines.length != actualLines.length) {
     fail('Snapshot length differs: expected ${expectedLines.length} lines, '
         'got ${actualLines.length}; first extra line is ${common + 1}');
+  }
+}
+
+typedef PaintScenario = Future<void> Function(
+    WidgetTester tester, Map<String, List<String>> recorded);
+
+class PainterScenarios {
+  final _scenarios = <PaintScenario>[];
+
+  void add(String name, PaintScenario scenario) {
+    _scenarios.add(scenario);
+    testWidgets(name, (tester) async {
+      final recorded = <String, List<String>>{};
+      await scenario(tester, recorded);
+      expect(recorded, isNotEmpty, reason: name);
+    });
+  }
+
+  // Fixture order follows declaration order even when tests run in isolation
+  // or the runner shuffles them. Each scenario starts with fresh widget state.
+  Future<Map<String, List<String>>> recordAll(WidgetTester tester) async {
+    final recorded = <String, List<String>>{};
+    for (final scenario in _scenarios) {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await scenario(tester, recorded);
+    }
+    return recorded;
   }
 }
