@@ -40,7 +40,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'reader.scene': 'Ouvir trecho',
   'reader.play': 'Ouvir tudo',
   'reader.stop': 'Parar',
-  'reader.romaji': 'Mostrar romaji nas leituras',
+  'reader.romaji_toggle': 'Romaji',
   'reader.reread': 'Reler sem furigana',
   'reader.error': 'Não foi possível guardar a preferência.',
   'reader.both': '{kana} · {romaji}',

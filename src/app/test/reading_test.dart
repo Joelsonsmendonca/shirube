@@ -393,6 +393,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('romaji is toggled from the reader, not only from settings',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final c = AppController(
+        content: testContent(),
+        store: MemoryLocalStore(),
+        audio: _Voice(),
+        reminders: NoopReminderService(),
+        vault: MemorySecureVault());
+    await c.initialize();
+    addTearDown(c.dispose);
+    final reading =
+        c.content.readings.singleWhere((r) => r.id == 'ja:reading:a_nice_day');
+    await tester.pumpWidget(MaterialApp(
+        theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
+        home: LessonPlayerScreen(controller: c, lesson: reading)));
+    await tester.pumpAndSettle();
+    final before = c.readerRomaji;
+    await tester.tap(find.byTooltip('Romaji'));
+    await tester.pumpAndSettle();
+    expect(c.readerRomaji, !before);
+    expect(find.byType(SwitchListTile), findsNothing);
+  });
+
   testWidgets(
       'ruby stays aligned, preferences persist and playback follows completion',
       (tester) async {

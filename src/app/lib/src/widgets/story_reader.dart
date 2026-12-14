@@ -225,6 +225,14 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
               ],
               const SizedBox(height: 12),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                IconButton(
+                    tooltip: c.t('reader.romaji_toggle'),
+                    isSelected: romaji,
+                    onPressed: () =>
+                        unawaited(preference(c.setReaderRomaji(!romaji))),
+                    icon: const Icon(Icons.translate),
+                    selectedIcon:
+                        Icon(Icons.translate, color: palette.accentIndigo)),
                 PopupMenuButton<FuriganaMode>(
                     initialValue: mode,
                     onSelected: (value) {

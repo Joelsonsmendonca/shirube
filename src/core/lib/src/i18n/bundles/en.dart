@@ -39,7 +39,7 @@ const Map<String, String> enBundle = <String, String>{
   'reader.scene': 'Listen to this part',
   'reader.play': 'Listen to all',
   'reader.stop': 'Stop',
-  'reader.romaji': 'Show romaji in stories',
+  'reader.romaji_toggle': 'Romaji',
   'reader.reread': 'Read again without furigana',
   'reader.error': 'Could not save this preference.',
   'reader.both': '{kana} · {romaji}',

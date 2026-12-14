@@ -575,19 +575,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onChanged: c.setLeftHanded,
                   ),
                   const SizedBox(height: 8),
-                  SwitchListTile(
-                      title: Text(c.t('reader.romaji')),
-                      value: c.readerRomaji,
-                      onChanged: (value) async {
-                        try {
-                          await c.setReaderRomaji(value);
-                        } on Exception {
-                          if (context.mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(c.t('reader.error'))));
-                          }
-                        }
-                      }),
                   Text(
                     c.t('settings.audio_speed'),
                     style: TextStyle(fontSize: 13, color: palette.inkSecondary),

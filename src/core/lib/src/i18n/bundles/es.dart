@@ -40,7 +40,7 @@ const Map<String, String> esBundle = <String, String>{
   'reader.scene': 'Escuchar fragmento',
   'reader.play': 'Escuchar todo',
   'reader.stop': 'Parar',
-  'reader.romaji': 'Mostrar romaji en las lecturas',
+  'reader.romaji_toggle': 'Romaji',
   'reader.reread': 'Volver a leer sin furigana',
   'reader.error': 'No se pudo guardar la preferencia.',
   'reader.both': '{kana} · {romaji}',
