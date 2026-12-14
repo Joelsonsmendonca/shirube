@@ -6,7 +6,7 @@ Work found by reading the code, tracked here as it ships. Out of scope for now: 
 
 Done: notebook data loss, hardcoded UI strings, AI tutor error handling, onboarding, Settings grouping, persisted stylus mode, romaji toggle in the reader, the Ollama context window and connection test, the stable reader layout, the activity panel, notebook export, the progress card, the short session, recent mistakes, microphone pronunciation practice and labels on every back button and readable text on the primary buttons.
 
-Remaining: navigation naming (needs an owner choice) and the large file split.
+Remaining: the large file split.
 
 ## High priority
 

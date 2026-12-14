@@ -69,7 +69,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
   'home.streak_days': '{days} dias seguidos',
-  'home.batches_title': 'Lotes de Kana',
+  'home.batches_title': 'Unidades de Kana',
   'home.hiragana': 'Hiragana',
   'home.katakana': 'Katakana',
   'home.kanji': 'Kanji',

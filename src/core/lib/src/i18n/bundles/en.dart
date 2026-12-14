@@ -68,7 +68,7 @@ const Map<String, String> enBundle = <String, String>{
   'nav.grammar': 'Grammar',
   'nav.settings': 'Settings',
   'home.streak_days': '{days} day streak',
-  'home.batches_title': 'Kana batches',
+  'home.batches_title': 'Kana units',
   'home.hiragana': 'Hiragana',
   'home.katakana': 'Katakana',
   'home.kanji': 'Kanji',

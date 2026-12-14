@@ -69,7 +69,7 @@ const Map<String, String> esBundle = <String, String>{
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
   'home.streak_days': 'Racha de {days} días',
-  'home.batches_title': 'Grupos de Kana',
+  'home.batches_title': 'Unidades de kana',
   'home.hiragana': 'Hiragana',
   'home.katakana': 'Katakana',
   'home.kanji': 'Kanji',
