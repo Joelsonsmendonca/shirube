@@ -1,0 +1,1624 @@
+sumiOled 109 あ
+  drawOval Rect(22.0,46.0,82.0,90.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,46.0,90.0,90.0),length=145.926,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(84.0,72.0)
+sumiOled 109 い
+  drawCircle Offset(23.0,18.0) 5.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(75.0,25.0) 5.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(17.0,30.0,39.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(68.0,34.0,88.0,78.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,86.0,95.0,98.0),length=82.099,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,17.0,17.0) Offset(45.0,72.0)
+sumiOled 109 う
+  drawCircle Offset(53.0,12.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,40.0,86.0,95.0),length=98.846,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(86.0,56.4,91.0,67.6),length=12.477,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(86.0,51.6,97.0,72.4),length=24.032,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(12.0,56.0)
+sumiOled 109 え
+  drawOval Rect(34.0,31.0,66.0,53.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,14.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(20.0,74.0,92.0,88.0),length=73.679,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(80.0,14.0)
+sumiOled 109 お
+  drawCircle Offset(55.0,68.0) 25.0 Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,24.0) 6.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,26.0,82.0,34.0),length=16.127,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,90.0,88.0,100.0),length=66.785,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(84.0,74.0)
+sumiOled 109 か
+  drawPath Path(bounds=Rect(16.0,34.0,62.0,84.0),length=160.571,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 5.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(74.0,22.0) Offset(82.0,28.0) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(88.0,20.0) Offset(86.0,27.0) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(92.0,38.0) Offset(98.0,41.0) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 き
+  drawPath Path(bounds=Rect(22.0,22.0,86.0,54.0),length=180.496,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(28.0,64.0,76.0,92.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(28.0,64.0,76.0,92.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(78.0,30.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 く
+  drawOval Rect(45.0,26.0,93.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(45.0,26.0,93.0,82.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,14.0,78.0,26.0),length=18.015,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,16.0,87.0,27.0),length=18.157,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,42.0) 6.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,41.0) 2.2 Paint(color=ff0e1115,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,24.0,66.0,84.0),length=144.342,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(21.0,48.4,26.0,59.6),length=12.477,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(15.0,43.6,26.0,64.4),length=24.032,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 け
+  drawPath Path(bounds=Rect(16.0,22.0,34.0,86.0),length=154.737,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(54.0,26.0,94.0,78.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,46.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,66.0) 3.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 こ
+  drawOval Rect(32.0,19.0,80.0,37.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,27.0) 3.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,21.0,28.0,34.0),length=36.062,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(26.0,70.0,82.0,90.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(30.0,79.0) 3.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(82.0,73.0,93.0,87.0),length=39.281,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 さ
+  drawOval Rect(22.0,28.0,86.0,88.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,46.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,42.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,72.0,76.0,88.0),length=47.421,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 し
+  drawCircle Offset(38.0,14.0) 5.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,87.0,94.0,97.0),length=80.775,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(69.0,56.0,91.0,68.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(69.0,56.0,91.0,68.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(91.0,56.0,99.0,68.0),length=32.0,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 す
+  drawCircle Offset(54.0,58.0) 15.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 15.0 Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,90.0,86.0,98.0),length=64.498,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 せ
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(34.0,48.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(74.0,46.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(92.0,50.4,97.0,61.6),length=12.477,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(92.0,45.6,103.0,66.4),length=24.032,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 そ
+  drawPath Path(bounds=Rect(24.0,22.0,82.0,52.0),length=170.068,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,58.0,64.0,92.0),length=53.467,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,22.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 た
+  drawOval Rect(14.0,20.0,50.0,84.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(52.0,44.0,92.0,88.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,14.0)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(82.0,28.0)
+sumiOled 109 ち
+  drawOval Rect(26.0,46.0,82.0,90.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(46.0,20.0) 4.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(78.0,18.0)
+sumiOled 109 つ
+  drawPath Path(bounds=Rect(16.0,22.0,96.0,88.0),length=198.243,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,28.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,36.0) 3.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,87.0,96.0,97.0),length=84.739,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 て
+  drawOval Rect(30.0,42.0,82.0,90.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(16.0,26.0) Offset(88.0,22.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(84.0,24.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 と
+  drawOval Rect(28.0,52.0,84.0,92.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,14.0,54.0,48.0),length=78.252,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(42.0,16.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 な
+  drawOval Rect(16.0,18.0,48.0,58.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(68.0,76.0) 14.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(68.0,76.0) 14.0 Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(80.0,34.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 に
+  drawPath Path(bounds=Rect(18.0,20.0,34.0,88.0),length=164.172,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,16.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(46.0,30.0,90.0,82.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ぬ
+  drawOval Rect(16.0,30.0,84.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,74.0) 11.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,74.0) 11.0 Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ね
+  drawLine Offset(30.0,14.0) Offset(30.0,94.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(44.0,32.0,88.0,80.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,76.0) 10.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,76.0) 10.0 Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(54.0,20.0,65.0,32.0),length=24.856,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(69.0,20.0,80.0,32.0),length=24.856,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 の
+  drawCircle Offset(54.0,56.0) 39.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,56.0) 39.0 Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,15.0,30.0) Offset(68.0,10.0)
+sumiOled 109 は
+  drawOval Rect(13.0,20.0,35.0,88.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,76.0) 13.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,76.0) 13.0 Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(10.0,12.0)
+sumiOled 109 ひ
+  drawOval Rect(20.0,32.0,88.0,84.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,32.0) 4.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,32.0) 4.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,66.0,80.0,88.0),length=57.593,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ふ
+  drawPath Path(bounds=Rect(26.0,26.0,82.0,88.0),length=192.059,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,26.0,64.0,46.0),length=64.721,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,16.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(8.0,61.0,30.0,75.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(79.0,61.0,101.0,75.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 へ
+  drawPath Path(bounds=Rect(14.0,34.0,94.0,78.0),length=192.569,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(10.0,84.0) Offset(98.0,84.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ほ
+  drawPath Path(bounds=Rect(46.0,18.0,88.0,46.0),length=136.143,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,78.0) 12.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,78.0) 12.0 Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,14.0) 4.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ま
+  drawPath Path(bounds=Rect(24.0,24.0,84.0,54.0),length=169.188,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,78.0) 14.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,78.0) 14.0 Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(16.0,91.0,92.0,99.0),length=76.42,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 み
+  drawOval Rect(20.0,46.0,64.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(78.0,42.0) Offset(74.0,90.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,38.0) Offset(72.0,12.0)
+sumiOled 109 む
+  drawOval Rect(20.0,38.0,72.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 5.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,64.0) 3.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,64.0) 3.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 め
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 10.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 4.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 も
+  drawOval Rect(28.0,26.0,80.0,50.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,34.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,54.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,88.0,90.0,96.0),length=72.443,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 や
+  drawOval Rect(26.0,34.0,86.0,78.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(64.0,22.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 4.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(74.0,52.0) 3.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ゆ
+  drawOval Rect(24.0,30.0,88.0,78.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(24.0,30.0,88.0,78.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(74.0,48.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,42.0,24.0,66.0),length=57.941,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 よ
+  drawLine Offset(54.0,16.0) Offset(54.0,72.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 16.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 16.0 Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ら
+  drawOval Rect(28.0,44.0,80.0,88.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(36.0,16.0,60.0,28.0) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,54.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 り
+  drawOval Rect(23.0,20.0,41.0,68.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(64.0,20.0,84.0,88.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,90.0,94.0,98.0),length=80.399,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 る
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,82.0) 10.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,82.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,16.0)
+sumiOled 109 れ
+  drawLine Offset(34.0,16.0) Offset(34.0,92.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(50.0,36.0,90.0,88.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,80.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ろ
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,74.0,84.0,92.0),length=53.77,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,16.0)
+sumiOled 109 わ
+  drawLine Offset(34.0,16.0) Offset(34.0,92.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(42.0,34.0,90.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,42.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 を
+  drawCircle Offset(46.0,18.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(24.0,52.0,84.0,88.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,87.0,96.0,97.0),length=82.756,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ん
+  drawOval Rect(22.0,36.0,86.0,88.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,24.0,24.0) Offset(74.0,18.0)
+sumiOled 109 ア
+  drawPath Path(bounds=Rect(22.0,24.0,88.0,88.0),length=211.622,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,24.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(76.0,68.0)
+sumiOled 109 イ
+  drawPath Path(bounds=Rect(22.0,18.0,64.0,92.0),length=182.201,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,18.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(78.0,66.0)
+sumiOled 109 ウ
+  drawPath Path(bounds=Rect(22.0,16.0,86.0,34.0),length=137.43,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,18.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 エ
+  drawPath Path(bounds=Rect(24.0,24.0,84.0,86.0),length=244.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(22.0,24.0) Offset(86.0,24.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(18.0,86.0) Offset(90.0,86.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(80.0,44.0)
+sumiOled 109 オ
+  drawCircle Offset(62.0,16.0) 5.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,38.0,88.0,88.0),length=202.117,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(14.0,14.0)
+sumiOled 109 カ
+  drawPath Path(bounds=Rect(20.0,36.0,82.0,86.0),length=205.839,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,36.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 キ
+  drawPath Path(bounds=Rect(20.0,28.0,86.0,66.0),length=192.687,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,30.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,56.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ク
+  drawOval Rect(42.0,24.0,90.0,80.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(64.0,38.0) 5.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(19.0,42.4,24.0,53.6),length=12.477,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(13.0,37.6,24.0,58.4),length=24.032,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ケ
+  drawPath Path(bounds=Rect(24.0,20.0,86.0,90.0),length=207.429,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(74.0,68.0)
+sumiOled 109 コ
+  drawPath Path(bounds=Rect(24.0,26.0,82.0,82.0),length=228.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,26.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,82.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 サ
+  drawPath Path(bounds=Rect(20.0,36.0,88.0,78.0),length=202.698,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,22.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,20.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 シ
+  drawOval Rect(20.0,26.0,88.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(28.0,28.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(22.0,50.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,32.0,86.0,84.0),length=75.25,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(78.0,30.0,88.0,40.0),length=19.142,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ス
+  drawCircle Offset(74.0,22.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,86.0),length=139.443,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(14.0,92.0) Offset(94.0,76.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 セ
+  drawOval Rect(22.0,32.0,86.0,80.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,38.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ソ
+  drawCircle Offset(28.0,24.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,24.0,82.0,88.0),length=81.689,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,78.0,43.0,89.0),length=22.361,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 タ
+  drawOval Rect(30.0,24.0,86.0,84.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(38.0,48.0) Offset(64.0,60.0) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(52.0,54.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 チ
+  drawPath Path(bounds=Rect(24.0,18.0,82.0,52.0),length=170.923,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,20.0) 4.5 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,52.0,56.0,92.0),length=48.415,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ツ
+  drawCircle Offset(26.0,26.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,22.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,26.0,84.0,88.0),length=79.986,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,78.0,45.0,89.0),length=22.361,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 テ
+  drawPath Path(bounds=Rect(24.0,22.0,84.0,48.0),length=172.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,22.0) 4.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,22.0) 4.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ト
+  drawPath Path(bounds=Rect(38.0,16.0,52.0,92.0),length=180.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,56.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ナ
+  drawOval Rect(26.0,24.0,82.0,84.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,20.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ニ
+  drawPath Path(bounds=Rect(26.0,34.0,82.0,44.0),length=132.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,72.0,90.0,82.0),length=164.0,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(84.0,14.0)
+sumiOled 109 ヌ
+  drawOval Rect(22.0,30.0,82.0,82.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,52.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(38.0,46.0) Offset(76.0,74.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ネ
+  drawOval Rect(26.0,20.0,82.0,48.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,18.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(54.0,48.0) Offset(54.0,92.0) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ノ
+  drawCircle Offset(54.0,54.0) 38.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,54.0) 38.0 Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,15.0,30.0) Offset(68.0,10.0)
+sumiOled 109 ハ
+  drawPath Path(bounds=Rect(16.0,30.0,92.0,82.0),length=218.543,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,22.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ヒ
+  drawPath Path(bounds=Rect(26.0,20.0,86.0,82.0),length=231.923,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,38.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 フ
+  drawPath Path(bounds=Rect(22.0,28.0,82.0,86.0),length=195.433,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,28.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ヘ
+  drawPath Path(bounds=Rect(14.0,34.0,94.0,78.0),length=192.569,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ホ
+  drawOval Rect(26.0,20.0,82.0,84.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,74.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,74.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 マ
+  drawPath Path(bounds=Rect(20.0,30.0,88.0,76.0),length=182.584,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,76.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ミ
+  drawLine Offset(26.0,22.0) Offset(80.0,32.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,32.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(26.0,48.0) Offset(80.0,58.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,58.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(26.0,76.0) Offset(80.0,86.0) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,86.0) 3.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ム
+  drawPath Path(bounds=Rect(22.0,22.0,84.0,82.0),length=193.709,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,78.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 メ
+  drawOval Rect(20.0,32.0,88.0,76.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,54.0) 5.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 モ
+  drawPath Path(bounds=Rect(24.0,26.0,82.0,54.0),length=172.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(52.0,54.0,86.0,86.0),length=52.681,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ヤ
+  drawOval Rect(26.0,28.0,86.0,80.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 4.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ユ
+  drawPath Path(bounds=Rect(28.0,28.0,74.0,82.0),length=196.148,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,84.0,96.0,92.0),length=84.38,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(74.0,28.0) 4.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ヨ
+  drawPath Path(bounds=Rect(26.0,24.0,80.0,84.0),length=228.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(10.0,44.0)
+sumiOled 109 ラ
+  drawLine Offset(28.0,22.0) Offset(78.0,22.0) Paint(color=b8c83e37,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,42.0,84.0,86.0),length=185.713,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,16.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 リ
+  drawOval Rect(24.0,20.0,40.0,64.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(65.0,20.0,83.0,88.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(16.0,90.0,92.0,98.0),length=76.42,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ル
+  drawPath Path(bounds=Rect(16.0,24.0,38.0,88.0),length=68.722,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(62.0,20.0,92.0,84.0),length=72.126,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(18.0,86.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(90.0,72.0) 4.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 レ
+  drawPath Path(bounds=Rect(32.0,20.0,88.0,84.0),length=193.183,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,56.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ロ
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,82.0),length=232.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,82.0),length=232.0,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 109 ワ
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,84.0),length=196.268,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,26.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,26.0) 4.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ヲ
+  drawPath Path(bounds=Rect(20.0,23.0,86.0,29.0),length=66.272,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,49.0,82.0,55.0),length=60.299,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(30.0,34.0,82.0,86.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 109 ン
+  drawCircle Offset(28.0,30.0) 5.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(26.0,32.0,86.0,82.0),length=79.85,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(77.0,30.0,87.0,40.0),length=19.899,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 あ
+  drawOval Rect(44.0,92.0,164.0,180.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,92.0,180.0,180.0),length=292.129,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(168.0,144.0)
+sumiOled 218 い
+  drawCircle Offset(46.0,36.0) 11.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(150.0,50.0) 11.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(34.0,60.0,78.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(136.0,68.0,176.0,156.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,172.0,190.0,196.0),length=164.198,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,34.0,34.0) Offset(90.0,144.0)
+sumiOled 218 う
+  drawCircle Offset(106.0,24.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,80.0,172.0,190.0),length=197.692,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(172.0,112.8,182.0,135.2),length=24.955,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(172.0,103.2,194.0,144.8),length=48.316,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(24.0,112.0)
+sumiOled 218 え
+  drawOval Rect(68.0,62.0,132.0,106.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,28.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(40.0,148.0,184.0,176.0),length=147.521,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(160.0,28.0)
+sumiOled 218 お
+  drawCircle Offset(110.0,136.0) 50.0 Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,48.0) 12.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(136.0,52.0,164.0,68.0),length=32.254,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,180.0,176.0,200.0),length=133.643,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(168.0,148.0)
+sumiOled 218 か
+  drawPath Path(bounds=Rect(32.0,68.0,124.0,168.0),length=321.142,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 11.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(148.0,44.0) Offset(164.0,56.0) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(176.0,40.0) Offset(172.0,54.0) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(184.0,76.0) Offset(196.0,82.0) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 き
+  drawPath Path(bounds=Rect(44.0,44.0,172.0,108.0),length=360.992,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(56.0,128.0,152.0,184.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(56.0,128.0,152.0,184.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(156.0,60.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 く
+  drawOval Rect(90.0,52.0,186.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(90.0,52.0,186.0,164.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(128.0,28.0,156.0,52.0),length=36.248,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(144.0,32.0,174.0,54.0),length=36.531,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(136.0,84.0) 12.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,82.0) 4.4 Paint(color=ff0e1115,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,48.0,132.0,168.0),length=288.684,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(42.0,96.8,52.0,119.2),length=24.955,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(30.0,87.2,52.0,128.8),length=48.316,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 け
+  drawPath Path(bounds=Rect(32.0,44.0,68.0,172.0),length=309.473,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(108.0,52.0,188.0,156.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,92.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,132.0) 6.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 こ
+  drawOval Rect(64.0,38.0,160.0,74.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,54.0) 6.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,42.0,56.0,68.0),length=72.123,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(52.0,140.0,164.0,180.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,158.0) 6.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(164.0,146.0,186.0,174.0),length=78.561,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 さ
+  drawOval Rect(44.0,56.0,172.0,176.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,92.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,84.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,144.0,152.0,176.0),length=95.137,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 し
+  drawCircle Offset(76.0,28.0) 10.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,174.0,188.0,194.0),length=161.55,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(138.0,112.0,182.0,136.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(138.0,112.0,182.0,136.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(182.0,112.0,198.0,136.0),length=64.0,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 す
+  drawCircle Offset(108.0,116.0) 30.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 30.0 Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,180.0,172.0,196.0),length=129.24,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 せ
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,96.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(148.0,92.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(184.0,100.8,194.0,123.2),length=24.955,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(184.0,91.2,206.0,132.8),length=48.316,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 そ
+  drawPath Path(bounds=Rect(48.0,44.0,164.0,104.0),length=340.136,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,116.0,128.0,184.0),length=106.933,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,44.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 た
+  drawOval Rect(28.0,40.0,100.0,168.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(104.0,88.0,184.0,176.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,28.0)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(164.0,56.0)
+sumiOled 218 ち
+  drawOval Rect(52.0,92.0,164.0,180.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(92.0,40.0) 9.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(156.0,36.0)
+sumiOled 218 つ
+  drawPath Path(bounds=Rect(32.0,44.0,192.0,176.0),length=396.714,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,56.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(176.0,72.0) 6.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,174.0,192.0,194.0),length=169.477,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 て
+  drawOval Rect(60.0,84.0,164.0,180.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(32.0,52.0) Offset(176.0,44.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(168.0,48.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 と
+  drawOval Rect(56.0,104.0,168.0,184.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,28.0,108.0,96.0),length=156.505,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,32.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 な
+  drawOval Rect(32.0,36.0,96.0,116.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(136.0,152.0) 28.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(136.0,152.0) 28.0 Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(160.0,68.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 に
+  drawPath Path(bounds=Rect(36.0,40.0,68.0,176.0),length=328.343,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,32.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(92.0,60.0,180.0,164.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ぬ
+  drawOval Rect(32.0,60.0,168.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,148.0) 22.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,148.0) 22.0 Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ね
+  drawLine Offset(60.0,28.0) Offset(60.0,188.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(88.0,64.0,176.0,160.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,152.0) 20.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,152.0) 20.0 Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(108.0,40.0,130.0,64.0),length=49.711,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(138.0,40.0,160.0,64.0),length=49.711,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 の
+  drawCircle Offset(108.0,112.0) 78.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,112.0) 78.0 Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,30.0,60.0) Offset(136.0,20.0)
+sumiOled 218 は
+  drawOval Rect(26.0,40.0,70.0,176.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,152.0) 26.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,152.0) 26.0 Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(20.0,24.0)
+sumiOled 218 ひ
+  drawOval Rect(40.0,64.0,176.0,168.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,64.0) 9.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,64.0) 9.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(56.0,132.0,160.0,176.0),length=115.185,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ふ
+  drawPath Path(bounds=Rect(52.0,52.0,164.0,176.0),length=384.118,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(88.0,52.0,128.0,92.0),length=129.443,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,32.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(16.0,122.0,60.0,150.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(158.0,122.0,202.0,150.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 へ
+  drawPath Path(bounds=Rect(28.0,68.0,188.0,156.0),length=385.138,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(20.0,168.0) Offset(196.0,168.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ほ
+  drawPath Path(bounds=Rect(92.0,36.0,176.0,92.0),length=272.285,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,156.0) 24.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,156.0) 24.0 Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(136.0,28.0) 8.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ま
+  drawPath Path(bounds=Rect(48.0,48.0,168.0,108.0),length=338.376,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,156.0) 28.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,156.0) 28.0 Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,182.0,184.0,198.0),length=153.047,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 み
+  drawOval Rect(40.0,92.0,128.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(156.0,84.0) Offset(148.0,180.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,76.0) Offset(144.0,24.0)
+sumiOled 218 む
+  drawOval Rect(40.0,76.0,144.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 10.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,128.0) 6.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(104.0,128.0) 6.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 め
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 20.0 Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 9.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 も
+  drawOval Rect(56.0,52.0,160.0,100.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,68.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,108.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,176.0,180.0,192.0),length=145.104,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 や
+  drawOval Rect(52.0,68.0,172.0,156.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(128.0,44.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 8.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(148.0,104.0) 7.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ゆ
+  drawOval Rect(48.0,60.0,176.0,156.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(48.0,60.0,176.0,156.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(148.0,96.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,84.0,48.0,132.0),length=115.882,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 よ
+  drawLine Offset(108.0,32.0) Offset(108.0,144.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 32.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 32.0 Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ら
+  drawOval Rect(56.0,88.0,160.0,176.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(72.0,32.0,120.0,56.0) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,108.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 り
+  drawOval Rect(46.0,40.0,82.0,136.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(128.0,40.0,168.0,176.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,180.0,188.0,196.0),length=160.995,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 る
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,164.0) 20.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,164.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,32.0)
+sumiOled 218 れ
+  drawLine Offset(68.0,32.0) Offset(68.0,184.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(100.0,72.0,180.0,176.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,160.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ろ
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,148.0,168.0,184.0),length=107.66,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,32.0)
+sumiOled 218 わ
+  drawLine Offset(68.0,32.0) Offset(68.0,184.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(84.0,68.0,180.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(120.0,84.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 を
+  drawCircle Offset(92.0,36.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(48.0,104.0,168.0,176.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,174.0,192.0,194.0),length=165.513,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ん
+  drawOval Rect(44.0,72.0,172.0,176.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,48.0,48.0) Offset(148.0,36.0)
+sumiOled 218 ア
+  drawPath Path(bounds=Rect(44.0,48.0,176.0,176.0),length=423.244,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,48.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(152.0,136.0)
+sumiOled 218 イ
+  drawPath Path(bounds=Rect(44.0,36.0,128.0,184.0),length=364.402,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,36.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(156.0,132.0)
+sumiOled 218 ウ
+  drawPath Path(bounds=Rect(44.0,32.0,172.0,68.0),length=274.86,contours=1) Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,36.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 エ
+  drawPath Path(bounds=Rect(48.0,48.0,168.0,172.0),length=488.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(44.0,48.0) Offset(172.0,48.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(36.0,172.0) Offset(180.0,172.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(160.0,88.0)
+sumiOled 218 オ
+  drawCircle Offset(124.0,32.0) 11.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,76.0,176.0,176.0),length=404.234,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(28.0,28.0)
+sumiOled 218 カ
+  drawPath Path(bounds=Rect(40.0,72.0,164.0,172.0),length=411.678,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,72.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 キ
+  drawPath Path(bounds=Rect(40.0,56.0,172.0,132.0),length=385.373,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,60.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,112.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ク
+  drawOval Rect(84.0,48.0,180.0,160.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(128.0,76.0) 10.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(38.0,84.8,48.0,107.2),length=24.955,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(26.0,75.2,48.0,116.8),length=48.316,contours=1) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ケ
+  drawPath Path(bounds=Rect(48.0,40.0,172.0,180.0),length=414.858,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(148.0,136.0)
+sumiOled 218 コ
+  drawPath Path(bounds=Rect(48.0,52.0,164.0,164.0),length=456.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,52.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,164.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 サ
+  drawPath Path(bounds=Rect(40.0,72.0,176.0,156.0),length=405.397,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,44.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,40.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 シ
+  drawOval Rect(40.0,52.0,176.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,56.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,100.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,64.0,172.0,168.0),length=150.673,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(156.0,60.0,176.0,80.0),length=38.285,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ス
+  drawCircle Offset(148.0,44.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,172.0),length=278.887,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(28.0,184.0) Offset(188.0,152.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 セ
+  drawOval Rect(44.0,64.0,172.0,160.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,76.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ソ
+  drawCircle Offset(56.0,48.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,48.0,164.0,176.0),length=163.54,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,156.0,86.0,178.0),length=44.721,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 タ
+  drawOval Rect(60.0,48.0,172.0,168.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(76.0,96.0) Offset(128.0,120.0) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(104.0,108.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 チ
+  drawPath Path(bounds=Rect(48.0,36.0,164.0,104.0),length=341.846,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(112.0,40.0) 9.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,104.0,112.0,184.0),length=96.994,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ツ
+  drawCircle Offset(52.0,52.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(104.0,44.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,52.0,168.0,176.0),length=160.125,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,156.0,90.0,178.0),length=44.721,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 テ
+  drawPath Path(bounds=Rect(48.0,44.0,168.0,96.0),length=344.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,44.0) 8.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,44.0) 8.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ト
+  drawPath Path(bounds=Rect(76.0,32.0,104.0,184.0),length=360.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,112.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ナ
+  drawOval Rect(52.0,48.0,164.0,168.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(112.0,40.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ニ
+  drawPath Path(bounds=Rect(52.0,68.0,164.0,88.0),length=264.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,144.0,180.0,164.0),length=328.0,contours=1) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(168.0,28.0)
+sumiOled 218 ヌ
+  drawOval Rect(44.0,60.0,164.0,164.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,104.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(76.0,92.0) Offset(152.0,148.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ネ
+  drawOval Rect(52.0,40.0,164.0,96.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,36.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(108.0,96.0) Offset(108.0,184.0) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ノ
+  drawCircle Offset(108.0,108.0) 76.0 Paint(color=2ec83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,108.0) 76.0 Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,30.0,60.0) Offset(136.0,20.0)
+sumiOled 218 ハ
+  drawPath Path(bounds=Rect(32.0,60.0,184.0,164.0),length=437.085,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,44.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ヒ
+  drawPath Path(bounds=Rect(52.0,40.0,172.0,164.0),length=463.846,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,76.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 フ
+  drawPath Path(bounds=Rect(44.0,56.0,164.0,172.0),length=390.865,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,56.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ヘ
+  drawPath Path(bounds=Rect(28.0,68.0,188.0,156.0),length=385.138,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ホ
+  drawOval Rect(52.0,40.0,164.0,168.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,148.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,148.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 マ
+  drawPath Path(bounds=Rect(40.0,60.0,176.0,152.0),length=365.168,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(120.0,152.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ミ
+  drawLine Offset(52.0,44.0) Offset(160.0,64.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,64.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(52.0,96.0) Offset(160.0,116.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,116.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(52.0,152.0) Offset(160.0,172.0) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,172.0) 7.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ム
+  drawPath Path(bounds=Rect(44.0,44.0,168.0,164.0),length=387.418,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,156.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 メ
+  drawOval Rect(40.0,64.0,176.0,152.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,108.0) 10.0 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 モ
+  drawPath Path(bounds=Rect(48.0,52.0,164.0,108.0),length=344.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(104.0,108.0,172.0,172.0),length=105.362,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ヤ
+  drawOval Rect(52.0,56.0,172.0,160.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 9.6 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ユ
+  drawPath Path(bounds=Rect(56.0,56.0,148.0,164.0),length=392.296,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,168.0,192.0,184.0),length=168.948,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(148.0,56.0) 9.2 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ヨ
+  drawPath Path(bounds=Rect(52.0,48.0,160.0,168.0),length=456.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(20.0,88.0)
+sumiOled 218 ラ
+  drawLine Offset(56.0,44.0) Offset(156.0,44.0) Paint(color=b8c83e37,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,84.0,168.0,172.0),length=371.426,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,32.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 リ
+  drawOval Rect(48.0,40.0,80.0,128.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(130.0,40.0,166.0,176.0) Paint(color=33d4a853,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,180.0,184.0,196.0),length=153.047,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ル
+  drawPath Path(bounds=Rect(32.0,48.0,76.0,176.0),length=137.554,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(124.0,40.0,184.0,168.0),length=144.51,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(36.0,172.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(180.0,144.0) 8.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 レ
+  drawPath Path(bounds=Rect(64.0,40.0,176.0,168.0),length=386.366,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,112.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ロ
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,164.0),length=464.0,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,164.0),length=464.0,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+sumiOled 218 ワ
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,168.0),length=392.537,contours=1) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,52.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,52.0) 8.8 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ヲ
+  drawPath Path(bounds=Rect(40.0,46.0,172.0,58.0),length=132.679,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,98.0,164.0,110.0),length=120.746,contours=1) Paint(color=9e5b8def,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(60.0,68.0,164.0,172.0) Paint(color=2e5b8def,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+sumiOled 218 ン
+  drawCircle Offset(56.0,60.0) 10.4 Paint(color=c7c83e37,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(52.0,64.0,172.0,164.0),length=159.7,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(154.0,60.0,174.0,80.0),length=39.797,contours=1) Paint(color=b8d4a853,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 109 あ
+  drawOval Rect(22.0,46.0,82.0,90.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,46.0,90.0,90.0),length=145.926,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(84.0,72.0)
+washi 109 い
+  drawCircle Offset(23.0,18.0) 5.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(75.0,25.0) 5.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(17.0,30.0,39.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(68.0,34.0,88.0,78.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,86.0,95.0,98.0),length=82.099,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,17.0,17.0) Offset(45.0,72.0)
+washi 109 う
+  drawCircle Offset(53.0,12.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,40.0,86.0,95.0),length=98.846,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(86.0,56.4,91.0,67.6),length=12.477,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(86.0,51.6,97.0,72.4),length=24.032,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(12.0,56.0)
+washi 109 え
+  drawOval Rect(34.0,31.0,66.0,53.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,14.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(20.0,74.0,92.0,88.0),length=73.679,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(80.0,14.0)
+washi 109 お
+  drawCircle Offset(55.0,68.0) 25.0 Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,24.0) 6.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,26.0,82.0,34.0),length=16.127,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,90.0,88.0,100.0),length=66.785,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,20.0,20.0) Offset(84.0,74.0)
+washi 109 か
+  drawPath Path(bounds=Rect(16.0,34.0,62.0,84.0),length=160.571,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 5.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(74.0,22.0) Offset(82.0,28.0) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(88.0,20.0) Offset(86.0,27.0) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(92.0,38.0) Offset(98.0,41.0) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+washi 109 き
+  drawPath Path(bounds=Rect(22.0,22.0,86.0,54.0),length=180.496,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(28.0,64.0,76.0,92.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(28.0,64.0,76.0,92.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(78.0,30.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 く
+  drawOval Rect(45.0,26.0,93.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(45.0,26.0,93.0,82.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,14.0,78.0,26.0),length=18.015,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,16.0,87.0,27.0),length=18.157,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,42.0) 6.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,41.0) 2.2 Paint(color=ffece6d8,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,24.0,66.0,84.0),length=144.342,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(21.0,48.4,26.0,59.6),length=12.477,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(15.0,43.6,26.0,64.4),length=24.032,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+washi 109 け
+  drawPath Path(bounds=Rect(16.0,22.0,34.0,86.0),length=154.737,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(54.0,26.0,94.0,78.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,46.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,66.0) 3.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 こ
+  drawOval Rect(32.0,19.0,80.0,37.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,27.0) 3.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,21.0,28.0,34.0),length=36.062,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(26.0,70.0,82.0,90.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(30.0,79.0) 3.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(82.0,73.0,93.0,87.0),length=39.281,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 さ
+  drawOval Rect(22.0,28.0,86.0,88.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,46.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,42.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,72.0,76.0,88.0),length=47.421,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 し
+  drawCircle Offset(38.0,14.0) 5.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,87.0,94.0,97.0),length=80.775,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(69.0,56.0,91.0,68.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(69.0,56.0,91.0,68.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(91.0,56.0,99.0,68.0),length=32.0,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 す
+  drawCircle Offset(54.0,58.0) 15.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 15.0 Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,90.0,86.0,98.0),length=64.498,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 せ
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(34.0,48.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(74.0,46.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(92.0,50.4,97.0,61.6),length=12.477,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(92.0,45.6,103.0,66.4),length=24.032,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+washi 109 そ
+  drawPath Path(bounds=Rect(24.0,22.0,82.0,52.0),length=170.068,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,58.0,64.0,92.0),length=53.467,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,22.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 た
+  drawOval Rect(14.0,20.0,50.0,84.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(52.0,44.0,92.0,88.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,14.0)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(82.0,28.0)
+washi 109 ち
+  drawOval Rect(26.0,46.0,82.0,90.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(46.0,20.0) 4.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(78.0,18.0)
+washi 109 つ
+  drawPath Path(bounds=Rect(16.0,22.0,96.0,88.0),length=198.243,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,28.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,36.0) 3.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,87.0,96.0,97.0),length=84.739,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 て
+  drawOval Rect(30.0,42.0,82.0,90.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(16.0,26.0) Offset(88.0,22.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(84.0,24.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 と
+  drawOval Rect(28.0,52.0,84.0,92.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,14.0,54.0,48.0),length=78.252,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(42.0,16.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 な
+  drawOval Rect(16.0,18.0,48.0,58.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(68.0,76.0) 14.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(68.0,76.0) 14.0 Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(80.0,34.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 に
+  drawPath Path(bounds=Rect(18.0,20.0,34.0,88.0),length=164.172,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,16.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(46.0,30.0,90.0,82.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ぬ
+  drawOval Rect(16.0,30.0,84.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,74.0) 11.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,74.0) 11.0 Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+washi 109 ね
+  drawLine Offset(30.0,14.0) Offset(30.0,94.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(44.0,32.0,88.0,80.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,76.0) 10.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(76.0,76.0) 10.0 Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(54.0,20.0,65.0,32.0),length=24.856,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(69.0,20.0,80.0,32.0),length=24.856,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 の
+  drawCircle Offset(54.0,56.0) 39.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,56.0) 39.0 Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,15.0,30.0) Offset(68.0,10.0)
+washi 109 は
+  drawOval Rect(13.0,20.0,35.0,88.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,76.0) 13.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,76.0) 13.0 Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(10.0,12.0)
+washi 109 ひ
+  drawOval Rect(20.0,32.0,88.0,84.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,32.0) 4.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,32.0) 4.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,66.0,80.0,88.0),length=57.593,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ふ
+  drawPath Path(bounds=Rect(26.0,26.0,82.0,88.0),length=192.059,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,26.0,64.0,46.0),length=64.721,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,16.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(8.0,61.0,30.0,75.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(79.0,61.0,101.0,75.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 へ
+  drawPath Path(bounds=Rect(14.0,34.0,94.0,78.0),length=192.569,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(10.0,84.0) Offset(98.0,84.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ほ
+  drawPath Path(bounds=Rect(46.0,18.0,88.0,46.0),length=136.143,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,78.0) 12.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,78.0) 12.0 Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,14.0) 4.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ま
+  drawPath Path(bounds=Rect(24.0,24.0,84.0,54.0),length=169.188,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,78.0) 14.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,78.0) 14.0 Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(16.0,91.0,92.0,99.0),length=76.42,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 み
+  drawOval Rect(20.0,46.0,64.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(78.0,42.0) Offset(74.0,90.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,38.0) Offset(72.0,12.0)
+washi 109 む
+  drawOval Rect(20.0,38.0,72.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 5.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,64.0) 3.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,64.0) 3.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 め
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(20.0,34.0,88.0,82.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 10.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,58.0) 4.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 も
+  drawOval Rect(28.0,26.0,80.0,50.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,34.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,54.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,88.0,90.0,96.0),length=72.443,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 や
+  drawOval Rect(26.0,34.0,86.0,78.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(64.0,22.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 4.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(74.0,52.0) 3.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ゆ
+  drawOval Rect(24.0,30.0,88.0,78.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(24.0,30.0,88.0,78.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(74.0,48.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,42.0,24.0,66.0),length=57.941,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 よ
+  drawLine Offset(54.0,16.0) Offset(54.0,72.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 16.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 16.0 Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(50.0,76.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ら
+  drawOval Rect(28.0,44.0,80.0,88.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(36.0,16.0,60.0,28.0) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,54.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 り
+  drawOval Rect(23.0,20.0,41.0,68.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(64.0,20.0,84.0,88.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,90.0,94.0,98.0),length=80.399,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 る
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,82.0) 10.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(50.0,82.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,16.0)
+washi 109 れ
+  drawLine Offset(34.0,16.0) Offset(34.0,92.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(50.0,36.0,90.0,88.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,80.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ろ
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,74.0,84.0,92.0),length=53.77,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(14.0,16.0)
+washi 109 わ
+  drawLine Offset(34.0,16.0) Offset(34.0,92.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(42.0,34.0,90.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,42.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 を
+  drawCircle Offset(46.0,18.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(24.0,52.0,84.0,88.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(14.0,87.0,96.0,97.0),length=82.756,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 ん
+  drawOval Rect(22.0,36.0,86.0,88.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,24.0,24.0) Offset(74.0,18.0)
+washi 109 ア
+  drawPath Path(bounds=Rect(22.0,24.0,88.0,88.0),length=211.622,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,24.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(76.0,68.0)
+washi 109 イ
+  drawPath Path(bounds=Rect(22.0,18.0,64.0,92.0),length=182.201,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(66.0,18.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(78.0,66.0)
+washi 109 ウ
+  drawPath Path(bounds=Rect(22.0,16.0,86.0,34.0),length=137.43,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,18.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(26.0,38.0,82.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 エ
+  drawPath Path(bounds=Rect(24.0,24.0,84.0,86.0),length=244.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(22.0,24.0) Offset(86.0,24.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(18.0,86.0) Offset(90.0,86.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(80.0,44.0)
+washi 109 オ
+  drawCircle Offset(62.0,16.0) 5.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,38.0,88.0,88.0),length=202.117,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(14.0,14.0)
+washi 109 カ
+  drawPath Path(bounds=Rect(20.0,36.0,82.0,86.0),length=205.839,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,36.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 キ
+  drawPath Path(bounds=Rect(20.0,28.0,86.0,66.0),length=192.687,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,30.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,56.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ク
+  drawOval Rect(42.0,24.0,90.0,80.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(64.0,38.0) 5.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(19.0,42.4,24.0,53.6),length=12.477,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(13.0,37.6,24.0,58.4),length=24.032,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+washi 109 ケ
+  drawPath Path(bounds=Rect(24.0,20.0,86.0,90.0),length=207.429,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,22.0,22.0) Offset(74.0,68.0)
+washi 109 コ
+  drawPath Path(bounds=Rect(24.0,26.0,82.0,82.0),length=228.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,26.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,82.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 サ
+  drawPath Path(bounds=Rect(20.0,36.0,88.0,78.0),length=202.698,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(36.0,22.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,20.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 シ
+  drawOval Rect(20.0,26.0,88.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(28.0,28.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(22.0,50.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,32.0,86.0,84.0),length=75.25,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(78.0,30.0,88.0,40.0),length=19.142,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ス
+  drawCircle Offset(74.0,22.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,86.0),length=139.443,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(14.0,92.0) Offset(94.0,76.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 セ
+  drawOval Rect(22.0,32.0,86.0,80.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,38.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ソ
+  drawCircle Offset(28.0,24.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,24.0,82.0,88.0),length=81.689,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,78.0,43.0,89.0),length=22.361,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 タ
+  drawOval Rect(30.0,24.0,86.0,84.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(38.0,48.0) Offset(64.0,60.0) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(52.0,54.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 チ
+  drawPath Path(bounds=Rect(24.0,18.0,82.0,52.0),length=170.923,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,20.0) 4.5 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,52.0,56.0,92.0),length=48.415,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ツ
+  drawCircle Offset(26.0,26.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,22.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,26.0,84.0,88.0),length=79.986,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(34.0,78.0,45.0,89.0),length=22.361,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 テ
+  drawPath Path(bounds=Rect(24.0,22.0,84.0,48.0),length=172.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,22.0) 4.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,22.0) 4.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ト
+  drawPath Path(bounds=Rect(38.0,16.0,52.0,92.0),length=180.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,56.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ナ
+  drawOval Rect(26.0,24.0,82.0,84.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,20.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ニ
+  drawPath Path(bounds=Rect(26.0,34.0,82.0,44.0),length=132.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(18.0,72.0,90.0,82.0),length=164.0,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,19.0,19.0) Offset(84.0,14.0)
+washi 109 ヌ
+  drawOval Rect(22.0,30.0,82.0,82.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,52.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(38.0,46.0) Offset(76.0,74.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ネ
+  drawOval Rect(26.0,20.0,82.0,48.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,18.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(54.0,48.0) Offset(54.0,92.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 ノ
+  drawCircle Offset(54.0,54.0) 38.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,54.0) 38.0 Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,15.0,30.0) Offset(68.0,10.0)
+washi 109 ハ
+  drawPath Path(bounds=Rect(16.0,30.0,92.0,82.0),length=218.543,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,22.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ヒ
+  drawPath Path(bounds=Rect(26.0,20.0,86.0,82.0),length=231.923,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(78.0,38.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 フ
+  drawPath Path(bounds=Rect(22.0,28.0,82.0,86.0),length=195.433,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,28.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ヘ
+  drawPath Path(bounds=Rect(14.0,34.0,94.0,78.0),length=192.569,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,26.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ホ
+  drawOval Rect(26.0,20.0,82.0,84.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(26.0,74.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(82.0,74.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 マ
+  drawPath Path(bounds=Rect(20.0,30.0,88.0,76.0),length=182.584,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,76.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ミ
+  drawLine Offset(26.0,22.0) Offset(80.0,32.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,32.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(26.0,48.0) Offset(80.0,58.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,58.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(26.0,76.0) Offset(80.0,86.0) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(82.0,86.0) 3.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ム
+  drawPath Path(bounds=Rect(22.0,22.0,84.0,82.0),length=193.709,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,78.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 メ
+  drawOval Rect(20.0,32.0,88.0,76.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,54.0) 5.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 モ
+  drawPath Path(bounds=Rect(24.0,26.0,82.0,54.0),length=172.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(52.0,54.0,86.0,86.0),length=52.681,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ヤ
+  drawOval Rect(26.0,28.0,86.0,80.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,34.0) 4.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ユ
+  drawPath Path(bounds=Rect(28.0,28.0,74.0,82.0),length=196.148,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(12.0,84.0,96.0,92.0),length=84.38,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(74.0,28.0) 4.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ヨ
+  drawPath Path(bounds=Rect(26.0,24.0,80.0,84.0),length=228.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,18.0,18.0) Offset(10.0,44.0)
+washi 109 ラ
+  drawLine Offset(28.0,22.0) Offset(78.0,22.0) Paint(color=b8b5352e,style=stroke,strokeWidth=2.4,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,42.0,84.0,86.0),length=185.713,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(54.0,16.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 リ
+  drawOval Rect(24.0,20.0,40.0,64.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(65.0,20.0,83.0,88.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(16.0,90.0,92.0,98.0),length=76.42,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+washi 109 ル
+  drawPath Path(bounds=Rect(16.0,24.0,38.0,88.0),length=68.722,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(62.0,20.0,92.0,84.0),length=72.126,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(18.0,86.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(90.0,72.0) 4.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 レ
+  drawPath Path(bounds=Rect(32.0,20.0,88.0,84.0),length=193.183,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(86.0,56.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ロ
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,82.0),length=232.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,82.0),length=232.0,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 109 ワ
+  drawPath Path(bounds=Rect(24.0,26.0,84.0,84.0),length=196.268,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(24.0,26.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,26.0) 4.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ヲ
+  drawPath Path(bounds=Rect(20.0,23.0,86.0,29.0),length=66.272,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(22.0,49.0,82.0,55.0),length=60.299,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=2.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(30.0,34.0,82.0,86.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 109 ン
+  drawCircle Offset(28.0,30.0) 5.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(26.0,32.0,86.0,82.0),length=79.85,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(77.0,30.0,87.0,40.0),length=19.899,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=2.3,cap=round,join=round,mask=false,shader=false)
+washi 218 あ
+  drawOval Rect(44.0,92.0,164.0,180.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,92.0,180.0,180.0),length=292.129,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(168.0,144.0)
+washi 218 い
+  drawCircle Offset(46.0,36.0) 11.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(150.0,50.0) 11.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(34.0,60.0,78.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(136.0,68.0,176.0,156.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,172.0,190.0,196.0),length=164.198,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,34.0,34.0) Offset(90.0,144.0)
+washi 218 う
+  drawCircle Offset(106.0,24.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,80.0,172.0,190.0),length=197.692,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(172.0,112.8,182.0,135.2),length=24.955,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(172.0,103.2,194.0,144.8),length=48.316,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(24.0,112.0)
+washi 218 え
+  drawOval Rect(68.0,62.0,132.0,106.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,28.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(40.0,148.0,184.0,176.0),length=147.521,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(160.0,28.0)
+washi 218 お
+  drawCircle Offset(110.0,136.0) 50.0 Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,48.0) 12.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(136.0,52.0,164.0,68.0),length=32.254,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,180.0,176.0,200.0),length=133.643,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,40.0,40.0) Offset(168.0,148.0)
+washi 218 か
+  drawPath Path(bounds=Rect(32.0,68.0,124.0,168.0),length=321.142,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 11.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(148.0,44.0) Offset(164.0,56.0) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(176.0,40.0) Offset(172.0,54.0) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(184.0,76.0) Offset(196.0,82.0) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+washi 218 き
+  drawPath Path(bounds=Rect(44.0,44.0,172.0,108.0),length=360.992,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(56.0,128.0,152.0,184.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(56.0,128.0,152.0,184.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(156.0,60.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 く
+  drawOval Rect(90.0,52.0,186.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(90.0,52.0,186.0,164.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(128.0,28.0,156.0,52.0),length=36.248,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(144.0,32.0,174.0,54.0),length=36.531,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(136.0,84.0) 12.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,82.0) 4.4 Paint(color=ffece6d8,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,48.0,132.0,168.0),length=288.684,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(42.0,96.8,52.0,119.2),length=24.955,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(30.0,87.2,52.0,128.8),length=48.316,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+washi 218 け
+  drawPath Path(bounds=Rect(32.0,44.0,68.0,172.0),length=309.473,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(108.0,52.0,188.0,156.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,92.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,132.0) 6.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 こ
+  drawOval Rect(64.0,38.0,160.0,74.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,54.0) 6.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,42.0,56.0,68.0),length=72.123,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(52.0,140.0,164.0,180.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(60.0,158.0) 6.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(164.0,146.0,186.0,174.0),length=78.561,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 さ
+  drawOval Rect(44.0,56.0,172.0,176.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,92.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,84.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,144.0,152.0,176.0),length=95.137,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 し
+  drawCircle Offset(76.0,28.0) 10.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,174.0,188.0,194.0),length=161.55,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(138.0,112.0,182.0,136.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(138.0,112.0,182.0,136.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(182.0,112.0,198.0,136.0),length=64.0,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 す
+  drawCircle Offset(108.0,116.0) 30.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 30.0 Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,180.0,172.0,196.0),length=129.24,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 せ
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(68.0,96.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(148.0,92.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(184.0,100.8,194.0,123.2),length=24.955,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(184.0,91.2,206.0,132.8),length=48.316,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+washi 218 そ
+  drawPath Path(bounds=Rect(48.0,44.0,164.0,104.0),length=340.136,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,116.0,128.0,184.0),length=106.933,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,44.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 た
+  drawOval Rect(28.0,40.0,100.0,168.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(104.0,88.0,184.0,176.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,28.0)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(164.0,56.0)
+washi 218 ち
+  drawOval Rect(52.0,92.0,164.0,180.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(92.0,40.0) 9.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(156.0,36.0)
+washi 218 つ
+  drawPath Path(bounds=Rect(32.0,44.0,192.0,176.0),length=396.714,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,56.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(176.0,72.0) 6.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,174.0,192.0,194.0),length=169.477,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 て
+  drawOval Rect(60.0,84.0,164.0,180.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(32.0,52.0) Offset(176.0,44.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(168.0,48.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 と
+  drawOval Rect(56.0,104.0,168.0,184.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,28.0,108.0,96.0),length=156.505,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(84.0,32.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 な
+  drawOval Rect(32.0,36.0,96.0,116.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(136.0,152.0) 28.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(136.0,152.0) 28.0 Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(160.0,68.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 に
+  drawPath Path(bounds=Rect(36.0,40.0,68.0,176.0),length=328.343,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,32.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(92.0,60.0,180.0,164.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ぬ
+  drawOval Rect(32.0,60.0,168.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,148.0) 22.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,148.0) 22.0 Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+washi 218 ね
+  drawLine Offset(60.0,28.0) Offset(60.0,188.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(88.0,64.0,176.0,160.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,152.0) 20.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(152.0,152.0) 20.0 Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(108.0,40.0,130.0,64.0),length=49.711,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(138.0,40.0,160.0,64.0),length=49.711,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 の
+  drawCircle Offset(108.0,112.0) 78.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,112.0) 78.0 Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,30.0,60.0) Offset(136.0,20.0)
+washi 218 は
+  drawOval Rect(26.0,40.0,70.0,176.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,152.0) 26.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,152.0) 26.0 Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(20.0,24.0)
+washi 218 ひ
+  drawOval Rect(40.0,64.0,176.0,168.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,64.0) 9.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,64.0) 9.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(56.0,132.0,160.0,176.0),length=115.185,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ふ
+  drawPath Path(bounds=Rect(52.0,52.0,164.0,176.0),length=384.118,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(88.0,52.0,128.0,92.0),length=129.443,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,32.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(16.0,122.0,60.0,150.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(158.0,122.0,202.0,150.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 へ
+  drawPath Path(bounds=Rect(28.0,68.0,188.0,156.0),length=385.138,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(20.0,168.0) Offset(196.0,168.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ほ
+  drawPath Path(bounds=Rect(92.0,36.0,176.0,92.0),length=272.285,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,156.0) 24.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,156.0) 24.0 Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(136.0,28.0) 8.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ま
+  drawPath Path(bounds=Rect(48.0,48.0,168.0,108.0),length=338.376,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,156.0) 28.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,156.0) 28.0 Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,182.0,184.0,198.0),length=153.047,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 み
+  drawOval Rect(40.0,92.0,128.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(156.0,84.0) Offset(148.0,180.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,76.0) Offset(144.0,24.0)
+washi 218 む
+  drawOval Rect(40.0,76.0,144.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 10.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,128.0) 6.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(104.0,128.0) 6.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 め
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(40.0,68.0,176.0,164.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 20.0 Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,116.0) 9.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 も
+  drawOval Rect(56.0,52.0,160.0,100.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,68.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,108.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,176.0,180.0,192.0),length=145.104,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 や
+  drawOval Rect(52.0,68.0,172.0,156.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(128.0,44.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 8.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(148.0,104.0) 7.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ゆ
+  drawOval Rect(48.0,60.0,176.0,156.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(48.0,60.0,176.0,156.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(148.0,96.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,84.0,48.0,132.0),length=115.882,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 よ
+  drawLine Offset(108.0,32.0) Offset(108.0,144.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 32.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 32.0 Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(100.0,152.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ら
+  drawOval Rect(56.0,88.0,160.0,176.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(72.0,32.0,120.0,56.0) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,108.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 り
+  drawOval Rect(46.0,40.0,82.0,136.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(128.0,40.0,168.0,176.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,180.0,188.0,196.0),length=160.995,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 る
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,164.0) 20.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(100.0,164.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,32.0)
+washi 218 れ
+  drawLine Offset(68.0,32.0) Offset(68.0,184.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(100.0,72.0,180.0,176.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,160.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ろ
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,148.0,168.0,184.0),length=107.66,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(28.0,32.0)
+washi 218 わ
+  drawLine Offset(68.0,32.0) Offset(68.0,184.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(84.0,68.0,180.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(120.0,84.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 を
+  drawCircle Offset(92.0,36.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(48.0,104.0,168.0,176.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(28.0,174.0,192.0,194.0),length=165.513,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 ん
+  drawOval Rect(44.0,72.0,172.0,176.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,48.0,48.0) Offset(148.0,36.0)
+washi 218 ア
+  drawPath Path(bounds=Rect(44.0,48.0,176.0,176.0),length=423.244,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,48.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(152.0,136.0)
+washi 218 イ
+  drawPath Path(bounds=Rect(44.0,36.0,128.0,184.0),length=364.402,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(132.0,36.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(156.0,132.0)
+washi 218 ウ
+  drawPath Path(bounds=Rect(44.0,32.0,172.0,68.0),length=274.86,contours=1) Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,36.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(52.0,76.0,164.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 エ
+  drawPath Path(bounds=Rect(48.0,48.0,168.0,172.0),length=488.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(44.0,48.0) Offset(172.0,48.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawLine Offset(36.0,172.0) Offset(180.0,172.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(160.0,88.0)
+washi 218 オ
+  drawCircle Offset(124.0,32.0) 11.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,76.0,176.0,176.0),length=404.234,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(28.0,28.0)
+washi 218 カ
+  drawPath Path(bounds=Rect(40.0,72.0,164.0,172.0),length=411.678,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,72.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 キ
+  drawPath Path(bounds=Rect(40.0,56.0,172.0,132.0),length=385.373,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,60.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,112.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ク
+  drawOval Rect(84.0,48.0,180.0,160.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(128.0,76.0) 10.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(38.0,84.8,48.0,107.2),length=24.955,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(26.0,75.2,48.0,116.8),length=48.316,contours=1) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+washi 218 ケ
+  drawPath Path(bounds=Rect(48.0,40.0,172.0,180.0),length=414.858,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,44.0,44.0) Offset(148.0,136.0)
+washi 218 コ
+  drawPath Path(bounds=Rect(48.0,52.0,164.0,164.0),length=456.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,52.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,164.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 サ
+  drawPath Path(bounds=Rect(40.0,72.0,176.0,156.0),length=405.397,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(72.0,44.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(144.0,40.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 シ
+  drawOval Rect(40.0,52.0,176.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(56.0,56.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(44.0,100.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,64.0,172.0,168.0),length=150.673,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(156.0,60.0,176.0,80.0),length=38.285,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ス
+  drawCircle Offset(148.0,44.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,172.0),length=278.887,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(28.0,184.0) Offset(188.0,152.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 セ
+  drawOval Rect(44.0,64.0,172.0,160.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,76.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ソ
+  drawCircle Offset(56.0,48.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,48.0,164.0,176.0),length=163.54,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,156.0,86.0,178.0),length=44.721,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 タ
+  drawOval Rect(60.0,48.0,172.0,168.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(76.0,96.0) Offset(128.0,120.0) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(104.0,108.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 チ
+  drawPath Path(bounds=Rect(48.0,36.0,164.0,104.0),length=341.846,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(112.0,40.0) 9.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(64.0,104.0,112.0,184.0),length=96.994,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ツ
+  drawCircle Offset(52.0,52.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(104.0,44.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(72.0,52.0,168.0,176.0),length=160.125,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(68.0,156.0,90.0,178.0),length=44.721,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 テ
+  drawPath Path(bounds=Rect(48.0,44.0,168.0,96.0),length=344.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,44.0) 8.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,44.0) 8.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ト
+  drawPath Path(bounds=Rect(76.0,32.0,104.0,184.0),length=360.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,112.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ナ
+  drawOval Rect(52.0,48.0,164.0,168.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(112.0,40.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ニ
+  drawPath Path(bounds=Rect(52.0,68.0,164.0,88.0),length=264.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(36.0,144.0,180.0,164.0),length=328.0,contours=1) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,38.0,38.0) Offset(168.0,28.0)
+washi 218 ヌ
+  drawOval Rect(44.0,60.0,164.0,164.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,104.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(76.0,92.0) Offset(152.0,148.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ネ
+  drawOval Rect(52.0,40.0,164.0,96.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,36.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(108.0,96.0) Offset(108.0,184.0) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 ノ
+  drawCircle Offset(108.0,108.0) 76.0 Paint(color=2eb5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,108.0) 76.0 Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,30.0,60.0) Offset(136.0,20.0)
+washi 218 ハ
+  drawPath Path(bounds=Rect(32.0,60.0,184.0,164.0),length=437.085,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,44.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ヒ
+  drawPath Path(bounds=Rect(52.0,40.0,172.0,164.0),length=463.846,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(156.0,76.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 フ
+  drawPath Path(bounds=Rect(44.0,56.0,164.0,172.0),length=390.865,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,56.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ヘ
+  drawPath Path(bounds=Rect(28.0,68.0,188.0,156.0),length=385.138,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(88.0,52.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ホ
+  drawOval Rect(52.0,40.0,164.0,168.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(52.0,148.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(164.0,148.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 マ
+  drawPath Path(bounds=Rect(40.0,60.0,176.0,152.0),length=365.168,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(120.0,152.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ミ
+  drawLine Offset(52.0,44.0) Offset(160.0,64.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,64.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(52.0,96.0) Offset(160.0,116.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,116.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawLine Offset(52.0,152.0) Offset(160.0,172.0) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(164.0,172.0) 7.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ム
+  drawPath Path(bounds=Rect(44.0,44.0,168.0,164.0),length=387.418,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,156.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 メ
+  drawOval Rect(40.0,64.0,176.0,152.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,108.0) 10.0 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 モ
+  drawPath Path(bounds=Rect(48.0,52.0,164.0,108.0),length=344.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(104.0,108.0,172.0,172.0),length=105.362,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ヤ
+  drawOval Rect(52.0,56.0,172.0,160.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,68.0) 9.6 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ユ
+  drawPath Path(bounds=Rect(56.0,56.0,148.0,164.0),length=392.296,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(24.0,168.0,192.0,184.0),length=168.948,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(148.0,56.0) 9.2 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ヨ
+  drawPath Path(bounds=Rect(52.0,48.0,160.0,168.0),length=456.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawParagraph Paragraph(Infinity,36.0,36.0) Offset(20.0,88.0)
+washi 218 ラ
+  drawLine Offset(56.0,44.0) Offset(156.0,44.0) Paint(color=b8b5352e,style=stroke,strokeWidth=4.8,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,84.0,168.0,172.0),length=371.426,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(108.0,32.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 リ
+  drawOval Rect(48.0,40.0,80.0,128.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawOval Rect(130.0,40.0,166.0,176.0) Paint(color=33a67924,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(32.0,180.0,184.0,196.0),length=153.047,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+washi 218 ル
+  drawPath Path(bounds=Rect(32.0,48.0,76.0,176.0),length=137.554,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(124.0,40.0,184.0,168.0),length=144.51,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawCircle Offset(36.0,172.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(180.0,144.0) 8.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 レ
+  drawPath Path(bounds=Rect(64.0,40.0,176.0,168.0),length=386.366,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(172.0,112.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ロ
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,164.0),length=464.0,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,164.0),length=464.0,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+washi 218 ワ
+  drawPath Path(bounds=Rect(48.0,52.0,168.0,168.0),length=392.537,contours=1) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(48.0,52.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawCircle Offset(168.0,52.0) 8.8 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ヲ
+  drawPath Path(bounds=Rect(40.0,46.0,172.0,58.0),length=132.679,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(44.0,98.0,164.0,110.0),length=120.746,contours=1) Paint(color=9e2e4a7d,style=stroke,strokeWidth=5.2,cap=round,join=round,mask=false,shader=false)
+  drawOval Rect(60.0,68.0,164.0,172.0) Paint(color=2e2e4a7d,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+washi 218 ン
+  drawCircle Offset(56.0,60.0) 10.4 Paint(color=c7b5352e,style=fill,strokeWidth=0.0,cap=butt,join=miter,mask=false,shader=false)
+  drawPath Path(bounds=Rect(52.0,64.0,172.0,164.0),length=159.7,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
+  drawPath Path(bounds=Rect(154.0,60.0,174.0,80.0),length=39.797,contours=1) Paint(color=b8a67924,style=stroke,strokeWidth=4.6,cap=round,join=round,mask=false,shader=false)
