@@ -68,6 +68,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'nav.words': 'Palavras',
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
+  'home.streak_day': '{days} dia seguido',
   'home.streak_days': '{days} dias seguidos',
   'home.batches_title': 'Unidades de Kana',
   'home.hiragana': 'Hiragana',
@@ -370,7 +371,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'path.words_hint':
       'Em Palavras, conclua a prática das palavras desbloqueadas.',
   'path.grammar_hint': 'Em Gramática, acerte o exercício de cada lição.',
-  'path.kana_hint': 'Conclua os lotes na tela inicial.',
+  'path.kana_hint': 'Conclua as unidades na tela inicial.',
   'path.next_lesson_missing': 'Próxima lição: falta aprender {kana}',
   'goal.met': 'Meta de hoje cumprida',
   'goal.reviews': 'Meta de hoje: zerar {count} revisões',

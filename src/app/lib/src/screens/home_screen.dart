@@ -782,9 +782,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     size: 16, color: palette.streakGold),
                                 const SizedBox(width: 5),
                                 Text(
-                                  c.t('home.streak_days', <String, Object>{
-                                    'days': streak.currentDays,
-                                  }),
+                                  c.streakLabel(streak.currentDays),
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,

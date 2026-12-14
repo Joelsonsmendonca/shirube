@@ -230,6 +230,10 @@ class AppController extends ChangeNotifier {
           [Map<String, Object> params = const <String, Object>{}]) =>
       locales.t(_uiLocale, key, params);
 
+  String streakLabel(int days) => t(
+      days == 1 ? 'home.streak_day' : 'home.streak_days',
+      <String, Object>{'days': days});
+
   String errorText(String code) => locales.errorMessage(_uiLocale, code);
 
   /// Returns user's personal custom mnemonic if present for this item/locale, else built-in.
@@ -1095,7 +1099,7 @@ class AppController extends ChangeNotifier {
     await _widgetService.updateHomeWidget(
       streakDays: days,
       dueCount: due,
-      streakLabel: t('home.streak_days', <String, Object>{'days': days}),
+      streakLabel: streakLabel(days),
       dueLabel: due > 0
           ? t('study.due_summary', <String, Object>{'count': due})
           : t('review.all_caught_up'),

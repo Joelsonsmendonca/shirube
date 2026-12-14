@@ -68,6 +68,7 @@ const Map<String, String> esBundle = <String, String>{
   'nav.words': 'Palabras',
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
+  'home.streak_day': 'Racha de {days} día',
   'home.streak_days': 'Racha de {days} días',
   'home.batches_title': 'Unidades de kana',
   'home.hiragana': 'Hiragana',
@@ -371,7 +372,7 @@ const Map<String, String> esBundle = <String, String>{
   'path.words_hint':
       'En Palabras, completa la práctica de las palabras desbloqueadas.',
   'path.grammar_hint': 'En Gramática, acierta el ejercicio de cada lección.',
-  'path.kana_hint': 'Completa los lotes en la pantalla de inicio.',
+  'path.kana_hint': 'Completa las unidades en la pantalla de inicio.',
   'path.next_lesson_missing': 'Próxima lección: falta aprender {kana}',
   'goal.met': 'Meta de hoy cumplida',
   'goal.reviews': 'Meta de hoy: vaciar {count} repasos',
