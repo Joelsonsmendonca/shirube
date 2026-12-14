@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import '../widgets/onboarding/onboarding_parts.dart';
 import 'placement_quiz_screen.dart';
 
 enum _Step { language, level, writing, reminder }
@@ -69,7 +70,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    _TopBar(
+                    OnboardingTopBar(
                       step: _index,
                       total: _Step.values.length,
                       skipLabel: c.t('onboarding.skip'),
@@ -153,7 +154,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         _title(palette, 'onboarding.language_title'),
         const SizedBox(height: 22),
         for (final (tag, name) in options) ...<Widget>[
-          _ChoiceTile(
+          OnboardingChoiceTile(
             title: name,
             selected: c.uiLocale == tag,
             onTap: () => c.setLocale(tag),
@@ -171,14 +172,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: <Widget>[
           _title(palette, 'onboarding.level_title'),
           const SizedBox(height: 22),
-          _ChoiceTile(
+          OnboardingChoiceTile(
             title: c.t('onboarding.level_zero'),
             subtitle: c.t('onboarding.level_zero_hint'),
             selected: !_knowsHiragana,
             onTap: () => setState(() => _knowsHiragana = false),
           ),
           const SizedBox(height: 10),
-          _ChoiceTile(
+          OnboardingChoiceTile(
             title: c.t('onboarding.level_known'),
             subtitle: c.t('onboarding.level_known_hint'),
             selected: _knowsHiragana,
@@ -192,10 +193,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: <Widget>[
           _title(palette, 'onboarding.write_title'),
           const SizedBox(height: 22),
-          _InfoRow(
+          OnboardingInfoRow(
               icon: Icons.edit_outlined, text: c.t('onboarding.write_pen')),
           const SizedBox(height: 16),
-          _InfoRow(
+          OnboardingInfoRow(
               icon: Icons.touch_app_outlined,
               text: c.t('onboarding.write_finger')),
           const SizedBox(height: 12),
@@ -257,141 +258,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
         const SizedBox(height: 28),
         _hint(palette, c.t('onboarding.offline_note')),
-      ],
-    );
-  }
-}
-
-class _TopBar extends StatelessWidget {
-  const _TopBar({
-    required this.step,
-    required this.total,
-    required this.skipLabel,
-    required this.onSkip,
-  });
-
-  final int step;
-  final int total;
-  final String skipLabel;
-  final VoidCallback onSkip;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Row(
-      children: <Widget>[
-        for (var i = 0; i < total; i++) ...<Widget>[
-          Container(
-            width: 28,
-            height: 3,
-            decoration: BoxDecoration(
-              color: i <= step ? palette.accentIndigo : palette.hairline,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(width: 6),
-        ],
-        const Spacer(),
-        TextButton(onPressed: onSkip, child: Text(skipLabel)),
-      ],
-    );
-  }
-}
-
-class _ChoiceTile extends StatelessWidget {
-  const _ChoiceTile({
-    required this.title,
-    required this.selected,
-    required this.onTap,
-    this.subtitle,
-  });
-
-  final String title;
-  final String? subtitle;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-          decoration: BoxDecoration(
-            color: selected ? palette.elevatedSurface : null,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: selected ? palette.accentIndigo : palette.hairline,
-              width: selected ? 1.6 : 1,
-            ),
-          ),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                        color: palette.inkPrimary,
-                      ),
-                    ),
-                    if (subtitle != null) ...<Widget>[
-                      const SizedBox(height: 4),
-                      Text(
-                        subtitle!,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          height: 1.4,
-                          color: palette.inkSecondary,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (selected)
-                Icon(Icons.check_rounded, color: palette.accentIndigo),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = context.palette;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Icon(icon, color: palette.accentIndigo),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 15,
-              height: 1.5,
-              color: palette.inkPrimary,
-            ),
-          ),
-        ),
       ],
     );
   }
