@@ -66,6 +66,7 @@ class AppController extends ChangeNotifier {
   ShirubeThemeId _themeId = ShirubeThemeId.sumiOled;
   bool _followSystemTheme = false;
   bool _stylusOnly = false;
+  bool _onboardingDone = false;
   bool _leftHanded = false;
   FuriganaMode _furigana = FuriganaMode.all;
   int _readerSize = 1;
@@ -162,6 +163,21 @@ class AppController extends ChangeNotifier {
   LocalSyncHostInfo? _syncHostInfo;
 
   bool get isLoaded => _loaded;
+
+  /// An update must never show the first-run flow to someone who already
+  /// studies, so existing progress counts as having done it.
+  bool get needsOnboarding =>
+      _loaded &&
+      !_onboardingDone &&
+      _reviews.isEmpty &&
+      _batchProgress.completedBatchIds.isEmpty;
+
+  Future<void> completeOnboarding() async {
+    _onboardingDone = true;
+    await _store.savePref('onboardingDone', 'true');
+    notifyListeners();
+  }
+
   String get uiLocale => _uiLocale;
   ShirubeThemeId get themeId => _themeId;
   bool get followSystemTheme => _followSystemTheme;
@@ -575,6 +591,7 @@ class AppController extends ChangeNotifier {
     await _audio.setPlaybackRate(audioPlaybackRate);
     _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
     _stylusOnly = state.stylusOnly;
+    _onboardingDone = state.onboardingDone;
     _savedNotebookPages =
         List<SavedNotebookPage>.unmodifiable(state.savedNotebookPages);
     _unreadableNotebookEntries =

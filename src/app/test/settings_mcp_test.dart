@@ -23,6 +23,7 @@ void main() {
       resolveMcpCommand: (_) => command,
     );
     await c.initialize();
+    await c.completeOnboarding();
     return c;
   }
 

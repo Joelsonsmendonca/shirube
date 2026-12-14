@@ -30,6 +30,7 @@ Future<AppController> _createController({
     clock: clock ?? () => DateTime(2026, 12, 8, 10),
   );
   await c.initialize();
+  await c.completeOnboarding();
   return c;
 }
 

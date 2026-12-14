@@ -91,6 +91,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final tale =
         c.content.readings.singleWhere((r) => r.id == 'ja:reading:momotaro');
@@ -119,6 +120,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final tale = c.content.readings.firstWhere((l) => l.readingLevel == 2);
     await tester.pumpWidget(MaterialApp(
@@ -172,6 +174,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     await c.setReaderRomaji(false);
     final tale = c.content.readings
@@ -215,6 +218,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final tale = c.content.readings
         .singleWhere((story) => story.id == 'ja:reading:ninjin');
@@ -278,6 +282,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final tale = c.content.readings
         .singleWhere((story) => story.id == 'ja:reading:momotaro');
@@ -352,6 +357,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final original = content.readings.first;
     final lines = original.examples;
@@ -385,6 +391,7 @@ void main() {
     expect(c.sceneFor(story), 1);
     await tester.pumpWidget(const SizedBox.shrink());
     await c.initialize();
+    await c.completeOnboarding();
     await open();
     expect(c.sceneFor(story), 1);
     expect(find.text(lines.first.translationFor(c.uiLocale)), findsNothing);
@@ -405,6 +412,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final reading =
         c.content.readings.singleWhere((r) => r.id == 'ja:reading:a_nice_day');
@@ -433,6 +441,7 @@ void main() {
         reminders: NoopReminderService(),
         vault: MemorySecureVault());
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     final reading =
         c.content.readings.singleWhere((r) => r.id == 'ja:reading:a_nice_day');
@@ -459,6 +468,7 @@ void main() {
     await tester.pumpAndSettle();
     await c.setReaderRomaji(false);
     await c.initialize();
+    await c.completeOnboarding();
     await tester.pumpAndSettle();
     expect(c.readerSize, 2);
     expect(c.readerRomaji, isFalse);
@@ -491,6 +501,7 @@ void main() {
           reminders: NoopReminderService(),
           vault: MemorySecureVault());
       await c.initialize();
+      await c.completeOnboarding();
       addTearDown(c.dispose);
       await tester.pumpWidget(ShirubeApp(controller: c));
       await tester.pumpAndSettle();
@@ -536,6 +547,7 @@ void main() {
         clock: () => now,
       );
       await c.initialize();
+      await c.completeOnboarding();
       addTearDown(c.dispose);
       final reading = testContent().readings.first;
       await tester.pumpWidget(MaterialApp(

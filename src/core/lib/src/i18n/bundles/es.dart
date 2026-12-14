@@ -406,6 +406,32 @@ const Map<String, String> esBundle = <String, String>{
   'words.read_done': 'Ya sabes leer esta palabra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'onboarding.skip': 'Omitir',
+  'onboarding.next': 'Continuar',
+  'onboarding.back': 'Atrás',
+  'onboarding.welcome': 'はじめまして',
+  'onboarding.language_title': '¿En qué idioma quieres usar la app?',
+  'onboarding.language_hint': 'Puedes cambiarlo después en Ajustes.',
+  'onboarding.level_title': '¿Ya conoces el hiragana?',
+  'onboarding.level_zero': 'Empezar desde cero',
+  'onboarding.level_zero_hint':
+      'Aprende los sonidos básicos, una fila a la vez.',
+  'onboarding.level_known': 'Ya lo conozco',
+  'onboarding.level_known_hint':
+      'Haz una prueba de 10 preguntas y salta lo que ya sabes.',
+  'onboarding.write_title': '¿Cómo vas a escribir?',
+  'onboarding.write_pen':
+      'Con el lápiz, la app ignora la palma de la mano en cuanto la punta toca la pantalla.',
+  'onboarding.write_finger':
+      'Con el dedo, escribe directamente en la pantalla. El cambio entre lápiz y dedo siempre está a un toque.',
+  'onboarding.write_left': 'Soy zurdo',
+  'onboarding.reminder_title': '¿Quieres un recordatorio diario?',
+  'onboarding.reminder_body':
+      'Una notificación a la hora que elijas. Si estudias antes, se cancela ese día.',
+  'onboarding.reminder_enable': 'Recordarme cada día',
+  'onboarding.reminder_time': 'Cambiar hora ({time})',
+  'onboarding.offline_note': 'Todo funciona sin internet y sin cuenta.',
+  'onboarding.finish': 'Empezar a estudiar',
   'lesson.back': 'Atrás',
   'lesson.review_notes': 'Repasar explicación',
   'lesson.leave_title': '¿Salir de la lección?',

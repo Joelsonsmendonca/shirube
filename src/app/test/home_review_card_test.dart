@@ -21,6 +21,7 @@ void main() {
       clock: () => now,
     );
     await controller.initialize();
+    await controller.completeOnboarding();
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(ShirubeApp(controller: controller));
