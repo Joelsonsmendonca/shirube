@@ -149,6 +149,7 @@ class PersistedAppState {
     this.batchesPerDay,
     this.writingOnly = false,
     this.leftHanded = false,
+    this.stylusOnly = false,
     this.furigana = FuriganaMode.all,
     this.readerScenes = const <String, int>{},
     this.readerSize = 1,
@@ -179,6 +180,7 @@ class PersistedAppState {
   final int? batchesPerDay;
   final bool writingOnly;
   final bool leftHanded;
+  final bool stylusOnly;
   final FuriganaMode furigana;
   final Map<String, int> readerScenes;
   final int readerSize;
@@ -257,6 +259,7 @@ class MemoryLocalStore implements LocalStore {
       batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
       writingOnly: _prefs['reviewWritingOnly'] == 'true',
       leftHanded: _prefs['leftHanded'] == 'true',
+      stylusOnly: _prefs['stylusOnly'] == 'true',
       readerScenes: _readerScenes(_prefs),
       furigana: FuriganaMode.parse(_prefs['furigana']),
       readerSize: (int.tryParse(_prefs['readerSize'] ?? '') ?? 1).clamp(0, 3),
@@ -573,6 +576,7 @@ class SqliteLocalStore implements LocalStore {
       batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
       writingOnly: prefs['reviewWritingOnly'] == 'true',
       leftHanded: prefs['leftHanded'] == 'true',
+      stylusOnly: prefs['stylusOnly'] == 'true',
       readerScenes: _readerScenes(prefs),
       furigana: FuriganaMode.parse(prefs['furigana']),
       readerSize: (int.tryParse(prefs['readerSize'] ?? '') ?? 1).clamp(0, 3),

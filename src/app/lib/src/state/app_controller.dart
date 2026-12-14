@@ -574,6 +574,7 @@ class AppController extends ChangeNotifier {
     _audioSlow = state.audioSlow;
     await _audio.setPlaybackRate(audioPlaybackRate);
     _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
+    _stylusOnly = state.stylusOnly;
     _savedNotebookPages =
         List<SavedNotebookPage>.unmodifiable(state.savedNotebookPages);
     _unreadableNotebookEntries =
@@ -657,9 +658,10 @@ class AppController extends ChangeNotifier {
 
   bool get kanjiOpen => progress.kanjiOpen;
 
-  void setStylusOnly(bool value) {
+  Future<void> setStylusOnly(bool value) async {
     if (_stylusOnly == value) return;
     _stylusOnly = value;
+    await _store.savePref('stylusOnly', value.toString());
     notifyListeners();
   }
 
