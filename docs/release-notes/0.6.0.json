@@ -1,0 +1,26 @@
+{
+  "version": "0.6.0",
+  "notes": {
+    "pt-BR": [
+      "Treine a pronúncia nas revisões de escrita e compare sua voz com o áudio de referência.",
+      "Faça uma sessão curta ou pratique os erros recentes.",
+      "Acompanhe 28 dias de atividade e salve o cartão de progresso e as páginas do caderno como imagens.",
+      "Alterne furigana e romaji na leitura. O app lembra sua preferência por usar só a caneta.",
+      "Teste a conexão com o Ollama e escolha um modelo instalado nos ajustes."
+    ],
+    "en": [
+      "Practice pronunciation during writing reviews and compare your voice with the reference audio.",
+      "Start a short session or revisit recent mistakes.",
+      "Track 28 days of activity and save your progress card and notebook pages as images.",
+      "Switch furigana and romaji in the reader. The app remembers your stylus-only preference.",
+      "Test your Ollama connection and pick an installed model in settings."
+    ],
+    "es": [
+      "Practica la pronunciación en los repasos de escritura y compara tu voz con el audio de referencia.",
+      "Haz una sesión corta o repasa tus errores recientes.",
+      "Consulta 28 días de actividad y guarda tu tarjeta de progreso y las páginas del cuaderno como imágenes.",
+      "Cambia el furigana y el romaji en el lector. La app recuerda si prefieres usar solo el lápiz.",
+      "Prueba la conexión con Ollama y elige un modelo instalado en los ajustes."
+    ]
+  }
+}
