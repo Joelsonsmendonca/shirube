@@ -312,6 +312,10 @@ const Map<String, String> ptBrBundle = <String, String>{
   'error.NOTEBOOK_PAGE_EMPTY': 'Esta página não tem quadros para exportar.',
   'error.NOTEBOOK_PAGE_RENDER_FAILED':
       'Não foi possível desenhar esta página como imagem.',
+  'error.PROGRESS_CARD_EMPTY':
+      'Ainda não há nada para mostrar no cartão de progresso.',
+  'error.PROGRESS_CARD_RENDER_FAILED':
+      'Não foi possível desenhar o cartão de progresso.',
   'error.AI_TIMEOUT':
       'O tutor IA demorou demais para responder. Tente novamente.',
   'error.AI_OFFLINE':
@@ -409,6 +413,13 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.read_done': 'Você já lê esta palavra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'activity.share_card': 'Salvar cartão de progresso',
+  'activity.card_saved': 'Cartão de progresso salvo como imagem.',
+  'card.title': 'Meu estudo de japonês',
+  'card.streak': 'Dias seguidos',
+  'card.reviews': 'Revisões até agora',
+  'card.days': 'Dias estudados nos últimos 28 dias',
+  'card.footer': 'Feito com Shirube',
   'activity.title': 'Últimos 28 dias',
   'activity.active_days': 'Dias estudados: {count}',
   'activity.reviews': 'Revisões: {count}',

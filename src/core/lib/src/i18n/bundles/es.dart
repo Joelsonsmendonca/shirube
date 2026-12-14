@@ -312,6 +312,10 @@ const Map<String, String> esBundle = <String, String>{
   'error.NOTEBOOK_PAGE_EMPTY': 'Esta página no tiene recuadros para exportar.',
   'error.NOTEBOOK_PAGE_RENDER_FAILED':
       'No se pudo dibujar esta página como imagen.',
+  'error.PROGRESS_CARD_EMPTY':
+      'Todavía no hay nada que mostrar en la tarjeta de progreso.',
+  'error.PROGRESS_CARD_RENDER_FAILED':
+      'No se pudo dibujar la tarjeta de progreso.',
   'error.AI_TIMEOUT':
       'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'error.AI_OFFLINE':
@@ -410,6 +414,13 @@ const Map<String, String> esBundle = <String, String>{
   'words.read_done': 'Ya sabes leer esta palabra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'activity.share_card': 'Guardar tarjeta de progreso',
+  'activity.card_saved': 'Tarjeta de progreso guardada como imagen.',
+  'card.title': 'Mi estudio de japonés',
+  'card.streak': 'Días seguidos',
+  'card.reviews': 'Repasos hasta ahora',
+  'card.days': 'Días de estudio en los últimos 28 días',
+  'card.footer': 'Hecho con Shirube',
   'activity.title': 'Últimos 28 días',
   'activity.active_days': 'Días de estudio: {count}',
   'activity.reviews': 'Repasos: {count}',

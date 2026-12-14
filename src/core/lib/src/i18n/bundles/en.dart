@@ -304,6 +304,9 @@ const Map<String, String> enBundle = <String, String>{
   'error.AI_ENDPOINT_MISSING': 'Enter the Ollama address first.',
   'error.NOTEBOOK_PAGE_EMPTY': 'This page has no boxes to export.',
   'error.NOTEBOOK_PAGE_RENDER_FAILED': 'Could not draw this page as an image.',
+  'error.PROGRESS_CARD_EMPTY':
+      'There is nothing to show on the progress card yet.',
+  'error.PROGRESS_CARD_RENDER_FAILED': 'Could not draw the progress card.',
   'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
   'error.AI_OFFLINE':
       'No internet to reach the AI tutor. Try again when you are online.',
@@ -398,6 +401,13 @@ const Map<String, String> enBundle = <String, String>{
   'words.read_done': 'You can already read this word',
   'common.cancel': 'Cancel',
   'common.ok': 'OK',
+  'activity.share_card': 'Save progress card',
+  'activity.card_saved': 'Progress card saved as an image.',
+  'card.title': 'My Japanese study',
+  'card.streak': 'Day streak',
+  'card.reviews': 'Reviews so far',
+  'card.days': 'Days studied in the last 28 days',
+  'card.footer': 'Made with Shirube',
   'activity.title': 'Last 28 days',
   'activity.active_days': 'Days studied: {count}',
   'activity.reviews': 'Reviews: {count}',

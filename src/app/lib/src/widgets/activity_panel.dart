@@ -1,6 +1,8 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../services/progress_card_renderer.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 
@@ -100,9 +102,47 @@ class ActivityPanel extends StatelessWidget {
             }),
             style: label,
           ),
+          const SizedBox(height: 14),
+          Builder(
+            builder: (context) => OutlinedButton.icon(
+              onPressed: () => _shareCard(context),
+              icon: const Icon(Icons.ios_share_rounded, size: 18),
+              label: Text(c.t('activity.share_card')),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  Future<void> _shareCard(BuildContext context) async {
+    final c = controller;
+    final activity = c.studyActivity;
+    String message;
+    try {
+      final png = await ProgressCardRenderer.toPng(
+        title: c.t('card.title'),
+        stats: <(String, String)>[
+          (c.t('card.streak'), '${c.streak.currentDays}'),
+          (c.t('card.reviews'), '${activity.totalReviews}'),
+          (c.t('card.days'), '${activity.activeDays}'),
+        ],
+        footer: c.t('card.footer'),
+      );
+      final saved = await FilePicker.saveFile(
+        dialogTitle: c.t('activity.share_card'),
+        fileName: 'shirube-progress-${c.todayLocal.toIsoDate()}.png',
+        bytes: png,
+        mimeType: 'image/png',
+      );
+      if (saved == null) return;
+      message = c.t('activity.card_saved');
+    } on DomainError catch (err) {
+      message = c.errorText(err.code);
+    }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Widget _cell(AppController c, ShirubePalette palette, DayActivity? day) {
