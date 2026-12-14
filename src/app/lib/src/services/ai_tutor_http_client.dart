@@ -32,15 +32,20 @@ class MemorySecureVault implements SecureVault {
 }
 
 class OsSecureVault implements SecureVault {
+  OsSecureVault({FlutterSecureStorage storage = const FlutterSecureStorage()})
+      : _storage = storage;
+
   static const String _aiKeyName = 'shirube_byok_ai_api_key';
-  final FlutterSecureStorage _storage = const FlutterSecureStorage();
+  final FlutterSecureStorage _storage;
 
   @override
   Future<String?> readApiKey() async {
     try {
       return await _storage.read(key: _aiKeyName);
-    } on Object {
-      return null;
+    } on PlatformException {
+      // A locked or broken keystore must not look like "no key saved", or the
+      // learner is sent to re-enter a key that is still stored.
+      throw const DomainError('AI_SECURE_STORAGE_UNAVAILABLE');
     }
   }
 
@@ -105,6 +110,14 @@ class ByokAiTutorHttpClient implements AiTutorClient {
       throw const DomainError('AI_TIMEOUT');
     } on SocketException {
       throw const DomainError('AI_OFFLINE');
+    } on http.ClientException {
+      throw const DomainError('AI_OFFLINE');
+    } on FormatException {
+      throw const DomainError('AI_RESPONSE_INVALID_JSON');
+    } on TypeError {
+      // A provider (or a proxy in front of it) changing the response shape
+      // surfaces as a cast failure; the learner needs a code, not a stuck dialog.
+      throw const DomainError('AI_RESPONSE_INVALID_JSON');
     }
   }
 

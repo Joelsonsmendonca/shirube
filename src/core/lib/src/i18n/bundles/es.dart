@@ -305,6 +305,8 @@ const Map<String, String> esBundle = <String, String>{
       'No se pudo crear el mazo Shirube en AnkiDroid. Abre AnkiDroid e inténtalo de nuevo.',
   'error.ANKI_DROID_MODEL_ERROR':
       'No se pudo crear el tipo de nota Shirube en AnkiDroid. Abre AnkiDroid e inténtalo de nuevo.',
+  'error.AI_SECURE_STORAGE_UNAVAILABLE':
+      'El almacenamiento seguro no está disponible y no se pudo leer la clave de API guardada. Desbloquea el llavero del dispositivo e inténtalo de nuevo.',
   'error.AI_TIMEOUT':
       'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'error.AI_OFFLINE':

@@ -305,6 +305,8 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Não foi possível criar o baralho Shirube no AnkiDroid. Abra o AnkiDroid e tente de novo.',
   'error.ANKI_DROID_MODEL_ERROR':
       'Não foi possível criar o tipo de nota Shirube no AnkiDroid. Abra o AnkiDroid e tente de novo.',
+  'error.AI_SECURE_STORAGE_UNAVAILABLE':
+      'O armazenamento seguro está indisponível e a chave de API salva não pôde ser lida. Desbloqueie o chaveiro do aparelho e tente de novo.',
   'error.AI_TIMEOUT':
       'O tutor IA demorou demais para responder. Tente novamente.',
   'error.AI_OFFLINE':

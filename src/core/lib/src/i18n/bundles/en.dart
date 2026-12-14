@@ -298,6 +298,8 @@ const Map<String, String> enBundle = <String, String>{
       'Could not create the Shirube deck in AnkiDroid. Open AnkiDroid and try again.',
   'error.ANKI_DROID_MODEL_ERROR':
       'Could not create the Shirube note type in AnkiDroid. Open AnkiDroid and try again.',
+  'error.AI_SECURE_STORAGE_UNAVAILABLE':
+      'Secure storage is unavailable, so the saved API key could not be read. Unlock the device keystore and try again.',
   'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
   'error.AI_OFFLINE':
       'No internet to reach the AI tutor. Try again when you are online.',
