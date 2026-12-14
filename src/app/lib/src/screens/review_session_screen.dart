@@ -11,6 +11,7 @@ import '../widgets/calligraphy_canvas.dart';
 import '../widgets/exercise_view.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
+import '../widgets/pronunciation_sheet.dart';
 import '../widgets/word_drill_view.dart';
 import 'confusable_pairs_screen.dart';
 
@@ -938,6 +939,11 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           onPressed: () => c.playItemAudio(item),
           icon: const Icon(Icons.volume_up_rounded, size: 18),
           label: Text(item.reading),
+        ),
+        IconButton(
+          tooltip: c.t('pronunciation.open'),
+          onPressed: () => showPronunciationSheet(context, c, item),
+          icon: const Icon(Icons.mic_none_rounded, size: 20),
         ),
       ],
     );

@@ -316,6 +316,10 @@ const Map<String, String> esBundle = <String, String>{
       'Todavía no hay nada que mostrar en la tarjeta de progreso.',
   'error.PROGRESS_CARD_RENDER_FAILED':
       'No se pudo dibujar la tarjeta de progreso.',
+  'error.MIC_PERMISSION_DENIED':
+      'Permite el acceso al micrófono en los ajustes del sistema para grabarte.',
+  'error.MIC_UNAVAILABLE': 'El micrófono no está disponible ahora.',
+  'error.MIC_NOT_RECORDING': 'Empieza una grabación primero.',
   'error.AI_TIMEOUT':
       'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'error.AI_OFFLINE':
@@ -414,6 +418,13 @@ const Map<String, String> esBundle = <String, String>{
   'words.read_done': 'Ya sabes leer esta palabra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'pronunciation.open': 'Practicar pronunciación',
+  'pronunciation.hint':
+      'Escucha la referencia, grábate y compara. La grabación se queda en este dispositivo y se borra al cerrar esto.',
+  'pronunciation.listen': 'Escuchar',
+  'pronunciation.record': 'Grabar',
+  'pronunciation.stop': 'Detener',
+  'pronunciation.play_mine': 'Escuchar la mía',
   'activity.share_card': 'Guardar tarjeta de progreso',
   'activity.card_saved': 'Tarjeta de progreso guardada como imagen.',
   'card.title': 'Mi estudio de japonés',

@@ -13,6 +13,7 @@ import '../services/local_sync_service.dart';
 import '../services/mcp_command.dart';
 import '../services/notification_service.dart';
 import '../services/platform_widget_service.dart';
+import '../services/voice_recorder.dart';
 import '../theme/shirube_theme.dart';
 
 class AppController extends ChangeNotifier {
@@ -27,6 +28,7 @@ class AppController extends ChangeNotifier {
     AnkiBridgeService? ankiBridge,
     PlatformWidgetService? widgetService,
     ExternalLinkService? links,
+    VoiceRecorder? voiceRecorder,
     DateTime Function()? clock,
     String? Function(String? databasePath)? resolveMcpCommand,
     bool? selfUpdateEnabled,
@@ -34,6 +36,7 @@ class AppController extends ChangeNotifier {
         _resolveMcpCommand = resolveMcpCommand ?? _installedMcpCommand,
         _selfUpdateEnabled = selfUpdateEnabled ?? !selfUpdateDisabled,
         _links = links ?? ExternalLinkService(),
+        voiceRecorder = voiceRecorder ?? NoopVoiceRecorder(),
         _audio = audio,
         _reminders = reminders,
         _vault = vault,
@@ -54,6 +57,8 @@ class AppController extends ChangeNotifier {
   final AnkiBridgeService _ankiBridge;
   final PlatformWidgetService _widgetService;
   final DateTime Function() _clock;
+
+  final VoiceRecorder voiceRecorder;
 
   final StudyCatalog catalog;
   final LocaleRegistry locales;

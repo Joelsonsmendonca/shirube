@@ -307,6 +307,10 @@ const Map<String, String> enBundle = <String, String>{
   'error.PROGRESS_CARD_EMPTY':
       'There is nothing to show on the progress card yet.',
   'error.PROGRESS_CARD_RENDER_FAILED': 'Could not draw the progress card.',
+  'error.MIC_PERMISSION_DENIED':
+      'Allow microphone access in your system settings to record yourself.',
+  'error.MIC_UNAVAILABLE': 'The microphone is not available right now.',
+  'error.MIC_NOT_RECORDING': 'Start a recording first.',
   'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
   'error.AI_OFFLINE':
       'No internet to reach the AI tutor. Try again when you are online.',
@@ -401,6 +405,13 @@ const Map<String, String> enBundle = <String, String>{
   'words.read_done': 'You can already read this word',
   'common.cancel': 'Cancel',
   'common.ok': 'OK',
+  'pronunciation.open': 'Practise pronunciation',
+  'pronunciation.hint':
+      'Listen to the reference, record yourself and compare. The recording stays on this device and is deleted when you close this.',
+  'pronunciation.listen': 'Listen',
+  'pronunciation.record': 'Record',
+  'pronunciation.stop': 'Stop',
+  'pronunciation.play_mine': 'Play mine',
   'activity.share_card': 'Save progress card',
   'activity.card_saved': 'Progress card saved as an image.',
   'card.title': 'My Japanese study',

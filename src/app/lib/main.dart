@@ -12,6 +12,7 @@ import 'src/services/linux_self_update.dart';
 import 'src/services/local_store.dart';
 import 'src/services/notification_service.dart';
 import 'src/services/study_content_loader.dart';
+import 'src/services/voice_recorder.dart';
 import 'src/state/app_controller.dart';
 
 Future<void> main() async {
@@ -24,6 +25,7 @@ Future<void> main() async {
     audio: OfflineAudioService(),
     reminders: LocalReminderService(),
     vault: OsSecureVault(),
+    voiceRecorder: DeviceVoiceRecorder.system(),
   );
   await controller.initialize();
   runApp(ShirubeApp(controller: controller));

@@ -28,5 +28,7 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Shirube lets you record yourself saying a character or word so you can compare it with the reference audio. The recording stays on this device and is deleted when you leave the screen.</string>
 </dict>
 </plist>

@@ -316,6 +316,10 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Ainda não há nada para mostrar no cartão de progresso.',
   'error.PROGRESS_CARD_RENDER_FAILED':
       'Não foi possível desenhar o cartão de progresso.',
+  'error.MIC_PERMISSION_DENIED':
+      'Permita o acesso ao microfone nas configurações do sistema para gravar a sua voz.',
+  'error.MIC_UNAVAILABLE': 'O microfone não está disponível agora.',
+  'error.MIC_NOT_RECORDING': 'Comece uma gravação primeiro.',
   'error.AI_TIMEOUT':
       'O tutor IA demorou demais para responder. Tente novamente.',
   'error.AI_OFFLINE':
@@ -413,6 +417,13 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.read_done': 'Você já lê esta palavra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'pronunciation.open': 'Treinar pronúncia',
+  'pronunciation.hint':
+      'Ouça a referência, grave a sua voz e compare. A gravação fica só neste aparelho e é apagada quando você fecha isto.',
+  'pronunciation.listen': 'Ouvir',
+  'pronunciation.record': 'Gravar',
+  'pronunciation.stop': 'Parar',
+  'pronunciation.play_mine': 'Ouvir a minha',
   'activity.share_card': 'Salvar cartão de progresso',
   'activity.card_saved': 'Cartão de progresso salvo como imagem.',
   'card.title': 'Meu estudo de japonês',

@@ -17,6 +17,7 @@ dependencies:
   material_ui: ^1.1.0
   path: ^1.9.1
   path_provider: ^2.1.5
+  record: ^7.2.0
   shirube_core:
     path: ../core
   sqflite: ^2.4.2
