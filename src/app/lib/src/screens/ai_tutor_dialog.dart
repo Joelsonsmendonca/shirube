@@ -54,7 +54,7 @@ Future<void> showAiTutorDialog(
             actions: <Widget>[
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('OK'),
+                child: Text(c.t('common.ok')),
               ),
               FilledButton(
                 onPressed: loading

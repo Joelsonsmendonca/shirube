@@ -416,9 +416,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: SegmentedButton<bool>(
                       showSelectedIcon: false,
                       segments: <ButtonSegment<bool>>[
-                        const ButtonSegment<bool>(
+                        ButtonSegment<bool>(
                           value: false,
-                          label: Text('Wi-Fi / USB'),
+                          label: Text(c.t('sync.wifi_tab')),
                         ),
                         ButtonSegment<bool>(
                           value: true,
