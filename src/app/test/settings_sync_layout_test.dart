@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_app/src/app.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
@@ -39,6 +38,7 @@ void main() {
       clock: () => DateTime(2026, 12, 5, 10, 0),
     );
     await controller.initialize();
+    await controller.completeOnboarding();
     addTearDown(controller.dispose);
 
     await tester.pumpWidget(ShirubeApp(controller: controller));
@@ -48,6 +48,11 @@ void main() {
     tester.takeException();
     await tester.tap(find.text('Ajustes'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Bluetooth direto'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('Bluetooth direto'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

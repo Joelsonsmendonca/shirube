@@ -22,6 +22,7 @@ Future<AppController> _createTestController() async {
     clock: () => DateTime(2026, 12, 5, 10, 0),
   );
   await controller.initialize();
+  await controller.completeOnboarding();
   return controller;
 }
 

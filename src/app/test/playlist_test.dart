@@ -38,6 +38,7 @@ void main() {
       clock: () => DateTime(2026, 12, 5, 10),
     );
     await c.initialize();
+    await c.completeOnboarding();
     return c;
   }
 

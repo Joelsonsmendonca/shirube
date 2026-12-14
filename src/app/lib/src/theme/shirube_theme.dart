@@ -224,7 +224,8 @@ class ShirubeTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: p.accentIndigo,
-          foregroundColor: Colors.white,
+          // The dark themes use a light indigo, where white text is only 3.2:1.
+          foregroundColor: isDark ? p.canvasBackground : Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

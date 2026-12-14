@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
+import 'exercise_feedback.dart';
 import 'exercise_view.dart';
 import 'word_visual_badge.dart';
 

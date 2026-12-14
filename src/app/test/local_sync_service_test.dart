@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shirube_app/src/services/ai_tutor_http_client.dart';
 import 'package:shirube_app/src/services/audio_service.dart';
 import 'package:shirube_app/src/services/local_store.dart';
@@ -22,6 +24,21 @@ Future<AppController> _makeController(DateTime now) async {
 }
 
 void main() {
+  test('v1 host rejecting savedWords asks both peers to upgrade', () async {
+    final c = await _makeController(DateTime(2026, 12, 12));
+    addTearDown(c.dispose);
+    final service = LocalSyncService(
+        httpClient: MockClient((request) async =>
+            http.Response('{"code":"SYNC_UNKNOWN_FIELD"}', 400)));
+    await expectLater(
+        service.syncWithHttpHost(
+            hostAddress: 'localhost',
+            pin: '123456',
+            localPayload: c.buildLocalSyncPayload()),
+        throwsA(isA<DomainError>()
+            .having((e) => e.code, 'code', 'SYNC_UNSUPPORTED_VERSION')));
+  });
+
   test(
       'syncs reviews, batches, and custom mnemonics bidirectionally over real loopback HTTP with PIN guard',
       () async {
@@ -83,5 +100,12 @@ void main() {
       ],
     );
     expect(ranked.first, equals('192.168.0.15'));
+  });
+
+  test('USB reverse keeps the phone preset port and forwards to host port', () {
+    expect(
+      LocalSyncService.adbReverseSetupArgs(43127),
+      <String>['reverse', 'tcp:${LocalSyncPayload.defaultPort}', 'tcp:43127'],
+    );
   });
 }

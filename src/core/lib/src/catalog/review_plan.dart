@@ -3,6 +3,7 @@ import 'dart:math';
 import '../srs/civil_date.dart';
 import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
+import '../srs/saved_words.dart';
 import 'models.dart';
 
 enum ReviewCategoryFilter { all, reading, writing, words, grammar }
@@ -95,6 +96,7 @@ class ReviewPlan {
     required List<GrammarLesson> lessons,
     required CivilDate today,
     required bool writingOnly,
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
     ReviewCategoryFilter filter = ReviewCategoryFilter.all,
     bool includeRecognition = false,
     List<StudyItem> distractorPool = const <StudyItem>[],
@@ -154,13 +156,47 @@ class ReviewPlan {
       return admitted.where((id) => isDue(cards[id])).toList()..sort(byDue);
     }
 
-    final wordIds = dueAdmitted(wordsById.keys.where(cards.containsKey));
+    final activeSavedIds = <String>{
+      for (final s in savedWords)
+        if (!s.removed && wordsById.containsKey(s.wordId)) s.wordId,
+    };
+    final wordFirst = _wordFirstSeen(first, savedWords);
+    final admittedWords = admittedWordIds(
+      words: words,
+      cards: cards,
+      reviews: reviews,
+      savedWords: savedWords,
+      today: today,
+    );
+    final wordIds = admittedWords
+        .where((id) => cards.containsKey(id)
+            ? isDue(cards[id])
+            : activeSavedIds.contains(id))
+        .toList()
+      ..sort((a, b) {
+        final da = cards[a]?.dueDate ?? today;
+        final db = cards[b]?.dueDate ?? today;
+        final dueCmp = da.compareTo(db);
+        if (dueCmp != 0) return dueCmp;
+        final fa = wordFirst[a];
+        final fb = wordFirst[b];
+        if (fa != null && fb != null) {
+          final dayCmp = fa.$1.compareTo(fb.$1);
+          if (dayCmp != 0) return dayCmp;
+          final timeCmp = fa.$2.compareTo(fb.$2);
+          if (timeCmp != 0) return timeCmp;
+        }
+        return a.compareTo(b);
+      });
+    FsrsCard cardForWord(String id) =>
+        cards[id] ?? FsrsCard.initial(id, availableOn: today);
+
     final exerciseIds =
         dueAdmitted(exercisesById.keys.where(cards.containsKey));
 
     if (effectiveFilter == ReviewCategoryFilter.words) {
       final wordTasks = <ReviewTask>[
-        for (final id in wordIds) WordTask(wordsById[id]!, cards[id]!),
+        for (final id in wordIds) WordTask(wordsById[id]!, cardForWord(id)),
       ];
       return ReviewPlan._(
           List<ReviewTask>.unmodifiable(wordTasks), wordTasks.length);
@@ -177,7 +213,7 @@ class ReviewPlan {
     final others = <ReviewTask>[];
     for (var i = 0; i < wordIds.length || i < exerciseIds.length; i++) {
       if (i < wordIds.length) {
-        others.add(WordTask(wordsById[wordIds[i]]!, cards[wordIds[i]]!));
+        others.add(WordTask(wordsById[wordIds[i]]!, cardForWord(wordIds[i])));
       }
       if (i < exerciseIds.length) others.add(exercisesById[exerciseIds[i]]!);
     }
@@ -246,7 +282,12 @@ class ReviewPlan {
       }
       if (i < shown.length) tasks.add(shown[i]);
     }
-    final pairable = learnedItems.isEmpty ? 0 : others.length;
+    // A reader can save words before learning any writing items.
+    tasks.addAll(others
+        .skip(shown.length)
+        .whereType<WordTask>()
+        .where((task) => activeSavedIds.contains(task.itemId)));
+    final pairable = learnedItems.isEmpty ? tasks.length : others.length;
     return ReviewPlan._(
         List<ReviewTask>.unmodifiable(tasks), writingDue.length + pairable);
   }
@@ -259,6 +300,7 @@ class ReviewPlan {
     required List<StudyItem> learnedItems,
     required Map<String, FsrsCard> cards,
     required List<WordEntry> words,
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
     List<StudyItem> distractorPool = const <StudyItem>[],
     bool includeRecognition = true,
     int limit = 8,
@@ -267,8 +309,13 @@ class ReviewPlan {
     final itemsById = <String, StudyItem>{
       for (final item in learnedItems) item.id: item,
     };
+    final removedWordIds = <String>{
+      for (final s in savedWords)
+        if (s.removed) s.wordId,
+    };
     final wordsById = <String, WordEntry>{
-      for (final word in words) word.id: word,
+      for (final word in words)
+        if (!removedWordIds.contains(word.id)) word.id: word,
     };
 
     final candidates = cards.values
@@ -365,6 +412,52 @@ class ReviewPlan {
     }
     chosen.shuffle(rng);
     return List<StudyItem>.unmodifiable(chosen);
+  }
+
+  /// Word IDs admitted into the daily review queue up to [today], sharing the
+  /// [newPerDay] daily cap across trail words and active saved reading words.
+  static Set<String> admittedWordIds({
+    required List<WordEntry> words,
+    required Map<String, FsrsCard> cards,
+    required List<ReviewEvent> reviews,
+    required List<SavedWordEntry> savedWords,
+    required CivilDate today,
+  }) {
+    final wordsById = <String, WordEntry>{for (final w in words) w.id: w};
+    final removed = <String>{
+      for (final s in savedWords)
+        if (s.removed) s.wordId,
+    };
+    final activeSaved = <String>{
+      for (final s in savedWords)
+        if (!s.removed && wordsById.containsKey(s.wordId)) s.wordId,
+    };
+    final candidates = <String>{
+      ...wordsById.keys.where(cards.containsKey),
+      ...activeSaved,
+    }..removeAll(removed);
+    final wordFirst = _wordFirstSeen(_firstSeen(reviews), savedWords);
+    return Set<String>.unmodifiable(
+      _admitted(candidates.where(wordFirst.containsKey), wordFirst, today),
+    );
+  }
+
+  static Map<String, (CivilDate, DateTime)> _wordFirstSeen(
+    Map<String, (CivilDate, DateTime)> reviewFirst,
+    List<SavedWordEntry> savedWords,
+  ) {
+    final merged = Map<String, (CivilDate, DateTime)>.of(reviewFirst);
+    for (final s in savedWords) {
+      if (s.removed) continue;
+      final existing = merged[s.wordId];
+      if (existing == null ||
+          s.savedLocalDate < existing.$1 ||
+          (s.savedLocalDate == existing.$1 &&
+              s.updatedAtUtc.isBefore(existing.$2))) {
+        merged[s.wordId] = (s.savedLocalDate, s.updatedAtUtc);
+      }
+    }
+    return merged;
   }
 
   static Map<String, (CivilDate, DateTime)> _firstSeen(

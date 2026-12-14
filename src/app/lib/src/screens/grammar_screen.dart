@@ -50,6 +50,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
               _tile(
                 palette,
                 lesson: s.lesson,
+                missingKana: const <String>[],
                 unlocked: s.unlocked,
                 completed: s.completed,
                 lockedText: c.t('lessons.writing_locked'),
@@ -61,23 +62,11 @@ class _GrammarScreenState extends State<GrammarScreen> {
               _tile(
                 palette,
                 lesson: s.lesson,
+                missingKana: s.missingKana,
                 unlocked: s.unlocked,
                 completed: s.completed,
                 lockedText: c.t('grammar.locked_missing', <String, Object>{
                   'kana': s.missingKana.join(' '),
-                }),
-              ),
-            const SizedBox(height: 18),
-            Text(c.t('lessons.reading_title'), style: heading(17)),
-            const SizedBox(height: 10),
-            for (final s in c.readingStatuses)
-              _tile(
-                palette,
-                lesson: s.lesson,
-                unlocked: s.unlocked,
-                completed: s.completed,
-                lockedText: c.t('lessons.reading_locked', <String, Object>{
-                  'stage': c.t('path.${s.lesson.after!.name}'),
                 }),
               ),
           ],
@@ -89,6 +78,7 @@ class _GrammarScreenState extends State<GrammarScreen> {
   Widget _tile(
     ShirubePalette palette, {
     required GrammarLesson lesson,
+    required List<String> missingKana,
     required bool unlocked,
     required bool completed,
     required String lockedText,
@@ -130,7 +120,11 @@ class _GrammarScreenState extends State<GrammarScreen> {
                 ? lockedText
                 : completed
                     ? c.t('grammar.completed')
-                    : lesson.level,
+                    : missingKana.isEmpty
+                        ? lesson.level
+                        : c.t('grammar.available_missing', <String, Object>{
+                            'kana': missingKana.join(' '),
+                          }),
             style: TextStyle(fontSize: 12, color: palette.inkSecondary),
           ),
           trailing: unlocked

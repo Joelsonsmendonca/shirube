@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:kasa_jizo",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 12,
+    "minutes": 5,
+    "readingAge": {
+      "en": "Ages 6–7",
+      "pt-BR": "6 a 7 anos",
+      "es": "De 6 a 7 años"
+    },
+    "titles": {
+      "en": "Hats for Jizo",
+      "pt-BR": "Chapéus para Jizō",
+      "es": "Sombreros para Jizō"
+    },
+    "summary": {
+      "en": "Five hats for six statues on a snowy day.",
+      "pt-BR": "Cinco chapéus para seis estátuas num dia de neve.",
+      "es": "Cinco sombreros para seis estatuas en un día de nieve."
+    },
+    "beforeReading": [
+      "ja:word:yuki",
+      "ja:word:straw_hat",
+      "ja:word:tenugui",
+      "ja:word:okome"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "あした は おしょうがつ です。",
+            "translations": {
+              "pt-BR": "Amanhã é Ano-Novo.",
+              "en": "Tomorrow is New Year’s Day.",
+              "es": "Mañana es Año Nuevo."
+            },
+            "audio": "reading_kasa_jizo_extra_1"
+          },
+          {
+            "text": "ゆき が ふります。",
+            "translations": {
+              "en": "Snow falls.",
+              "pt-BR": "Cai neve.",
+              "es": "Cae nieve."
+            },
+            "audio": "reading_kasa_jizo_1"
+          },
+          {
+            "text": "おじいさん の いえ に おこめ が ありません。",
+            "translations": {
+              "pt-BR": "Não há arroz na casa do senhor.",
+              "en": "There is no rice in the old man’s house.",
+              "es": "No queda arroz en casa del anciano."
+            },
+            "audio": "reading_kasa_jizo_extra_2"
+          },
+          {
+            "text": "「まち で かさ を うりましょう。」",
+            "translations": {
+              "pt-BR": "“Vamos vender chapéus na cidade.”",
+              "en": "“Let’s sell hats in town.”",
+              "es": "«Vendamos sombreros en la ciudad»."
+            },
+            "audio": "reading_kasa_jizo_extra_3"
+          },
+          {
+            "text": "おじいさん は かさ を いつつ もちます。",
+            "translations": {
+              "en": "An old man carries five straw hats.",
+              "pt-BR": "Um senhor carrega cinco chapéus de palha.",
+              "es": "Un anciano lleva cinco sombreros de paja."
+            },
+            "audio": "reading_kasa_jizo_2"
+          },
+          {
+            "text": "でも、 かさ は ひとつ も うれません。",
+            "translations": {
+              "pt-BR": "Mas ele não consegue vender nenhum.",
+              "en": "But he cannot sell a single one.",
+              "es": "Pero no consigue vender ni uno."
+            },
+            "audio": "reading_kasa_jizo_extra_4"
+          },
+          {
+            "text": "おじいさん は ゆき の なか を あるきます。",
+            "translations": {
+              "pt-BR": "O senhor caminha pela neve.",
+              "en": "The old man walks through the snow.",
+              "es": "El anciano camina entre la nieve."
+            },
+            "audio": "reading_kasa_jizo_extra_5"
+          },
+          {
+            "text": "おじぞうさん が ろくたい あります。",
+            "translations": {
+              "en": "There are six Jizo statues.",
+              "pt-BR": "Há seis estátuas de Jizō.",
+              "es": "Hay seis estatuas de Jizō."
+            },
+            "audio": "reading_kasa_jizo_3"
+          },
+          {
+            "text": "おじぞうさん の あたま に ゆき が あります。",
+            "translations": {
+              "pt-BR": "Há neve sobre a cabeça das estátuas.",
+              "en": "Snow rests on the statues’ heads.",
+              "es": "Hay nieve sobre las cabezas de las estatuas."
+            },
+            "audio": "reading_kasa_jizo_extra_6"
+          },
+          {
+            "text": "「さむい です ね。」",
+            "translations": {
+              "pt-BR": "“Que frio, hein?”",
+              "en": "“Cold, isn’t it?”",
+              "es": "«Qué frío, ¿verdad?»"
+            },
+            "audio": "reading_kasa_jizo_extra_7"
+          }
+        ],
+        "image": "assets/images/stories/kasa_jizo_1.webp",
+        "alt": {
+          "en": "An old man offers a straw hat to snow-covered Jizo statues.",
+          "pt-BR": "Um senhor oferece um chapéu de palha às estátuas de Jizō cobertas de neve.",
+          "es": "Un anciano ofrece un sombrero de paja a las estatuas de Jizō cubiertas de nieve."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "おじいさん は おじぞうさん に かさ を かぶせます。",
+            "translations": {
+              "en": "He puts the hats on the statues.",
+              "pt-BR": "Ele coloca os chapéus nas estátuas.",
+              "es": "Pone los sombreros a las estatuas."
+            },
+            "audio": "reading_kasa_jizo_4"
+          },
+          {
+            "text": "「ひとつ たりません。」",
+            "translations": {
+              "pt-BR": "“Falta um.”",
+              "en": "“I’m one short.”",
+              "es": "«Falta uno»."
+            },
+            "audio": "reading_kasa_jizo_extra_8"
+          },
+          {
+            "text": "おじいさん は あたま の てぬぐい を とります。",
+            "translations": {
+              "pt-BR": "O senhor tira a toalha que usa na cabeça.",
+              "en": "The old man takes the towel off his head.",
+              "es": "El anciano se quita la toalla de la cabeza."
+            },
+            "audio": "reading_kasa_jizo_extra_9"
+          },
+          {
+            "text": "さいご の おじぞうさん に てぬぐい を かぶせます。",
+            "translations": {
+              "en": "He covers the last statue’s head with his towel.",
+              "pt-BR": "Ele cobre a cabeça da última estátua com sua toalha.",
+              "es": "Cubre la cabeza de la última estatua con su paño."
+            },
+            "audio": "reading_kasa_jizo_5"
+          },
+          {
+            "text": "いえ で おばあさん が はなし を ききます。",
+            "translations": {
+              "pt-BR": "Em casa, a senhora escuta o que aconteceu.",
+              "en": "At home, the old woman listens to his story.",
+              "es": "En casa, la anciana escucha lo ocurrido."
+            },
+            "audio": "reading_kasa_jizo_extra_10"
+          },
+          {
+            "text": "「いい こと を しました ね。」",
+            "translations": {
+              "pt-BR": "“Você fez uma coisa boa.”",
+              "en": "“That was a kind thing to do.”",
+              "es": "«Has hecho algo bueno»."
+            },
+            "audio": "reading_kasa_jizo_extra_11"
+          },
+          {
+            "text": "よる に おじぞうさん が おこめ を とどけます。",
+            "translations": {
+              "en": "At night the statues deliver rice.",
+              "pt-BR": "À noite, as estátuas trazem arroz.",
+              "es": "Por la noche las estatuas traen arroz."
+            },
+            "audio": "reading_kasa_jizo_6"
+          },
+          {
+            "text": "あさ、 ふたり は いっしょに おもち を つくります。",
+            "translations": {
+              "pt-BR": "De manhã, os dois fazem mochi juntos.",
+              "en": "In the morning they make mochi together.",
+              "es": "Por la mañana los dos preparan mochi juntos."
+            },
+            "audio": "reading_kasa_jizo_extra_12"
+          },
+          {
+            "text": "おじいさん は おもち を たべます。",
+            "translations": {
+              "en": "The old man eats mochi.",
+              "pt-BR": "O senhor come mochi.",
+              "es": "El anciano come mochi."
+            },
+            "audio": "reading_kasa_jizo_7"
+          }
+        ],
+        "image": "assets/images/stories/kasa_jizo_2.webp",
+        "alt": {
+          "en": "Jizo statues bring a sack to the couple’s house by moonlight.",
+          "pt-BR": "À luz da lua, as estátuas de Jizō levam um saco à casa do casal.",
+          "es": "A la luz de la luna, las estatuas de Jizō llevan un saco a la casa de la pareja."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:kasa_jizo:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ゆき が ふります。",
+        "options": [
+          {
+            "en": "Snow falls.",
+            "pt-BR": "Cai neve.",
+            "es": "Cae nieve."
+          },
+          {
+            "en": "An old man carries five straw hats.",
+            "pt-BR": "Um senhor carrega cinco chapéus de palha.",
+            "es": "Un anciano lleva cinco sombreros de paja."
+          },
+          {
+            "en": "There are six Jizo statues.",
+            "pt-BR": "Há seis estátuas de Jizō.",
+            "es": "Hay seis estatuas de Jizō."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_kasa_jizo_1",
+        "why": {
+          "en": "Snow falls.",
+          "pt-BR": "Cai neve.",
+          "es": "Cae nieve."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:kasa_jizo:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おじいさん は おじぞうさん に かさ を かぶせます。",
+        "options": [
+          {
+            "en": "He covers the last statue’s head with his towel.",
+            "pt-BR": "Ele cobre a cabeça de a última estátua com sua toalha.",
+            "es": "Cubre la cabeza de la última estatua con su paño."
+          },
+          {
+            "en": "He puts the hats on the statues.",
+            "pt-BR": "Ele coloca os chapéus nas estátuas.",
+            "es": "Pone los sombreros a las estatuas."
+          },
+          {
+            "en": "At night the statues deliver rice.",
+            "pt-BR": "À noite, as estátuas trazem arroz.",
+            "es": "Por la noche las estatuas traen arroz."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_kasa_jizo_4",
+        "why": {
+          "en": "He puts the hats on the statues.",
+          "pt-BR": "Ele coloca os chapéus nas estátuas.",
+          "es": "Pone los sombreros a las estatuas."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:kasa_jizo:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おじいさん は おもち を たべます。",
+        "options": [
+          {
+            "en": "Snow falls.",
+            "pt-BR": "Cai neve.",
+            "es": "Cae nieve."
+          },
+          {
+            "en": "An old man carries five straw hats.",
+            "pt-BR": "Um senhor carrega cinco chapéus de palha.",
+            "es": "Un anciano lleva cinco sombreros de paja."
+          },
+          {
+            "en": "The old man eats mochi.",
+            "pt-BR": "O senhor come mochi.",
+            "es": "El anciano come mochi."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_kasa_jizo_7",
+        "why": {
+          "en": "The old man eats mochi.",
+          "pt-BR": "O senhor come mochi.",
+          "es": "El anciano come mochi."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A winter gift",
+          "pt-BR": "Presente de inverno",
+          "es": "Regalo de invierno"
+        },
+        "body": {
+          "en": "In this story, kindness on New Year’s Eve brings food for the new year.",
+          "pt-BR": "Neste conto, a bondade na véspera de Ano-Novo traz comida para o novo ano.",
+          "es": "En el cuento, la bondad en Nochevieja trae comida para el año nuevo."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Counting statues",
+          "pt-BR": "Contando estátuas",
+          "es": "Cómo contar estatuas"
+        },
+        "body": {
+          "en": "The counter tai in rokutai is used for statues.",
+          "pt-BR": "O contador tai em rokutai serve para contar estátuas.",
+          "es": "El contador tai en rokutai sirve para contar estatuas."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
+      "sourceUrl": "https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Conte os chapéus e as estátuas. O que você faria com o que falta?",
+        "en": "Count the hats and statues. How would you make up the difference?",
+        "es": "Cuenta los sombreros y las estatuas. ¿Cómo resolverías la diferencia?"
+      },
+      "appeal": {
+        "pt-BR": "Falta um chapéu. Esse pequeno problema faz a gente olhar com outros olhos para a toalha do senhor.",
+        "en": "One hat is missing. Suddenly the old man’s towel takes on a new importance.",
+        "es": "Falta un sombrero. De pronto la toalla del anciano cobra otra importancia."
+      },
+      "lesson": {
+        "pt-BR": "O senhor oferece algo que ele mesmo usa. Como as estátuas retribuem o gesto naquela noite?",
+        "en": "The man offers something he uses himself. How do the statues return the kindness that night?",
+        "es": "El anciano ofrece algo que él mismo usa. ¿Cómo le devuelven el favor esa noche?"
+      },
+      "fact": {
+        "pt-BR": "いつつ conta cinco coisas. Para as seis estátuas, o texto usa ろくたい, com um contador próprio para figuras.",
+        "en": "いつつ counts five things. For six statues the text uses ろくたい, with a counter for figures.",
+        "es": "いつつ cuenta cinco cosas. Para seis estatuas se usa ろくたい, con un contador para figuras."
+      }
+    },
+    "nativeTitle": "笠地蔵"
+  }
+}

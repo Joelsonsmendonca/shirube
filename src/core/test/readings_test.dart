@@ -6,46 +6,97 @@ import 'package:test/test.dart';
 Map<String, String> _loc(String en) =>
     <String, String>{'en': en, 'pt-BR': en, 'es': en};
 
-Map<String, Object?> _example(String sentence, String audio) =>
-    <String, Object?>{
-      'sentence': sentence,
-      'audio': audio,
-      'tokens': <Object?>[
+Map<String, Object?> _vocabDoc() => <String, Object?>{
+      'schemaVersion': 1,
+      'entries': <Object?>[
         <String, Object?>{
-          'surface': sentence.replaceAll(RegExp(r'[\s。]'), ''),
-          'reading': 'x',
-          'gloss': _loc('x'),
+          'id': 'ja:word:inu',
+          'kind': 'word',
+          'surface': '犬',
+          'kana': 'いぬ',
+          'romaji': 'inu',
+          'forms': <String>['いぬ'],
+          'translations': _loc('dog'),
+          'descriptions': _loc('A familiar animal.'),
+        },
+        <String, Object?>{
+          'id': 'ja:word:neko',
+          'kind': 'word',
+          'surface': 'ねこ',
+          'kana': 'ねこ',
+          'romaji': 'neko',
+          'translations': _loc('cat'),
+        },
+        <String, Object?>{
+          'id': 'ja:word:tori',
+          'kind': 'word',
+          'surface': 'とり',
+          'kana': 'とり',
+          'romaji': 'tori',
+          'translations': _loc('bird'),
+        },
+        <String, Object?>{
+          'id': 'ja:particle:desu',
+          'kind': 'particle',
+          'surface': 'です',
+          'kana': 'です',
+          'romaji': 'desu',
+          'translations': _loc('is'),
+        },
+        <String, Object?>{
+          'id': 'ja:name:pochi',
+          'kind': 'properNoun',
+          'surface': 'ぽち',
+          'kana': 'ぽち',
+          'romaji': 'pochi',
+          'translations': _loc('Pochi'),
         },
       ],
+    };
+
+Map<String, Object?> _line(String text, String audio) => <String, Object?>{
+      'text': text,
+      'audio': audio,
       'translations': _loc('x'),
     };
 
 Map<String, Object?> _reading(
   String slug, {
   String? after = 'hiragana',
-  List<Object?> steps = const <Object?>[],
-  String kind = 'reading',
-  String? before,
+  int readingLevel = 1,
+  List<Object?>? scenes,
+  List<String> beforeReading = const <String>['ja:word:inu'],
+  Map<String, String>? readingAge,
+  Map<String, Object?>? extra,
 }) =>
     <String, Object?>{
-      'schemaVersion': 2,
-      'lesson': <String, Object?>{
-        'id': 'ja:$kind:$slug',
+      'schemaVersion': 3,
+      'reading': <String, Object?>{
+        'id': 'ja:reading:$slug',
         'language': 'ja',
-        'kind': kind,
         'level': 'pre-n5',
+        'readingLevel': readingLevel,
         'order': 1,
+        'minutes': 2,
         'titles': _loc(slug),
-        'steps': steps,
-        'examples': <Object?>[
-          _example('いぬ です。', '${slug}_1'),
-          _example('ねこ です。', '${slug}_2'),
-          _example('とり です。', '${slug}_3'),
-        ],
+        'summary': _loc('Summary.'),
+        if (readingAge != null) 'readingAge': _loc(readingAge['en']!),
+        if (after != null) 'after': after,
+        'beforeReading': beforeReading,
+        'scenes': scenes ??
+            <Object?>[
+              <String, Object?>{
+                'lines': <Object?>[
+                  _line('{犬:いぬ} です。', '${slug}_1'),
+                  _line('ねこ です。', '${slug}_2'),
+                  _line('とり です。', '${slug}_3'),
+                ],
+              },
+            ],
         'exercises': <Object?>[
           <String, Object?>{
             'type': 'choose',
-            'srsItemId': 'ja:$kind:$slug:q1',
+            'srsItemId': 'ja:reading:$slug:q1',
             'prompt': _loc('Pick.'),
             'sentence': '＿ です。',
             'options': <String>['いぬ', 'うま'],
@@ -53,8 +104,12 @@ Map<String, Object?> _reading(
             'why': _loc('The text says so.'),
           },
         ],
-        if (after != null) 'after': after,
-        if (before != null) 'before': before,
+        'notes': <Object?>[],
+        'attribution': <String, Object?>{
+          'source': 'Original Shirube reading',
+          'license': 'GPL-3.0-or-later',
+        },
+        if (extra != null) ...extra,
       },
     };
 
@@ -64,10 +119,14 @@ StudyContent _content(Map<String, Object?> reading) => StudyContent.parse(
         'words': <String>[],
         'grammar': <String>[],
         'writing': <String>[],
+        'readingVocab': 'reading/vocab.json',
         'reading': <String>['reading/01.json'],
         'kanji': <String>[],
       }),
-      files: <String, String>{'reading/01.json': jsonEncode(reading)},
+      files: <String, String>{
+        'reading/vocab.json': jsonEncode(_vocabDoc()),
+        'reading/01.json': jsonEncode(reading),
+      },
     );
 
 ReviewEvent _right(String itemId) => ReviewEvent.create(
@@ -82,30 +141,109 @@ Matcher _invalid(String field) => throwsA(isA<DomainError>()
     .having((e) => e.params['field'], 'field', contains(field)));
 
 void main() {
-  group('a reading file', () {
-    test('names the stage it closes and needs no explanation screens', () {
-      final r = _content(_reading('dog')).readings.single;
+  group('reading v3 codec', () {
+    test('parses scenes, ruby tokens, shared vocab, and optional stage gate',
+        () {
+      final content =
+          _content(_reading('dog', readingAge: const {'en': 'Ages 5–6'}));
+      final r = content.readings.single;
       expect(r.kind, LessonKind.reading);
       expect(r.after, StudyStageKind.hiragana);
+      expect(r.readingLevel, 1);
+      expect(r.minutes, 2);
+      expect(r.readingAgeFor('pt-BR'), 'Ages 5–6');
+      expect(content.readingVocab['ja:word:inu']!.descriptionFor('pt-BR'),
+          'A familiar animal.');
       expect(r.steps, isEmpty);
+      expect(r.scenes, hasLength(1));
+      expect(r.examples, hasLength(3));
+
+      final dogToken = r.examples.first.tokens.first;
+      expect(dogToken.surface, '犬');
+      expect(dogToken.kana, 'いぬ');
+      expect(dogToken.ruby, const <RubySegment>[
+        RubySegment(text: '犬', ruby: 'いぬ'),
+      ]);
+      expect(dogToken.wordId, 'ja:word:inu');
+      expect(dogToken.isSaveable, isTrue);
+
+      final desuToken = r.examples.first.tokens[1];
+      expect(desuToken.isParticle, isTrue);
+      expect(desuToken.isSaveable, isFalse);
+
+      // Context example from the story is attached to the vocab entry.
+      expect(content.wordById('ja:word:inu')?.example?.audio, 'dog_1');
     });
 
-    test('without a stage, or with an unknown one, is rejected', () {
-      expect(() => _content(_reading('dog', after: null)), _invalid('after'));
+    test('allows library stories without "after" and rejects unknown stages',
+        () {
+      final libStory =
+          _content(_reading('folktale', after: null, readingLevel: 2))
+              .readings
+              .single;
+      expect(libStory.after, isNull);
+      expect(libStory.readingLevel, 2);
+
       expect(() => _content(_reading('dog', after: 'kana')), _invalid('after'));
     });
 
-    test('cannot carry "before", and a lesson cannot carry "after"', () {
-      expect(() => _content(_reading('dog', before: 'ja:hiragana:row_a')),
-          _invalid('before'));
+    test(
+        'rejects unannotated kanji, unknown vocab, and scene image without alt',
+        () {
       expect(
-          () => _content(_reading('dog',
-                  kind: 'grammar',
-                  after: 'hiragana',
-                  steps: <Object?>[
-                    <String, Object?>{'body': _loc('One.')}
-                  ])),
-          _invalid('after'));
+        () => _content(_reading(
+          'dog',
+          scenes: <Object?>[
+            <String, Object?>{
+              'lines': <Object?>[_line('犬 です。', 'dog_1')],
+            },
+          ],
+        )),
+        _invalid('text'),
+      );
+      expect(
+        () => _content(_reading(
+          'dog',
+          scenes: <Object?>[
+            <String, Object?>{
+              'lines': <Object?>[_line('きつね です。', 'dog_1')],
+            },
+          ],
+        )),
+        _invalid('きつね'),
+      );
+      expect(
+        () => _content(_reading(
+          'dog',
+          scenes: <Object?>[
+            <String, Object?>{
+              'image': 'assets/images/stories/dog_1.webp',
+              'lines': <Object?>[_line('ねこ です。', 'dog_1')],
+            },
+          ],
+        )),
+        _invalid('alt'),
+      );
+      expect(
+        () => _content(_reading('dog', extra: <String, Object?>{'bogus': 1})),
+        throwsA(isA<DomainError>()
+            .having((e) => e.code, 'code', 'CATALOG_UNKNOWN_FIELD')),
+      );
+    });
+
+    test(
+        'proper nouns and particles are not saveable and cannot be beforeReading',
+        () {
+      expect(
+        () => _content(
+            _reading('dog', beforeReading: const <String>['ja:name:pochi'])),
+        _invalid('beforeReading'),
+      );
+      expect(
+        () => _content(
+            _reading('dog', beforeReading: const <String>['ja:particle:desu'])),
+        _invalid('beforeReading'),
+      );
     });
   });
 
@@ -124,12 +262,16 @@ void main() {
         );
     final allHiragana = <ReviewEvent>[for (final i in hiragana) _right(i.id)];
 
-    test('stays closed until its stage is finished', () {
+    test(
+        'is always open in the library while home suggestion waits for its stage',
+        () {
       final before = progress(allHiragana.skip(1).toList());
-      expect(before.readingStatuses.single.unlocked, isFalse);
+      expect(before.readingStatuses.single.unlocked, isTrue);
+      expect(before.readingStatuses.single.stageReady, isFalse);
       expect(before.suggestedReading, isNull);
       final after = progress(allHiragana);
       expect(after.readingStatuses.single.unlocked, isTrue);
+      expect(after.readingStatuses.single.stageReady, isTrue);
       expect(after.suggestedReading?.id, 'ja:reading:dog');
     });
 

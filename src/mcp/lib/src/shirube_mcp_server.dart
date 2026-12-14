@@ -8,7 +8,7 @@ import 'catalog_files.dart';
 import 'learner_db.dart';
 import 'progress_report.dart';
 
-const String shirubeMcpVersion = '0.4.1';
+const String shirubeMcpVersion = '0.6.0';
 
 /// Read-only: every call reads the database fresh, because the learner may
 /// be studying in the app at the same time.
@@ -57,6 +57,12 @@ base class ShirubeMcpServer extends MCPServer
       'Words the learner can read and every grammar lesson with whether it '
           'is unlocked, completed, and which kana it still needs.',
       (r) => r.unlockedContent(),
+    );
+    _tool(
+      'suggest_next_reading',
+      'Next reading',
+      'Suggest an unfinished story and list saved vocabulary.',
+      (r) => r.readingSuggestions(),
     );
     _tool(
       'get_daily_goal',

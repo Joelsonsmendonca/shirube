@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
 import '../i18n/locale_registry.dart';
+import 'ruby_text.dart';
 import 'study_path.dart';
 
 /// Language- and script-agnostic study item (character, syllable, or kanji).
@@ -187,6 +188,7 @@ class WordEntry {
     required this.text,
     required this.reading,
     required this.translations,
+    this.kana,
     this.example,
   });
 
@@ -196,6 +198,7 @@ class WordEntry {
   final String text;
   final String reading;
   final Map<String, String> translations;
+  final String? kana;
   final WordExample? example;
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
@@ -234,16 +237,156 @@ class GrammarToken {
     required this.surface,
     required this.gloss,
     this.reading,
+    this.kana,
+    this.ruby = const <RubySegment>[],
+    this.wordId,
+    this.isParticle = false,
+    this.isProperNoun = false,
+    this.leadingPunctuation = '',
+    this.trailingPunctuation = '',
   });
 
   final String surface;
 
   /// Romaji, so a beginner can sound out a word before knowing its kana.
   final String? reading;
+
+  /// Kana reading (hiragana/katakana), e.g. `たべます` or `わ` for topic `は`.
+  final String? kana;
+
+  /// Inline ruby segments when the surface contains kanji.
+  final List<RubySegment> ruby;
+
   final Map<String, String> gloss;
+
+  /// Canonical vocabulary ID (`ja:word:<slug>`) when this token can be saved
+  /// into the learner's spaced-repetition queue.
+  final String? wordId;
+  final bool isParticle;
+  final bool isProperNoun;
+  final String leadingPunctuation;
+  final String trailingPunctuation;
+
+  bool get isSaveable => wordId != null && !isParticle && !isProperNoun;
+
+  List<RubySegment> get effectiveSegments =>
+      ruby.isNotEmpty ? ruby : <RubySegment>[RubySegment(text: surface)];
 
   String glossFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(gloss, locale, fallbackLocale);
+}
+
+enum StoryVocabKind { word, particle, properNoun }
+
+/// Shared vocabulary entry referenced by reading stories. Words reuse the
+/// canonical catalog ID when they also live in `words/*.json`.
+@immutable
+class StoryVocabEntry {
+  const StoryVocabEntry({
+    required this.id,
+    required this.kind,
+    required this.surface,
+    required this.kana,
+    required this.romaji,
+    required this.translations,
+    this.audio,
+    this.descriptions,
+    this.forms = const <String>[],
+    this.example,
+  });
+
+  final String id;
+  final StoryVocabKind kind;
+  final String surface;
+  final String kana;
+  final String romaji;
+  final Map<String, String> translations;
+
+  /// Names `assets/audio/word_<audio>.mp3` when present.
+  final String? audio;
+
+  /// Optional localized context for unfamiliar cultural or food terms.
+  final Map<String, String>? descriptions;
+
+  /// Inflected or alternate surface spellings in stories that map back to
+  /// this study form (e.g. `行きました` -> `行きます`).
+  final List<String> forms;
+
+  final WordExample? example;
+
+  bool get isSaveable => kind == StoryVocabKind.word;
+
+  String translationFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(translations, locale, fallbackLocale);
+
+  String? descriptionFor(String locale, {String fallbackLocale = 'en'}) =>
+      descriptions == null
+          ? null
+          : _localized(descriptions!, locale, fallbackLocale);
+
+  WordEntry toWordEntry({WordExample? contextExample}) => WordEntry(
+        id: id,
+        language: 'ja',
+        script: RubyText.containsKanji(surface) ? 'kanji' : 'hiragana',
+        text: surface,
+        reading: romaji,
+        kana: kana,
+        translations: translations,
+        example: contextExample ?? example,
+      );
+}
+
+@immutable
+class StoryScene {
+  const StoryScene({
+    required this.lines,
+    this.image,
+    this.alt,
+  });
+
+  /// Asset path like `assets/images/stories/momotaro_1.webp`, or null.
+  final String? image;
+  final Map<String, String>? alt;
+  final List<GrammarExample> lines;
+
+  String? altFor(String locale, {String fallbackLocale = 'en'}) =>
+      alt == null ? null : _localized(alt!, locale, fallbackLocale);
+}
+
+@immutable
+class CulturalNote {
+  const CulturalNote({
+    required this.title,
+    required this.body,
+    required this.sourceUrl,
+    required this.sourceLabel,
+    required this.accessedOn,
+  });
+
+  final Map<String, String> title;
+  final Map<String, String> body;
+  final String sourceUrl;
+  final String sourceLabel;
+  final String accessedOn;
+
+  String titleFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(title, locale, fallbackLocale);
+
+  String bodyFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(body, locale, fallbackLocale);
+}
+
+@immutable
+class StoryAttribution {
+  const StoryAttribution({
+    required this.source,
+    required this.license,
+    this.sourceUrl,
+  });
+
+  final String source;
+  final String? sourceUrl;
+  final String license;
 }
 
 @immutable
@@ -261,6 +404,13 @@ class GrammarExample {
 
   /// Names assets/audio/sentence_<audio>.mp3.
   final String audio;
+
+  WordExample asWordExample() => WordExample(
+        sentence: sentence,
+        reading: tokens.map((t) => t.reading ?? t.surface).join(' '),
+        translations: translations,
+        audio: audio,
+      );
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(translations, locale, fallbackLocale);
@@ -385,6 +535,16 @@ class GrammarLesson {
     this.before,
     this.teaches = const <String>[],
     this.after,
+    this.readingLevel,
+    this.minutes,
+    this.summary,
+    this.readingAge,
+    this.nativeTitle,
+    this.guide = const {},
+    this.beforeReading = const <String>[],
+    this.scenes = const <StoryScene>[],
+    this.notes = const <CulturalNote>[],
+    this.attribution,
   });
 
   final String id;
@@ -404,10 +564,117 @@ class GrammarLesson {
   /// this lesson is finished.
   final List<String> teaches;
 
-  /// For a reading: the stage of the path it closes, opening once that stage
-  /// is finished.
+  /// For a stage-closing reading: the stage of the path it suggests after.
+  /// Library-only stories leave this null.
   final StudyStageKind? after;
+
+  /// Library section (1 = First readings, 2 = Folktales, ...).
+  final int? readingLevel;
+  final int? minutes;
+  final Map<String, String>? summary;
+  final String? nativeTitle;
+  final Map<String, String>? readingAge;
+  final Map<String, Map<String, String>> guide;
+  String? guideFor(String section, String locale) {
+    final entry = guide[section];
+    return entry == null ? null : _localized(entry, locale, 'en');
+  }
+
+  final List<String> beforeReading;
+  final List<StoryScene> scenes;
+  final List<CulturalNote> notes;
+  final StoryAttribution? attribution;
 
   String titleFor(String locale, {String fallbackLocale = 'en'}) =>
       _localized(titles, locale, fallbackLocale);
+
+  String? summaryFor(String locale, {String fallbackLocale = 'en'}) =>
+      summary == null ? null : _localized(summary!, locale, fallbackLocale);
+
+  String? readingAgeFor(String locale, {String fallbackLocale = 'en'}) =>
+      readingAge == null
+          ? null
+          : _localized(readingAge!, locale, fallbackLocale);
+}
+
+/// Offline kanji reference entry for the reading word detail sheet.
+@immutable
+class KanjiDictionaryEntry {
+  KanjiDictionaryEntry({
+    required this.symbol,
+    required Map<String, String> meanings,
+    required this.radical,
+    required Map<String, String> radicalMeaning,
+    List<String> parts = const <String>[],
+    List<String> onReadings = const <String>[],
+    List<String> kunReadings = const <String>[],
+  })  : meanings = Map<String, String>.unmodifiable(meanings),
+        radicalMeaning = Map<String, String>.unmodifiable(radicalMeaning),
+        parts = List<String>.unmodifiable(parts),
+        onReadings = List<String>.unmodifiable(onReadings),
+        kunReadings = List<String>.unmodifiable(kunReadings);
+
+  final String symbol;
+  final Map<String, String> meanings;
+  final String radical;
+  final Map<String, String> radicalMeaning;
+  final List<String> parts;
+  final List<String> onReadings;
+  final List<String> kunReadings;
+
+  String meaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(meanings, locale, fallbackLocale);
+
+  String radicalMeaningFor(String locale, {String fallbackLocale = 'en'}) =>
+      _localized(radicalMeaning, locale, fallbackLocale);
+}
+
+/// Offline dictionary enrichment for reading words: particle role glosses,
+/// exact surface/inflected audio clips, kanji breakdowns, and extra examples.
+@immutable
+class ReadingDictionary {
+  ReadingDictionary({
+    Map<String, Map<String, String>> particleRoles =
+        const <String, Map<String, String>>{},
+    Map<String, String> clips = const <String, String>{},
+    Map<String, KanjiDictionaryEntry> kanjiBySymbol =
+        const <String, KanjiDictionaryEntry>{},
+    List<GrammarExample> examples = const <GrammarExample>[],
+  })  : particleRoles = Map<String, Map<String, String>>.unmodifiable(<String,
+            Map<String, String>>{
+          for (final e in particleRoles.entries)
+            e.key: Map<String, String>.unmodifiable(e.value),
+        }),
+        clips = Map<String, String>.unmodifiable(clips),
+        kanjiBySymbol =
+            Map<String, KanjiDictionaryEntry>.unmodifiable(kanjiBySymbol),
+        examples = List<GrammarExample>.unmodifiable(examples);
+
+  const ReadingDictionary.empty()
+      : particleRoles = const <String, Map<String, String>>{},
+        clips = const <String, String>{},
+        kanjiBySymbol = const <String, KanjiDictionaryEntry>{},
+        examples = const <GrammarExample>[];
+
+  final Map<String, Map<String, String>> particleRoles;
+  final Map<String, String> clips;
+  final Map<String, KanjiDictionaryEntry> kanjiBySymbol;
+  final List<GrammarExample> examples;
+
+  String? particleRoleFor(
+    String surface,
+    String locale, {
+    String fallbackLocale = 'en',
+  }) {
+    final map = particleRoles[surface];
+    return map == null ? null : _localized(map, locale, fallbackLocale);
+  }
+
+  String? clipFor(String surface, {String? particle}) {
+    if (particle != null && particle.isNotEmpty) {
+      final combined = clips['$surface+$particle'];
+      if (combined != null) return combined;
+    }
+    return clips[surface];
+  }
 }

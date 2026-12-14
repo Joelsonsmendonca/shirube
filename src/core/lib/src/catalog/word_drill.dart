@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'models.dart';
+import 'ruby_text.dart';
 
 enum WordDrillKind { listen, read, build, context }
 
@@ -36,6 +37,12 @@ class WordDrill {
     return out;
   }
 
+  static List<String> moraeForWord(WordEntry word) => morae(
+        RubyText.containsKanji(word.text) && word.kana != null
+            ? word.kana!
+            : word.text,
+      );
+
   /// [variant] picks the kind in turn (listen, read, build), usually the
   /// number of times the word was practised. [pool] supplies the wrong
   /// meanings and the decoy kana, so it should hold words already open.
@@ -66,7 +73,7 @@ class WordDrill {
     int seed = 0,
   }) {
     final random = math.Random(_stableHash('${word.id}#${kind.name}#$seed'));
-    final parts = morae(word.text);
+    final parts = moraeForWord(word);
     var resolvedKind = kind;
     if (resolvedKind == WordDrillKind.build && parts.length < 2) {
       resolvedKind = WordDrillKind.read;
@@ -148,8 +155,8 @@ class WordDrill {
   ) {
     final decoys = <String>{
       for (final other in source)
-        if (other.id != word.id) ...morae(other.text),
-    }.where((m) => !parts.contains(m)).toList()
+        if (other.id != word.id) ...moraeForWord(other),
+    }.where((m) => !parts.contains(m) && !RubyText.containsKanji(m)).toList()
       ..sort();
     return decoys;
   }

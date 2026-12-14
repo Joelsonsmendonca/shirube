@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:urashima",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 13,
+    "minutes": 6,
+    "readingAge": {
+      "en": "Ages 8–9",
+      "pt-BR": "8 a 9 anos",
+      "es": "De 8 a 9 años"
+    },
+    "titles": {
+      "en": "Urashima Taro",
+      "pt-BR": "Urashima Tarō",
+      "es": "Urashima Tarō"
+    },
+    "summary": {
+      "en": "A turtle takes a young man under the sea.",
+      "pt-BR": "Uma tartaruga leva um jovem ao fundo do mar.",
+      "es": "Una tortuga lleva a un joven al fondo del mar."
+    },
+    "beforeReading": [
+      "ja:word:kame",
+      "ja:word:umi",
+      "ja:word:hako",
+      "ja:word:kemuri"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "うみ の そば に ちいさい むら が あります。",
+            "translations": {
+              "pt-BR": "À beira do mar fica uma pequena vila.",
+              "en": "A little village stands by the sea.",
+              "es": "Junto al mar hay un pequeño pueblo."
+            },
+            "audio": "reading_urashima_extra_1"
+          },
+          {
+            "text": "うらしまたろう は まいにち うみ で さかな を とります。",
+            "translations": {
+              "pt-BR": "Todos os dias Urashima Tarō pesca no mar.",
+              "en": "Every day Urashima Tarō catches fish in the sea.",
+              "es": "Urashima Tarō pesca en el mar todos los días."
+            },
+            "audio": "reading_urashima_extra_2"
+          },
+          {
+            "text": "ある ひ、 すな の うえ に かめ が います。",
+            "translations": {
+              "pt-BR": "Um dia, há uma tartaruga na areia.",
+              "en": "One day there is a turtle on the sand.",
+              "es": "Un día hay una tortuga en la arena."
+            },
+            "audio": "reading_urashima_extra_3"
+          },
+          {
+            "text": "かめ は うみ に かえれません。",
+            "translations": {
+              "pt-BR": "Ela não consegue voltar ao mar.",
+              "en": "It cannot get back to the sea.",
+              "es": "No puede volver al mar."
+            },
+            "audio": "reading_urashima_extra_4"
+          },
+          {
+            "text": "うらしまたろう は かめ を たすけます。",
+            "translations": {
+              "en": "Urashima Taro rescues a turtle.",
+              "pt-BR": "Urashima Tarō salva uma tartaruga.",
+              "es": "Urashima Tarō rescata a una tortuga."
+            },
+            "audio": "reading_urashima_1"
+          },
+          {
+            "text": "「ありがとう。 わたし の せなか に のって ください。」",
+            "translations": {
+              "pt-BR": "“Obrigada. Suba nas minhas costas.”",
+              "en": "“Thank you. Please climb onto my back.”",
+              "es": "«Gracias. Sube a mi espalda»."
+            },
+            "audio": "reading_urashima_extra_5"
+          },
+          {
+            "text": "あおい うみ の なか に あかい しろ が あります。",
+            "translations": {
+              "pt-BR": "Nas águas azuis há um castelo vermelho.",
+              "en": "There is a red castle beneath the blue sea.",
+              "es": "Bajo las aguas azules hay un castillo rojo."
+            },
+            "audio": "reading_urashima_extra_6"
+          },
+          {
+            "text": "かめ は うらしまたろう を うみ の なか の しろ に つれていきます。",
+            "translations": {
+              "en": "The turtle takes him to a castle under the sea.",
+              "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+              "es": "La tortuga lo lleva a un castillo bajo el mar."
+            },
+            "audio": "reading_urashima_2"
+          },
+          {
+            "text": "おひめさま が でて きます。",
+            "translations": {
+              "pt-BR": "A princesa vem recebê-lo.",
+              "en": "The princess comes out to greet him.",
+              "es": "La princesa sale a recibirlo."
+            },
+            "audio": "reading_urashima_extra_7"
+          },
+          {
+            "text": "「かめ を たすけて くれて、 ありがとう。」",
+            "translations": {
+              "pt-BR": "“Obrigada por salvar a tartaruga.”",
+              "en": "“Thank you for saving the turtle.”",
+              "es": "«Gracias por salvar a la tortuga»."
+            },
+            "audio": "reading_urashima_extra_8"
+          },
+          {
+            "text": "さかな が おどります。",
+            "translations": {
+              "en": "Fish dance.",
+              "pt-BR": "Os peixes dançam.",
+              "es": "Los peces bailan."
+            },
+            "audio": "reading_urashima_3"
+          },
+          {
+            "text": "まいにち が とても たのしい です。",
+            "translations": {
+              "pt-BR": "Todos os dias são uma alegria.",
+              "en": "Every day is a delight.",
+              "es": "Cada día es una alegría."
+            },
+            "audio": "reading_urashima_extra_9"
+          },
+          {
+            "text": "でも、 うらしまたろう は いえ に かえりたい です。",
+            "translations": {
+              "pt-BR": "Mas Urashima Tarō sente vontade de voltar para casa.",
+              "en": "But Urashima Tarō wants to go home.",
+              "es": "Pero Urashima Tarō quiere volver a casa."
+            },
+            "audio": "reading_urashima_extra_10"
+          }
+        ],
+        "image": "assets/images/stories/urashima_1.webp",
+        "alt": {
+          "en": "Urashima rides a turtle toward an underwater palace.",
+          "pt-BR": "Urashima vai até um palácio submarino nas costas de uma tartaruga.",
+          "es": "Urashima va hacia un palacio submarino a lomos de una tortuga."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "おひめさま は うらしまたろう に はこ を わたします。",
+            "translations": {
+              "en": "The princess hands him a box.",
+              "pt-BR": "A princesa lhe entrega uma caixa.",
+              "es": "La princesa le entrega una caja."
+            },
+            "audio": "reading_urashima_4"
+          },
+          {
+            "text": "「この はこ は あけないで ください。」",
+            "translations": {
+              "pt-BR": "“Por favor, não abra esta caixa.”",
+              "en": "“Please do not open this box.”",
+              "es": "«Por favor, no abras esta caja»."
+            },
+            "audio": "reading_urashima_extra_11"
+          },
+          {
+            "text": "うらしまたろう は むら に かえります。",
+            "translations": {
+              "en": "Urashima Taro returns to his village.",
+              "pt-BR": "Urashima Tarō volta à vila.",
+              "es": "Urashima Tarō vuelve a la aldea."
+            },
+            "audio": "reading_urashima_5"
+          },
+          {
+            "text": "むら の みち も いえ も ちがいます。",
+            "translations": {
+              "pt-BR": "As ruas e as casas da vila estão diferentes.",
+              "en": "The village streets and houses look different.",
+              "es": "Las calles y las casas del pueblo son distintas."
+            },
+            "audio": "reading_urashima_extra_12"
+          },
+          {
+            "text": "「わたし の いえ は どこ です か。」",
+            "translations": {
+              "pt-BR": "“Onde fica a minha casa?”",
+              "en": "“Where is my house?”",
+              "es": "«¿Dónde está mi casa?»"
+            },
+            "audio": "reading_urashima_extra_13"
+          },
+          {
+            "text": "だれ も うらしまたろう を しりません。",
+            "translations": {
+              "pt-BR": "Ninguém conhece Urashima Tarō.",
+              "en": "Nobody knows Urashima Tarō.",
+              "es": "Nadie conoce a Urashima Tarō."
+            },
+            "audio": "reading_urashima_extra_14"
+          },
+          {
+            "text": "うらしまたろう は ひとり で うみ を みます。",
+            "translations": {
+              "pt-BR": "Sozinho, Urashima Tarō olha para o mar.",
+              "en": "Alone, Urashima Tarō looks out to sea.",
+              "es": "Solo, Urashima Tarō mira el mar."
+            },
+            "audio": "reading_urashima_extra_15"
+          },
+          {
+            "text": "て の なか に はこ が あります。",
+            "translations": {
+              "pt-BR": "Nas mãos, ele ainda segura a caixa.",
+              "en": "He still holds the box in his hands.",
+              "es": "Aún tiene la caja en las manos."
+            },
+            "audio": "reading_urashima_extra_16"
+          },
+          {
+            "text": "はこ を あけます。",
+            "translations": {
+              "en": "He opens the box.",
+              "pt-BR": "Ele abre a caixa.",
+              "es": "Abre la caja."
+            },
+            "audio": "reading_urashima_6"
+          },
+          {
+            "text": "{白:しろ}い けむり が でます。",
+            "translations": {
+              "en": "White smoke comes out.",
+              "pt-BR": "Sai uma fumaça branca.",
+              "es": "Sale humo blanco."
+            },
+            "audio": "reading_urashima_7"
+          },
+          {
+            "text": "うらしまたろう は おじいさん に なります。",
+            "translations": {
+              "en": "Urashima Taro becomes an old man.",
+              "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+              "es": "Urashima Tarō se convierte en anciano."
+            },
+            "audio": "reading_urashima_8"
+          }
+        ],
+        "image": "assets/images/stories/urashima_2.webp",
+        "alt": {
+          "en": "White smoke rises from the open box in front of an aged Urashima.",
+          "pt-BR": "Uma fumaça branca sobe da caixa aberta diante de Urashima envelhecido.",
+          "es": "Sale humo blanco de la caja abierta ante Urashima envejecido."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "うらしまたろう は かめ を たすけます。",
+        "options": [
+          {
+            "en": "The turtle takes him to a castle under the sea.",
+            "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+            "es": "La tortuga lo lleva a un castillo bajo el mar."
+          },
+          {
+            "en": "Urashima Taro rescues a turtle.",
+            "pt-BR": "Urashima Tarō salva uma tartaruga.",
+            "es": "Urashima Tarō rescata a una tortuga."
+          },
+          {
+            "en": "Fish dance.",
+            "pt-BR": "Os peixes dançam.",
+            "es": "Los peces bailan."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_urashima_1",
+        "why": {
+          "en": "Urashima Taro rescues a turtle.",
+          "pt-BR": "Urashima Tarō salva uma tartaruga.",
+          "es": "Urashima Tarō rescata a una tortuga."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おひめさま は うらしまたろう に はこ を わたします。",
+        "options": [
+          {
+            "en": "Urashima Taro returns to his village.",
+            "pt-BR": "Urashima Tarō volta à vila.",
+            "es": "Urashima Tarō vuelve a la aldea."
+          },
+          {
+            "en": "He opens the box.",
+            "pt-BR": "Ele abre a caixa.",
+            "es": "Abre la caja."
+          },
+          {
+            "en": "The princess hands him a box.",
+            "pt-BR": "A princesa lhe entrega uma caixa.",
+            "es": "La princesa le entrega una caja."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_urashima_4",
+        "why": {
+          "en": "The princess hands him a box.",
+          "pt-BR": "A princesa lhe entrega uma caixa.",
+          "es": "La princesa le entrega una caja."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:urashima:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "うらしまたろう は おじいさん に なります。",
+        "options": [
+          {
+            "en": "Urashima Taro becomes an old man.",
+            "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+            "es": "Urashima Tarō se convierte en anciano."
+          },
+          {
+            "en": "Urashima Taro rescues a turtle.",
+            "pt-BR": "Urashima Tarō salva uma tartaruga.",
+            "es": "Urashima Tarō rescata a una tortuga."
+          },
+          {
+            "en": "The turtle takes him to a castle under the sea.",
+            "pt-BR": "A tartaruga o leva a um castelo no fundo do mar.",
+            "es": "La tortuga lo lleva a un castillo bajo el mar."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_urashima_8",
+        "why": {
+          "en": "Urashima Taro becomes an old man.",
+          "pt-BR": "Urashima Tarō se torna um senhor de idade.",
+          "es": "Urashima Tarō se convierte en anciano."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "The palace",
+          "pt-BR": "O palácio",
+          "es": "El palacio"
+        },
+        "body": {
+          "en": "The underwater palace is called Ryugu-jo in Japanese.",
+          "pt-BR": "O palácio submarino é chamado de Ryūgū-jō em japonês.",
+          "es": "El palacio submarino se llama Ryūgū-jō en japonés."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "The box",
+          "pt-BR": "A caixa",
+          "es": "La caja"
+        },
+        "body": {
+          "en": "The princess’s mysterious gift is known as a tamatebako.",
+          "pt-BR": "O presente misterioso da princesa é conhecido como tamatebako.",
+          "es": "El misterioso regalo de la princesa se conoce como tamatebako."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
+      "sourceUrl": "https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Acompanhe a caixa desde o momento em que muda de mãos. Onde ela é aberta?",
+        "en": "Follow the box from the moment it changes hands. Where is it opened?",
+        "es": "Sigue la caja desde que cambia de manos. ¿Dónde se abre?"
+      },
+      "appeal": {
+        "pt-BR": "O fundo do mar tem um castelo e peixes que dançam. Mesmo assim, a maior surpresa espera o jovem em terra firme.",
+        "en": "Under the sea are a castle and dancing fish. Yet the biggest surprise awaits on land.",
+        "es": "Bajo el mar hay un castillo y peces que bailan. Aun así, la mayor sorpresa espera en tierra firme."
+      },
+      "lesson": {
+        "pt-BR": "Compare o rapaz que parte com quem fica depois que a fumaça passa. Como a história mostra a passagem do tempo sem contar os anos?",
+        "en": "Compare the traveler at the start with the figure left after the smoke clears. How does the tale show time passing without counting years?",
+        "es": "Compara al joven que parte con quien queda al disiparse el humo. ¿Cómo muestra el cuento el paso del tiempo sin contar años?"
+      },
+      "fact": {
+        "pt-BR": "Em うみ の なか, の liga o mar ao seu interior. A expressão leva você para dentro da água.",
+        "en": "In うみ の なか, の links the sea to its interior. The phrase takes you beneath the surface.",
+        "es": "En うみ の なか, の une el mar con su interior. La expresión te lleva bajo el agua."
+      }
+    },
+    "nativeTitle": "浦島太郎"
+  }
+}

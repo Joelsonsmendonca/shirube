@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Reproducibly subsets NotoSansJP and NotoSerifJP to Latin (pt-BR/en/es),
-full Hiragana, full Katakana, CJK punctuation, and Shirube's Kanji glyphs.
+"""Reproducibly subsets Noto Sans CJK JP and Noto Serif CJK JP to Latin
+(pt-BR/en/es), full Hiragana, full Katakana, CJK punctuation, and every Kanji
+glyph referenced anywhere in Shirube's study catalog (words, grammar, writing,
+readings, reading vocab, and kanji).
 
-Reduces bundled font size from ~23 MB to < 1.5 MB while keeping 100% offline
-crisp typography across all 6 platforms.
-
-Usage (requires fonttools + brotli in a venv):
+Usage:
     python3 tool/subset_fonts.py
 """
 from __future__ import annotations
@@ -15,18 +14,16 @@ import sys
 from pathlib import Path
 
 APP_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = APP_ROOT.parent.parent
+CATALOG_DIR = REPO_ROOT / "src" / "core" / "assets" / "catalog"
 FONTS_DIR = APP_ROOT / "assets" / "fonts"
 
-# Unicode ranges:
-# - U+0020-007E: Basic Latin
-# - U+00A0-017F: Latin-1 Supplement + Latin Extended-A (pt-BR, es, fr, de, etc.)
-# - U+2000-206F: General Punctuation (en/em dashes, curly quotes, ellipsis)
-# - U+3000-303F: CJK Symbols and Punctuation (。、「」『』)
-# - U+3040-309F: Full Hiragana
-# - U+30A0-30FF: Full Katakana
-# - U+FF00-FFEF: Halfwidth & Fullwidth forms
-# - Plus Shirube seal kanji 標 (U+6A19) and core beginner N5 kanji
-UNICODE_RANGES = ",".join([
+SYSTEM_SOURCES = {
+    "NotoSansJP.ttf": Path("/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc"),
+    "NotoSerifJP.ttf": Path("/usr/share/fonts/noto-cjk/NotoSerifCJK-Regular.ttc"),
+}
+
+BASE_RANGES = [
     "U+0020-007E",
     "U+00A0-017F",
     "U+2000-206F",
@@ -35,36 +32,55 @@ UNICODE_RANGES = ",".join([
     "U+30A0-30FF",
     "U+FF00-FFEF",
     "U+6A19",  # 標 (Shirube)
-])
+]
 
 
-def subset_font(font_path: Path) -> None:
-    before = font_path.stat().st_size
-    tmp_out = font_path.with_suffix(".subset.ttf")
-    subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "fontTools.subset",
-            str(font_path),
-            f"--unicodes={UNICODE_RANGES}",
-            "--layout-features=*",
-            "--name-IDs=*",
-            f"--output-file={tmp_out}",
-        ],
-        check=True,
-    )
-    tmp_out.replace(font_path)
-    after = font_path.stat().st_size
-    print(f"{font_path.name}: {before / 1024 / 1024:.2f} MB -> {after / 1024:.1f} KB")
+def collect_catalog_codepoints() -> list[str]:
+    codepoints: set[int] = set()
+    for path in sorted(CATALOG_DIR.rglob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        for ch in text:
+            cp = ord(ch)
+            if (
+                0x3400 <= cp <= 0x4DBF
+                or 0x4E00 <= cp <= 0x9FFF
+                or cp in (0x3005, 0x30F6)
+            ):
+                codepoints.add(cp)
+    return [f"U+{cp:04X}" for cp in sorted(codepoints)]
+
+
+def subset_font(source: Path, dest: Path, unicodes: str) -> None:
+    tmp_out = dest.with_suffix(".subset.tmp")
+    cmd = [
+        sys.executable,
+        "-m",
+        "fontTools.subset",
+        str(source),
+        f"--unicodes={unicodes}",
+        "--layout-features=*",
+        "--name-IDs=*",
+        f"--output-file={tmp_out}",
+    ]
+    if source.suffix == ".ttc":
+        # Index 0 in Noto*CJK-Regular.ttc is the Japanese (JP) face.
+        cmd.append("--font-number=0")
+    subprocess.run(cmd, check=True)
+    tmp_out.replace(dest)
+    after = dest.stat().st_size
+    print(f"{dest.name}: {after / 1024:.1f} KB")
 
 
 def main() -> None:
-    for name in ("NotoSansJP.ttf", "NotoSerifJP.ttf"):
-        target = FONTS_DIR / name
-        if not target.exists():
-            raise SystemExit(f"Font not found: {target}")
-        subset_font(target)
+    extra = collect_catalog_codepoints()
+    unicodes = ",".join(BASE_RANGES + extra)
+    print(f"Catalog kanji/extra codepoints included: {len(extra)}")
+    for name, system_src in SYSTEM_SOURCES.items():
+        dest = FONTS_DIR / name
+        src = system_src if system_src.exists() else dest
+        if not src.exists():
+            raise SystemExit(f"Font source not found: {src}")
+        subset_font(src, dest, unicodes)
 
 
 if __name__ == "__main__":

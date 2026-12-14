@@ -9,6 +9,7 @@ class LearnerSnapshot {
     required this.reviews,
     required this.uiLocale,
     required this.batchesPerDay,
+    this.savedWords = const <SavedWordEntry>[],
     this.writingOnly = false,
   });
 
@@ -16,6 +17,7 @@ class LearnerSnapshot {
   final List<ReviewEvent> reviews;
   final String uiLocale;
   final int batchesPerDay;
+  final List<SavedWordEntry> savedWords;
   final bool writingOnly;
 }
 
@@ -27,7 +29,7 @@ class LearnerDb {
 
   /// The app's sqflite schema version this build understands; a newer app
   /// may have changed tables this reader would otherwise misread.
-  static const int supportedVersion = 3;
+  static const int supportedVersion = 4;
 
   final String path;
 
@@ -72,6 +74,22 @@ class LearnerDb {
           ))
             row['batch_id'] as String,
         },
+        savedWords: [
+          if (version >= 4)
+            for (final row in db.select(
+              'SELECT word_id, saved_local_date, updated_at_utc, removed FROM saved_words',
+            ))
+              SavedWordEntry(
+                wordId: row['word_id'] as String,
+                savedLocalDate: CivilDate.parse(
+                  row['saved_local_date'] as String,
+                ),
+                updatedAtUtc: DateTime.parse(
+                  row['updated_at_utc'] as String,
+                ).toUtc(),
+                removed: row['removed'] == 1,
+              ),
+        ],
         reviews: <ReviewEvent>[
           for (final row in db.select(
             'SELECT review_id, item_id, rating, local_date, recorded_at_utc '

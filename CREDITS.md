@@ -10,10 +10,10 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 - **License:** [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Usage:** Stroke order, stroke direction, and SVG vector paths (`0..109` viewBox) for Hiragana, Katakana, and Kanji. The embedded Kana and first-grade Kanji stroke SVGs in `src/core/assets/kanjivg/` (Kanji from release `r20260714`) are KanjiVG files and remain subject to CC BY-SA 3.0.
 
-### JMdict & KANJIDIC2
+### KANJIDIC2 & Curated Reading Dictionary
 - **Source:** [Electronic Dictionary Research and Development Group (EDRDG)](https://www.edrdg.org/)
 - **License:** [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)
-- **Usage:** Offline Japanese vocabulary dictionary, readings, meanings, and Kanji metadata. Every on and kun reading of the 80 first-grade Kanji in `src/core/assets/catalog/kanji/` was checked against KANJIDIC2, and their stroke counts match it.
+- **Usage:** Every on and kun reading and stroke count of the 80 first-grade Kanji in `src/core/assets/catalog/kanji/` was checked against KANJIDIC2. Graded vocabulary (`src/core/assets/catalog/words/`, `reading/vocab.json`) and the reading reference dictionary (`reading/dictionary.json`, including extra story Kanji radicals, component parts, and example sentences) are curated original entries maintained in this repository (not a bulk `JMdict` import).
 
 ### Typography & Offline Audio
 - **Noto Sans JP & Noto Serif JP:** Google Fonts, licensed under the [SIL Open Font License 1.1 (OFL-1.1)](https://scripts.sil.org/OFL), bundled offline in `src/app/assets/fonts/`.
@@ -25,3 +25,17 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 - **[Flutter & Dart](https://flutter.dev/):** Cross-platform native GPU UI framework and language powering Android, iOS, Linux, Windows, macOS, and Web.
 - **[AnkiDroid API](https://github.com/ankidroid/Anki-Android):** Official Android ContentProvider API (`AddContentApi`) for offline Anki integration.
 - **[Go](https://go.dev/), [chi](https://github.com/go-chi/chi), [Huma](https://huma.rocks/), [sqlc](https://sqlc.dev/), [pgx](https://github.com/jackc/pgx):** Open-source backend ecosystem powering Shirube's optional self-hostable sync server.
+
+## Level 2 readings
+
+Original graded retellings of traditional Japanese tales. Plot references accessed December 12, 2026. No source illustrations or recordings are bundled.
+
+- Kids Web Japan — [Momotaro](https://web-japan.org/kidsweb/folk/momotaro/momotaro01.html), [Nezumi no Yomeiri](https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html), [Kasajizo](https://web-japan.org/kidsweb/folk/kasajizo/kasajizo01.html) and [Urashima Taro](https://web-japan.org/kidsweb/folk/urashimataro/urashimataro01.html).
+- Japan Foundation, Sydney — [Omusubi Kororin](https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/).
+- CiNii — [Ninjin to Gobō to Daikon](https://cir.nii.ac.jp/crid/1130000796265944960) (catalogued as a Japanese folktale).
+- Wikipedia (ja) — [Furuya no Mori](https://ja.wikipedia.org/wiki/%E3%81%B5%E3%82%8B%E3%82%84%E3%81%AE%E3%82%82%E3%82%8A).
+- Ehon Navi — [Daiku to Oniroku](https://www.ehonnavi.net/ehon00.asp?no=990).
+
+The ten original sumi-e scene illustrations were generated with OpenAI ImageGen and released under CC0 1.0. See the [artwork provenance and prompts](src/app/assets/images/stories/ART.md).
+
+Story pronunciation uses the same NanamiNeural voice via edge-tts. Redistribution rights for this service still require confirmation before release.

@@ -85,6 +85,7 @@ void main() {
       ),
     );
     await controller.initialize();
+    await controller.completeOnboarding();
     await controller.checkForUpdatesOnLaunch();
     return controller;
   }

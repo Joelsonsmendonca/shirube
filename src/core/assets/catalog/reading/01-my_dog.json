@@ -1,296 +1,128 @@
 {
-  "schemaVersion": 2,
-  "lesson": {
+  "schemaVersion": 3,
+  "reading": {
     "id": "ja:reading:my_dog",
     "language": "ja",
-    "kind": "reading",
     "level": "pre-n5",
+    "readingLevel": 1,
     "order": 1,
+    "minutes": 3,
+    "after": "hiragana",
     "titles": {
       "en": "My dog",
       "pt-BR": "Meu cachorro",
       "es": "Mi perro"
     },
-    "steps": [],
-    "examples": [
+    "summary": {
+      "en": "A short note about a small dog named Pochi and his daily walk.",
+      "pt-BR": "Um texto curto sobre um cachorro pequeno chamado Pochi e o passeio de todo dia.",
+      "es": "Un texto corto sobre un perro pequeño llamado Pochi y su paseo diario."
+    },
+    "beforeReading": [
+      "ja:word:inu",
+      "ja:word:ie",
+      "ja:word:chiisai",
+      "ja:word:kouen"
+    ],
+    "scenes": [
       {
-        "sentence": "わたし の いえ に いぬ が います。",
-        "audio": "reading_my_dog_1",
-        "tokens": [
+        "lines": [
           {
-            "surface": "わたし",
-            "reading": "watashi",
-            "gloss": {
-              "en": "I",
-              "pt-BR": "eu",
-              "es": "yo"
+            "text": "わたし の いえ に いぬ が います。",
+            "audio": "reading_my_dog_1",
+            "translations": {
+              "en": "There is a dog at my house.",
+              "pt-BR": "Tem um cachorro na minha casa.",
+              "es": "Hay un perro en mi casa."
             }
           },
           {
-            "surface": "の",
-            "reading": "no",
-            "gloss": {
-              "en": "links two words: of",
-              "pt-BR": "liga duas palavras: de",
-              "es": "une dos palabras: de"
+            "text": "なまえ は ぽち です。",
+            "audio": "reading_my_dog_2",
+            "translations": {
+              "en": "His name is Pochi.",
+              "pt-BR": "O nome dele é Pochi.",
+              "es": "Se llama Pochi."
             }
           },
           {
-            "surface": "いえ",
-            "reading": "ie",
-            "gloss": {
-              "en": "house",
-              "pt-BR": "casa",
-              "es": "casa"
+            "text": "ぽち は ちいさい です。",
+            "audio": "reading_my_dog_3",
+            "translations": {
+              "en": "Pochi is small.",
+              "pt-BR": "O Pochi é pequeno.",
+              "es": "Pochi es pequeño."
             }
           },
           {
-            "surface": "に",
-            "reading": "ni",
-            "gloss": {
-              "en": "marks a destination, place or time",
-              "pt-BR": "marca destino, lugar ou hora",
-              "es": "marca destino, lugar u hora"
+            "text": "ぽち は ごはん が すき です。",
+            "audio": "reading_my_dog_4",
+            "translations": {
+              "en": "Pochi likes food.",
+              "pt-BR": "O Pochi gosta de comida.",
+              "es": "A Pochi le gusta la comida."
             }
           },
           {
-            "surface": "いぬ",
-            "reading": "inu",
-            "gloss": {
-              "en": "dog",
-              "pt-BR": "cachorro",
-              "es": "perro"
+            "text": "あさ、 わたし は くつ を はきます。",
+            "translations": {
+              "pt-BR": "De manhã, calço os sapatos.",
+              "en": "In the morning I put on my shoes.",
+              "es": "Por la mañana me pongo los zapatos."
+            },
+            "audio": "reading_my_dog_extra_1"
+          },
+          {
+            "text": "いぬ は わたし の よこ で まちます。",
+            "translations": {
+              "pt-BR": "O cachorro espera ao meu lado.",
+              "en": "The dog waits beside me.",
+              "es": "El perro espera a mi lado."
+            },
+            "audio": "reading_my_dog_extra_2"
+          },
+          {
+            "text": "まいにち こうえん を あるきます。",
+            "audio": "reading_my_dog_5",
+            "translations": {
+              "en": "Every day we walk in the park.",
+              "pt-BR": "Todo dia a gente anda no parque.",
+              "es": "Todos los días caminamos por el parque."
             }
           },
           {
-            "surface": "が",
-            "reading": "ga",
-            "gloss": {
-              "en": "marks the subject",
-              "pt-BR": "marca o sujeito",
-              "es": "marca el sujeto"
-            }
+            "text": "こうえん に ともだち が います。",
+            "translations": {
+              "pt-BR": "Tem um amigo no parque.",
+              "en": "A friend is in the park.",
+              "es": "Hay un amigo en el parque."
+            },
+            "audio": "reading_my_dog_extra_3"
           },
           {
-            "surface": "います",
-            "reading": "imasu",
-            "gloss": {
-              "en": "to be, exist (people and animals)",
-              "pt-BR": "existir, estar (pessoas e animais)",
-              "es": "estar, haber (personas y animales)"
-            }
+            "text": "ともだち も いぬ です！",
+            "translations": {
+              "pt-BR": "O amigo também é um cachorro!",
+              "en": "The friend is a dog too!",
+              "es": "¡El amigo también es un perro!"
+            },
+            "audio": "reading_my_dog_extra_4"
+          },
+          {
+            "text": "いぬ は こうえん を はしります。",
+            "translations": {
+              "pt-BR": "Os cachorros correm pelo parque.",
+              "en": "The dogs run through the park.",
+              "es": "Los perros corren por el parque."
+            },
+            "audio": "reading_my_dog_extra_5"
           }
         ],
-        "translations": {
-          "en": "There is a dog at my house.",
-          "pt-BR": "Tem um cachorro na minha casa.",
-          "es": "Hay un perro en mi casa."
-        }
-      },
-      {
-        "sentence": "なまえ は ぽち です。",
-        "audio": "reading_my_dog_2",
-        "tokens": [
-          {
-            "surface": "なまえ",
-            "reading": "namae",
-            "gloss": {
-              "en": "name",
-              "pt-BR": "nome",
-              "es": "nombre"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "ぽち",
-            "reading": "pochi",
-            "gloss": {
-              "en": "Pochi (a name)",
-              "pt-BR": "Pochi (um nome)",
-              "es": "Pochi (un nombre)"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "His name is Pochi.",
-          "pt-BR": "O nome dele é Pochi.",
-          "es": "Se llama Pochi."
-        }
-      },
-      {
-        "sentence": "ぽち は ちいさい です。",
-        "audio": "reading_my_dog_3",
-        "tokens": [
-          {
-            "surface": "ぽち",
-            "reading": "pochi",
-            "gloss": {
-              "en": "Pochi (a name)",
-              "pt-BR": "Pochi (um nome)",
-              "es": "Pochi (un nombre)"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "ちいさい",
-            "reading": "chiisai",
-            "gloss": {
-              "en": "small",
-              "pt-BR": "pequeno",
-              "es": "pequeño"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "Pochi is small.",
-          "pt-BR": "O Pochi é pequeno.",
-          "es": "Pochi es pequeño."
-        }
-      },
-      {
-        "sentence": "ぽち は ごはん が すき です。",
-        "audio": "reading_my_dog_4",
-        "tokens": [
-          {
-            "surface": "ぽち",
-            "reading": "pochi",
-            "gloss": {
-              "en": "Pochi (a name)",
-              "pt-BR": "Pochi (um nome)",
-              "es": "Pochi (un nombre)"
-            }
-          },
-          {
-            "surface": "は",
-            "reading": "wa",
-            "gloss": {
-              "en": "marks the topic (read wa)",
-              "pt-BR": "marca o assunto (lido wa)",
-              "es": "marca el tema (se lee wa)"
-            }
-          },
-          {
-            "surface": "ごはん",
-            "reading": "gohan",
-            "gloss": {
-              "en": "food, meal",
-              "pt-BR": "comida, refeição",
-              "es": "comida"
-            }
-          },
-          {
-            "surface": "が",
-            "reading": "ga",
-            "gloss": {
-              "en": "marks the subject",
-              "pt-BR": "marca o sujeito",
-              "es": "marca el sujeto"
-            }
-          },
-          {
-            "surface": "すき",
-            "reading": "suki",
-            "gloss": {
-              "en": "to like",
-              "pt-BR": "gostar",
-              "es": "gustar"
-            }
-          },
-          {
-            "surface": "です",
-            "reading": "desu",
-            "gloss": {
-              "en": "is, am (polite)",
-              "pt-BR": "é, sou (educado)",
-              "es": "es, soy (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "Pochi likes food.",
-          "pt-BR": "O Pochi gosta de comida.",
-          "es": "A Pochi le gusta la comida."
-        }
-      },
-      {
-        "sentence": "まいにち こうえん を あるきます。",
-        "audio": "reading_my_dog_5",
-        "tokens": [
-          {
-            "surface": "まいにち",
-            "reading": "mainichi",
-            "gloss": {
-              "en": "every day",
-              "pt-BR": "todo dia",
-              "es": "todos los días"
-            }
-          },
-          {
-            "surface": "こうえん",
-            "reading": "kouen",
-            "gloss": {
-              "en": "park",
-              "pt-BR": "parque",
-              "es": "parque"
-            }
-          },
-          {
-            "surface": "を",
-            "reading": "o",
-            "gloss": {
-              "en": "marks what receives the action (read o)",
-              "pt-BR": "marca o que recebe a ação (lido o)",
-              "es": "marca lo que recibe la acción (se lee o)"
-            }
-          },
-          {
-            "surface": "あるきます",
-            "reading": "arukimasu",
-            "gloss": {
-              "en": "to walk (polite)",
-              "pt-BR": "andar (educado)",
-              "es": "caminar (educado)"
-            }
-          }
-        ],
-        "translations": {
-          "en": "Every day we walk in the park.",
-          "pt-BR": "Todo dia a gente anda no parque.",
-          "es": "Todos los días caminamos por el parque."
+        "image": "assets/images/stories/my_dog_1.webp",
+        "alt": {
+          "en": "Pochi walks with a child toward the park.",
+          "pt-BR": "Pochi passeia com uma criança a caminho do parque.",
+          "es": "Pochi pasea con un niño rumbo al parque."
         }
       }
     ],
@@ -372,6 +204,33 @@
         }
       }
     ],
-    "after": "hiragana"
+    "notes": [],
+    "attribution": {
+      "source": "Original Shirube graded reading",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Procure ぽち. Qual é a primeira coisa que descobrimos sobre ele?",
+        "en": "Look for ぽち. What do we learn about him first?",
+        "es": "Busca ぽち. ¿Qué descubrimos primero sobre él?"
+      },
+      "appeal": {
+        "pt-BR": "O pequeno Pochi ganha personalidade em três detalhes. Sabemos do que gosta, como é e até onde passeia.",
+        "en": "Three details bring little Pochi to life. We learn what he likes, what he looks like and where he walks.",
+        "es": "Tres detalles dan vida al pequeño Pochi. Sabemos qué le gusta, cómo es y dónde pasea."
+      },
+      "lesson": {
+        "pt-BR": "Experimente trocar ぽち pelo nome de um animal que você conhece. Como você o apresentaria?",
+        "en": "Try replacing ぽち with the name of a pet you know. How would you introduce it?",
+        "es": "Cambia ぽち por el nombre de una mascota que conozcas. ¿Cómo la presentarías?"
+      },
+      "fact": {
+        "pt-BR": "まいにち indica que o passeio se repete todos os dias. O cachorro já sabe o que significa ver os sapatos!",
+        "en": "まいにち means the walk happens every day. The dog already knows what the shoes mean!",
+        "es": "まいにち indica que el paseo se repite cada día. ¡El perro ya sabe qué significan los zapatos!"
+      }
+    },
+    "nativeTitle": "わたしの犬"
   }
 }

@@ -7,6 +7,7 @@ class GrammarLessonStatus {
   const GrammarLessonStatus({
     required this.lesson,
     required this.missingKana,
+    required this.unlocked,
     required this.completed,
   });
 
@@ -17,7 +18,7 @@ class GrammarLessonStatus {
   /// log, so a lesson finished on the PC also counts on the phone.
   final bool completed;
 
-  bool get unlocked => missingKana.isEmpty;
+  final bool unlocked;
 }
 
 class GrammarProgress {
@@ -30,14 +31,22 @@ class GrammarProgress {
     required Iterable<ReviewEvent> reviews,
   }) {
     final answeredRight = rightAnswers(reviews);
-    return <GrammarLessonStatus>[
-      for (final lesson in lessons)
-        GrammarLessonStatus(
-          lesson: lesson,
-          missingKana: coverage.missing(_textOf(lesson), knownSymbols),
-          completed: isCompleted(lesson, answeredRight),
-        ),
-    ];
+    final ordered = List<GrammarLesson>.of(lessons)
+      ..sort((a, b) => a.order.compareTo(b.order));
+    var previousCompleted = false;
+    final statuses = <GrammarLessonStatus>[];
+    for (final lesson in ordered) {
+      final missingKana = coverage.missing(_textOf(lesson), knownSymbols);
+      final completed = isCompleted(lesson, answeredRight);
+      statuses.add(GrammarLessonStatus(
+        lesson: lesson,
+        missingKana: missingKana,
+        unlocked: missingKana.isEmpty || completed || previousCompleted,
+        completed: completed,
+      ));
+      previousCompleted = completed;
+    }
+    return List<GrammarLessonStatus>.unmodifiable(statuses);
   }
 
   static Set<String> rightAnswers(Iterable<ReviewEvent> reviews) => <String>{

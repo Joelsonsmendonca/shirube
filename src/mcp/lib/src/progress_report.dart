@@ -15,6 +15,7 @@ class ProgressReport {
          content: content,
          completedBatchIds: snapshot.completedBatchIds,
          reviews: snapshot.reviews,
+         savedWords: snapshot.savedWords,
          today: today,
          batchesPerDay: snapshot.batchesPerDay,
          writingOnly: snapshot.writingOnly,
@@ -91,6 +92,26 @@ class ProgressReport {
         },
     ],
   };
+
+  Map<String, Object?> readingSuggestions() {
+    final remaining = [
+      for (final status in _progress.readingStatuses)
+        if (!status.completed) status.lesson.titleFor(locale),
+    ];
+    return {
+      'next':
+          _progress.suggestedReading?.titleFor(locale) ?? remaining.firstOrNull,
+      'remaining': remaining,
+      'savedWords': [
+        for (final word in _progress.savedVocabulary)
+          {
+            'text': word.text,
+            'reading': word.kana ?? word.reading,
+            'meaning': word.translationFor(locale),
+          },
+      ],
+    };
+  }
 
   Map<String, Object?> dailyGoal() {
     final goal = _progress.dailyGoal;

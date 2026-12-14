@@ -7,6 +7,7 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import 'exercise_option_button.dart';
 
 const String _jp = 'NotoSerifJP';
 
@@ -106,40 +107,6 @@ class _ExerciseViewState extends State<ExerciseView> {
 
   void _answer(bool correct) => widget.onAnswer(correct);
 
-  Widget _option(ShirubePalette palette,
-      {required String label,
-      required bool jp,
-      required bool? picked,
-      bool selected = false,
-      required VoidCallback? onTap}) {
-    final color = switch (picked) {
-      true => palette.strokeOverlayMatch,
-      false => palette.hankoSeal,
-      null => selected ? palette.accentIndigo : palette.hairline,
-    };
-    final bg = switch (picked) {
-      true => palette.strokeOverlayMatch.withValues(alpha: 0.14),
-      false => palette.hankoSeal.withValues(alpha: 0.14),
-      null => selected ? palette.accentIndigo.withValues(alpha: 0.14) : null,
-    };
-    return OutlinedButton(
-      onPressed: onTap,
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(64, 56),
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-        backgroundColor: bg,
-        side: BorderSide(
-            color: color, width: (picked != null || selected) ? 2 : 1),
-        foregroundColor: palette.inkPrimary,
-      ),
-      child: Text(label,
-          style: jp
-              ? const TextStyle(fontFamily: _jp, fontSize: 22)
-              : const TextStyle(fontSize: 16)),
-    );
-  }
-
   Widget _choose(ShirubePalette palette, ChooseExercise e, bool? answered) =>
       Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -149,8 +116,8 @@ class _ExerciseViewState extends State<ExerciseView> {
             runSpacing: 10,
             children: <Widget>[
               for (final option in e.options)
-                _option(
-                  palette,
+                ExerciseOptionButton(
+                  palette: palette,
                   label: option,
                   jp: true,
                   selected: answered == null && _picked == option,
@@ -192,8 +159,8 @@ class _ExerciseViewState extends State<ExerciseView> {
           for (var i = 0; i < e.options.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: _option(
-                palette,
+              child: ExerciseOptionButton(
+                palette: palette,
                 label: e.optionFor(i, c.uiLocale),
                 jp: false,
                 selected: answered == null && _picked == '$i',
@@ -295,78 +262,6 @@ class _ExerciseViewState extends State<ExerciseView> {
             ],
           ),
         ],
-      ],
-    );
-  }
-}
-
-/// What follows an answer: right, or the right answer and why, then the
-/// button to go on.
-class ExerciseFeedback extends StatelessWidget {
-  const ExerciseFeedback({
-    super.key,
-    required this.controller,
-    required this.exercise,
-    required this.answered,
-    required this.onNext,
-    this.answerText,
-    this.why,
-  });
-
-  final AppController controller;
-  final LessonExercise exercise;
-  final bool answered;
-  final VoidCallback onNext;
-
-  /// Replaces the answer shown after a mistake.
-  final String? answerText;
-
-  /// Replaces the exercise's own explanation.
-  final String? why;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = controller;
-    final palette = context.palette;
-    final e = exercise;
-    final answer = answerText ??
-        switch (e) {
-          ChooseExercise() => e.answer,
-          MeaningExercise() => e.optionFor(e.answer, c.uiLocale),
-          BuildExercise() => e.blocks.join(' '),
-        };
-    final explanation = why ?? e.whyFor(c.uiLocale);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        if (answered)
-          Text(c.t('lesson.right'),
-              style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600,
-                  color: palette.strokeOverlayMatch))
-        else ...<Widget>[
-          Text(
-            c.t('lesson.wrong', <String, Object>{'answer': answer}),
-            style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: palette.hankoSeal),
-          ),
-          if (explanation != null) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(explanation,
-                style: TextStyle(
-                    fontSize: 15, height: 1.5, color: palette.inkPrimary)),
-          ],
-        ],
-        const SizedBox(height: 12),
-        FilledButton(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-          onPressed: onNext,
-          child: Text(c.t('lesson.next')),
-        ),
       ],
     );
   }

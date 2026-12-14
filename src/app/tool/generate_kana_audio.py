@@ -6,11 +6,13 @@ content added there only needs this script run again.
 
 Usage:
     python3 tool/generate_kana_audio.py [--force]
+    python3 tool/generate_kana_audio.py --kana-only
 """
 from __future__ import annotations
 
 import asyncio
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -60,12 +62,22 @@ def spoken(text: str) -> str:
     return text + "、" if len(text) == 1 else text
 
 
+def kana_items() -> list[tuple[str, str]]:
+    return [(key, spoken(text)) for key, text in KANA_ITEMS]
+
+
 def catalog_items() -> list[tuple[str, str]]:
     index = json.loads((CATALOG / "index.json").read_text(encoding="utf-8"))
     items: list[tuple[str, str]] = []
     for path in index["words"]:
         for word in json.loads((CATALOG / path).read_text(encoding="utf-8"))["words"]:
             items.append((f"word_{word['id'].split(':')[-1]}", spoken(word["text"])))
+    known = {key for key, _ in items}
+    vocab = json.loads((CATALOG / index["readingVocab"]).read_text(encoding="utf-8"))
+    for entry in vocab["entries"]:
+        key = "word_" + entry.get("audio", entry["id"].split(":")[-1])
+        if entry["kind"] == "word" and key not in known:
+            items.append((key, spoken(entry["kana"])))
     for path in index["kanji"]:
         for kanji in json.loads((CATALOG / path).read_text(encoding="utf-8"))["kanji"]:
             items.append((f"kanji_{ord(kanji['symbol']):x}", spoken(kanji["reading"])))
@@ -82,7 +94,13 @@ def sentence_text(sentence: str) -> str:
 def lesson_items() -> list[tuple[str, str]]:
     index = json.loads((CATALOG / "index.json").read_text(encoding="utf-8"))
     items: dict[str, str] = {}
-    for path in index["grammar"] + index["writing"] + index.get("reading", []):
+    for path in index["reading"]:
+        story = json.loads((CATALOG / path).read_text(encoding="utf-8"))["reading"]
+        for scene in story["scenes"]:
+            for line in scene["lines"]:
+                text = re.sub(r"{[^{}:]+:([^{}]+)}", r"\1", line["text"])
+                items[line["audio"]] = sentence_text(text)
+    for path in index["grammar"] + index["writing"]:
         lesson = json.loads((CATALOG / path).read_text(encoding="utf-8"))["lesson"]
         for example in lesson["examples"]:
             items[example["audio"]] = sentence_text(example["sentence"])
@@ -107,16 +125,26 @@ async def generate_one(out_dir: Path, key: str, text: str, force: bool, sem: asy
         return "skipped"
     async with sem:
         communicate = edge_tts.Communicate(text, VOICE, rate=RATE)
-        await communicate.save(str(target))
+        temporary = target.with_suffix(".mp3.part")
+        try:
+            await asyncio.wait_for(communicate.save(str(temporary)), timeout=45)
+            temporary.replace(target)
+        finally:
+            temporary.unlink(missing_ok=True)
         return "generated"
 
 
 async def main() -> None:
-    force = "--force" in sys.argv
+    kana_only = "--kana-only" in sys.argv
+    force = "--force" in sys.argv or kana_only
     out_dir = Path("assets/audio")
     out_dir.mkdir(parents=True, exist_ok=True)
-    sem = asyncio.Semaphore(6)
-    items = KANA_ITEMS + catalog_items() + lesson_items()
+    sem = asyncio.Semaphore(2 if kana_only else 6)
+    items = (
+        kana_items()
+        if kana_only
+        else kana_items() + catalog_items() + lesson_items()
+    )
     results = await asyncio.gather(
         *(generate_one(out_dir, k, t, force, sem) for k, t in items)
     )

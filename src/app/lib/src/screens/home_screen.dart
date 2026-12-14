@@ -60,6 +60,35 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _openCustomReview(
+    BuildContext context,
+    List<ReviewTask> tasks,
+    String emptyKey,
+  ) async {
+    final c = widget.controller;
+    if (tasks.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(c.t(emptyKey))),
+      );
+      return;
+    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ReviewSessionScreen(
+          controller: c,
+          customTasks: tasks,
+        ),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _openRecentMistakes(BuildContext context) => _openCustomReview(
+        context,
+        widget.controller.recentMistakeTasks(),
+        'review.mistakes_empty',
+      );
+
   Future<void> _openWeakPoints(BuildContext context) async {
     final c = widget.controller;
     final tasks = c.weakPointReviewTasks();
@@ -153,6 +182,27 @@ class _HomeScreenState extends State<HomeScreen> {
               const Divider(),
               const SizedBox(height: 10),
               ListTile(
+                key: const Key('review.short_session'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.timer_outlined, color: palette.hankoSeal),
+                title: Text(c.t('review.short_title')),
+                subtitle: Text(
+                  c.t('review.short_subtitle', <String, Object>{
+                    'count': AppController.shortSessionTasks
+                  }),
+                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  _openCustomReview(
+                    context,
+                    c.shortSessionReviewTasks(),
+                    'review.short_empty',
+                  );
+                },
+              ),
+              ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
                   Icons.track_changes_rounded,
@@ -167,6 +217,21 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {
                   Navigator.of(ctx).pop();
                   _openWeakPoints(context);
+                },
+              ),
+              ListTile(
+                key: const Key('review.recent_mistakes'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.history_rounded, color: palette.hankoSeal),
+                title: Text(c.t('review.mistakes_title')),
+                subtitle: Text(
+                  c.t('review.mistakes_subtitle'),
+                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  _openRecentMistakes(context);
                 },
               ),
             ],
@@ -507,6 +572,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
+                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
               Row(
@@ -599,6 +665,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
+                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
               Row(
@@ -715,9 +782,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     size: 16, color: palette.streakGold),
                                 const SizedBox(width: 5),
                                 Text(
-                                  c.t('home.streak_days', <String, Object>{
-                                    'days': streak.currentDays,
-                                  }),
+                                  c.streakLabel(streak.currentDays),
                                   style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w600,
@@ -1164,12 +1229,14 @@ class _ReviewCard extends StatelessWidget {
     required this.onOpenReview,
     required this.onOpenFilter,
     required this.onOpenWeakPoints,
+    required this.onOpenMistakes,
   });
 
   final AppController controller;
   final VoidCallback onOpenReview;
   final VoidCallback onOpenFilter;
   final VoidCallback onOpenWeakPoints;
+  final VoidCallback onOpenMistakes;
 
   @override
   Widget build(BuildContext context) {
@@ -1265,10 +1332,22 @@ class _ReviewCard extends StatelessWidget {
             ),
           ] else if (!notStarted) ...<Widget>[
             const SizedBox(height: 10),
-            OutlinedButton.icon(
-              onPressed: onOpenWeakPoints,
-              icon: const Icon(Icons.track_changes_rounded, size: 16),
-              label: Text(c.t('review.weak_title')),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                OutlinedButton.icon(
+                  onPressed: onOpenWeakPoints,
+                  icon: const Icon(Icons.track_changes_rounded, size: 16),
+                  label: Text(c.t('review.weak_title')),
+                ),
+                OutlinedButton.icon(
+                  key: const Key('home.recent_mistakes'),
+                  onPressed: onOpenMistakes,
+                  icon: const Icon(Icons.history_rounded, size: 16),
+                  label: Text(c.t('review.mistakes_title')),
+                ),
+              ],
             ),
           ],
         ],

@@ -3,6 +3,7 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import '../widgets/activity_panel.dart';
 
 String stageName(AppController c, StudyStageKind kind) => switch (kind) {
       StudyStageKind.hiragana => c.t('path.hiragana'),
@@ -65,6 +66,8 @@ class StudyPathScreen extends StatelessWidget {
                   controller: c,
                   palette: palette,
                 ),
+              const SizedBox(height: 4),
+              ActivityPanel(controller: c),
             ],
           ),
         );

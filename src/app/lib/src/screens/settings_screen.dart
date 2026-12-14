@@ -10,14 +10,20 @@ import 'package:shirube_core/shirube_core.dart';
 import '../app_version.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/local_sync_service.dart';
+import '../services/ollama_model_lister.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import 'placement_quiz_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.controller});
+  const SettingsScreen({
+    super.key,
+    required this.controller,
+    this.ollamaModelLister,
+  });
 
   final AppController controller;
+  final OllamaModelLister? ollamaModelLister;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -33,6 +39,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       TextEditingController(text: '127.0.0.1:${LocalSyncPayload.defaultPort}');
   final TextEditingController _syncPinCtrl = TextEditingController();
   bool _syncBusy = false;
+  late final OllamaModelLister _ollamaLister =
+      widget.ollamaModelLister ?? OllamaModelLister();
+  List<String>? _ollamaModels;
+  String? _ollamaTestError;
+  bool _testingOllama = false;
   bool _ankiBusy = false;
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
@@ -324,6 +335,64 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _testOllama() async {
+    setState(() {
+      _testingOllama = true;
+      _ollamaTestError = null;
+      _ollamaModels = null;
+    });
+    try {
+      final models = await _ollamaLister.listModels(_endpointCtrl.text);
+      if (mounted) setState(() => _ollamaModels = models);
+    } on DomainError catch (err) {
+      if (mounted) setState(() => _ollamaTestError = err.code);
+    } finally {
+      if (mounted) setState(() => _testingOllama = false);
+    }
+  }
+
+  List<Widget> _ollamaTestResult(AppController c, ShirubePalette palette) {
+    final error = _ollamaTestError;
+    final models = _ollamaModels;
+    final style = TextStyle(fontSize: 12.5, color: palette.inkSecondary);
+    if (error != null) {
+      final text = error == 'AI_OFFLINE'
+          ? c.t('settings.ai_test_offline')
+          : c.errorText(error);
+      return <Widget>[
+        const SizedBox(height: 8),
+        Text(text, style: style),
+      ];
+    }
+    if (models == null) return const <Widget>[];
+    if (models.isEmpty) {
+      return <Widget>[
+        const SizedBox(height: 8),
+        Text(c.t('settings.ai_test_empty'), style: style),
+      ];
+    }
+    return <Widget>[
+      const SizedBox(height: 8),
+      Text(
+        c.t('settings.ai_test_found', <String, Object>{'count': models.length}),
+        style: style,
+      ),
+      const SizedBox(height: 6),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: <Widget>[
+          for (final name in models)
+            ChoiceChip(
+              label: Text(name),
+              selected: _modelCtrl.text.trim() == name,
+              onSelected: (_) => setState(() => _modelCtrl.text = name),
+            ),
+        ],
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.controller;
@@ -348,197 +417,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            _SectionCard(
-              title: c.t('sync.section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _toggleHost,
-                          icon: Icon(
-                            hostInfo == null
-                                ? Icons.wifi_tethering_rounded
-                                : Icons.stop_rounded,
-                            size: 18,
-                          ),
-                          label: Text(
-                            hostInfo == null
-                                ? c.t('sync.host_start')
-                                : c.t('sync.host_stop'),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (hostInfo != null) ...<Widget>[
-                    const SizedBox(height: 10),
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: palette.elevatedSurface,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: palette.accentIndigo),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          SelectableText(
-                            c.t('sync.host_ready', <String, Object>{
-                              'address': hostInfo.primaryAddress,
-                              'pin': hostInfo.pin,
-                            }),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              color: palette.inkPrimary,
-                            ),
-                          ),
-                          if (hostInfo.bluetoothActive) ...<Widget>[
-                            const SizedBox(height: 4),
-                            Text(
-                              c.t('sync.bt_host_ready',
-                                  <String, Object>{'pin': hostInfo.pin}),
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  color: palette.strokeOverlayMatch),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<bool>(
-                      showSelectedIcon: false,
-                      segments: <ButtonSegment<bool>>[
-                        const ButtonSegment<bool>(
-                          value: false,
-                          label: Text('Wi-Fi / USB'),
-                        ),
-                        ButtonSegment<bool>(
-                          value: true,
-                          label: Text(c.t('sync.bt_tab')),
-                        ),
-                      ],
-                      selected: <bool>{_useBluetoothSync},
-                      onSelectionChanged: (sel) {
-                        setState(() => _useBluetoothSync = sel.first);
-                        if (sel.first) {
-                          _refreshBluetoothDevices();
-                        }
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  if (!_useBluetoothSync) ...<Widget>[
-                    TextField(
-                      controller: _syncAddrCtrl,
-                      decoration: InputDecoration(
-                        labelText: c.t('sync.client_address'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        onPressed: () {
-                          _syncAddrCtrl.text =
-                              '127.0.0.1:${LocalSyncPayload.defaultPort}';
-                        },
-                        icon: const Icon(Icons.usb_rounded, size: 16),
-                        label: Text(c.t('sync.usb_preset')),
-                      ),
-                    ),
-                  ] else ...<Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: DropdownButtonFormField<String>(
-                            initialValue: _selectedBtAddress,
-                            isExpanded: true,
-                            decoration: InputDecoration(
-                              labelText: c.t('sync.bt_paired_device'),
-                              border: const OutlineInputBorder(),
-                            ),
-                            selectedItemBuilder: (_) => _pairedDevices
-                                .map(
-                                  (d) => Text(
-                                    d.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                )
-                                .toList(),
-                            items: _pairedDevices
-                                .map(
-                                  (d) => DropdownMenuItem<String>(
-                                    value: d.address,
-                                    child: Text(
-                                      '${d.name} (${d.address})',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                )
-                                .toList(),
-                            onChanged: (v) =>
-                                setState(() => _selectedBtAddress = v),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        OutlinedButton(
-                          onPressed: _refreshBluetoothDevices,
-                          child: Text(c.t('sync.bt_refresh')),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                  TextField(
-                    controller: _syncPinCtrl,
-                    keyboardType: TextInputType.number,
-                    maxLength: 6,
-                    decoration: InputDecoration(
-                      labelText: c.t('sync.client_pin'),
-                      counterText: '',
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  FilledButton.icon(
-                    onPressed: _syncBusy ? null : _runLocalSync,
-                    icon: const Icon(Icons.sync_rounded, size: 18),
-                    label: Text(c.t('sync.now')),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.language'),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: const <ButtonSegment<String>>[
-                    ButtonSegment<String>(
-                        value: 'pt-BR', label: Text('Português')),
-                    ButtonSegment<String>(value: 'en', label: Text('English')),
-                    ButtonSegment<String>(value: 'es', label: Text('Español')),
-                  ],
-                  selected: <String>{c.uiLocale},
-                  onSelectionChanged: (v) => c.setLocale(v.first),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
+            _GroupHeading(c.t('settings.group_study')),
+            const SizedBox(height: 10),
             _SectionCard(
               title: c.t('settings.goal_section'),
               child: Column(
@@ -683,66 +563,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            if (c.mcpCommand case final command?) ...<Widget>[
-              const SizedBox(height: 14),
-              _SectionCard(
-                title: c.t('settings.mcp_section'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      c.t('settings.mcp_hint'),
-                      style: TextStyle(
-                          fontSize: 13, color: context.palette.inkSecondary),
-                    ),
-                    const SizedBox(height: 8),
-                    SelectableText(
-                      command,
-                      style: const TextStyle(fontSize: 12.5, height: 1.4),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: OutlinedButton.icon(
-                        onPressed: () => _copyMcpCommand(command),
-                        icon: const Icon(Icons.copy_rounded, size: 16),
-                        label: Text(c.t('settings.mcp_copy')),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.theme'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.t('settings.follow_system')),
-                    value: c.followSystemTheme,
-                    onChanged: c.setFollowSystemTheme,
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
-                      _themeChip(c, ShirubeThemeId.sumiOled,
-                          c.t('settings.theme_sumi_oled')),
-                      _themeChip(
-                          c, ShirubeThemeId.washi, c.t('settings.theme_washi')),
-                      _themeChip(
-                          c, ShirubeThemeId.dark, c.t('settings.theme_dark')),
-                      _themeChip(
-                          c, ShirubeThemeId.light, c.t('settings.theme_light')),
-                    ],
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('settings.reminder_section'),
@@ -790,6 +610,174 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_look')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.language'),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<String>>[
+                    ButtonSegment<String>(
+                        value: 'pt-BR', label: Text('Português')),
+                    ButtonSegment<String>(value: 'en', label: Text('English')),
+                    ButtonSegment<String>(value: 'es', label: Text('Español')),
+                  ],
+                  selected: <String>{c.uiLocale},
+                  onSelectionChanged: (v) => c.setLocale(v.first),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.theme'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.follow_system')),
+                    value: c.followSystemTheme,
+                    onChanged: c.setFollowSystemTheme,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      _themeChip(c, ShirubeThemeId.sumiOled,
+                          c.t('settings.theme_sumi_oled')),
+                      _themeChip(
+                          c, ShirubeThemeId.washi, c.t('settings.theme_washi')),
+                      _themeChip(
+                          c, ShirubeThemeId.dark, c.t('settings.theme_dark')),
+                      _themeChip(
+                          c, ShirubeThemeId.light, c.t('settings.theme_light')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_integrations')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.ai_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DropdownButtonFormField<AiProviderKind>(
+                    initialValue: _aiProvider,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.ai_provider'),
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: <DropdownMenuItem<AiProviderKind>>[
+                      DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.none,
+                        child: Text(c.t('settings.ai_provider_none')),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.gemini,
+                        child: Text('Gemini'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.openaiCompatible,
+                        child: Text('OpenAI-compatible'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.ollama,
+                        child: Text('Ollama (local)'),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          _aiProvider = value;
+                          if (value == AiProviderKind.ollama) {
+                            if (_endpointCtrl.text.trim().isEmpty) {
+                              _endpointCtrl.text = 'http://127.0.0.1:11434';
+                            }
+                            if (_modelCtrl.text.trim().isEmpty) {
+                              _modelCtrl.text = 'qwen3:8b';
+                            }
+                          }
+                        });
+                      }
+                    },
+                  ),
+                  if (_aiProvider != AiProviderKind.none) ...<Widget>[
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _endpointCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_endpoint'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _modelCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_model'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    if (_aiProvider == AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 8),
+                      Text(
+                        c.t('settings.ai_ollama_help'),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                      const SizedBox(height: 10),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton.icon(
+                          onPressed: _testingOllama ? null : _testOllama,
+                          icon: const Icon(Icons.wifi_tethering, size: 18),
+                          label: Text(c.t('settings.ai_test_connection')),
+                        ),
+                      ),
+                      ..._ollamaTestResult(c, palette),
+                    ],
+                    if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _apiKeyCtrl,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: c.t('settings.ai_api_key'),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                  ],
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      onPressed: () async {
+                        await c.saveAiSettings(
+                          provider: _aiProvider,
+                          endpointUrl: _endpointCtrl.text,
+                          model: _modelCtrl.text,
+                          newApiKey: _apiKeyCtrl.text.isEmpty
+                              ? null
+                              : _apiKeyCtrl.text,
+                        );
+                        _apiKeyCtrl.clear();
+                        _showMessage(c.t('settings.ai_saved'));
+                      },
+                      child: Text(c.t('settings.ai_save')),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 14),
             _SectionCard(
               title: c.t('anki.section'),
@@ -827,7 +815,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
+            if (c.mcpCommand case final command?) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.mcp_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      c.t('settings.mcp_hint'),
+                      style: TextStyle(
+                          fontSize: 13, color: context.palette.inkSecondary),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      command,
+                      style: const TextStyle(fontSize: 12.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _copyMcpCommand(command),
+                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        label: Text(c.t('settings.mcp_copy')),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_data')),
+            const SizedBox(height: 10),
             _SectionCard(
               title: c.t('settings.backup_section'),
               child: Wrap(
@@ -897,87 +917,172 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
             const SizedBox(height: 14),
             _SectionCard(
-              title: c.t('settings.ai_section'),
+              title: c.t('sync.section'),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  DropdownButtonFormField<AiProviderKind>(
-                    initialValue: _aiProvider,
-                    decoration: InputDecoration(
-                      labelText: c.t('settings.ai_provider'),
-                      border: const OutlineInputBorder(),
-                    ),
-                    items: <DropdownMenuItem<AiProviderKind>>[
-                      DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.none,
-                        child: Text(c.t('settings.ai_provider_none')),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.gemini,
-                        child: Text('Gemini'),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.openaiCompatible,
-                        child: Text('OpenAI-compatible'),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.ollama,
-                        child: Text('Ollama (local)'),
-                      ),
-                    ],
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() => _aiProvider = value);
-                      }
-                    },
-                  ),
-                  if (_aiProvider != AiProviderKind.none) ...<Widget>[
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _endpointCtrl,
-                      decoration: InputDecoration(
-                        labelText: c.t('settings.ai_endpoint'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _modelCtrl,
-                      decoration: InputDecoration(
-                        labelText: c.t('settings.ai_model'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _apiKeyCtrl,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: c.t('settings.ai_api_key'),
-                          border: const OutlineInputBorder(),
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _toggleHost,
+                          icon: Icon(
+                            hostInfo == null
+                                ? Icons.wifi_tethering_rounded
+                                : Icons.stop_rounded,
+                            size: 18,
+                          ),
+                          label: Text(
+                            hostInfo == null
+                                ? c.t('sync.host_start')
+                                : c.t('sync.host_stop'),
+                          ),
                         ),
                       ),
                     ],
-                  ],
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: FilledButton(
-                      onPressed: () async {
-                        await c.saveAiSettings(
-                          provider: _aiProvider,
-                          endpointUrl: _endpointCtrl.text,
-                          model: _modelCtrl.text,
-                          newApiKey: _apiKeyCtrl.text.isEmpty
-                              ? null
-                              : _apiKeyCtrl.text,
-                        );
-                        _apiKeyCtrl.clear();
-                        _showMessage(c.t('settings.ai_saved'));
-                      },
-                      child: Text(c.t('settings.ai_save')),
+                  ),
+                  if (hostInfo != null) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: palette.elevatedSurface,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: palette.accentIndigo),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          SelectableText(
+                            c.t('sync.host_ready', <String, Object>{
+                              'address': hostInfo.primaryAddress,
+                              'pin': hostInfo.pin,
+                            }),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: palette.inkPrimary,
+                            ),
+                          ),
+                          if (hostInfo.bluetoothActive) ...<Widget>[
+                            const SizedBox(height: 4),
+                            Text(
+                              c.t('sync.bt_host_ready',
+                                  <String, Object>{'pin': hostInfo.pin}),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: palette.strokeOverlayMatch),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
+                  ],
+                  const SizedBox(height: 14),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        ButtonSegment<bool>(
+                          value: false,
+                          label: Text(c.t('sync.wifi_tab')),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('sync.bt_tab')),
+                        ),
+                      ],
+                      selected: <bool>{_useBluetoothSync},
+                      onSelectionChanged: (sel) {
+                        setState(() => _useBluetoothSync = sel.first);
+                        if (sel.first) {
+                          _refreshBluetoothDevices();
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  if (!_useBluetoothSync) ...<Widget>[
+                    TextField(
+                      controller: _syncAddrCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('sync.client_address'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () {
+                          _syncAddrCtrl.text =
+                              '127.0.0.1:${LocalSyncPayload.defaultPort}';
+                        },
+                        icon: const Icon(Icons.usb_rounded, size: 16),
+                        label: Text(c.t('sync.usb_preset')),
+                      ),
+                    ),
+                  ] else ...<Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            initialValue: _selectedBtAddress,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: c.t('sync.bt_paired_device'),
+                              border: const OutlineInputBorder(),
+                            ),
+                            selectedItemBuilder: (_) => _pairedDevices
+                                .map(
+                                  (d) => Text(
+                                    d.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
+                                .toList(),
+                            items: _pairedDevices
+                                .map(
+                                  (d) => DropdownMenuItem<String>(
+                                    value: d.address,
+                                    child: Text(
+                                      '${d.name} (${d.address})',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                            onChanged: (v) =>
+                                setState(() => _selectedBtAddress = v),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: _refreshBluetoothDevices,
+                          child: Text(c.t('sync.bt_refresh')),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                  TextField(
+                    controller: _syncPinCtrl,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    decoration: InputDecoration(
+                      labelText: c.t('sync.client_pin'),
+                      counterText: '',
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: _syncBusy ? null : _runLocalSync,
+                    icon: const Icon(Icons.sync_rounded, size: 18),
+                    label: Text(c.t('sync.now')),
                   ),
                 ],
               ),
@@ -1010,6 +1115,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onSelected: (_) => c.setTheme(id),
     );
   }
+}
+
+class _GroupHeading extends StatelessWidget {
+  const _GroupHeading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: context.palette.inkSecondary,
+          ),
+        ),
+      );
 }
 
 class _SectionCard extends StatelessWidget {

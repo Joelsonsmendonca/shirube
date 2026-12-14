@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 
 abstract interface class AudioService {
@@ -7,6 +9,8 @@ abstract interface class AudioService {
   Future<bool> playWordId(String wordId);
   Future<bool> playKanjiId(String kanjiId);
   Future<bool> playSentence(String audioId);
+  Future<bool> narrate(String id);
+  Future<void> stopNarration();
   Future<void> dispose();
 }
 
@@ -33,6 +37,10 @@ class NoopAudioService implements AudioService {
   @override
   Future<bool> playSentence(String audioId) async => true;
 
+  @override
+  Future<bool> narrate(String id) => playSentence(id);
+  @override
+  Future<void> stopNarration() async {}
   @override
   Future<void> dispose() async {}
 }
@@ -94,7 +102,49 @@ class OfflineAudioService implements AudioService {
   }
 
   @override
+  Future<void> stopNarration() async {
+    if (_cancel?.isCompleted == false) _cancel!.complete(false);
+    _cancel = null;
+    await _voice?.stop();
+  }
+
+  AudioPlayer? _voice;
+  Completer<bool>? _cancel;
+
+  @override
+  Future<bool> narrate(String id) async {
+    final voice = AudioPlayer();
+    final done = Completer<bool>();
+    _voice = voice;
+    _cancel = done;
+    final subscription = voice.onPlayerComplete.listen((_) {
+      if (!done.isCompleted) done.complete(true);
+    }, onError: (Object error) {
+      if (!done.isCompleted) done.complete(false);
+    });
+    try {
+      await voice.setSource(AssetSource('audio/sentence_$id.mp3'));
+      if (done.isCompleted) return false;
+      await voice.setPlaybackRate(_rate);
+      if (done.isCompleted) return false;
+      await voice.resume();
+      return await done.future
+          .timeout(const Duration(minutes: 2), onTimeout: () => false);
+    } on Exception {
+      return false;
+    } finally {
+      if (identical(_voice, voice)) {
+        _voice = null;
+        _cancel = null;
+      }
+      await subscription.cancel();
+      await voice.dispose();
+    }
+  }
+
+  @override
   Future<void> dispose() async {
+    await stopNarration();
     await _player?.dispose();
     _player = null;
   }

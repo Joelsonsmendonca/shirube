@@ -1,0 +1,23 @@
+{
+  "version": "0.5.3",
+  "notes": {
+    "pt-BR": [
+      "Novo modal de palavras nas leituras com furigana no cabeçalho, forma de dicionário e função da partícula.",
+      "Cada palavra agora traz 3 exemplos de uso com tradução, leitura e áudio offline.",
+      "Cartões de kanji exibem significado, radical, partes e leituras On/Kun.",
+      "Áudio ajustado para pronunciar formas flexionadas e combinações com partículas."
+    ],
+    "en": [
+      "Redesigned reading word sheet with ruby furigana in the header, dictionary form and particle role.",
+      "Every word now includes 3 distinct usage examples with translation, reading and offline audio.",
+      "Kanji cards now show meaning, radical, component parts and On/Kun readings.",
+      "Word audio now speaks inflected forms and word-plus-particle phrases accurately."
+    ],
+    "es": [
+      "Nuevo panel de palabras en las lecturas con furigana en el encabezado, forma de diccionario y función de la partícula.",
+      "Cada palabra ahora incluye 3 ejemplos de uso con traducción, lectura y audio sin conexión.",
+      "Las fichas de kanji muestran significado, radical, partes y lecturas On/Kun.",
+      "El audio ahora pronuncia correctamente formas flexionadas y combinaciones con partículas."
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:omusubi",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 10,
+    "minutes": 5,
+    "readingAge": {
+      "en": "Ages 5–6",
+      "pt-BR": "5 a 6 anos",
+      "es": "De 5 a 6 años"
+    },
+    "titles": {
+      "en": "The rolling rice ball",
+      "pt-BR": "O bolinho que rolou",
+      "es": "La bola de arroz que rodó"
+    },
+    "summary": {
+      "en": "A song comes from a hole in the hillside.",
+      "pt-BR": "Uma canção vem de um buraco na encosta.",
+      "es": "Una canción sale de un agujero en la ladera."
+    },
+    "beforeReading": [
+      "ja:word:omusubi",
+      "ja:word:ana",
+      "ja:word:nezumi",
+      "ja:word:uta"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "あさ、 おばあさん が おむすび を つくります。",
+            "translations": {
+              "pt-BR": "De manhã, a senhora prepara bolinhos de arroz.",
+              "en": "In the morning the old woman makes rice balls.",
+              "es": "Por la mañana la anciana prepara bolas de arroz."
+            },
+            "audio": "reading_omusubi_extra_1"
+          },
+          {
+            "text": "おじいさん は おむすび を ふたつ もって {山:やま} へ {行:い}きます。",
+            "translations": {
+              "pt-BR": "O senhor leva dois bolinhos para a montanha.",
+              "en": "The old man takes two rice balls up the mountain.",
+              "es": "El anciano lleva dos bolas de arroz a la montaña."
+            },
+            "audio": "reading_omusubi_extra_2"
+          },
+          {
+            "text": "おじいさん は {山:やま} で おむすび を たべます。",
+            "translations": {
+              "en": "An old man eats rice balls on a mountain.",
+              "pt-BR": "Um senhor come bolinhos de arroz na montanha.",
+              "es": "Un anciano come bolas de arroz en la montaña."
+            },
+            "audio": "reading_omusubi_1"
+          },
+          {
+            "text": "おむすび が ひとつ ころがります。",
+            "translations": {
+              "en": "One rice ball rolls away.",
+              "pt-BR": "Um bolinho sai rolando.",
+              "es": "Una bola sale rodando."
+            },
+            "audio": "reading_omusubi_2"
+          },
+          {
+            "text": "「まって、 まって！」",
+            "translations": {
+              "pt-BR": "“Espere, espere!”",
+              "en": "“Wait, wait!”",
+              "es": "«¡Espera, espera!»"
+            },
+            "audio": "reading_omusubi_extra_3"
+          },
+          {
+            "text": "おじいさん も いそいで はしります。",
+            "translations": {
+              "pt-BR": "O senhor sai correndo atrás dele.",
+              "en": "The old man runs after it.",
+              "es": "El anciano corre detrás."
+            },
+            "audio": "reading_omusubi_extra_4"
+          },
+          {
+            "text": "おむすび は あな に おちます。",
+            "translations": {
+              "en": "The rice ball falls into a hole.",
+              "pt-BR": "O bolinho cai num buraco.",
+              "es": "La bola cae en un agujero."
+            },
+            "audio": "reading_omusubi_3"
+          }
+        ],
+        "image": "assets/images/stories/omusubi_1.webp",
+        "alt": {
+          "en": "An old man chases a rice ball downhill.",
+          "pt-BR": "Um senhor corre atrás de um bolinho de arroz ladeira abaixo.",
+          "es": "Un anciano persigue una bola de arroz cuesta abajo."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "あな から うた が きこえます。",
+            "translations": {
+              "en": "A song drifts up from the hole.",
+              "pt-BR": "Ouve-se uma canção vindo do buraco.",
+              "es": "Se oye una canción que sale del agujero."
+            },
+            "audio": "reading_omusubi_4"
+          },
+          {
+            "text": "「おむすび、 ころりん。 おいしい、 おいしい！」",
+            "translations": {
+              "pt-BR": "“Rola, bolinho! Que delícia!”",
+              "en": "“Roll, little rice ball! How delicious!”",
+              "es": "«¡Rueda, bolita! ¡Qué rica!»"
+            },
+            "audio": "reading_omusubi_extra_5"
+          },
+          {
+            "text": "おじいさん は もう ひとつ おむすび を あな に いれます。",
+            "translations": {
+              "pt-BR": "O senhor põe o outro bolinho no buraco.",
+              "en": "The old man puts the other rice ball into the hole.",
+              "es": "El anciano mete la otra bola en el agujero."
+            },
+            "audio": "reading_omusubi_extra_6"
+          },
+          {
+            "text": "こんど は {大:おお}きい こえ が きこえます。",
+            "translations": {
+              "pt-BR": "Dessa vez ele ouve uma voz bem alta.",
+              "en": "This time he hears a loud voice.",
+              "es": "Esta vez oye una voz muy fuerte."
+            },
+            "audio": "reading_omusubi_extra_7"
+          },
+          {
+            "text": "「ありがとう！ いっしょに おどりましょう。」",
+            "translations": {
+              "pt-BR": "“Obrigado! Vamos dançar juntos!”",
+              "en": "“Thank you! Come dance with us!”",
+              "es": "«¡Gracias! Bailemos juntos»."
+            },
+            "audio": "reading_omusubi_extra_8"
+          },
+          {
+            "text": "ねずみ が うたいます。",
+            "translations": {
+              "en": "Mice are singing.",
+              "pt-BR": "Os camundongos estão cantando.",
+              "es": "Los ratones están cantando."
+            },
+            "audio": "reading_omusubi_5"
+          },
+          {
+            "text": "ねずみ の いえ は あな の なか に あります。",
+            "translations": {
+              "pt-BR": "A casa dos camundongos fica dentro do buraco.",
+              "en": "The mice live inside the hole.",
+              "es": "La casa de los ratones está en el agujero."
+            },
+            "audio": "reading_omusubi_extra_9"
+          },
+          {
+            "text": "おじいさん も いっしょに おどります。",
+            "translations": {
+              "en": "The old man joins in the dance.",
+              "pt-BR": "O senhor também entra na dança.",
+              "es": "El anciano también se une al baile."
+            },
+            "audio": "reading_omusubi_6"
+          },
+          {
+            "text": "ねずみ は おじいさん に ちいさい はこ を あげます。",
+            "translations": {
+              "en": "The mice give him a small box.",
+              "pt-BR": "Os camundongos dão uma caixinha ao senhor.",
+              "es": "Los ratones le dan una cajita al anciano."
+            },
+            "audio": "reading_omusubi_7"
+          },
+          {
+            "text": "いえ で おばあさん が はこ を あけます。",
+            "translations": {
+              "pt-BR": "Em casa, a senhora abre a caixinha.",
+              "en": "Back home, the old woman opens the box.",
+              "es": "En casa, la anciana abre la cajita."
+            },
+            "audio": "reading_omusubi_extra_10"
+          },
+          {
+            "text": "なか に おこめ が たくさん あります。",
+            "translations": {
+              "pt-BR": "Dentro há um monte de arroz.",
+              "en": "Inside is a great heap of rice.",
+              "es": "Dentro hay un montón de arroz."
+            },
+            "audio": "reading_omusubi_extra_11"
+          },
+          {
+            "text": "「あした も おむすび を つくりましょう。」",
+            "translations": {
+              "pt-BR": "“Amanhã vamos fazer mais bolinhos!”",
+              "en": "“Let’s make more rice balls tomorrow!”",
+              "es": "«¡Mañana haremos más bolas de arroz!»"
+            },
+            "audio": "reading_omusubi_extra_12"
+          }
+        ],
+        "image": "assets/images/stories/omusubi_2.webp",
+        "alt": {
+          "en": "Mice dance around a rice ball as the old man watches.",
+          "pt-BR": "Ratinhos dançam ao redor de um bolinho de arroz enquanto o senhor observa.",
+          "es": "Unos ratones bailan alrededor de una bola de arroz mientras el anciano mira."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:omusubi:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おじいさん は 山 で おむすび を たべます。",
+        "options": [
+          {
+            "en": "One rice ball rolls away.",
+            "pt-BR": "Um bolinho sai rolando.",
+            "es": "Una bola sale rodando."
+          },
+          {
+            "en": "An old man eats rice balls on a mountain.",
+            "pt-BR": "Um senhor come bolinhos de arroz na montanha.",
+            "es": "Un anciano come bolas de arroz en la montaña."
+          },
+          {
+            "en": "The rice ball falls into a hole.",
+            "pt-BR": "O bolinho cai num buraco.",
+            "es": "La bola cae en un agujero."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_omusubi_1",
+        "why": {
+          "en": "An old man eats rice balls on a mountain.",
+          "pt-BR": "Um senhor come bolinhos de arroz na montanha.",
+          "es": "Un anciano come bolas de arroz en la montaña."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:omusubi:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "あな から うた が きこえます。",
+        "options": [
+          {
+            "en": "Mice are singing.",
+            "pt-BR": "Os camundongos estão cantando.",
+            "es": "Los ratones están cantando."
+          },
+          {
+            "en": "The old man joins in the dance.",
+            "pt-BR": "O senhor também entra na dança.",
+            "es": "El anciano también se une al baile."
+          },
+          {
+            "en": "A song drifts up from the hole.",
+            "pt-BR": "Ouve-se uma canção vindo do buraco.",
+            "es": "Se oye una canción que sale del agujero."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_omusubi_4",
+        "why": {
+          "en": "A song drifts up from the hole.",
+          "pt-BR": "Ouve-se uma canção vindo do buraco.",
+          "es": "Se oye una canción que sale del agujero."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:omusubi:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ねずみ は おじいさん に ちいさい はこ を あげます。",
+        "options": [
+          {
+            "en": "The mice give him a small box.",
+            "pt-BR": "Os camundongos dão uma caixinha ao senhor.",
+            "es": "Los ratones le dan una cajita al anciano."
+          },
+          {
+            "en": "An old man eats rice balls on a mountain.",
+            "pt-BR": "Um senhor come bolinhos de arroz na montanha.",
+            "es": "Un anciano come bolas de arroz en la montaña."
+          },
+          {
+            "en": "One rice ball rolls away.",
+            "pt-BR": "Um bolinho sai rolando.",
+            "es": "Una bola sale rodando."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_omusubi_7",
+        "why": {
+          "en": "The mice give him a small box.",
+          "pt-BR": "Os camundongos dão uma caixinha ao senhor.",
+          "es": "Los ratones le dan una cajita al anciano."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "Two names",
+          "pt-BR": "Dois nomes",
+          "es": "Dos nombres"
+        },
+        "body": {
+          "en": "Omusubi is another name for onigiri, a ball of rice.",
+          "pt-BR": "Omusubi é outro nome para onigiri, um bolinho de arroz.",
+          "es": "Omusubi es otro nombre para onigiri, una bola de arroz."
+        },
+        "sourceUrl": "https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/",
+        "sourceLabel": "Japan Foundation, Sydney",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "A rolling sound",
+          "pt-BR": "Som de algo rolando",
+          "es": "El sonido de rodar"
+        },
+        "body": {
+          "en": "Kororin in the Japanese title evokes the rice ball tumbling along.",
+          "pt-BR": "Kororin, no título japonês, evoca o bolinho rolando.",
+          "es": "Kororin, en el título japonés, evoca la bola rodando."
+        },
+        "sourceUrl": "https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/",
+        "sourceLabel": "Japan Foundation, Sydney",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Japan Foundation, Sydney",
+      "sourceUrl": "https://classroomresources.sydney.jpf.go.jp/resources/play-omusubi-kororin/",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Siga o bolinho. Quando ele desaparece de vista, que som toma o lugar dele?",
+        "en": "Follow the rice ball. What sound takes its place when it disappears?",
+        "es": "Sigue la bola de arroz. ¿Qué sonido la sustituye al desaparecer?"
+      },
+      "appeal": {
+        "pt-BR": "O que começa como um almoço perdido vira um convite para dançar com os camundongos.",
+        "en": "A lost lunch turns into an invitation to dance with mice.",
+        "es": "Un almuerzo perdido se convierte en una invitación a bailar con los ratones."
+      },
+      "lesson": {
+        "pt-BR": "O senhor para para escutar e acaba entrando na dança. Que surpresa ele teria perdido se fosse embora?",
+        "en": "The man stops to listen and joins the dance. What would he have missed by walking away?",
+        "es": "El señor se detiene a escuchar y termina bailando. ¿Qué se habría perdido si se hubiera ido?"
+      },
+      "fact": {
+        "pt-BR": "うた é a canção. Em うたいます, você reencontra esses dois sons no verbo cantar.",
+        "en": "うた means song. You hear those same two sounds in うたいます, to sing.",
+        "es": "うた significa canción. Esos dos sonidos reaparecen en うたいます, cantar."
+      }
+    },
+    "nativeTitle": "おむすびころりん"
+  }
+}

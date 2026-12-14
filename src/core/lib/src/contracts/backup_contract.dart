@@ -7,6 +7,7 @@ import '../errors/domain_error.dart';
 import '../srs/civil_date.dart';
 import '../srs/fsrs.dart';
 import '../srs/review_log.dart';
+import '../srs/saved_words.dart';
 
 @immutable
 class ShirubeBackup {
@@ -19,6 +20,7 @@ class ShirubeBackup {
     List<String> masteredScripts = const <String>[],
     required Map<String, Map<String, String>> customMnemonics,
     required List<ReviewEvent> reviews,
+    List<SavedWordEntry> savedWords = const <SavedWordEntry>[],
   })  : unlockedBatchIds = List<String>.unmodifiable(unlockedBatchIds),
         completedBatchIds = List<String>.unmodifiable(completedBatchIds),
         masteredScripts = List<String>.unmodifiable(masteredScripts),
@@ -30,9 +32,10 @@ class ShirubeBackup {
             ),
           ),
         ),
-        reviews = List<ReviewEvent>.unmodifiable(reviews);
+        reviews = List<ReviewEvent>.unmodifiable(reviews),
+        savedWords = List<SavedWordEntry>.unmodifiable(savedWords);
 
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   final int schemaVersion;
   final DateTime exportedAtUtc;
@@ -42,6 +45,7 @@ class ShirubeBackup {
   final List<String> masteredScripts;
   final Map<String, Map<String, String>> customMnemonics;
   final List<ReviewEvent> reviews;
+  final List<SavedWordEntry> savedWords;
 
   /// Reconstructs completed batches for schema v1 backups that only persisted
   /// `unlockedBatchIds` and `reviews`: completing batch `i` unlocked `i + 1`,
@@ -76,12 +80,26 @@ class ShirubeBackup {
         masteredScripts: masteredScripts,
         customMnemonics: customMnemonics,
         reviews: reviews,
+        savedWords: savedWords,
       );
 }
 
 /// Strict serializer/deserializer for offline backups.
 /// Rejects unknown keys, malformed fields, and unsupported schema versions before any DB write.
 class BackupCodec {
+  static void validateKnownSavedWords(
+    ShirubeBackup backup,
+    Set<String> knownWordIds,
+  ) {
+    for (final saved in backup.savedWords) {
+      if (!knownWordIds.contains(saved.wordId)) {
+        throw DomainError('BACKUP_INVALID_FIELD', <String, Object?>{
+          'field': 'savedWords.wordId',
+        });
+      }
+    }
+  }
+
   static const Set<String> _allowedRootKeys = <String>{
     'schemaVersion',
     'exportedAtUtc',
@@ -91,6 +109,7 @@ class BackupCodec {
     'masteredScripts',
     'customMnemonics',
     'reviews',
+    'savedWords',
   };
 
   static const Set<String> _allowedReviewKeys = <String>{
@@ -112,6 +131,8 @@ class BackupCodec {
       'masteredScripts': backup.masteredScripts,
       'customMnemonics': backup.customMnemonics,
       'reviews': backup.reviews.map((e) => e.toJson()).toList(),
+      if (backup.schemaVersion >= 3)
+        'savedWords': backup.savedWords.map((e) => e.toJson()).toList(),
     });
   }
 
@@ -217,6 +238,26 @@ class BackupCodec {
       reviews.add(_parseReview(item));
     }
 
+    final savedRaw = parsed['savedWords'];
+    final savedWords = <SavedWordEntry>[];
+    if (version == 3 && savedRaw is! List<Object?>) {
+      throw const DomainError(
+          'BACKUP_INVALID_FIELD', <String, Object?>{'field': 'savedWords'});
+    }
+    if (savedRaw != null) {
+      if (version < 3 || savedRaw is! List<Object?>) {
+        throw const DomainError(
+            'BACKUP_INVALID_FIELD', <String, Object?>{'field': 'savedWords'});
+      }
+      for (final item in savedRaw) {
+        savedWords.add(SavedWordEntry.parseJson(
+          item,
+          unknownFieldCode: 'BACKUP_UNKNOWN_FIELD',
+          invalidFieldCode: 'BACKUP_INVALID_FIELD',
+        ));
+      }
+    }
+
     return ShirubeBackup(
       schemaVersion: version,
       exportedAtUtc: exportedAt.toUtc(),
@@ -226,6 +267,7 @@ class BackupCodec {
       masteredScripts: masteredScripts,
       customMnemonics: customMnemonics,
       reviews: reviews,
+      savedWords: savedWords,
     );
   }
 

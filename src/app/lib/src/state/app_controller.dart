@@ -13,6 +13,7 @@ import '../services/local_sync_service.dart';
 import '../services/mcp_command.dart';
 import '../services/notification_service.dart';
 import '../services/platform_widget_service.dart';
+import '../services/voice_recorder.dart';
 import '../theme/shirube_theme.dart';
 
 class AppController extends ChangeNotifier {
@@ -27,6 +28,7 @@ class AppController extends ChangeNotifier {
     AnkiBridgeService? ankiBridge,
     PlatformWidgetService? widgetService,
     ExternalLinkService? links,
+    VoiceRecorder? voiceRecorder,
     DateTime Function()? clock,
     String? Function(String? databasePath)? resolveMcpCommand,
     bool? selfUpdateEnabled,
@@ -34,6 +36,7 @@ class AppController extends ChangeNotifier {
         _resolveMcpCommand = resolveMcpCommand ?? _installedMcpCommand,
         _selfUpdateEnabled = selfUpdateEnabled ?? !selfUpdateDisabled,
         _links = links ?? ExternalLinkService(),
+        voiceRecorder = voiceRecorder ?? NoopVoiceRecorder(),
         _audio = audio,
         _reminders = reminders,
         _vault = vault,
@@ -55,6 +58,8 @@ class AppController extends ChangeNotifier {
   final PlatformWidgetService _widgetService;
   final DateTime Function() _clock;
 
+  final VoiceRecorder voiceRecorder;
+
   final StudyCatalog catalog;
   final LocaleRegistry locales;
   final FsrsEngine fsrs = FsrsEngine();
@@ -66,10 +71,56 @@ class AppController extends ChangeNotifier {
   ShirubeThemeId _themeId = ShirubeThemeId.sumiOled;
   bool _followSystemTheme = false;
   bool _stylusOnly = false;
+  bool _onboardingDone = false;
   bool _leftHanded = false;
+  FuriganaMode _furigana = FuriganaMode.all;
+  int _readerSize = 1;
+  bool? _readerRomaji;
+  FuriganaMode get furigana => _furigana;
+  int get readerSize => _readerSize;
+  bool get hiraganaComplete => progress.studyPath.stages
+      .firstWhere((s) => s.kind == StudyStageKind.hiragana)
+      .completed;
+  bool get readerRomaji => _readerRomaji ?? !hiraganaComplete;
+  Map<String, int> _readerScenes = {};
+  int sceneFor(GrammarLesson lesson) {
+    final scene = _readerScenes[lesson.id] ?? 0;
+    return scene >= 0 && scene < lesson.scenes.length ? scene : 0;
+  }
+
+  Future<void> rememberScene(GrammarLesson lesson, int scene) async {
+    if (sceneFor(lesson) == scene) return;
+    await _store.savePref('scene.${lesson.id}', scene.toString());
+    _readerScenes[lesson.id] = scene;
+    notifyListeners();
+  }
+
+  Future<void> setFurigana(FuriganaMode mode) async {
+    await _store.savePref('furigana', mode.name);
+    _furigana = mode;
+    notifyListeners();
+  }
+
+  Future<void> setReaderSize(int size) async {
+    final value = size.clamp(0, 3);
+    await _store.savePref('readerSize', value.toString());
+    _readerSize = value;
+    notifyListeners();
+  }
+
+  Future<void> setReaderRomaji(bool value) async {
+    await _store.savePref('readerRomaji', value.toString());
+    _readerRomaji = value;
+    notifyListeners();
+  }
+
+  Future<bool> narrate(String id) => _audio.narrate(id);
+  Future<void> stopNarration() => _audio.stopNarration();
+
   bool _audioSlow = false;
   Set<String> _masteredScripts = const <String>{};
   List<SavedNotebookPage> _savedNotebookPages = const <SavedNotebookPage>[];
+  List<Object?> _unreadableNotebookEntries = const <Object?>[];
 
   bool _reminderEnabled = false;
   int _reminderHour = 20;
@@ -93,6 +144,8 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> openNoteSource(CulturalNote note) => _links.open(note.sourceUrl);
+
   Future<void> openPlaylist() async {
     final url = playlistUrl;
     if (url == null) return;
@@ -106,6 +159,7 @@ class AppController extends ChangeNotifier {
     unlockedBatchIds: const <String>{'ja:hiragana:row_a'},
   );
   List<ReviewEvent> _reviews = const <ReviewEvent>[];
+  List<SavedWordEntry> _savedWords = const <SavedWordEntry>[];
   Map<String, FsrsCard> _cards = const <String, FsrsCard>{};
   List<CustomMnemonicEntry> _customMnemonics = const <CustomMnemonicEntry>[];
   Set<String> _exportedAnkiIds = const <String>{};
@@ -114,6 +168,21 @@ class AppController extends ChangeNotifier {
   LocalSyncHostInfo? _syncHostInfo;
 
   bool get isLoaded => _loaded;
+
+  /// An update must never show the first-run flow to someone who already
+  /// studies, so existing progress counts as having done it.
+  bool get needsOnboarding =>
+      _loaded &&
+      !_onboardingDone &&
+      _reviews.isEmpty &&
+      _batchProgress.completedBatchIds.isEmpty;
+
+  Future<void> completeOnboarding() async {
+    _onboardingDone = true;
+    await _store.savePref('onboardingDone', 'true');
+    notifyListeners();
+  }
+
   String get uiLocale => _uiLocale;
   ShirubeThemeId get themeId => _themeId;
   bool get followSystemTheme => _followSystemTheme;
@@ -123,6 +192,8 @@ class AppController extends ChangeNotifier {
   double get audioPlaybackRate => _audioSlow ? 0.75 : 1.0;
   Set<String> get masteredScripts => _masteredScripts;
   List<SavedNotebookPage> get savedNotebookPages => _savedNotebookPages;
+  int get unreadableNotebookCount => _unreadableNotebookEntries.length;
+  List<SavedWordEntry> get savedWords => _savedWords;
   bool isScriptMastered(String script) => _masteredScripts.contains(script);
   bool get reminderEnabled => _reminderEnabled;
   int get reminderHour => _reminderHour;
@@ -158,6 +229,10 @@ class AppController extends ChangeNotifier {
   String t(String key,
           [Map<String, Object> params = const <String, Object>{}]) =>
       locales.t(_uiLocale, key, params);
+
+  String streakLabel(int days) => t(
+      days == 1 ? 'home.streak_day' : 'home.streak_days',
+      <String, Object>{'days': days});
 
   String errorText(String code) => locales.errorMessage(_uiLocale, code);
 
@@ -208,9 +283,13 @@ class AppController extends ChangeNotifier {
         batchesPerDay: _batchesPerDay,
         writingOnly: _writingOnly,
         masteredScripts: _masteredScripts,
+        savedWords: _savedWords,
       );
 
   StreakSummary get streak => progress.streak;
+
+  StudyActivity get studyActivity =>
+      StudyActivity.compute(reviews: _reviews, today: todayLocal);
 
   int get dueReviewCount => progress.reviewPlan.dueCount;
 
@@ -225,7 +304,8 @@ class AppController extends ChangeNotifier {
       learnedItems: p.learnedItems,
       cards: _cards,
       reviews: _reviews,
-      words: content.words,
+      words: p.reviewWords,
+      savedWords: _savedWords,
       lessons: <GrammarLesson>[...content.lessons, ...content.writingLessons],
       today: todayLocal,
       writingOnly: _writingOnly && filter == ReviewCategoryFilter.all,
@@ -235,12 +315,36 @@ class AppController extends ChangeNotifier {
     ).tasks;
   }
 
+  /// About five minutes of reviews at the pace of one writing task every
+  /// thirty seconds.
+  static const int shortSessionTasks = 10;
+
+  List<ReviewTask> shortSessionReviewTasks() =>
+      reviewTasks.take(shortSessionTasks).toList();
+
+  List<ReviewTask> recentMistakeTasks({int limit = 10}) {
+    final learned = <String, StudyItem>{
+      for (final item in progress.learnedItems) item.id: item,
+    };
+    // Word and grammar reviews are logged under their own ids and have no
+    // writing task, so only characters can be practised from this list.
+    return <ReviewTask>[
+      for (final id in RecentMistakes.itemIds(
+        reviews: _reviews,
+        today: todayLocal,
+        limit: limit,
+      ))
+        if (learned.containsKey(id)) WritingTask(learned[id]!, due: false),
+    ];
+  }
+
   List<ReviewTask> weakPointReviewTasks({int limit = 8}) {
     final p = progress;
     return ReviewPlan.weakPoints(
       learnedItems: p.learnedItems,
       cards: _cards,
-      words: content.words,
+      words: p.reviewWords,
+      savedWords: _savedWords,
       distractorPool: catalog.items,
       includeRecognition: !_writingOnly,
       limit: limit,
@@ -368,6 +472,47 @@ class AppController extends ChangeNotifier {
           itemId: word.id,
           rating: correct ? FsrsRating.good : FsrsRating.again);
 
+  Future<void> saveWord(WordEntry word, {String? sourceReadingId}) async {
+    final existing = _savedWords.where((entry) => entry.wordId == word.id);
+    if (existing.isNotEmpty && !existing.first.removed) return;
+    final now = _clock();
+    final entry = SavedWordEntry(
+      wordId: word.id,
+      savedLocalDate: CivilDate.fromLocalDateTime(now),
+      updatedAtUtc: now.toUtc(),
+      sourceReadingId: sourceReadingId,
+    );
+    await _store.saveSavedWord(entry);
+    _savedWords = <SavedWordEntry>[
+      for (final saved in _savedWords)
+        if (saved.wordId != word.id) saved,
+      entry,
+    ];
+    notifyListeners();
+  }
+
+  Future<void> removeSavedWord(String wordId) async {
+    final index = _savedWords.indexWhere(
+      (entry) => entry.wordId == wordId && !entry.removed,
+    );
+    if (index == -1) return;
+    final current = _savedWords[index];
+    final entry = SavedWordEntry(
+      wordId: current.wordId,
+      savedLocalDate: current.savedLocalDate,
+      updatedAtUtc: _clock().toUtc(),
+      removed: true,
+      sourceReadingId: current.sourceReadingId,
+    );
+    await _store.saveSavedWord(entry);
+    _savedWords = <SavedWordEntry>[
+      for (final saved in _savedWords)
+        if (saved.wordId != wordId) saved,
+      entry,
+    ];
+    notifyListeners();
+  }
+
   Future<void> recordWordPracticeCompleted(
     WordEntry word, {
     required bool hadMistake,
@@ -420,7 +565,7 @@ class AppController extends ChangeNotifier {
       alreadyExportedIds: _exportedAnkiIds,
     );
     final wordNotes = AnkiExportCodec.buildNotesForWords(
-      words: unlockedMiniWords,
+      words: progress.exportableWords,
       locale: _uiLocale,
       alreadyExportedIds: _exportedAnkiIds,
     );
@@ -428,7 +573,7 @@ class AppController extends ChangeNotifier {
   }
 
   int get totalExportableAnkiCount =>
-      learnedStudyItems.length + unlockedMiniWords.length;
+      learnedStudyItems.length + progress.exportableWords.length;
 
   Set<String> get knownSymbols => progress.knownSymbols;
 
@@ -466,17 +611,26 @@ class AppController extends ChangeNotifier {
       completedBatchIds: state.completedBatchIds,
     );
     _customMnemonics = state.customMnemonics;
+    _savedWords = state.savedWords;
     _exportedAnkiIds = state.exportedAnkiIds;
     _lastUpdateCheckOn = _parseStoredDate(state.lastUpdateCheckOn);
     _playlist = _parseStoredPlaylist(state.playlistUrl);
     _batchesPerDay = (state.batchesPerDay ?? 1).clamp(1, 3);
     _writingOnly = state.writingOnly;
     _leftHanded = state.leftHanded;
+    _furigana = state.furigana;
+    _readerScenes = state.readerScenes;
+    _readerSize = state.readerSize;
+    _readerRomaji = state.readerRomaji;
     _audioSlow = state.audioSlow;
     await _audio.setPlaybackRate(audioPlaybackRate);
     _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
+    _stylusOnly = state.stylusOnly;
+    _onboardingDone = state.onboardingDone;
     _savedNotebookPages =
         List<SavedNotebookPage>.unmodifiable(state.savedNotebookPages);
+    _unreadableNotebookEntries =
+        List<Object?>.unmodifiable(state.unreadableNotebookEntries);
     _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
@@ -490,7 +644,7 @@ class AppController extends ChangeNotifier {
       provider: provider,
       endpointUrl: state.aiEndpoint,
       model: state.aiModel,
-      timeout: const Duration(seconds: 15),
+      timeout: _aiTimeout(provider),
       hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
     );
 
@@ -556,9 +710,10 @@ class AppController extends ChangeNotifier {
 
   bool get kanjiOpen => progress.kanjiOpen;
 
-  void setStylusOnly(bool value) {
+  Future<void> setStylusOnly(bool value) async {
     if (_stylusOnly == value) return;
     _stylusOnly = value;
+    await _store.savePref('stylusOnly', value.toString());
     notifyListeners();
   }
 
@@ -607,7 +762,10 @@ class AppController extends ChangeNotifier {
     _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
     await _store.savePref(
       'savedNotebookPages',
-      SavedNotebookPage.encodeList(updated),
+      SavedNotebookPage.encodeList(
+        updated,
+        unreadable: _unreadableNotebookEntries,
+      ),
     );
     notifyListeners();
     return page;
@@ -618,7 +776,10 @@ class AppController extends ChangeNotifier {
     _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
     await _store.savePref(
       'savedNotebookPages',
-      SavedNotebookPage.encodeList(updated),
+      SavedNotebookPage.encodeList(
+        updated,
+        unreadable: _unreadableNotebookEntries,
+      ),
     );
     notifyListeners();
   }
@@ -742,6 +903,7 @@ class AppController extends ChangeNotifier {
       completedBatchIds: _batchProgress.completedBatchIds.toList(),
       reviews: _reviews,
       customMnemonics: _customMnemonics,
+      savedWords: _savedWords,
     );
   }
 
@@ -813,12 +975,17 @@ class AppController extends ChangeNotifier {
       masteredScripts: _masteredScripts.toList(),
       customMnemonics: mnemonicsMap,
       reviews: _reviews,
+      savedWords: _savedWords,
     );
     return encodePrettyBackup(backup);
   }
 
   Future<void> importBackupJson(String rawJson) async {
     var validated = BackupCodec.decode(rawJson);
+    BackupCodec.validateKnownSavedWords(
+      validated,
+      content.allWords.map((word) => word.id).toSet(),
+    );
     if (validated.schemaVersion == 1 && validated.completedBatchIds.isEmpty) {
       validated = validated.withCompletedBatchIds(
         validated.inferLegacyCompletedBatchIds(catalog),
@@ -916,7 +1083,7 @@ class AppController extends ChangeNotifier {
               customMnemonics: _customMnemonicMapForLocale(),
             ),
             ...AnkiExportCodec.buildNotesForWords(
-              words: unlockedMiniWords,
+              words: progress.exportableWords,
               locale: _uiLocale,
             ),
           ];
@@ -932,7 +1099,7 @@ class AppController extends ChangeNotifier {
     await _widgetService.updateHomeWidget(
       streakDays: days,
       dueCount: due,
-      streakLabel: t('home.streak_days', <String, Object>{'days': days}),
+      streakLabel: streakLabel(days),
       dueLabel: due > 0
           ? t('study.due_summary', <String, Object>{'count': due})
           : t('review.all_caught_up'),
@@ -959,7 +1126,7 @@ class AppController extends ChangeNotifier {
       provider: provider,
       endpointUrl: endpointUrl.trim(),
       model: model.trim(),
-      timeout: const Duration(seconds: 15),
+      timeout: _aiTimeout(provider),
       hasStoredApiKey: storedKey != null && storedKey.isNotEmpty,
     );
     notifyListeners();
@@ -973,12 +1140,49 @@ class AppController extends ChangeNotifier {
       uiLocale: _uiLocale,
       targetLanguage: 'ja',
       userQuestion: question,
+      lessonContext: _aiLessonContext(currentLessonId),
       knownSymbols: knownSymbols,
       weakItemIds: weakItemIds,
       currentLessonId: currentLessonId,
     );
     final client = ByokAiTutorHttpClient(config: _aiConfig, vault: _vault);
     return client.ask(request);
+  }
+
+  Duration _aiTimeout(AiProviderKind provider) =>
+      provider == AiProviderKind.ollama
+          ? const Duration(seconds: 90)
+          : const Duration(seconds: 15);
+
+  String _aiLessonContext(String? lessonId) {
+    if (lessonId == null) return '';
+    final lessons = <GrammarLesson>[
+      ...content.lessons,
+      ...content.writingLessons,
+      ...content.readings,
+    ];
+    GrammarLesson? lesson;
+    for (final candidate in lessons) {
+      if (candidate.id == lessonId) {
+        lesson = candidate;
+        break;
+      }
+    }
+    if (lesson == null) return '';
+
+    final parts = <String>[
+      'Title: ${lesson.titleFor(_uiLocale)}',
+      if (lesson.summaryFor(_uiLocale) case final summary?) 'Summary: $summary',
+      for (final step in lesson.steps)
+        if (step.bodyFor(_uiLocale).isNotEmpty)
+          'Teaching point: ${step.bodyFor(_uiLocale)}${step.pattern == null ? '' : ' Pattern: ${step.pattern}'}',
+      for (final example in lesson.examples.take(12))
+        'Example: ${example.sentence} — ${example.translationFor(_uiLocale)}',
+      for (final scene in lesson.scenes)
+        for (final line in scene.lines.take(12))
+          'Story line: ${line.sentence} — ${line.translationFor(_uiLocale)}',
+    ];
+    return parts.join('\n');
   }
 
   @override

@@ -8,9 +8,11 @@ import 'package:shirube_core/shirube_core.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
+import '../widgets/exercise_feedback.dart';
 import '../widgets/exercise_view.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
+import '../widgets/pronunciation_sheet.dart';
 import '../widgets/word_drill_view.dart';
 import 'confusable_pairs_screen.dart';
 
@@ -455,6 +457,7 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
             appBar: AppBar(
               toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
               leading: IconButton(
+                tooltip: c.t('common.back'),
                 icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: _requestExit,
               ),
@@ -629,7 +632,9 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                     symbol: task.item.symbol,
                                     size: 132,
                                   ),
-                                if (_visualHintVisible && _glyph != null)
+                                if (_visualHintVisible &&
+                                    _glyph != null &&
+                                    !hasIllustration)
                                   KanjiVgGlyphView(
                                     glyph: _glyph,
                                     fallbackSymbol: task.item.symbol,
@@ -670,15 +675,16 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                               ),
                               const SizedBox(height: 8),
                             ],
-                            Text(
-                              c.mnemonicForItem(task.item),
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                height: 1.42,
-                                color: palette.inkPrimary,
+                            if (!hasIllustration)
+                              Text(
+                                c.mnemonicForItem(task.item),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.42,
+                                  color: palette.inkPrimary,
+                                ),
                               ),
-                            ),
                           ],
                           if (!_recognitionConfirmed) ...<Widget>[
                             const SizedBox(height: 8),
@@ -936,6 +942,11 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
           icon: const Icon(Icons.volume_up_rounded, size: 18),
           label: Text(item.reading),
         ),
+        IconButton(
+          tooltip: c.t('pronunciation.open'),
+          onPressed: () => showPronunciationSheet(context, c, item),
+          icon: const Icon(Icons.mic_none_rounded, size: 20),
+        ),
       ],
     );
 
@@ -1175,32 +1186,21 @@ class _ReviewSessionScreenState extends State<ReviewSessionScreen> {
                                     SizedBox(
                                       width: 96,
                                       height: 96,
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: <Widget>[
-                                          MnemonicVisualOverlay(
-                                            symbol: item.symbol,
-                                            size: 92,
-                                          ),
-                                          KanjiVgGlyphView(
-                                            glyph: _glyph,
-                                            fallbackSymbol: item.symbol,
-                                            size: 92,
-                                          ),
-                                        ],
+                                      child: MnemonicVisualOverlay(
+                                        symbol: item.symbol,
+                                        size: 92,
                                       ),
                                     ),
-                                    const SizedBox(height: 6),
-                                  ],
-                                  Text(
-                                    c.mnemonicForItem(item),
-                                    textAlign: TextAlign.center,
-                                    style: TextStyle(
-                                      fontSize: 13.5,
-                                      height: 1.4,
-                                      color: palette.inkPrimary,
+                                  ] else
+                                    Text(
+                                      c.mnemonicForItem(item),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 13.5,
+                                        height: 1.4,
+                                        color: palette.inkPrimary,
+                                      ),
                                     ),
-                                  ),
                                 ],
                               ),
                             ),

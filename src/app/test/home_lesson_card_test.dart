@@ -21,6 +21,7 @@ void main() {
       clock: () => DateTime(2026, 12, 5, 10),
     );
     await c.initialize();
+    await c.completeOnboarding();
     addTearDown(c.dispose);
     await tester.pumpWidget(ShirubeApp(controller: c));
     await tester.pumpAndSettle();

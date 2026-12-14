@@ -80,19 +80,51 @@ class SavedNotebookPage {
     );
   }
 
-  static List<SavedNotebookPage> decodeList(String? raw) {
-    if (raw == null || raw.trim().isEmpty) return const <SavedNotebookPage>[];
+  /// Pages this version cannot read are kept verbatim in [unreadable] and
+  /// written back on every save: dropping them would erase a newer version's
+  /// pages or a half-written file the user may still recover.
+  static SavedNotebookPages decode(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const SavedNotebookPages();
+    final Object? decoded;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! List<Object?>) return const <SavedNotebookPage>[];
-      return decoded.map(tryFromJson).whereType<SavedNotebookPage>().toList();
-    } on Object {
-      return const <SavedNotebookPage>[];
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      return SavedNotebookPages(unreadable: <Object?>[_wrapCorrupt(raw)]);
     }
+    if (decoded is! List<Object?>) {
+      return SavedNotebookPages(unreadable: <Object?>[_wrapCorrupt(raw)]);
+    }
+    final pages = <SavedNotebookPage>[];
+    final unreadable = <Object?>[];
+    for (final entry in decoded) {
+      final page = tryFromJson(entry);
+      if (page == null) {
+        unreadable.add(entry);
+      } else {
+        pages.add(page);
+      }
+    }
+    return SavedNotebookPages(pages: pages, unreadable: unreadable);
   }
 
-  static String encodeList(List<SavedNotebookPage> pages) =>
-      jsonEncode(pages.map((p) => p.toJson()).toList());
+  static Map<String, Object?> _wrapCorrupt(String raw) =>
+      <String, Object?>{'unreadableRaw': raw};
+
+  static String encodeList(
+    List<SavedNotebookPage> pages, {
+    List<Object?> unreadable = const <Object?>[],
+  }) =>
+      jsonEncode(<Object?>[...pages.map((p) => p.toJson()), ...unreadable]);
+}
+
+class SavedNotebookPages {
+  const SavedNotebookPages({
+    this.pages = const <SavedNotebookPage>[],
+    this.unreadable = const <Object?>[],
+  });
+
+  final List<SavedNotebookPage> pages;
+  final List<Object?> unreadable;
 }
 
 /// Persisted offline snapshot read on startup.
@@ -117,9 +149,17 @@ class PersistedAppState {
     this.batchesPerDay,
     this.writingOnly = false,
     this.leftHanded = false,
+    this.stylusOnly = false,
+    this.onboardingDone = false,
+    this.furigana = FuriganaMode.all,
+    this.readerScenes = const <String, int>{},
+    this.readerSize = 1,
+    this.readerRomaji,
     this.audioSlow = false,
     this.masteredScripts = const <String>{},
     this.savedNotebookPages = const <SavedNotebookPage>[],
+    this.unreadableNotebookEntries = const <Object?>[],
+    this.savedWords = const <SavedWordEntry>[],
   });
 
   final String uiLocale;
@@ -141,9 +181,17 @@ class PersistedAppState {
   final int? batchesPerDay;
   final bool writingOnly;
   final bool leftHanded;
+  final bool stylusOnly;
+  final bool onboardingDone;
+  final FuriganaMode furigana;
+  final Map<String, int> readerScenes;
+  final int readerSize;
+  final bool? readerRomaji;
   final bool audioSlow;
   final Set<String> masteredScripts;
   final List<SavedNotebookPage> savedNotebookPages;
+  final List<Object?> unreadableNotebookEntries;
+  final List<SavedWordEntry> savedWords;
 }
 
 abstract interface class LocalStore {
@@ -155,6 +203,7 @@ abstract interface class LocalStore {
   Future<void> deleteReview(String reviewId);
   Future<void> saveUnlockedBatches(Set<String> unlocked, Set<String> completed);
   Future<void> saveCustomMnemonic(CustomMnemonicEntry entry);
+  Future<void> saveSavedWord(SavedWordEntry entry);
   Future<void> savePref(String key, String value);
   Future<void> replaceFromBackup(ShirubeBackup backup);
   Future<void> applyMergedSync(LocalSyncPayload merged);
@@ -164,6 +213,12 @@ abstract interface class LocalStore {
     DateTime exportedAtUtc,
   );
 }
+
+Map<String, int> _readerScenes(Map<String, String> prefs) => {
+      for (final e in prefs.entries)
+        if (e.key.startsWith('scene.'))
+          e.key.substring(6): int.tryParse(e.value) ?? 0,
+    };
 
 Set<String> _decodeCsvSet(String? raw) {
   if (raw == null || raw.trim().isEmpty) return const <String>{};
@@ -181,9 +236,11 @@ class MemoryLocalStore implements LocalStore {
   final Map<String, CustomMnemonicEntry> _mnemonics =
       <String, CustomMnemonicEntry>{};
   final Set<String> _exportedAnkiIds = <String>{};
+  final Map<String, SavedWordEntry> _savedWords = <String, SavedWordEntry>{};
 
   @override
   Future<PersistedAppState> loadState() async {
+    final notebook = SavedNotebookPage.decode(_prefs['savedNotebookPages']);
     return PersistedAppState(
       uiLocale: _prefs['uiLocale'] ?? 'pt-BR',
       themeName: _prefs['themeName'] ?? 'sumiOled',
@@ -204,10 +261,17 @@ class MemoryLocalStore implements LocalStore {
       batchesPerDay: int.tryParse(_prefs['batchesPerDay'] ?? ''),
       writingOnly: _prefs['reviewWritingOnly'] == 'true',
       leftHanded: _prefs['leftHanded'] == 'true',
+      stylusOnly: _prefs['stylusOnly'] == 'true',
+      onboardingDone: _prefs['onboardingDone'] == 'true',
+      readerScenes: _readerScenes(_prefs),
+      furigana: FuriganaMode.parse(_prefs['furigana']),
+      readerSize: (int.tryParse(_prefs['readerSize'] ?? '') ?? 1).clamp(0, 3),
+      readerRomaji: bool.tryParse(_prefs['readerRomaji'] ?? ''),
       audioSlow: _prefs['audioSlow'] == 'true',
       masteredScripts: _decodeCsvSet(_prefs['masteredScripts']),
-      savedNotebookPages:
-          SavedNotebookPage.decodeList(_prefs['savedNotebookPages']),
+      savedNotebookPages: notebook.pages,
+      unreadableNotebookEntries: notebook.unreadable,
+      savedWords: _savedWords.values.toList(),
     );
   }
 
@@ -234,6 +298,11 @@ class MemoryLocalStore implements LocalStore {
   }
 
   @override
+  Future<void> saveSavedWord(SavedWordEntry entry) async {
+    _savedWords[entry.wordId] = entry;
+  }
+
+  @override
   Future<void> savePref(String key, String value) async {
     _prefs[key] = value;
   }
@@ -244,6 +313,9 @@ class MemoryLocalStore implements LocalStore {
       ..clear()
       ..addEntries(backup.reviews
           .map((e) => MapEntry<String, ReviewEvent>(e.reviewId, e)));
+    _savedWords
+      ..clear()
+      ..addEntries(backup.savedWords.map((e) => MapEntry(e.wordId, e)));
     _completed = backup.completedBatchIds.toSet();
     _unlocked = <String>{...backup.unlockedBatchIds, ..._completed};
     if (_unlocked.isEmpty) {
@@ -268,6 +340,13 @@ class MemoryLocalStore implements LocalStore {
   Future<void> applyMergedSync(LocalSyncPayload merged) async {
     for (final review in merged.reviews) {
       _reviews.putIfAbsent(review.reviewId, () => review);
+    }
+    for (final entry in merged.savedWords) {
+      final existing = _savedWords[entry.wordId];
+      if (existing == null ||
+          SavedWordEntry.compareForMerge(entry, existing) > 0) {
+        _savedWords[entry.wordId] = entry;
+      }
     }
     _unlocked = <String>{..._unlocked, ...merged.unlockedBatchIds};
     _completed = <String>{..._completed, ...merged.completedBatchIds};
@@ -294,6 +373,23 @@ class SqliteLocalStore implements LocalStore {
   @override
   final String databasePath;
 
+  static Future<List<SavedWordEntry>> _readSavedWords(
+      DatabaseExecutor db) async {
+    final savedRows = await db.query('saved_words');
+
+    return <SavedWordEntry>[
+      for (final row in savedRows)
+        SavedWordEntry(
+          wordId: row['word_id']! as String,
+          savedLocalDate: CivilDate.parse(row['saved_local_date']! as String),
+          updatedAtUtc:
+              DateTime.parse(row['updated_at_utc']! as String).toUtc(),
+          removed: (row['removed']! as int) == 1,
+          sourceReadingId: row['source_reading_id'] as String?,
+        ),
+    ];
+  }
+
   static Future<LocalStore> open({String? overridePath}) async {
     if (kIsWeb) {
       return MemoryLocalStore();
@@ -315,7 +411,7 @@ class SqliteLocalStore implements LocalStore {
     final db = await databaseFactory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 3,
+        version: 4,
         onCreate: (database, version) async {
           await database.execute('''
             CREATE TABLE reviews (
@@ -355,6 +451,15 @@ class SqliteLocalStore implements LocalStore {
               target TEXT NOT NULL
             )
           ''');
+          await database.execute('''
+            CREATE TABLE saved_words (
+              word_id TEXT PRIMARY KEY,
+              saved_local_date TEXT NOT NULL,
+              updated_at_utc TEXT NOT NULL,
+              removed INTEGER NOT NULL DEFAULT 0,
+              source_reading_id TEXT
+            )
+          ''');
           await database.insert('batch_progress', <String, Object?>{
             'batch_id': 'ja:hiragana:row_a',
             'completed': 0,
@@ -373,6 +478,17 @@ class SqliteLocalStore implements LocalStore {
                 item_id TEXT PRIMARY KEY,
                 exported_at_utc TEXT NOT NULL,
                 target TEXT NOT NULL
+              )
+            ''');
+          }
+          if (oldVersion < 4) {
+            await database.execute('''
+              CREATE TABLE saved_words (
+                word_id TEXT PRIMARY KEY,
+                saved_local_date TEXT NOT NULL,
+                updated_at_utc TEXT NOT NULL,
+                removed INTEGER NOT NULL DEFAULT 0,
+                source_reading_id TEXT
               )
             ''');
           }
@@ -441,7 +557,8 @@ class SqliteLocalStore implements LocalStore {
     final exportedAnkiIds = <String>{
       for (final row in ankiRows) row['item_id']! as String,
     };
-
+    final savedWords = await _readSavedWords(_db);
+    final notebook = SavedNotebookPage.decode(prefs['savedNotebookPages']);
     return PersistedAppState(
       uiLocale: prefs['uiLocale'] ?? 'pt-BR',
       themeName: prefs['themeName'] ?? 'sumiOled',
@@ -462,10 +579,17 @@ class SqliteLocalStore implements LocalStore {
       batchesPerDay: int.tryParse(prefs['batchesPerDay'] ?? ''),
       writingOnly: prefs['reviewWritingOnly'] == 'true',
       leftHanded: prefs['leftHanded'] == 'true',
+      stylusOnly: prefs['stylusOnly'] == 'true',
+      onboardingDone: prefs['onboardingDone'] == 'true',
+      readerScenes: _readerScenes(prefs),
+      furigana: FuriganaMode.parse(prefs['furigana']),
+      readerSize: (int.tryParse(prefs['readerSize'] ?? '') ?? 1).clamp(0, 3),
+      readerRomaji: bool.tryParse(prefs['readerRomaji'] ?? ''),
       audioSlow: prefs['audioSlow'] == 'true',
       masteredScripts: _decodeCsvSet(prefs['masteredScripts']),
-      savedNotebookPages:
-          SavedNotebookPage.decodeList(prefs['savedNotebookPages']),
+      savedNotebookPages: notebook.pages,
+      unreadableNotebookEntries: notebook.unreadable,
+      savedWords: savedWords,
     );
   }
 
@@ -526,6 +650,21 @@ class SqliteLocalStore implements LocalStore {
   }
 
   @override
+  Future<void> saveSavedWord(SavedWordEntry entry) async {
+    await _db.insert(
+      'saved_words',
+      <String, Object?>{
+        'word_id': entry.wordId,
+        'saved_local_date': entry.savedLocalDate.toIsoDate(),
+        'updated_at_utc': entry.updatedAtUtc.toUtc().toIso8601String(),
+        'removed': entry.removed ? 1 : 0,
+        'source_reading_id': entry.sourceReadingId,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  @override
   Future<void> savePref(String key, String value) async {
     await _db.insert(
       'prefs',
@@ -538,6 +677,7 @@ class SqliteLocalStore implements LocalStore {
   Future<void> replaceFromBackup(ShirubeBackup backup) async {
     await _db.transaction((txn) async {
       await txn.delete('reviews');
+      await txn.delete('saved_words');
       for (final event in backup.reviews) {
         await txn.insert(
           'reviews',
@@ -551,6 +691,18 @@ class SqliteLocalStore implements LocalStore {
           },
           conflictAlgorithm: ConflictAlgorithm.ignore,
         );
+      }
+      for (final entry in backup.savedWords) {
+        await txn.insert(
+            'saved_words',
+            <String, Object?>{
+              'word_id': entry.wordId,
+              'saved_local_date': entry.savedLocalDate.toIsoDate(),
+              'updated_at_utc': entry.updatedAtUtc.toUtc().toIso8601String(),
+              'removed': entry.removed ? 1 : 0,
+              'source_reading_id': entry.sourceReadingId,
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace);
       }
 
       await txn.delete('batch_progress');
@@ -618,6 +770,24 @@ class SqliteLocalStore implements LocalStore {
           },
           conflictAlgorithm: ConflictAlgorithm.ignore,
         );
+      }
+      final current = {for (final e in await _readSavedWords(txn)) e.wordId: e};
+      for (final entry in merged.savedWords) {
+        final previous = current[entry.wordId];
+        if (previous != null &&
+            SavedWordEntry.compareForMerge(entry, previous) <= 0) {
+          continue;
+        }
+        await txn.insert(
+            'saved_words',
+            <String, Object?>{
+              'word_id': entry.wordId,
+              'saved_local_date': entry.savedLocalDate.toIsoDate(),
+              'updated_at_utc': entry.updatedAtUtc.toUtc().toIso8601String(),
+              'removed': entry.removed ? 1 : 0,
+              'source_reading_id': entry.sourceReadingId,
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace);
       }
 
       final completed = merged.completedBatchIds.toSet();

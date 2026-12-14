@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:mouse_wedding",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 11,
+    "minutes": 5,
+    "readingAge": {
+      "en": "Ages 5–6",
+      "pt-BR": "5 a 6 anos",
+      "es": "De 5 a 6 años"
+    },
+    "titles": {
+      "en": "The mouse wedding",
+      "pt-BR": "O casamento da ratinha",
+      "es": "La boda de la ratoncita"
+    },
+    "summary": {
+      "en": "Who is stronger than the sun?",
+      "pt-BR": "Quem é mais forte que o sol?",
+      "es": "¿Quién es más fuerte que el sol?"
+    },
+    "beforeReading": [
+      "ja:word:nezumi",
+      "ja:word:kumo",
+      "ja:word:kaze",
+      "ja:word:kabe"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "ちいさい ねずみ の いえ に むすめ が います。",
+            "translations": {
+              "pt-BR": "Numa casinha de ratos mora uma jovem ratinha.",
+              "en": "A young mouse lives in a tiny mouse house.",
+              "es": "En una casita de ratones vive una ratoncita."
+            },
+            "audio": "reading_mouse_wedding_extra_1"
+          },
+          {
+            "text": "むすめ は となり の ねずみ が すき です。",
+            "translations": {
+              "pt-BR": "Ela gosta do ratinho que mora ao lado.",
+              "en": "She likes the mouse next door.",
+              "es": "Le gusta el ratoncito de al lado."
+            },
+            "audio": "reading_mouse_wedding_extra_2"
+          },
+          {
+            "text": "ねずみ は むすめ の おむこさん を さがします。",
+            "translations": {
+              "en": "A mouse looks for a groom for his daughter.",
+              "pt-BR": "Um camundongo procura um noivo para a filha.",
+              "es": "Un ratón busca novio para su hija."
+            },
+            "audio": "reading_mouse_wedding_1"
+          },
+          {
+            "text": "「いちばん つよい おむこさん が いい です。」",
+            "translations": {
+              "pt-BR": "“Quero o noivo mais forte de todos”, diz o pai.",
+              "en": "“I want the strongest groom of all,” says her father.",
+              "es": "«Quiero al novio más fuerte de todos», dice el padre."
+            },
+            "audio": "reading_mouse_wedding_extra_3"
+          },
+          {
+            "text": "ねずみ は そら を みます。",
+            "translations": {
+              "pt-BR": "O pai olha para o céu.",
+              "en": "Her father looks up at the sky.",
+              "es": "El padre mira al cielo."
+            },
+            "audio": "reading_mouse_wedding_extra_4"
+          },
+          {
+            "text": "おひさま が いちばん つよい です か。",
+            "translations": {
+              "en": "Is the sun the strongest?",
+              "pt-BR": "Será que o sol é o mais forte?",
+              "es": "¿Es el sol el más fuerte?"
+            },
+            "audio": "reading_mouse_wedding_2"
+          },
+          {
+            "text": "「いいえ。 くも が きます。」",
+            "translations": {
+              "pt-BR": "“Não. Lá vem a nuvem.”",
+              "en": "“No. Here comes the cloud.”",
+              "es": "«No. Ahí viene la nube»."
+            },
+            "audio": "reading_mouse_wedding_extra_5"
+          },
+          {
+            "text": "くも が おひさま を かくします。",
+            "translations": {
+              "en": "A cloud hides the sun.",
+              "pt-BR": "Uma nuvem esconde o sol.",
+              "es": "Una nube oculta el sol."
+            },
+            "audio": "reading_mouse_wedding_3"
+          },
+          {
+            "text": "「くも が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“Então a nuvem é a mais forte?”",
+              "en": "“Is the cloud the strongest, then?”",
+              "es": "«Entonces, ¿la nube es la más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_6"
+          },
+          {
+            "text": "「いいえ。 かぜ が きます。」",
+            "translations": {
+              "pt-BR": "“Não. Lá vem o vento.”",
+              "en": "“No. Here comes the wind.”",
+              "es": "«No. Ahí viene el viento»."
+            },
+            "audio": "reading_mouse_wedding_extra_7"
+          }
+        ],
+        "image": "assets/images/stories/mouse_wedding_1.webp",
+        "alt": {
+          "en": "Two mice watch a cloud cover the sun.",
+          "pt-BR": "Dois ratinhos veem uma nuvem cobrir o sol.",
+          "es": "Dos ratones ven cómo una nube tapa el sol."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "かぜ が くも を うごかします。",
+            "translations": {
+              "en": "The wind moves the cloud.",
+              "pt-BR": "O vento move a nuvem.",
+              "es": "El viento mueve la nube."
+            },
+            "audio": "reading_mouse_wedding_4"
+          },
+          {
+            "text": "「かぜ が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“O vento é o mais forte?”",
+              "en": "“Is the wind the strongest?”",
+              "es": "«¿Es el viento el más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_8"
+          },
+          {
+            "text": "「いいえ。 あそこ に かべ が あります。」",
+            "translations": {
+              "pt-BR": "“Não. Veja aquela parede ali.”",
+              "en": "“No. Look at that wall over there.”",
+              "es": "«No. Mira aquella pared»."
+            },
+            "audio": "reading_mouse_wedding_extra_9"
+          },
+          {
+            "text": "かべ が かぜ を とめます。",
+            "translations": {
+              "en": "A wall stops the wind.",
+              "pt-BR": "Uma parede barra o vento.",
+              "es": "Una pared detiene el viento."
+            },
+            "audio": "reading_mouse_wedding_5"
+          },
+          {
+            "text": "「かべ が いちばん つよい です か。」",
+            "translations": {
+              "pt-BR": "“Será que a parede é a mais forte?”",
+              "en": "“Could the wall be the strongest?”",
+              "es": "«¿Será la pared la más fuerte?»"
+            },
+            "audio": "reading_mouse_wedding_extra_10"
+          },
+          {
+            "text": "その とき、 ちいさい おと が きこえます。",
+            "translations": {
+              "pt-BR": "Nesse instante, ouve-se um barulhinho.",
+              "en": "Just then there is a tiny sound.",
+              "es": "En ese momento se oye un ruidito."
+            },
+            "audio": "reading_mouse_wedding_extra_11"
+          },
+          {
+            "text": "ねずみ が かべ に あな を あけます。",
+            "translations": {
+              "en": "A mouse makes a hole in the wall.",
+              "pt-BR": "Um camundongo abre um buraco na parede.",
+              "es": "Un ratón abre un agujero en la pared."
+            },
+            "audio": "reading_mouse_wedding_6"
+          },
+          {
+            "text": "となり の ねずみ です！",
+            "translations": {
+              "pt-BR": "É o ratinho do lado!",
+              "en": "It is the mouse next door!",
+              "es": "¡Es el ratoncito de al lado!"
+            },
+            "audio": "reading_mouse_wedding_extra_12"
+          },
+          {
+            "text": "むすめ は とても よろこびます。",
+            "translations": {
+              "pt-BR": "A ratinha fica radiante.",
+              "en": "The young mouse is delighted.",
+              "es": "La ratoncita se alegra muchísimo."
+            },
+            "audio": "reading_mouse_wedding_extra_13"
+          },
+          {
+            "text": "むすめ は ねずみ と けっこんします。",
+            "translations": {
+              "en": "The daughter marries a mouse.",
+              "pt-BR": "A filha se casa com um camundongo.",
+              "es": "La hija se casa con un ratón."
+            },
+            "audio": "reading_mouse_wedding_7"
+          }
+        ],
+        "image": "assets/images/stories/mouse_wedding_2.webp",
+        "alt": {
+          "en": "Two mice in wedding clothes sit beneath golden blossoms.",
+          "pt-BR": "Dois ratinhos em trajes de casamento sob flores douradas.",
+          "es": "Dos ratones vestidos de novios bajo flores doradas."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:mouse_wedding:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "ねずみ は むすめ の おむこさん を さがします。",
+        "options": [
+          {
+            "en": "Is the sun the strongest?",
+            "pt-BR": "Será que o sol é o mais forte?",
+            "es": "¿Es el sol el más fuerte?"
+          },
+          {
+            "en": "A cloud hides the sun.",
+            "pt-BR": "Uma nuvem esconde o sol.",
+            "es": "Una nube oculta el sol."
+          },
+          {
+            "en": "A mouse looks for a groom for his daughter.",
+            "pt-BR": "Um camundongo procura um noivo para a filha.",
+            "es": "Un ratón busca novio para su hija."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_mouse_wedding_1",
+        "why": {
+          "en": "A mouse looks for a groom for his daughter.",
+          "pt-BR": "Um camundongo procura um noivo para a filha.",
+          "es": "Un ratón busca novio para su hija."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:mouse_wedding:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "かぜ が くも を うごかします。",
+        "options": [
+          {
+            "en": "The wind moves the cloud.",
+            "pt-BR": "O vento move a nuvem.",
+            "es": "El viento mueve la nube."
+          },
+          {
+            "en": "A wall stops the wind.",
+            "pt-BR": "Uma parede barra o vento.",
+            "es": "Una pared detiene el viento."
+          },
+          {
+            "en": "A mouse makes a hole in the wall.",
+            "pt-BR": "Um camundongo abre um buraco na parede.",
+            "es": "Un ratón abre un agujero en la pared."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_mouse_wedding_4",
+        "why": {
+          "en": "The wind moves the cloud.",
+          "pt-BR": "O vento move a nuvem.",
+          "es": "El viento mueve la nube."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:mouse_wedding:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "むすめ は ねずみ と けっこんします。",
+        "options": [
+          {
+            "en": "A mouse looks for a groom for his daughter.",
+            "pt-BR": "Um camundongo procura um noivo para a filha.",
+            "es": "Un ratón busca novio para su hija."
+          },
+          {
+            "en": "The daughter marries a mouse.",
+            "pt-BR": "A filha se casa com um camundongo.",
+            "es": "La hija se casa con un ratón."
+          },
+          {
+            "en": "Is the sun the strongest?",
+            "pt-BR": "Será que o sol é o mais forte?",
+            "es": "¿Es el sol el más fuerte?"
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_mouse_wedding_7",
+        "why": {
+          "en": "The daughter marries a mouse.",
+          "pt-BR": "A filha se casa com um camundongo.",
+          "es": "La hija se casa con un ratón."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A question",
+          "pt-BR": "Uma pergunta",
+          "es": "Una pregunta"
+        },
+        "body": {
+          "en": "The final ka turns the claim about the sun into a question.",
+          "pt-BR": "O ka no fim transforma a afirmação sobre o sol em pergunta.",
+          "es": "El ka final convierte la afirmación sobre el sol en pregunta."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "A circle",
+          "pt-BR": "Um círculo",
+          "es": "Un círculo"
+        },
+        "body": {
+          "en": "The search starts with a mouse and ends with another mouse.",
+          "pt-BR": "A busca começa com um camundongo e termina com outro.",
+          "es": "La búsqueda empieza con un ratón y termina con otro."
+        },
+        "sourceUrl": "https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html",
+        "sourceLabel": "Kids Web Japan",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Kids Web Japan",
+      "sourceUrl": "https://web-japan.org/kidsweb/folk/yomeiri/yomeiri01.html",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "Faça uma aposta antes de ler. Quem consegue deter o vento?",
+        "en": "Make a guess before reading. Who can stop the wind?",
+        "es": "Adivina antes de leer. ¿Quién puede detener el viento?"
+      },
+      "appeal": {
+        "pt-BR": "Cada novo candidato parece invencível por uma frase. A surpresa é o caminho de volta ao ponto de partida.",
+        "en": "Each candidate seems unbeatable for one line. The surprise is how the search comes full circle.",
+        "es": "Cada candidato parece invencible durante una frase. La sorpresa es cómo la búsqueda vuelve al inicio."
+      },
+      "lesson": {
+        "pt-BR": "Uma parede segura o vento, mas cede a um ratinho. A força depende do desafio.",
+        "en": "A wall stops the wind but gives way to a mouse. Strength depends on the task.",
+        "es": "Una pared detiene el viento, pero cede ante un ratón. La fuerza depende del reto."
+      },
+      "fact": {
+        "pt-BR": "Procure が e を. Quem sofre a ação numa frase logo pode virar quem age na próxima.",
+        "en": "Look for が and を. The one affected in one line can become the one acting in the next.",
+        "es": "Busca が y を. Quien recibe la acción en una frase puede realizarla en la siguiente."
+      }
+    },
+    "nativeTitle": "ねずみの嫁入り"
+  }
+}

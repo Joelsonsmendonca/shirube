@@ -2,10 +2,13 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import '../services/local_store.dart';
+import '../services/notebook_page_renderer.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/calligraphy_canvas.dart';
@@ -225,6 +228,17 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                       color: palette.inkPrimary,
                     ),
                   ),
+                  if (c.unreadableNotebookCount > 0) ...<Widget>[
+                    const SizedBox(height: 6),
+                    Text(
+                      c.t('notebook.unreadable_pages',
+                          <String, Object>{'count': c.unreadableNotebookCount}),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   if (pages.isEmpty)
                     Padding(
@@ -288,10 +302,22 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                               });
                               Navigator.of(ctx).pop();
                             },
-                            trailing: IconButton(
-                              tooltip: c.t('notebook.delete_page'),
-                              icon: const Icon(Icons.delete_outline_rounded),
-                              onPressed: () => c.deleteNotebookPage(page.id),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                IconButton(
+                                  tooltip: c.t('notebook.export_page'),
+                                  icon: const Icon(Icons.ios_share_rounded),
+                                  onPressed: () => _exportPage(page),
+                                ),
+                                IconButton(
+                                  tooltip: c.t('notebook.delete_page'),
+                                  icon:
+                                      const Icon(Icons.delete_outline_rounded),
+                                  onPressed: () =>
+                                      c.deleteNotebookPage(page.id),
+                                ),
+                              ],
                             ),
                           );
                         },
@@ -304,6 +330,27 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
         },
       ),
     );
+  }
+
+  Future<void> _exportPage(SavedNotebookPage page) async {
+    final c = widget.controller;
+    String message;
+    try {
+      final png = await NotebookPageRenderer.toPng(page);
+      final saved = await FilePicker.saveFile(
+        dialogTitle: c.t('notebook.export_page'),
+        fileName: 'shirube-notebook-${page.id}.png',
+        bytes: png,
+        mimeType: 'image/png',
+      );
+      if (saved == null) return;
+      message = c.t('notebook.export_success');
+    } on DomainError catch (err) {
+      message = c.errorText(err.code);
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _openCharacterPicker() async {
@@ -938,6 +985,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
           IconButton(
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints.tightFor(width: 36, height: 36),
+            tooltip: widget.controller.t('common.back'),
             onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.arrow_back_rounded, size: 20),
           ),

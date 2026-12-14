@@ -114,6 +114,7 @@ void main() {
         'get_kana_progress',
         'get_reviews_today',
         'get_unlocked_content',
+        'suggest_next_reading',
         'get_daily_goal',
       ]);
       for (final tool in tools) {

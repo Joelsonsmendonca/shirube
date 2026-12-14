@@ -36,11 +36,11 @@ Shirube is designed to **complement Anki — not replace it**. It gives zero-beg
 
 ## Install
 
-- **Android (ARM64 APK):** Download the latest `.apk` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest) or track automatic updates with [Obtainium](https://obtainium.imranr.dev/) using `https://github.com/Joelsonsmendonca/shirube`.
+- **Android (ARM64 APK):** Download the latest `.apk` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest) or import this GitHub repository into [Obtainium](https://obtainium.imranr.dev/) to track APK updates.
 - **Linux (x64):** `.deb` package or portable `.tar.gz` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
 - **Windows (x64):** `.exe` installer from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
 - **macOS:** Universal `.dmg` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
-- **Google Play / F-Droid / reproducible builds:** use `--flavor play --dart-define=DISABLE_SELF_UPDATE=true` with `flutter build appbundle --release` (or `flutter build apk --release`) to omit Play-restricted permissions (`REQUEST_INSTALL_PACKAGES`, `SCHEDULE_EXACT_ALARM`) and disable the built-in GitHub Releases update checker. Direct GitHub builds use `--flavor direct`.
+- **Google Play build variant:** use `--flavor play --dart-define=DISABLE_SELF_UPDATE=true` with `flutter build appbundle --release` (or `flutter build apk --release`) to omit Play-restricted permissions (`REQUEST_INSTALL_PACKAGES`, `SCHEDULE_EXACT_ALARM`) and disable the built-in GitHub Releases update checker. This command builds an artifact; it does not submit the app to Google Play or F-Droid. Direct GitHub builds use `--flavor direct`.
 
 ## Core Principles
 
@@ -68,5 +68,5 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [A
 ## License, Code Signing & Data Attribution
 
 - Source code is licensed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
-- Windows release code signing follows our [Code Signing Policy](CODE_SIGNING_POLICY.md) — free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
-- Open-source linguistic and stroke-order datasets (`KanjiVG`, `JMdict`, `KANJIDIC2`) and fonts (`Noto Sans JP`, `Noto Serif JP`) are credited in [CREDITS.md](CREDITS.md).
+- Windows installers are currently unsigned. Their SHA-256 hashes are published in the release manifest for download verification.
+- Open-source linguistic and stroke-order datasets (`KanjiVG`, `KANJIDIC2`) and fonts (`Noto Sans JP`, `Noto Serif JP`) are credited in [CREDITS.md](CREDITS.md).

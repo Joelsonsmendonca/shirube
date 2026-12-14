@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 3,
+  "reading": {
+    "id": "ja:reading:oniroku",
+    "language": "ja",
+    "level": "n5",
+    "readingLevel": 2,
+    "order": 8,
+    "minutes": 5,
+    "titles": {
+      "en": "The Carpenter and Oniroku",
+      "pt-BR": "O carpinteiro e Oniroku",
+      "es": "El carpintero y Oniroku"
+    },
+    "summary": {
+      "en": "An ogre builds a bridge, but asks for a strange price.",
+      "pt-BR": "Um ogro constrói uma ponte, mas pede um preço estranho.",
+      "es": "Un ogro construye un puente, pero pide un precio extraño."
+    },
+    "beforeReading": [
+      "ja:word:daiku",
+      "ja:word:bridge",
+      "ja:word:me",
+      "ja:word:oni"
+    ],
+    "scenes": [
+      {
+        "lines": [
+          {
+            "text": "{川:かわ} の ながれ が とても つよい です。",
+            "translations": {
+              "en": "The river current is very strong.",
+              "pt-BR": "A correnteza do rio é muito forte.",
+              "es": "La corriente del río es muy fuerte."
+            },
+            "audio": "reading_oniroku_1"
+          },
+          {
+            "text": "{川:かわ} に はし が ありません。",
+            "translations": {
+              "pt-BR": "Não há ponte sobre o rio.",
+              "en": "There is no bridge across the river.",
+              "es": "No hay puente sobre el río."
+            },
+            "audio": "reading_oniroku_extra_1"
+          },
+          {
+            "text": "{子:こ}ども は ふね で がっこう に {行:い}きます。",
+            "translations": {
+              "pt-BR": "As crianças vão de barco à escola.",
+              "en": "The children go to school by boat.",
+              "es": "Los niños van en barco a la escuela."
+            },
+            "audio": "reading_oniroku_extra_2"
+          },
+          {
+            "text": "むら の {人:ひと} が だいく に はし を たのみます。",
+            "translations": {
+              "en": "The villagers ask a carpenter for a bridge.",
+              "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+              "es": "La gente del pueblo le pide un puente a un carpintero."
+            },
+            "audio": "reading_oniroku_2"
+          },
+          {
+            "text": "だいく は まいにち {川:かわ} を みます。",
+            "translations": {
+              "pt-BR": "Todo dia o carpinteiro observa o rio.",
+              "en": "The carpenter watches the river every day.",
+              "es": "El carpintero observa el río todos los días."
+            },
+            "audio": "reading_oniroku_extra_3"
+          },
+          {
+            "text": "「どう しましょう。」",
+            "translations": {
+              "pt-BR": "“O que vou fazer?”",
+              "en": "“What shall I do?”",
+              "es": "«¿Qué voy a hacer?»"
+            },
+            "audio": "reading_oniroku_extra_4"
+          },
+          {
+            "text": "おに が {川:かわ} から でます。",
+            "translations": {
+              "en": "An ogre comes out of the river.",
+              "pt-BR": "Um ogro sai do rio.",
+              "es": "Un ogro sale del río."
+            },
+            "audio": "reading_oniroku_3"
+          },
+          {
+            "text": "「わたし が はし を つくります。」",
+            "translations": {
+              "pt-BR": "“Eu construo a ponte.”",
+              "en": "“I’ll build the bridge.”",
+              "es": "«Yo construiré el puente»."
+            },
+            "audio": "reading_oniroku_extra_5"
+          },
+          {
+            "text": "おに は はし を つくります。",
+            "translations": {
+              "en": "The ogre builds the bridge.",
+              "pt-BR": "O ogro constrói a ponte.",
+              "es": "El ogro construye el puente."
+            },
+            "audio": "reading_oniroku_4"
+          },
+          {
+            "text": "むら の {人:ひと} は とても よろこびます。",
+            "translations": {
+              "pt-BR": "Os moradores ficam muito felizes.",
+              "en": "The villagers are delighted.",
+              "es": "Los vecinos se alegran mucho."
+            },
+            "audio": "reading_oniroku_extra_6"
+          },
+          {
+            "text": "でも おに は だいく の {目:め} が ほしい です。",
+            "translations": {
+              "en": "But the ogre wants the carpenter’s eyes.",
+              "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+              "es": "Pero el ogro quiere los ojos del carpintero."
+            },
+            "audio": "reading_oniroku_5"
+          },
+          {
+            "text": "「まって ください！」",
+            "translations": {
+              "pt-BR": "“Espere, por favor!”",
+              "en": "“Please wait!”",
+              "es": "«¡Espere, por favor!»"
+            },
+            "audio": "reading_oniroku_extra_7"
+          }
+        ],
+        "image": "assets/images/stories/oniroku_1.webp",
+        "alt": {
+          "en": "A carpenter meets an ogre in the river while building a bridge for the village.",
+          "pt-BR": "Um carpinteiro encontra um ogro no rio enquanto constrói uma ponte para a vila.",
+          "es": "Un carpintero se encuentra con un ogro en el río mientras construye un puente para la aldea."
+        }
+      },
+      {
+        "lines": [
+          {
+            "text": "おに は 「なまえ を あてて ください」 と いいます。",
+            "translations": {
+              "en": "The ogre says: “Guess my name.”",
+              "pt-BR": "O ogro diz: “Adivinhe o meu nome.”",
+              "es": "El ogro dice: «Adivina mi nombre.»"
+            },
+            "audio": "reading_oniroku_6"
+          },
+          {
+            "text": "だいく は ひとり で {山:やま} に {行:い}きます。",
+            "translations": {
+              "pt-BR": "O carpinteiro vai sozinho até a montanha.",
+              "en": "The carpenter goes up the mountain alone.",
+              "es": "El carpintero va solo a la montaña."
+            },
+            "audio": "reading_oniroku_extra_8"
+          },
+          {
+            "text": "うた が きこえます。",
+            "translations": {
+              "pt-BR": "Ele ouve uma canção.",
+              "en": "He hears a song.",
+              "es": "Oye una canción."
+            },
+            "audio": "reading_oniroku_extra_9"
+          },
+          {
+            "text": "{山:やま} で {子:こ}ども が おにろく の うた を うたいます。",
+            "translations": {
+              "en": "In the mountains, children sing a song about Oniroku.",
+              "pt-BR": "Na montanha, crianças cantam uma canção sobre o Oniroku.",
+              "es": "En la montaña, unos niños cantan una canción sobre Oniroku."
+            },
+            "audio": "reading_oniroku_7"
+          },
+          {
+            "text": "「おにろく、 おにろく、 はし を つくります。」",
+            "translations": {
+              "pt-BR": "“Oniroku, Oniroku, faz uma ponte!”",
+              "en": "“Oniroku, Oniroku, building a bridge!”",
+              "es": "«¡Oniroku, Oniroku, construye un puente!»"
+            },
+            "audio": "reading_oniroku_extra_10"
+          },
+          {
+            "text": "だいく は いそいで {川:かわ} に かえります。",
+            "translations": {
+              "pt-BR": "O carpinteiro corre de volta ao rio.",
+              "en": "The carpenter hurries back to the river.",
+              "es": "El carpintero vuelve deprisa al río."
+            },
+            "audio": "reading_oniroku_extra_11"
+          },
+          {
+            "text": "だいく は おにろく の なまえ を よびます。",
+            "translations": {
+              "en": "The carpenter calls out Oniroku’s name.",
+              "pt-BR": "O carpinteiro chama o Oniroku pelo nome.",
+              "es": "El carpintero llama a Oniroku por su nombre."
+            },
+            "audio": "reading_oniroku_8"
+          },
+          {
+            "text": "おに は きえます。",
+            "translations": {
+              "en": "The ogre vanishes.",
+              "pt-BR": "O ogro desaparece.",
+              "es": "El ogro desaparece."
+            },
+            "audio": "reading_oniroku_9"
+          },
+          {
+            "text": "いま は {子:こ}ども も はし を わたります。",
+            "translations": {
+              "pt-BR": "Agora até as crianças atravessam a ponte.",
+              "en": "Now even the children cross the bridge.",
+              "es": "Ahora hasta los niños cruzan el puente."
+            },
+            "audio": "reading_oniroku_extra_12"
+          }
+        ],
+        "image": "assets/images/stories/oniroku_2.webp",
+        "alt": {
+          "en": "The carpenter guesses the ogre's name; children sing in the distance as the ogre fades away.",
+          "pt-BR": "O carpinteiro adivinha o nome do ogro; crianças cantam ao fundo enquanto ele desaparece.",
+          "es": "El carpintero adivina el nombre del ogro; unos niños cantan a lo lejos mientras desaparece."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q1",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "むら の 人 が だいく に はし を たのみます。",
+        "options": [
+          {
+            "en": "The river current is very strong.",
+            "pt-BR": "A correnteza do rio é muito forte.",
+            "es": "La corriente del río es muy fuerte."
+          },
+          {
+            "en": "The villagers ask a carpenter for a bridge.",
+            "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+            "es": "La gente del pueblo le pide un puente a un carpintero."
+          },
+          {
+            "en": "An ogre comes out of the river.",
+            "pt-BR": "Um ogro sai do rio.",
+            "es": "Un ogro sale del río."
+          }
+        ],
+        "answer": 1,
+        "audio": "reading_oniroku_2",
+        "why": {
+          "en": "The villagers ask a carpenter for a bridge.",
+          "pt-BR": "O povo da vila pede uma ponte a um carpinteiro.",
+          "es": "La gente del pueblo le pide un puente a un carpintero."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q2",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "でも おに は だいく の 目 が ほしい です。",
+        "options": [
+          {
+            "en": "But the ogre wants the carpenter’s eyes.",
+            "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+            "es": "Pero el ogro quiere los ojos del carpintero."
+          },
+          {
+            "en": "The ogre builds the bridge.",
+            "pt-BR": "O ogro constrói a ponte.",
+            "es": "El ogro construye el puente."
+          },
+          {
+            "en": "In the mountains, children sing a song about Oniroku.",
+            "pt-BR": "Na montanha, crianças cantam uma canção sobre o Oniroku.",
+            "es": "En la montaña, unos niños cantan una canción sobre Oniroku."
+          }
+        ],
+        "answer": 0,
+        "audio": "reading_oniroku_5",
+        "why": {
+          "en": "But the ogre wants the carpenter’s eyes.",
+          "pt-BR": "Mas o ogro quer os olhos do carpinteiro.",
+          "es": "Pero el ogro quiere los ojos del carpintero."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:reading:oniroku:q3",
+        "prompt": {
+          "en": "What does this sentence from the text mean?",
+          "pt-BR": "O que esta frase do texto quer dizer?",
+          "es": "¿Qué quiere decir esta frase del texto?"
+        },
+        "sentence": "おに は きえます。",
+        "options": [
+          {
+            "en": "The ogre says: “Guess my name.”",
+            "pt-BR": "O ogro diz: “Adivinhe o meu nome.”",
+            "es": "El ogro dice: «Adivina mi nombre.»"
+          },
+          {
+            "en": "The ogre builds the bridge.",
+            "pt-BR": "O ogro constrói a ponte.",
+            "es": "El ogro construye el puente."
+          },
+          {
+            "en": "The ogre vanishes.",
+            "pt-BR": "O ogro desaparece.",
+            "es": "El ogro desaparece."
+          }
+        ],
+        "answer": 2,
+        "audio": "reading_oniroku_9",
+        "why": {
+          "en": "The ogre vanishes.",
+          "pt-BR": "O ogro desaparece.",
+          "es": "El ogro desaparece."
+        }
+      }
+    ],
+    "notes": [
+      {
+        "title": {
+          "en": "A classic picture book",
+          "pt-BR": "Um livro ilustrado clássico",
+          "es": "Un libro ilustrado clásico"
+        },
+        "body": {
+          "en": "The best-known picture book of this tale is by Tadashi Matsui, with art by Suekichi Akaba.",
+          "pt-BR": "O livro ilustrado mais conhecido deste conto é de Tadashi Matsui, com arte de Suekichi Akaba.",
+          "es": "El libro ilustrado más conocido de este cuento es de Tadashi Matsui, con arte de Suekichi Akaba."
+        },
+        "sourceUrl": "https://www.ehonnavi.net/ehon00.asp?no=990",
+        "sourceLabel": "Ehon Navi",
+        "accessedOn": "2026-12-12"
+      },
+      {
+        "title": {
+          "en": "Oni",
+          "pt-BR": "Oni",
+          "es": "Oni"
+        },
+        "body": {
+          "en": "Oni are big, strong creatures from Japanese folklore, often drawn with horns.",
+          "pt-BR": "Os oni são criaturas grandes e fortes do folclore japonês, muitas vezes desenhadas com chifres.",
+          "es": "Los oni son criaturas grandes y fuertes del folclore japonés, a menudo dibujadas con cuernos."
+        },
+        "sourceUrl": "https://en.wikipedia.org/wiki/Oni",
+        "sourceLabel": "Wikipedia",
+        "accessedOn": "2026-12-12"
+      }
+    ],
+    "attribution": {
+      "source": "Traditional Japanese folktale. Original graded retelling by Shirube. Ehon Navi",
+      "sourceUrl": "https://www.ehonnavi.net/ehon00.asp?no=990",
+      "license": "GPL-3.0-or-later"
+    },
+    "guide": {
+      "prompt": {
+        "pt-BR": "O carpinteiro precisa descobrir um nome. Fique de ouvido na canção das crianças.",
+        "en": "The carpenter needs a name. Listen closely to the children’s song.",
+        "es": "El carpintero necesita un nombre. Presta atención a la canción infantil."
+      },
+      "appeal": {
+        "pt-BR": "Uma ponte parece impossível de construir. Quando fica pronta, surge um desafio ainda maior, descobrir o nome de quem a fez.",
+        "en": "A bridge seems impossible to build. Once it stands, an even trickier task begins, finding its builder’s name.",
+        "es": "Parece imposible construir el puente. Una vez terminado, queda un reto mayor, descubrir el nombre de su constructor."
+      },
+      "lesson": {
+        "pt-BR": "Uma canção infantil resolve o enigma do carpinteiro. Às vezes a pista vem de quem nem sabe que está ajudando.",
+        "en": "A children’s song solves the riddle. Sometimes the people who help have no idea they hold the answer.",
+        "es": "Una canción infantil resuelve el enigma. A veces quien ayuda ni sabe que tiene la respuesta."
+      },
+      "fact": {
+        "pt-BR": "O nome おにろく começa com おに, a palavra que o conto usa para “ogro”.",
+        "en": "おにろく starts with おに, the story’s word for “ogre”.",
+        "es": "おにろく empieza con おに, la palabra que usa el cuento para «ogro»."
+      }
+    },
+    "nativeTitle": "大工と鬼六"
+  }
+}
