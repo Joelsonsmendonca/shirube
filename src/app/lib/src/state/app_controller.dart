@@ -279,6 +279,9 @@ class AppController extends ChangeNotifier {
 
   StreakSummary get streak => progress.streak;
 
+  StudyActivity get studyActivity =>
+      StudyActivity.compute(reviews: _reviews, today: todayLocal);
+
   int get dueReviewCount => progress.reviewPlan.dueCount;
 
   List<ReviewTask> get reviewTasks => progress.reviewPlan.tasks;
