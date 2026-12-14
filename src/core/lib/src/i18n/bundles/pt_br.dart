@@ -537,6 +537,10 @@ const Map<String, String> ptBrBundle = <String, String>{
   'review.filter_writing': 'Só escrita',
   'review.filter_words': 'Só palavras',
   'review.filter_grammar': 'Só gramática',
+  'review.mistakes_title': 'Erros recentes',
+  'review.mistakes_subtitle':
+      'Caracteres que você esqueceu nos últimos 7 dias e ainda não acertou depois.',
+  'review.mistakes_empty': 'Você não tem erros recentes para treinar.',
   'review.weak_title': 'Treinar pontos fracos',
   'review.weak_subtitle': 'Foque nos caracteres e palavras que você mais erra.',
   'review.weak_empty':

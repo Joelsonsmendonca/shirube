@@ -37,6 +37,7 @@ export 'src/notifications/reminder_scheduler.dart';
 export 'src/srs/civil_date.dart';
 export 'src/srs/daily_goal.dart';
 export 'src/srs/fsrs.dart';
+export 'src/srs/recent_mistakes.dart';
 export 'src/srs/review_forecast.dart';
 export 'src/srs/review_log.dart';
 export 'src/srs/saved_words.dart';

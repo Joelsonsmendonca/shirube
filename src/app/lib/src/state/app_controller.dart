@@ -306,6 +306,22 @@ class AppController extends ChangeNotifier {
     ).tasks;
   }
 
+  List<ReviewTask> recentMistakeTasks({int limit = 10}) {
+    final learned = <String, StudyItem>{
+      for (final item in progress.learnedItems) item.id: item,
+    };
+    // Word and grammar reviews are logged under their own ids and have no
+    // writing task, so only characters can be practised from this list.
+    return <ReviewTask>[
+      for (final id in RecentMistakes.itemIds(
+        reviews: _reviews,
+        today: todayLocal,
+        limit: limit,
+      ))
+        if (learned.containsKey(id)) WritingTask(learned[id]!, due: false),
+    ];
+  }
+
   List<ReviewTask> weakPointReviewTasks({int limit = 8}) {
     final p = progress;
     return ReviewPlan.weakPoints(
