@@ -6,9 +6,10 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
-import '../widgets/kana_mora_bar.dart';
 import '../widgets/word_drill_view.dart';
-import '../widgets/word_visual_badge.dart';
+import '../widgets/word_practice/word_explore_view.dart';
+import '../widgets/word_practice/word_practice_bottom_bar.dart';
+import '../widgets/word_practice/word_practice_finished_view.dart';
 
 /// Dedicated, spoiler-free practice player for one word (4-step cycle) or a
 /// 5-word interleaved quick session. Marks a word completed in FSRS only when
@@ -141,7 +142,13 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
     final palette = context.palette;
 
     if (_session.finished) {
-      return _finishedScreen(c, palette);
+      return WordPracticeFinishedView(
+        controller: c,
+        firstTryRight: _session.firstTryRight,
+        totalOriginalDrills: _session.totalOriginalDrills,
+        completedCount: _session.completedWordIds.length,
+        onBack: () => Navigator.of(context).pop(),
+      );
     }
 
     final step = _session.current;
@@ -215,7 +222,7 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                         padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
                         child: switch (step) {
                           WordExploreStep(:final word) =>
-                            _exploreBody(c, palette, word),
+                            WordExploreView(controller: c, word: word),
                           WordDrillStep(:final word, :final drill) => Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: <Widget>[
@@ -254,9 +261,8 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                       ),
                     ),
                     if (step is WordExploreStep)
-                      _bottomBar(
-                        palette,
-                        FilledButton(
+                      WordPracticeBottomBar(
+                        child: FilledButton(
                           style: FilledButton.styleFrom(
                             minimumSize: const Size.fromHeight(52),
                           ),
@@ -269,9 +275,8 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
                         ),
                       )
                     else if (step is WordDrillStep && answered != null)
-                      _bottomBar(
-                        palette,
-                        WordDrillFeedback(
+                      WordPracticeBottomBar(
+                        child: WordDrillFeedback(
                           controller: c,
                           word: step.word,
                           drill: step.drill,
@@ -288,189 +293,4 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
       ),
     );
   }
-
-  Widget _exploreBody(AppController c, ShirubePalette palette, WordEntry word) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Text(
-          c.t('words.explore_title'),
-          style: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            color: palette.inkSecondary,
-          ),
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: palette.sheetSurface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: palette.hairline),
-          ),
-          child: Column(
-            children: <Widget>[
-              WordVisualBadge(word: word, size: 70),
-              const SizedBox(height: 14),
-              KanaMoraBar(
-                controller: c,
-                wordText: word.text,
-                fontSize: 38,
-                showReadingSublabel: true,
-                alignment: WrapAlignment.center,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                c.t('words.tap_kana_hint'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
-              ),
-              const SizedBox(height: 18),
-              Text(
-                word.translationFor(c.uiLocale),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w600,
-                  color: palette.inkPrimary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                word.reading,
-                style: TextStyle(fontSize: 14, color: palette.inkSecondary),
-              ),
-              const SizedBox(height: 16),
-              OutlinedButton.icon(
-                onPressed: () => c.playWordAudio(word.id),
-                icon: const Icon(Icons.volume_up_rounded, size: 18),
-                label: Text(c.t('study.replay_audio')),
-              ),
-            ],
-          ),
-        ),
-        if (word.example case final example?) ...<Widget>[
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: palette.sheetSurface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: palette.hairline),
-            ),
-            child: Row(
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        example.sentence,
-                        style: TextStyle(
-                          fontFamily: 'NotoSerifJP',
-                          fontSize: 20,
-                          color: palette.inkPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        example.reading,
-                        style: TextStyle(
-                            fontSize: 13, color: palette.inkSecondary),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        example.translationFor(c.uiLocale),
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.4,
-                          color: palette.inkPrimary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  tooltip: c.t('lesson.listen'),
-                  onPressed: () => c.playSentenceAudio(example.audio),
-                  icon: const Icon(Icons.volume_up_rounded),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _bottomBar(ShirubePalette palette, Widget child) => Container(
-        padding: const EdgeInsets.fromLTRB(24, 14, 24, 18),
-        decoration: BoxDecoration(
-          color: palette.sheetSurface,
-          border: Border(top: BorderSide(color: palette.hairline)),
-        ),
-        child: child,
-      );
-
-  Widget _finishedScreen(AppController c, ShirubePalette palette) => Scaffold(
-        appBar: AppBar(title: Text(c.t('words.practice_title'))),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Icon(
-                    Icons.check_circle_outline_rounded,
-                    size: 56,
-                    color: palette.strokeOverlayMatch,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    c.t('words.practice_finished'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
-                      color: palette.inkPrimary,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    c.t('lesson.finished_score', <String, Object>{
-                      'right': _session.firstTryRight,
-                      'total': _session.totalOriginalDrills,
-                    }),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 15, color: palette.inkPrimary),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    c.t('words.practice_finished_body', <String, Object>{
-                      'count': _session.completedWordIds.length,
-                    }),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      height: 1.45,
-                      color: palette.inkSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(c.t('words.back_to_words')),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
 }
