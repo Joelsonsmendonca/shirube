@@ -6,6 +6,7 @@ import 'package:shirube_core/shirube_core.dart';
 
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
+import '../widgets/exercise_feedback.dart';
 import '../widgets/exercise_view.dart';
 import '../widgets/story_reader.dart';
 import '../widgets/word_detail_sheet.dart';

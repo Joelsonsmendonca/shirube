@@ -7,6 +7,7 @@ import 'package:shirube_app/src/services/local_store.dart';
 import 'package:shirube_app/src/services/notification_service.dart';
 import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
+import 'package:shirube_app/src/widgets/exercise_feedback.dart';
 import 'package:shirube_app/src/widgets/exercise_view.dart';
 import 'package:shirube_core/shirube_core.dart';
 
