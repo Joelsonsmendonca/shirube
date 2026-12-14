@@ -348,6 +348,495 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             const SizedBox(height: 20),
+            _GroupHeading(c.t('settings.group_study')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.goal_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    c.t('settings.goal_caption'),
+                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 10),
+                  SegmentedButton<int>(
+                    showSelectedIcon: false,
+                    segments: const <ButtonSegment<int>>[
+                      ButtonSegment<int>(value: 1, label: Text('1')),
+                      ButtonSegment<int>(value: 2, label: Text('2')),
+                      ButtonSegment<int>(value: 3, label: Text('3')),
+                    ],
+                    selected: <int>{c.batchesPerDay},
+                    onSelectionChanged: (v) => c.setBatchesPerDay(v.first),
+                  ),
+                  const SizedBox(height: 8),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.writing_only')),
+                    subtitle: Text(c.t('settings.writing_only_caption')),
+                    value: c.reviewWritingOnly,
+                    onChanged: c.setReviewWritingOnly,
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.left_handed')),
+                    subtitle: Text(c.t('settings.left_handed_caption')),
+                    value: c.leftHanded,
+                    onChanged: c.setLeftHanded,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    c.t('settings.audio_speed'),
+                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 8),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<bool>(
+                      showSelectedIcon: false,
+                      segments: <ButtonSegment<bool>>[
+                        ButtonSegment<bool>(
+                          value: false,
+                          label: Text(c.t('settings.audio_normal')),
+                        ),
+                        ButtonSegment<bool>(
+                          value: true,
+                          label: Text(c.t('settings.audio_slow')),
+                        ),
+                      ],
+                      selected: <bool>{c.audioSlow},
+                      onSelectionChanged: (v) => c.setAudioSlow(v.first),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.placement_section'),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PlacementQuizScreen(
+                            controller: c,
+                            script: 'hiragana',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      c.isScriptMastered('hiragana')
+                          ? Icons.check_circle_rounded
+                          : Icons.quiz_outlined,
+                      size: 16,
+                    ),
+                    label: Text(c.t('home.hiragana')),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PlacementQuizScreen(
+                            controller: c,
+                            script: 'katakana',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: Icon(
+                      c.isScriptMastered('katakana')
+                          ? Icons.check_circle_rounded
+                          : Icons.quiz_outlined,
+                      size: 16,
+                    ),
+                    label: Text(c.t('home.katakana')),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.playlist_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  TextField(
+                    controller: _playlistCtrl,
+                    keyboardType: TextInputType.url,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.playlist_hint'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: 10,
+                    children: <Widget>[
+                      if (c.playlistUrl != null)
+                        TextButton(
+                          onPressed: _removePlaylist,
+                          child: Text(c.t('settings.playlist_remove')),
+                        ),
+                      FilledButton(
+                        onPressed: _savePlaylist,
+                        child: Text(c.t('settings.playlist_save')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.reminder_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.reminder_enable')),
+                    value: c.reminderEnabled,
+                    onChanged: (enabled) => c.updateReminder(
+                      enabled: enabled,
+                      hour: c.reminderHour,
+                      minute: c.reminderMinute,
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: TimeOfDay(
+                            hour: c.reminderHour, minute: c.reminderMinute),
+                      );
+                      if (picked != null) {
+                        await c.updateReminder(
+                          enabled: c.reminderEnabled,
+                          hour: picked.hour,
+                          minute: picked.minute,
+                        );
+                      }
+                    },
+                    icon: const Icon(Icons.schedule_rounded, size: 18),
+                    label: Text(
+                      c.t('settings.reminder_time',
+                          <String, Object>{'time': formattedTime}),
+                    ),
+                  ),
+                  if (c.reminderPermissionDenied) ...<Widget>[
+                    const SizedBox(height: 8),
+                    Text(
+                      c.t('reminder.permission_denied'),
+                      style: TextStyle(fontSize: 13, color: palette.hankoSeal),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_look')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.language'),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<String>(
+                  showSelectedIcon: false,
+                  segments: const <ButtonSegment<String>>[
+                    ButtonSegment<String>(
+                        value: 'pt-BR', label: Text('Português')),
+                    ButtonSegment<String>(value: 'en', label: Text('English')),
+                    ButtonSegment<String>(value: 'es', label: Text('Español')),
+                  ],
+                  selected: <String>{c.uiLocale},
+                  onSelectionChanged: (v) => c.setLocale(v.first),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('settings.theme'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(c.t('settings.follow_system')),
+                    value: c.followSystemTheme,
+                    onChanged: c.setFollowSystemTheme,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      _themeChip(c, ShirubeThemeId.sumiOled,
+                          c.t('settings.theme_sumi_oled')),
+                      _themeChip(
+                          c, ShirubeThemeId.washi, c.t('settings.theme_washi')),
+                      _themeChip(
+                          c, ShirubeThemeId.dark, c.t('settings.theme_dark')),
+                      _themeChip(
+                          c, ShirubeThemeId.light, c.t('settings.theme_light')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_integrations')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.ai_section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  DropdownButtonFormField<AiProviderKind>(
+                    initialValue: _aiProvider,
+                    decoration: InputDecoration(
+                      labelText: c.t('settings.ai_provider'),
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: <DropdownMenuItem<AiProviderKind>>[
+                      DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.none,
+                        child: Text(c.t('settings.ai_provider_none')),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.gemini,
+                        child: Text('Gemini'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.openaiCompatible,
+                        child: Text('OpenAI-compatible'),
+                      ),
+                      const DropdownMenuItem<AiProviderKind>(
+                        value: AiProviderKind.ollama,
+                        child: Text('Ollama (local)'),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() {
+                          _aiProvider = value;
+                          if (value == AiProviderKind.ollama) {
+                            if (_endpointCtrl.text.trim().isEmpty) {
+                              _endpointCtrl.text = 'http://127.0.0.1:11434';
+                            }
+                            if (_modelCtrl.text.trim().isEmpty) {
+                              _modelCtrl.text = 'qwen3:8b';
+                            }
+                          }
+                        });
+                      }
+                    },
+                  ),
+                  if (_aiProvider != AiProviderKind.none) ...<Widget>[
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _endpointCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_endpoint'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _modelCtrl,
+                      decoration: InputDecoration(
+                        labelText: c.t('settings.ai_model'),
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    if (_aiProvider == AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 8),
+                      Text(
+                        c.t('settings.ai_ollama_help'),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
+                    if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _apiKeyCtrl,
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: c.t('settings.ai_api_key'),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                    ],
+                  ],
+                  const SizedBox(height: 12),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FilledButton(
+                      onPressed: () async {
+                        await c.saveAiSettings(
+                          provider: _aiProvider,
+                          endpointUrl: _endpointCtrl.text,
+                          model: _modelCtrl.text,
+                          newApiKey: _apiKeyCtrl.text.isEmpty
+                              ? null
+                              : _apiKeyCtrl.text,
+                        );
+                        _apiKeyCtrl.clear();
+                        _showMessage(c.t('settings.ai_saved'));
+                      },
+                      child: Text(c.t('settings.ai_save')),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            _SectionCard(
+              title: c.t('anki.section'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    c.t('anki.ready_summary', <String, Object>{
+                      'count': c.pendingAnkiNotes.length,
+                    }),
+                    style:
+                        TextStyle(fontSize: 13.5, color: palette.inkSecondary),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: <Widget>[
+                      FilledButton.icon(
+                        onPressed: _ankiBusy ? null : _sendToAnki,
+                        icon: const Icon(Icons.layers_rounded, size: 18),
+                        label: Text(
+                          (!kIsWeb && Platform.isAndroid)
+                              ? c.t('anki.send_android')
+                              : c.t('anki.send_desktop'),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _ankiBusy ? null : _exportAnkiTsv,
+                        icon: const Icon(Icons.table_rows_rounded, size: 18),
+                        label: Text(c.t('anki.export_tsv')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            if (c.mcpCommand case final command?) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.mcp_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      c.t('settings.mcp_hint'),
+                      style: TextStyle(
+                          fontSize: 13, color: context.palette.inkSecondary),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      command,
+                      style: const TextStyle(fontSize: 12.5, height: 1.4),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: OutlinedButton.icon(
+                        onPressed: () => _copyMcpCommand(command),
+                        icon: const Icon(Icons.copy_rounded, size: 16),
+                        label: Text(c.t('settings.mcp_copy')),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 22),
+            _GroupHeading(c.t('settings.group_data')),
+            const SizedBox(height: 10),
+            _SectionCard(
+              title: c.t('settings.backup_section'),
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: <Widget>[
+                  OutlinedButton.icon(
+                    onPressed: _exportBackup,
+                    icon: const Icon(Icons.download_rounded, size: 18),
+                    label: Text(c.t('settings.backup_export')),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _importBackup,
+                    icon: const Icon(Icons.upload_rounded, size: 18),
+                    label: Text(c.t('settings.backup_import')),
+                  ),
+                ],
+              ),
+            ),
+            if (c.selfUpdateEnabled) ...<Widget>[
+              const SizedBox(height: 14),
+              _SectionCard(
+                title: c.t('settings.update_section'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: <Widget>[
+                        OutlinedButton.icon(
+                          onPressed: _updateBusy ? null : _checkUpdates,
+                          icon:
+                              const Icon(Icons.system_update_rounded, size: 18),
+                          label: Text(c.t('settings.update_check')),
+                        ),
+                        if (_availableUpdate != null &&
+                            _availableUpdate!.updateAvailable)
+                          FilledButton.icon(
+                            onPressed:
+                                _updateBusy ? null : _installVerifiedUpdate,
+                            icon: const Icon(Icons.verified_user_rounded,
+                                size: 18),
+                            label: Text(
+                              c.t('update.install_now', <String, Object>{
+                                'version': _availableUpdate!.latestVersion,
+                              }),
+                            ),
+                          ),
+                      ],
+                    ),
+                    if (_downloadProgress != null) ...<Widget>[
+                      const SizedBox(height: 14),
+                      LinearProgressIndicator(value: _downloadProgress),
+                      const SizedBox(height: 6),
+                      Text(
+                        c.t('update.download_progress', <String, Object>{
+                          'percent': (_downloadProgress! * 100).floor(),
+                        }),
+                        style: TextStyle(
+                            fontSize: 12, color: palette.inkSecondary),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
             _SectionCard(
               title: c.t('sync.section'),
               child: Column(
@@ -519,487 +1008,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.language'),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: const <ButtonSegment<String>>[
-                    ButtonSegment<String>(
-                        value: 'pt-BR', label: Text('Português')),
-                    ButtonSegment<String>(value: 'en', label: Text('English')),
-                    ButtonSegment<String>(value: 'es', label: Text('Español')),
-                  ],
-                  selected: <String>{c.uiLocale},
-                  onSelectionChanged: (v) => c.setLocale(v.first),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.goal_section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    c.t('settings.goal_caption'),
-                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
-                  ),
-                  const SizedBox(height: 10),
-                  SegmentedButton<int>(
-                    showSelectedIcon: false,
-                    segments: const <ButtonSegment<int>>[
-                      ButtonSegment<int>(value: 1, label: Text('1')),
-                      ButtonSegment<int>(value: 2, label: Text('2')),
-                      ButtonSegment<int>(value: 3, label: Text('3')),
-                    ],
-                    selected: <int>{c.batchesPerDay},
-                    onSelectionChanged: (v) => c.setBatchesPerDay(v.first),
-                  ),
-                  const SizedBox(height: 8),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.t('settings.writing_only')),
-                    subtitle: Text(c.t('settings.writing_only_caption')),
-                    value: c.reviewWritingOnly,
-                    onChanged: c.setReviewWritingOnly,
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.t('settings.left_handed')),
-                    subtitle: Text(c.t('settings.left_handed_caption')),
-                    value: c.leftHanded,
-                    onChanged: c.setLeftHanded,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    c.t('settings.audio_speed'),
-                    style: TextStyle(fontSize: 13, color: palette.inkSecondary),
-                  ),
-                  const SizedBox(height: 8),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: SegmentedButton<bool>(
-                      showSelectedIcon: false,
-                      segments: <ButtonSegment<bool>>[
-                        ButtonSegment<bool>(
-                          value: false,
-                          label: Text(c.t('settings.audio_normal')),
-                        ),
-                        ButtonSegment<bool>(
-                          value: true,
-                          label: Text(c.t('settings.audio_slow')),
-                        ),
-                      ],
-                      selected: <bool>{c.audioSlow},
-                      onSelectionChanged: (v) => c.setAudioSlow(v.first),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.placement_section'),
-              child: Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => PlacementQuizScreen(
-                            controller: c,
-                            script: 'hiragana',
-                          ),
-                        ),
-                      );
-                    },
-                    icon: Icon(
-                      c.isScriptMastered('hiragana')
-                          ? Icons.check_circle_rounded
-                          : Icons.quiz_outlined,
-                      size: 16,
-                    ),
-                    label: Text(c.t('home.hiragana')),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => PlacementQuizScreen(
-                            controller: c,
-                            script: 'katakana',
-                          ),
-                        ),
-                      );
-                    },
-                    icon: Icon(
-                      c.isScriptMastered('katakana')
-                          ? Icons.check_circle_rounded
-                          : Icons.quiz_outlined,
-                      size: 16,
-                    ),
-                    label: Text(c.t('home.katakana')),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.playlist_section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  TextField(
-                    controller: _playlistCtrl,
-                    keyboardType: TextInputType.url,
-                    decoration: InputDecoration(
-                      labelText: c.t('settings.playlist_hint'),
-                      border: const OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: 10,
-                    children: <Widget>[
-                      if (c.playlistUrl != null)
-                        TextButton(
-                          onPressed: _removePlaylist,
-                          child: Text(c.t('settings.playlist_remove')),
-                        ),
-                      FilledButton(
-                        onPressed: _savePlaylist,
-                        child: Text(c.t('settings.playlist_save')),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            if (c.mcpCommand case final command?) ...<Widget>[
-              const SizedBox(height: 14),
-              _SectionCard(
-                title: c.t('settings.mcp_section'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Text(
-                      c.t('settings.mcp_hint'),
-                      style: TextStyle(
-                          fontSize: 13, color: context.palette.inkSecondary),
-                    ),
-                    const SizedBox(height: 8),
-                    SelectableText(
-                      command,
-                      style: const TextStyle(fontSize: 12.5, height: 1.4),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: OutlinedButton.icon(
-                        onPressed: () => _copyMcpCommand(command),
-                        icon: const Icon(Icons.copy_rounded, size: 16),
-                        label: Text(c.t('settings.mcp_copy')),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.theme'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.t('settings.follow_system')),
-                    value: c.followSystemTheme,
-                    onChanged: c.setFollowSystemTheme,
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
-                      _themeChip(c, ShirubeThemeId.sumiOled,
-                          c.t('settings.theme_sumi_oled')),
-                      _themeChip(
-                          c, ShirubeThemeId.washi, c.t('settings.theme_washi')),
-                      _themeChip(
-                          c, ShirubeThemeId.dark, c.t('settings.theme_dark')),
-                      _themeChip(
-                          c, ShirubeThemeId.light, c.t('settings.theme_light')),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.reminder_section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.t('settings.reminder_enable')),
-                    value: c.reminderEnabled,
-                    onChanged: (enabled) => c.updateReminder(
-                      enabled: enabled,
-                      hour: c.reminderHour,
-                      minute: c.reminderMinute,
-                    ),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () async {
-                      final picked = await showTimePicker(
-                        context: context,
-                        initialTime: TimeOfDay(
-                            hour: c.reminderHour, minute: c.reminderMinute),
-                      );
-                      if (picked != null) {
-                        await c.updateReminder(
-                          enabled: c.reminderEnabled,
-                          hour: picked.hour,
-                          minute: picked.minute,
-                        );
-                      }
-                    },
-                    icon: const Icon(Icons.schedule_rounded, size: 18),
-                    label: Text(
-                      c.t('settings.reminder_time',
-                          <String, Object>{'time': formattedTime}),
-                    ),
-                  ),
-                  if (c.reminderPermissionDenied) ...<Widget>[
-                    const SizedBox(height: 8),
-                    Text(
-                      c.t('reminder.permission_denied'),
-                      style: TextStyle(fontSize: 13, color: palette.hankoSeal),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('anki.section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    c.t('anki.ready_summary', <String, Object>{
-                      'count': c.pendingAnkiNotes.length,
-                    }),
-                    style:
-                        TextStyle(fontSize: 13.5, color: palette.inkSecondary),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: <Widget>[
-                      FilledButton.icon(
-                        onPressed: _ankiBusy ? null : _sendToAnki,
-                        icon: const Icon(Icons.layers_rounded, size: 18),
-                        label: Text(
-                          (!kIsWeb && Platform.isAndroid)
-                              ? c.t('anki.send_android')
-                              : c.t('anki.send_desktop'),
-                        ),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _ankiBusy ? null : _exportAnkiTsv,
-                        icon: const Icon(Icons.table_rows_rounded, size: 18),
-                        label: Text(c.t('anki.export_tsv')),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.backup_section'),
-              child: Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: <Widget>[
-                  OutlinedButton.icon(
-                    onPressed: _exportBackup,
-                    icon: const Icon(Icons.download_rounded, size: 18),
-                    label: Text(c.t('settings.backup_export')),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: _importBackup,
-                    icon: const Icon(Icons.upload_rounded, size: 18),
-                    label: Text(c.t('settings.backup_import')),
-                  ),
-                ],
-              ),
-            ),
-            if (c.selfUpdateEnabled) ...<Widget>[
-              const SizedBox(height: 14),
-              _SectionCard(
-                title: c.t('settings.update_section'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: <Widget>[
-                        OutlinedButton.icon(
-                          onPressed: _updateBusy ? null : _checkUpdates,
-                          icon:
-                              const Icon(Icons.system_update_rounded, size: 18),
-                          label: Text(c.t('settings.update_check')),
-                        ),
-                        if (_availableUpdate != null &&
-                            _availableUpdate!.updateAvailable)
-                          FilledButton.icon(
-                            onPressed:
-                                _updateBusy ? null : _installVerifiedUpdate,
-                            icon: const Icon(Icons.verified_user_rounded,
-                                size: 18),
-                            label: Text(
-                              c.t('update.install_now', <String, Object>{
-                                'version': _availableUpdate!.latestVersion,
-                              }),
-                            ),
-                          ),
-                      ],
-                    ),
-                    if (_downloadProgress != null) ...<Widget>[
-                      const SizedBox(height: 14),
-                      LinearProgressIndicator(value: _downloadProgress),
-                      const SizedBox(height: 6),
-                      Text(
-                        c.t('update.download_progress', <String, Object>{
-                          'percent': (_downloadProgress! * 100).floor(),
-                        }),
-                        style: TextStyle(
-                            fontSize: 12, color: palette.inkSecondary),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-            const SizedBox(height: 14),
-            _SectionCard(
-              title: c.t('settings.ai_section'),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  DropdownButtonFormField<AiProviderKind>(
-                    initialValue: _aiProvider,
-                    decoration: InputDecoration(
-                      labelText: c.t('settings.ai_provider'),
-                      border: const OutlineInputBorder(),
-                    ),
-                    items: <DropdownMenuItem<AiProviderKind>>[
-                      DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.none,
-                        child: Text(c.t('settings.ai_provider_none')),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.gemini,
-                        child: Text('Gemini'),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.openaiCompatible,
-                        child: Text('OpenAI-compatible'),
-                      ),
-                      const DropdownMenuItem<AiProviderKind>(
-                        value: AiProviderKind.ollama,
-                        child: Text('Ollama (local)'),
-                      ),
-                    ],
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          _aiProvider = value;
-                          if (value == AiProviderKind.ollama) {
-                            if (_endpointCtrl.text.trim().isEmpty) {
-                              _endpointCtrl.text = 'http://127.0.0.1:11434';
-                            }
-                            if (_modelCtrl.text.trim().isEmpty) {
-                              _modelCtrl.text = 'qwen3:8b';
-                            }
-                          }
-                        });
-                      }
-                    },
-                  ),
-                  if (_aiProvider != AiProviderKind.none) ...<Widget>[
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _endpointCtrl,
-                      decoration: InputDecoration(
-                        labelText: c.t('settings.ai_endpoint'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _modelCtrl,
-                      decoration: InputDecoration(
-                        labelText: c.t('settings.ai_model'),
-                        border: const OutlineInputBorder(),
-                      ),
-                    ),
-                    if (_aiProvider == AiProviderKind.ollama) ...<Widget>[
-                      const SizedBox(height: 8),
-                      Text(
-                        c.t('settings.ai_ollama_help'),
-                        style: TextStyle(
-                            fontSize: 12, color: palette.inkSecondary),
-                      ),
-                    ],
-                    if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _apiKeyCtrl,
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          labelText: c.t('settings.ai_api_key'),
-                          border: const OutlineInputBorder(),
-                        ),
-                      ),
-                    ],
-                  ],
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: FilledButton(
-                      onPressed: () async {
-                        await c.saveAiSettings(
-                          provider: _aiProvider,
-                          endpointUrl: _endpointCtrl.text,
-                          model: _modelCtrl.text,
-                          newApiKey: _apiKeyCtrl.text.isEmpty
-                              ? null
-                              : _apiKeyCtrl.text,
-                        );
-                        _apiKeyCtrl.clear();
-                        _showMessage(c.t('settings.ai_saved'));
-                      },
-                      child: Text(c.t('settings.ai_save')),
-                    ),
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(height: 24),
             Text(
               c.t('settings.installed_version',
@@ -1028,6 +1036,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       onSelected: (_) => c.setTheme(id),
     );
   }
+}
+
+class _GroupHeading extends StatelessWidget {
+  const _GroupHeading(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        header: true,
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: context.palette.inkSecondary,
+          ),
+        ),
+      );
 }
 
 class _SectionCard extends StatelessWidget {
