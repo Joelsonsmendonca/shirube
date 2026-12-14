@@ -4,11 +4,9 @@ Work found by reading the code, tracked here as it ships. Out of scope for now: 
 
 ## Status
 
-Done: notebook data loss, hardcoded UI strings, AI tutor error handling, onboarding, Settings grouping, persisted stylus mode, romaji toggle in the reader, the Ollama context window and connection test, the stable reader layout, the activity panel, notebook export, the progress card, the short session, recent mistakes, microphone pronunciation practice and labels on every back button.
+Done: notebook data loss, hardcoded UI strings, AI tutor error handling, onboarding, Settings grouping, persisted stylus mode, romaji toggle in the reader, the Ollama context window and connection test, the stable reader layout, the activity panel, notebook export, the progress card, the short session, recent mistakes, microphone pronunciation practice and labels on every back button and readable text on the primary buttons.
 
-Remaining: navigation naming (needs an owner choice), the primary button contrast below, and the large file split.
-
-Open finding from the accessibility audit: white text on the `accentIndigo` filled buttons ("Review now", "Start practice") has a 3.23:1 contrast ratio on the dark theme, below the 4.5:1 WCAG AA minimum. Fixing it means changing the primary action colour, so it needs an owner decision.
+Remaining: navigation naming (needs an owner choice) and the large file split.
 
 ## High priority
 
