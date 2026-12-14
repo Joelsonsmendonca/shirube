@@ -241,12 +241,32 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                                   value: value,
                                   child: Text(c.t('reader.${value.name}')))
                           ],
-                      child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          child: Text(c.t('reader.${mode.name}'),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(color: palette.accentIndigo))))),
+                      child: Ink(
+                        decoration: BoxDecoration(
+                          color: palette.elevatedSurface,
+                          border: Border.all(color: palette.accentIndigo),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                                start: 12, end: 8),
+                            child:
+                                Row(mainAxisSize: MainAxisSize.min, children: [
+                              Flexible(
+                                  child: Text(c.t('reader.${mode.name}'),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          color: palette.inkPrimary))),
+                              const SizedBox(width: 4),
+                              Icon(Icons.arrow_drop_down_rounded,
+                                  color: palette.accentIndigo),
+                            ]),
+                          ),
+                        ),
+                      ))),
               Row(children: [
                 IconButton(
                     tooltip: c.t('reader.romaji_toggle'),

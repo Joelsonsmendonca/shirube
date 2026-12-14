@@ -34,6 +34,20 @@ void main() {
             theme: ShirubeTheme.build(ShirubeThemeId.sumiOled),
             home: LessonPlayerScreen(controller: c, lesson: reading)));
         await tester.pumpAndSettle();
+        final selector = find.byType(PopupMenuButton<FuriganaMode>);
+        expect(
+            find.descendant(
+                of: selector,
+                matching: find.byIcon(Icons.arrow_drop_down_rounded)),
+            findsOneWidget);
+        expect(tester.getSize(selector).height, greaterThanOrEqualTo(48));
+        await tester.tap(selector);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(c.t('reader.none')).last);
+        await tester.pumpAndSettle();
+        expect(c.furigana, FuriganaMode.none);
+        await c.setFurigana(FuriganaMode.all);
+        await tester.pumpAndSettle();
         final all = tester.getCenter(find.text('天')).dy;
         await c.setFurigana(FuriganaMode.none);
         await tester.pumpAndSettle();
