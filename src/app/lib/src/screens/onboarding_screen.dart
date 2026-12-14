@@ -95,15 +95,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: Text(c.t('onboarding.back')),
                           ),
                         const Spacer(),
-                        FilledButton(
-                          key: const Key('onboarding-next'),
-                          onPressed: _next,
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size(160, 52),
+                        // Flexible lets a long label such as "Começar a
+                        // estudar" wrap instead of pushing past a 320px
+                        // screen.
+                        Flexible(
+                          child: FilledButton(
+                            key: const Key('onboarding-next'),
+                            onPressed: _next,
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(160, 52),
+                            ),
+                            child: Text(
+                              c.t(_isLast
+                                  ? 'onboarding.finish'
+                                  : 'onboarding.next'),
+                              textAlign: TextAlign.center,
+                            ),
                           ),
-                          child: Text(c.t(_isLast
-                              ? 'onboarding.finish'
-                              : 'onboarding.next')),
                         ),
                       ],
                     ),
