@@ -501,6 +501,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'notebook.saved_pages': 'Páginas salvas ({count})',
   'notebook.saved_empty':
       'Nenhuma página salva ainda. Toque em Salvar página quando quiser guardar uma.',
+  'notebook.unreadable_pages':
+      'Páginas que esta versão não consegue ler: {count}. Elas foram mantidas e voltarão a abrir após uma atualização.',
   'notebook.delete_page': 'Apagar página',
   'notebook.pick_target': 'Escolher kana, kanji ou palavra',
   'notebook.no_fsrs_note': 'Treino livre — não altera sua agenda de revisão.',

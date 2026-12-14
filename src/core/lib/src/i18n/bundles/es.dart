@@ -504,6 +504,8 @@ const Map<String, String> esBundle = <String, String>{
   'notebook.saved_pages': 'Páginas guardadas ({count})',
   'notebook.saved_empty':
       'Aún no hay páginas guardadas. Toca Guardar página cuando quieras conservar una.',
+  'notebook.unreadable_pages':
+      'Páginas que esta versión no puede leer: {count}. Se conservaron y volverán a abrirse tras una actualización.',
   'notebook.delete_page': 'Borrar página',
   'notebook.pick_target': 'Elegir kana, kanji o palabra',
   'notebook.no_fsrs_note':

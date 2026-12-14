@@ -114,6 +114,7 @@ class AppController extends ChangeNotifier {
   bool _audioSlow = false;
   Set<String> _masteredScripts = const <String>{};
   List<SavedNotebookPage> _savedNotebookPages = const <SavedNotebookPage>[];
+  List<Object?> _unreadableNotebookEntries = const <Object?>[];
 
   bool _reminderEnabled = false;
   int _reminderHour = 20;
@@ -170,6 +171,7 @@ class AppController extends ChangeNotifier {
   double get audioPlaybackRate => _audioSlow ? 0.75 : 1.0;
   Set<String> get masteredScripts => _masteredScripts;
   List<SavedNotebookPage> get savedNotebookPages => _savedNotebookPages;
+  int get unreadableNotebookCount => _unreadableNotebookEntries.length;
   List<SavedWordEntry> get savedWords => _savedWords;
   bool isScriptMastered(String script) => _masteredScripts.contains(script);
   bool get reminderEnabled => _reminderEnabled;
@@ -574,6 +576,8 @@ class AppController extends ChangeNotifier {
     _masteredScripts = Set<String>.unmodifiable(state.masteredScripts);
     _savedNotebookPages =
         List<SavedNotebookPage>.unmodifiable(state.savedNotebookPages);
+    _unreadableNotebookEntries =
+        List<Object?>.unmodifiable(state.unreadableNotebookEntries);
     _mcpCommand = _resolveMcpCommand(_store.databasePath);
     _reviews = SyncReducer.mergeLogs(state.reviews, const <ReviewEvent>[]);
     _cards = SyncReducer.rebuildCards(_reviews, engine: fsrs);
@@ -704,7 +708,10 @@ class AppController extends ChangeNotifier {
     _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
     await _store.savePref(
       'savedNotebookPages',
-      SavedNotebookPage.encodeList(updated),
+      SavedNotebookPage.encodeList(
+        updated,
+        unreadable: _unreadableNotebookEntries,
+      ),
     );
     notifyListeners();
     return page;
@@ -715,7 +722,10 @@ class AppController extends ChangeNotifier {
     _savedNotebookPages = List<SavedNotebookPage>.unmodifiable(updated);
     await _store.savePref(
       'savedNotebookPages',
-      SavedNotebookPage.encodeList(updated),
+      SavedNotebookPage.encodeList(
+        updated,
+        unreadable: _unreadableNotebookEntries,
+      ),
     );
     notifyListeners();
   }

@@ -489,6 +489,8 @@ const Map<String, String> enBundle = <String, String>{
   'notebook.saved_pages': 'Saved pages ({count})',
   'notebook.saved_empty':
       'No saved pages yet. Tap Save page whenever you want to keep one.',
+  'notebook.unreadable_pages':
+      'Pages this version cannot read: {count}. They were kept safely and will open again after an update.',
   'notebook.delete_page': 'Delete page',
   'notebook.pick_target': 'Choose kana, kanji, or word',
   'notebook.no_fsrs_note':

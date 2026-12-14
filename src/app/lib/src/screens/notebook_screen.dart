@@ -225,6 +225,17 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
                       color: palette.inkPrimary,
                     ),
                   ),
+                  if (c.unreadableNotebookCount > 0) ...<Widget>[
+                    const SizedBox(height: 6),
+                    Text(
+                      c.t('notebook.unreadable_pages',
+                          <String, Object>{'count': c.unreadableNotebookCount}),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: palette.inkSecondary,
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   if (pages.isEmpty)
                     Padding(

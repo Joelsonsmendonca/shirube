@@ -80,19 +80,51 @@ class SavedNotebookPage {
     );
   }
 
-  static List<SavedNotebookPage> decodeList(String? raw) {
-    if (raw == null || raw.trim().isEmpty) return const <SavedNotebookPage>[];
+  /// Pages this version cannot read are kept verbatim in [unreadable] and
+  /// written back on every save: dropping them would erase a newer version's
+  /// pages or a half-written file the user may still recover.
+  static SavedNotebookPages decode(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return const SavedNotebookPages();
+    final Object? decoded;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! List<Object?>) return const <SavedNotebookPage>[];
-      return decoded.map(tryFromJson).whereType<SavedNotebookPage>().toList();
-    } on Object {
-      return const <SavedNotebookPage>[];
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      return SavedNotebookPages(unreadable: <Object?>[_wrapCorrupt(raw)]);
     }
+    if (decoded is! List<Object?>) {
+      return SavedNotebookPages(unreadable: <Object?>[_wrapCorrupt(raw)]);
+    }
+    final pages = <SavedNotebookPage>[];
+    final unreadable = <Object?>[];
+    for (final entry in decoded) {
+      final page = tryFromJson(entry);
+      if (page == null) {
+        unreadable.add(entry);
+      } else {
+        pages.add(page);
+      }
+    }
+    return SavedNotebookPages(pages: pages, unreadable: unreadable);
   }
 
-  static String encodeList(List<SavedNotebookPage> pages) =>
-      jsonEncode(pages.map((p) => p.toJson()).toList());
+  static Map<String, Object?> _wrapCorrupt(String raw) =>
+      <String, Object?>{'unreadableRaw': raw};
+
+  static String encodeList(
+    List<SavedNotebookPage> pages, {
+    List<Object?> unreadable = const <Object?>[],
+  }) =>
+      jsonEncode(<Object?>[...pages.map((p) => p.toJson()), ...unreadable]);
+}
+
+class SavedNotebookPages {
+  const SavedNotebookPages({
+    this.pages = const <SavedNotebookPage>[],
+    this.unreadable = const <Object?>[],
+  });
+
+  final List<SavedNotebookPage> pages;
+  final List<Object?> unreadable;
 }
 
 /// Persisted offline snapshot read on startup.
@@ -124,6 +156,7 @@ class PersistedAppState {
     this.audioSlow = false,
     this.masteredScripts = const <String>{},
     this.savedNotebookPages = const <SavedNotebookPage>[],
+    this.unreadableNotebookEntries = const <Object?>[],
     this.savedWords = const <SavedWordEntry>[],
   });
 
@@ -153,6 +186,7 @@ class PersistedAppState {
   final bool audioSlow;
   final Set<String> masteredScripts;
   final List<SavedNotebookPage> savedNotebookPages;
+  final List<Object?> unreadableNotebookEntries;
   final List<SavedWordEntry> savedWords;
 }
 
@@ -202,6 +236,7 @@ class MemoryLocalStore implements LocalStore {
 
   @override
   Future<PersistedAppState> loadState() async {
+    final notebook = SavedNotebookPage.decode(_prefs['savedNotebookPages']);
     return PersistedAppState(
       uiLocale: _prefs['uiLocale'] ?? 'pt-BR',
       themeName: _prefs['themeName'] ?? 'sumiOled',
@@ -228,8 +263,8 @@ class MemoryLocalStore implements LocalStore {
       readerRomaji: bool.tryParse(_prefs['readerRomaji'] ?? ''),
       audioSlow: _prefs['audioSlow'] == 'true',
       masteredScripts: _decodeCsvSet(_prefs['masteredScripts']),
-      savedNotebookPages:
-          SavedNotebookPage.decodeList(_prefs['savedNotebookPages']),
+      savedNotebookPages: notebook.pages,
+      unreadableNotebookEntries: notebook.unreadable,
       savedWords: _savedWords.values.toList(),
     );
   }
@@ -517,6 +552,7 @@ class SqliteLocalStore implements LocalStore {
       for (final row in ankiRows) row['item_id']! as String,
     };
     final savedWords = await _readSavedWords(_db);
+    final notebook = SavedNotebookPage.decode(prefs['savedNotebookPages']);
     return PersistedAppState(
       uiLocale: prefs['uiLocale'] ?? 'pt-BR',
       themeName: prefs['themeName'] ?? 'sumiOled',
@@ -543,8 +579,8 @@ class SqliteLocalStore implements LocalStore {
       readerRomaji: bool.tryParse(prefs['readerRomaji'] ?? ''),
       audioSlow: prefs['audioSlow'] == 'true',
       masteredScripts: _decodeCsvSet(prefs['masteredScripts']),
-      savedNotebookPages:
-          SavedNotebookPage.decodeList(prefs['savedNotebookPages']),
+      savedNotebookPages: notebook.pages,
+      unreadableNotebookEntries: notebook.unreadable,
       savedWords: savedWords,
     );
   }
