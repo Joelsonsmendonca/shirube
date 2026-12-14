@@ -208,6 +208,10 @@ class ByokAiTutorHttpClient implements AiTutorClient {
   Future<String> _callOllama(String system, String user) async {
     final base = config.endpointUrl.replaceAll(RegExp(r'/+$'), '');
     final uri = Uri.parse('$base/api/chat');
+    // GPU offload depends on available VRAM, so only tuned local builds opt in.
+    final localGpu = const bool.fromEnvironment('SHIRUBE_LOCAL_QWEN_GPU') &&
+        config.model == 'qwen3:8b' &&
+        const {'127.0.0.1', 'localhost', '::1'}.contains(uri.host);
     final resp = await _client
         .post(
           uri,
@@ -218,7 +222,10 @@ class ByokAiTutorHttpClient implements AiTutorClient {
             'format': 'json',
             // Ollama defaults to a 40960-token window on this machine, which
             // pushes the 8B model partly onto CPU and blows the timeout.
-            'options': <String, Object?>{'num_ctx': 4096},
+            'options': <String, Object?>{
+              'num_ctx': 4096,
+              if (localGpu) ...{'num_batch': 64, 'num_gpu': 99},
+            },
             'messages': <Object?>[
               <String, Object?>{'role': 'system', 'content': system},
               <String, Object?>{'role': 'user', 'content': user},

@@ -85,6 +85,12 @@ void main() {
 
     final options = sentBody!['options']! as Map<String, Object?>;
     expect(options['num_ctx'], equals(4096));
+    if (const bool.fromEnvironment('SHIRUBE_LOCAL_QWEN_GPU')) {
+      expect(options['num_batch'], 64);
+      expect(options['num_gpu'], 99);
+    } else {
+      expect(options.containsKey('num_gpu'), isFalse);
+    }
 
     final messages = sentBody!['messages']! as List<Object?>;
     final system = (messages[0] as Map<String, Object?>)['content'] as String;
@@ -94,6 +100,41 @@ void main() {
     expect(response.explanation, contains('tópico'));
     expect(response.examples.single.targetText, contains('わたし'));
   });
+
+  for (final (endpoint, model) in [
+    ('http://127.0.0.1:11434', 'another-model'),
+    ('https://ollama.example.org', 'qwen3:8b'),
+  ]) {
+    test('GPU tuning stays off for $model on $endpoint', () async {
+      final client = ByokAiTutorHttpClient(
+        config: AiTutorConfig(
+          provider: AiProviderKind.ollama,
+          endpointUrl: endpoint,
+          model: model,
+          timeout: const Duration(seconds: 90),
+          hasStoredApiKey: false,
+        ),
+        vault: MemorySecureVault(),
+        httpClient: MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, Object?>;
+          expect(body['options'], {'num_ctx': 4096});
+          return http.Response('[]', 200);
+        }),
+      );
+      await expectLater(
+        client.ask(TutorContextBuilder.buildQuestion(
+          uiLocale: 'en',
+          targetLanguage: 'ja',
+          userQuestion: 'How do I pronounce this?',
+          knownSymbols: const {'あ'},
+          weakItemIds: const [],
+          currentLessonId: null,
+        )),
+        throwsA(isA<DomainError>()
+            .having((e) => e.code, 'code', 'AI_RESPONSE_INVALID_JSON')),
+      );
+    });
+  }
 
   group('failures reach the learner as structured codes', () {
     ByokAiTutorHttpClient clientFor(MockClientHandler handler) =>
