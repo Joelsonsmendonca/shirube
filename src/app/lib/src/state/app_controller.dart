@@ -306,6 +306,13 @@ class AppController extends ChangeNotifier {
     ).tasks;
   }
 
+  /// About five minutes of reviews at the pace of one writing task every
+  /// thirty seconds.
+  static const int shortSessionTasks = 10;
+
+  List<ReviewTask> shortSessionReviewTasks() =>
+      reviewTasks.take(shortSessionTasks).toList();
+
   List<ReviewTask> recentMistakeTasks({int limit = 10}) {
     final learned = <String, StudyItem>{
       for (final item in progress.learnedItems) item.id: item,

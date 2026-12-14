@@ -537,6 +537,11 @@ const Map<String, String> ptBrBundle = <String, String>{
   'review.filter_writing': 'Só escrita',
   'review.filter_words': 'Só palavras',
   'review.filter_grammar': 'Só gramática',
+  'review.short_title': 'Sessão curta',
+  'review.short_subtitle':
+      'Cerca de cinco minutos: as próximas {count} revisões.',
+  'review.short_empty':
+      'Nada para revisar agora, então não há sessão curta para começar.',
   'review.mistakes_title': 'Erros recentes',
   'review.mistakes_subtitle':
       'Caracteres que você esqueceu nos últimos 7 dias e ainda não acertou depois.',

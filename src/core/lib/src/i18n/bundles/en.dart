@@ -523,6 +523,10 @@ const Map<String, String> enBundle = <String, String>{
   'review.filter_writing': 'Writing only',
   'review.filter_words': 'Words only',
   'review.filter_grammar': 'Grammar only',
+  'review.short_title': 'Short session',
+  'review.short_subtitle': 'About five minutes: the next {count} reviews.',
+  'review.short_empty':
+      'Nothing is due right now, so there is no short session to start.',
   'review.mistakes_title': 'Recent mistakes',
   'review.mistakes_subtitle':
       'Characters you forgot in the last 7 days and have not remembered since.',

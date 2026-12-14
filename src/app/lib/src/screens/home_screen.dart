@@ -182,6 +182,27 @@ class _HomeScreenState extends State<HomeScreen> {
               const Divider(),
               const SizedBox(height: 10),
               ListTile(
+                key: const Key('review.short_session'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.timer_outlined, color: palette.hankoSeal),
+                title: Text(c.t('review.short_title')),
+                subtitle: Text(
+                  c.t('review.short_subtitle', <String, Object>{
+                    'count': AppController.shortSessionTasks
+                  }),
+                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  _openCustomReview(
+                    context,
+                    c.shortSessionReviewTasks(),
+                    'review.short_empty',
+                  );
+                },
+              ),
+              ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
                   Icons.track_changes_rounded,

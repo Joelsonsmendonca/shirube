@@ -540,6 +540,10 @@ const Map<String, String> esBundle = <String, String>{
   'review.filter_writing': 'Solo escritura',
   'review.filter_words': 'Solo palabras',
   'review.filter_grammar': 'Solo gramática',
+  'review.short_title': 'Sesión corta',
+  'review.short_subtitle': 'Unos cinco minutos: los próximos {count} repasos.',
+  'review.short_empty':
+      'No hay nada pendiente ahora, así que no hay sesión corta para empezar.',
   'review.mistakes_title': 'Errores recientes',
   'review.mistakes_subtitle':
       'Caracteres que olvidaste en los últimos 7 días y no has recordado después.',

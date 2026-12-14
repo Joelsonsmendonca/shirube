@@ -26,6 +26,12 @@ Future<AppController> _started() async {
   return c;
 }
 
+Future<void> _openSheet(WidgetTester tester) async {
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Escolha o que revisar').first);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('caught up with no mistakes, the list says so instead of opening',
       (tester) async {
@@ -56,6 +62,34 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('home.recent_mistakes')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReviewSessionScreen), findsOneWidget);
+  });
+
+  testWidgets('with reviews due, the sheet offers a short session of ten',
+      (tester) async {
+    var now = DateTime(2026, 12, 1, 10);
+    final c = AppController(
+      content: testContent(),
+      store: MemoryLocalStore(),
+      audio: NoopAudioService(),
+      reminders: NoopReminderService(),
+      vault: MemorySecureVault(),
+      clock: () => now,
+    );
+    await c.initialize();
+    await c.completeOnboarding();
+    addTearDown(c.dispose);
+    await c.recordReview(
+      itemId: c.activeBatch.itemIds.first,
+      rating: FsrsRating.good,
+    );
+    now = DateTime(2026, 12, 20, 10);
+    await tester.pumpWidget(ShirubeApp(controller: c));
+    await _openSheet(tester);
+
+    await tester.tap(find.byKey(const Key('review.short_session')));
     await tester.pumpAndSettle();
 
     expect(find.byType(ReviewSessionScreen), findsOneWidget);

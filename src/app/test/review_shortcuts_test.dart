@@ -52,4 +52,22 @@ void main() {
 
     expect(c.recentMistakeTasks(), isEmpty);
   });
+
+  test('a short session never exceeds its task cap', () async {
+    var now = DateTime(2026, 12, 1, 10);
+    final c = await _controller(clock: () => now);
+    final ids = JapaneseKanaCatalog.build()
+        .items
+        .where((i) => i.script == 'hiragana')
+        .take(AppController.shortSessionTasks + 6)
+        .map((i) => i.id)
+        .toList();
+    for (final id in ids) {
+      await c.recordReview(itemId: id, rating: FsrsRating.good);
+    }
+    now = DateTime(2026, 12, 20, 10);
+
+    expect(c.reviewTasks.length, greaterThan(AppController.shortSessionTasks));
+    expect(c.shortSessionReviewTasks().length, AppController.shortSessionTasks);
+  });
 }
