@@ -302,6 +302,8 @@ const Map<String, String> enBundle = <String, String>{
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'Secure storage is unavailable, so the saved API key could not be read. Unlock the device keystore and try again.',
   'error.AI_ENDPOINT_MISSING': 'Enter the Ollama address first.',
+  'error.NOTEBOOK_PAGE_EMPTY': 'This page has no boxes to export.',
+  'error.NOTEBOOK_PAGE_RENDER_FAILED': 'Could not draw this page as an image.',
   'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
   'error.AI_OFFLINE':
       'No internet to reach the AI tutor. Try again when you are online.',
@@ -538,6 +540,8 @@ const Map<String, String> enBundle = <String, String>{
       'No saved pages yet. Tap Save page whenever you want to keep one.',
   'notebook.unreadable_pages':
       'Pages this version cannot read: {count}. They were kept safely and will open again after an update.',
+  'notebook.export_page': 'Export page as image',
+  'notebook.export_success': 'Page saved as an image.',
   'notebook.delete_page': 'Delete page',
   'notebook.pick_target': 'Choose kana, kanji, or word',
   'notebook.no_fsrs_note':

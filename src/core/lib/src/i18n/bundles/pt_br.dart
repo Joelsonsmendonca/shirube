@@ -309,6 +309,9 @@ const Map<String, String> ptBrBundle = <String, String>{
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'O armazenamento seguro está indisponível e a chave de API salva não pôde ser lida. Desbloqueie o chaveiro do aparelho e tente de novo.',
   'error.AI_ENDPOINT_MISSING': 'Informe primeiro o endereço do Ollama.',
+  'error.NOTEBOOK_PAGE_EMPTY': 'Esta página não tem quadros para exportar.',
+  'error.NOTEBOOK_PAGE_RENDER_FAILED':
+      'Não foi possível desenhar esta página como imagem.',
   'error.AI_TIMEOUT':
       'O tutor IA demorou demais para responder. Tente novamente.',
   'error.AI_OFFLINE':
@@ -550,6 +553,8 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Nenhuma página salva ainda. Toque em Salvar página quando quiser guardar uma.',
   'notebook.unreadable_pages':
       'Páginas que esta versão não consegue ler: {count}. Elas foram mantidas e voltarão a abrir após uma atualização.',
+  'notebook.export_page': 'Exportar página como imagem',
+  'notebook.export_success': 'Página salva como imagem.',
   'notebook.delete_page': 'Apagar página',
   'notebook.pick_target': 'Escolher kana, kanji ou palavra',
   'notebook.no_fsrs_note': 'Treino livre — não altera sua agenda de revisão.',

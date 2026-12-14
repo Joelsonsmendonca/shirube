@@ -309,6 +309,9 @@ const Map<String, String> esBundle = <String, String>{
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'El almacenamiento seguro no está disponible y no se pudo leer la clave de API guardada. Desbloquea el llavero del dispositivo e inténtalo de nuevo.',
   'error.AI_ENDPOINT_MISSING': 'Indica primero la dirección de Ollama.',
+  'error.NOTEBOOK_PAGE_EMPTY': 'Esta página no tiene recuadros para exportar.',
+  'error.NOTEBOOK_PAGE_RENDER_FAILED':
+      'No se pudo dibujar esta página como imagen.',
   'error.AI_TIMEOUT':
       'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'error.AI_OFFLINE':
@@ -554,6 +557,8 @@ const Map<String, String> esBundle = <String, String>{
       'Aún no hay páginas guardadas. Toca Guardar página cuando quieras conservar una.',
   'notebook.unreadable_pages':
       'Páginas que esta versión no puede leer: {count}. Se conservaron y volverán a abrirse tras una actualización.',
+  'notebook.export_page': 'Exportar página como imagen',
+  'notebook.export_success': 'Página guardada como imagen.',
   'notebook.delete_page': 'Borrar página',
   'notebook.pick_target': 'Elegir kana, kanji o palabra',
   'notebook.no_fsrs_note':
