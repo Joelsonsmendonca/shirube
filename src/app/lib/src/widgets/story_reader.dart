@@ -224,7 +224,30 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                 ]),
               ],
               const SizedBox(height: 12),
-              Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+              // The furigana label changes length with the mode and the locale;
+              // keeping it on its own row stops it from re-wrapping the icons
+              // and shifting the text below.
+              Align(
+                  alignment: Alignment.centerLeft,
+                  child: PopupMenuButton<FuriganaMode>(
+                      initialValue: mode,
+                      onSelected: (value) {
+                        setState(() => withoutHints = false);
+                        unawaited(preference(c.setFurigana(value)));
+                      },
+                      itemBuilder: (_) => [
+                            for (final value in FuriganaMode.values)
+                              PopupMenuItem(
+                                  value: value,
+                                  child: Text(c.t('reader.${value.name}')))
+                          ],
+                      child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          child: Text(c.t('reader.${mode.name}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: palette.accentIndigo))))),
+              Row(children: [
                 IconButton(
                     tooltip: c.t('reader.romaji_toggle'),
                     isSelected: romaji,
@@ -233,22 +256,6 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                     icon: const Icon(Icons.translate),
                     selectedIcon:
                         Icon(Icons.translate, color: palette.accentIndigo)),
-                PopupMenuButton<FuriganaMode>(
-                    initialValue: mode,
-                    onSelected: (value) {
-                      setState(() => withoutHints = false);
-                      unawaited(preference(c.setFurigana(value)));
-                    },
-                    itemBuilder: (_) => [
-                          for (final value in FuriganaMode.values)
-                            PopupMenuItem(
-                                value: value,
-                                child: Text(c.t('reader.${value.name}')))
-                        ],
-                    child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        child: Text(c.t('reader.${mode.name}'),
-                            style: TextStyle(color: palette.accentIndigo)))),
                 IconButton(
                     tooltip: c.t('reader.smaller'),
                     onPressed: c.readerSize == 0
@@ -261,15 +268,18 @@ class StoryReaderState extends State<StoryReader> with WidgetsBindingObserver {
                         ? null
                         : () => preference(c.setReaderSize(c.readerSize + 1)),
                     icon: const Icon(Icons.text_increase)),
-                TextButton.icon(
-                    onPressed: active != null
-                        ? stop
-                        : widget.lines.asMap().keys.any(available)
-                            ? () => play()
-                            : null,
-                    icon: Icon(active == null ? Icons.play_arrow : Icons.stop),
-                    label: Text(
-                        c.t(active == null ? 'reader.play' : 'reader.stop'))),
+                const Spacer(),
+                Flexible(
+                    child: TextButton.icon(
+                        onPressed: active != null
+                            ? stop
+                            : widget.lines.asMap().keys.any(available)
+                                ? () => play()
+                                : null,
+                        icon: Icon(
+                            active == null ? Icons.play_arrow : Icons.stop),
+                        label: Text(c.t(
+                            active == null ? 'reader.play' : 'reader.stop')))),
               ]),
               for (final (i, line) in widget.lines.indexed)
                 Container(
