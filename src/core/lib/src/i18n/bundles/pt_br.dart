@@ -417,6 +417,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.read_done': 'Você já lê esta palavra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'common.back': 'Voltar',
   'pronunciation.open': 'Treinar pronúncia',
   'pronunciation.hint':
       'Ouça a referência, grave a sua voz e compare. A gravação fica só neste aparelho e é apagada quando você fecha isto.',

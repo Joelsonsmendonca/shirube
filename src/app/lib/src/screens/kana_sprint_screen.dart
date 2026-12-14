@@ -341,6 +341,7 @@ class _KanaSprintScreenState extends State<KanaSprintScreen> {
         appBar: AppBar(
           toolbarHeight: compactAppBar ? 44 : kToolbarHeight,
           leading: IconButton(
+            tooltip: c.t('common.back'),
             icon: const Icon(Icons.arrow_back_rounded),
             onPressed: _requestExit,
           ),

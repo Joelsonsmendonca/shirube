@@ -405,6 +405,7 @@ const Map<String, String> enBundle = <String, String>{
   'words.read_done': 'You can already read this word',
   'common.cancel': 'Cancel',
   'common.ok': 'OK',
+  'common.back': 'Back',
   'pronunciation.open': 'Practise pronunciation',
   'pronunciation.hint':
       'Listen to the reference, record yourself and compare. The recording stays on this device and is deleted when you close this.',

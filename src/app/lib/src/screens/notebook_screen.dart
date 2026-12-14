@@ -985,6 +985,7 @@ class _PracticeNotebookScreenState extends State<PracticeNotebookScreen> {
           IconButton(
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints.tightFor(width: 36, height: 36),
+            tooltip: widget.controller.t('common.back'),
             onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.arrow_back_rounded, size: 20),
           ),

@@ -418,6 +418,7 @@ const Map<String, String> esBundle = <String, String>{
   'words.read_done': 'Ya sabes leer esta palabra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'common.back': 'Volver',
   'pronunciation.open': 'Practicar pronunciación',
   'pronunciation.hint':
       'Escucha la referencia, grábate y compara. La grabación se queda en este dispositivo y se borra al cerrar esto.',

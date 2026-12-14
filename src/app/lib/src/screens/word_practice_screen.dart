@@ -169,6 +169,7 @@ class _WordPracticeScreenState extends State<WordPracticeScreen> {
           child: Scaffold(
             appBar: AppBar(
               leading: IconButton(
+                tooltip: c.t('common.back'),
                 icon: const Icon(Icons.arrow_back_rounded),
                 onPressed: _requestExit,
               ),
