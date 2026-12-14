@@ -308,6 +308,7 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Não foi possível criar o tipo de nota Shirube no AnkiDroid. Abra o AnkiDroid e tente de novo.',
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'O armazenamento seguro está indisponível e a chave de API salva não pôde ser lida. Desbloqueie o chaveiro do aparelho e tente de novo.',
+  'error.AI_ENDPOINT_MISSING': 'Informe primeiro o endereço do Ollama.',
   'error.AI_TIMEOUT':
       'O tutor IA demorou demais para responder. Tente novamente.',
   'error.AI_OFFLINE':
@@ -405,6 +406,13 @@ const Map<String, String> ptBrBundle = <String, String>{
   'words.read_done': 'Você já lê esta palavra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'settings.ai_test_connection': 'Testar conexão',
+  'settings.ai_test_found':
+      'Conectado. Modelos instalados: {count}. Toque em um para usar.',
+  'settings.ai_test_empty':
+      'Conectado, mas ainda não há modelo instalado. Rode ollama pull qwen3:8b nesse computador.',
+  'settings.ai_test_offline':
+      'Não foi possível falar com o Ollama neste endereço. Confira se ele está rodando e se o endereço está certo.',
   'settings.group_study': 'Estudo',
   'settings.group_look': 'Aparência e idioma',
   'settings.group_integrations': 'IA e integrações',

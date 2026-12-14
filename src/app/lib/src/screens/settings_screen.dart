@@ -10,14 +10,20 @@ import 'package:shirube_core/shirube_core.dart';
 import '../app_version.dart';
 import '../services/ai_tutor_http_client.dart';
 import '../services/local_sync_service.dart';
+import '../services/ollama_model_lister.dart';
 import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import 'placement_quiz_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.controller});
+  const SettingsScreen({
+    super.key,
+    required this.controller,
+    this.ollamaModelLister,
+  });
 
   final AppController controller;
+  final OllamaModelLister? ollamaModelLister;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -33,6 +39,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       TextEditingController(text: '127.0.0.1:${LocalSyncPayload.defaultPort}');
   final TextEditingController _syncPinCtrl = TextEditingController();
   bool _syncBusy = false;
+  late final OllamaModelLister _ollamaLister =
+      widget.ollamaModelLister ?? OllamaModelLister();
+  List<String>? _ollamaModels;
+  String? _ollamaTestError;
+  bool _testingOllama = false;
   bool _ankiBusy = false;
   bool _updateBusy = false;
   UpdateCheckResult? _availableUpdate;
@@ -322,6 +333,64 @@ class _SettingsScreenState extends State<SettingsScreen> {
         });
       }
     }
+  }
+
+  Future<void> _testOllama() async {
+    setState(() {
+      _testingOllama = true;
+      _ollamaTestError = null;
+      _ollamaModels = null;
+    });
+    try {
+      final models = await _ollamaLister.listModels(_endpointCtrl.text);
+      if (mounted) setState(() => _ollamaModels = models);
+    } on DomainError catch (err) {
+      if (mounted) setState(() => _ollamaTestError = err.code);
+    } finally {
+      if (mounted) setState(() => _testingOllama = false);
+    }
+  }
+
+  List<Widget> _ollamaTestResult(AppController c, ShirubePalette palette) {
+    final error = _ollamaTestError;
+    final models = _ollamaModels;
+    final style = TextStyle(fontSize: 12.5, color: palette.inkSecondary);
+    if (error != null) {
+      final text = error == 'AI_OFFLINE'
+          ? c.t('settings.ai_test_offline')
+          : c.errorText(error);
+      return <Widget>[
+        const SizedBox(height: 8),
+        Text(text, style: style),
+      ];
+    }
+    if (models == null) return const <Widget>[];
+    if (models.isEmpty) {
+      return <Widget>[
+        const SizedBox(height: 8),
+        Text(c.t('settings.ai_test_empty'), style: style),
+      ];
+    }
+    return <Widget>[
+      const SizedBox(height: 8),
+      Text(
+        c.t('settings.ai_test_found', <String, Object>{'count': models.length}),
+        style: style,
+      ),
+      const SizedBox(height: 6),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: <Widget>[
+          for (final name in models)
+            ChoiceChip(
+              label: Text(name),
+              selected: _modelCtrl.text.trim() == name,
+              onSelected: (_) => setState(() => _modelCtrl.text = name),
+            ),
+        ],
+      ),
+    ];
   }
 
   @override
@@ -664,6 +733,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         style: TextStyle(
                             fontSize: 12, color: palette.inkSecondary),
                       ),
+                      const SizedBox(height: 10),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton.icon(
+                          onPressed: _testingOllama ? null : _testOllama,
+                          icon: const Icon(Icons.wifi_tethering, size: 18),
+                          label: Text(c.t('settings.ai_test_connection')),
+                        ),
+                      ),
+                      ..._ollamaTestResult(c, palette),
                     ],
                     if (_aiProvider != AiProviderKind.ollama) ...<Widget>[
                       const SizedBox(height: 10),

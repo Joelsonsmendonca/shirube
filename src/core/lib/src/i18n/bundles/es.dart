@@ -308,6 +308,7 @@ const Map<String, String> esBundle = <String, String>{
       'No se pudo crear el tipo de nota Shirube en AnkiDroid. Abre AnkiDroid e inténtalo de nuevo.',
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'El almacenamiento seguro no está disponible y no se pudo leer la clave de API guardada. Desbloquea el llavero del dispositivo e inténtalo de nuevo.',
+  'error.AI_ENDPOINT_MISSING': 'Indica primero la dirección de Ollama.',
   'error.AI_TIMEOUT':
       'El tutor IA tardó demasiado en responder. Inténtalo de nuevo.',
   'error.AI_OFFLINE':
@@ -406,6 +407,13 @@ const Map<String, String> esBundle = <String, String>{
   'words.read_done': 'Ya sabes leer esta palabra',
   'common.cancel': 'Cancelar',
   'common.ok': 'OK',
+  'settings.ai_test_connection': 'Probar conexión',
+  'settings.ai_test_found':
+      'Conectado. Modelos instalados: {count}. Toca uno para usarlo.',
+  'settings.ai_test_empty':
+      'Conectado, pero todavía no hay ningún modelo instalado. Ejecuta ollama pull qwen3:8b en ese equipo.',
+  'settings.ai_test_offline':
+      'No se pudo conectar con Ollama en esta dirección. Comprueba que esté en marcha y que la dirección sea correcta.',
   'settings.group_study': 'Estudio',
   'settings.group_look': 'Apariencia e idioma',
   'settings.group_integrations': 'IA e integraciones',

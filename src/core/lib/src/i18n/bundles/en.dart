@@ -301,6 +301,7 @@ const Map<String, String> enBundle = <String, String>{
       'Could not create the Shirube note type in AnkiDroid. Open AnkiDroid and try again.',
   'error.AI_SECURE_STORAGE_UNAVAILABLE':
       'Secure storage is unavailable, so the saved API key could not be read. Unlock the device keystore and try again.',
+  'error.AI_ENDPOINT_MISSING': 'Enter the Ollama address first.',
   'error.AI_TIMEOUT': 'The AI tutor took too long to respond. Try again later.',
   'error.AI_OFFLINE':
       'No internet to reach the AI tutor. Try again when you are online.',
@@ -395,6 +396,13 @@ const Map<String, String> enBundle = <String, String>{
   'words.read_done': 'You can already read this word',
   'common.cancel': 'Cancel',
   'common.ok': 'OK',
+  'settings.ai_test_connection': 'Test connection',
+  'settings.ai_test_found':
+      'Connected. Installed models: {count}. Tap one to use it.',
+  'settings.ai_test_empty':
+      'Connected, but no model is installed yet. Run ollama pull qwen3:8b on that computer.',
+  'settings.ai_test_offline':
+      'Could not reach Ollama at this address. Check that it is running and that the address is right.',
   'settings.group_study': 'Study',
   'settings.group_look': 'Look and language',
   'settings.group_integrations': 'AI and integrations',
