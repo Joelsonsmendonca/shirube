@@ -203,6 +203,9 @@ class ByokAiTutorHttpClient implements AiTutorClient {
             'model': config.model,
             'stream': false,
             'format': 'json',
+            // Ollama defaults to a 40960-token window on this machine, which
+            // pushes the 8B model partly onto CPU and blows the timeout.
+            'options': <String, Object?>{'num_ctx': 4096},
             'messages': <Object?>[
               <String, Object?>{'role': 'system', 'content': system},
               <String, Object?>{'role': 'user', 'content': user},

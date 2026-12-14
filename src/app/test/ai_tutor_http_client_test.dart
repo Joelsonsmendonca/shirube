@@ -56,6 +56,8 @@ void main() {
       ),
     );
 
+    final options = sentBody!['options']! as Map<String, Object?>;
+    expect(options['num_ctx'], equals(4096));
     final messages = sentBody!['messages']! as List<Object?>;
     final system = (messages[0] as Map<String, Object?>)['content'] as String;
     final user = (messages[1] as Map<String, Object?>)['content'] as String;
