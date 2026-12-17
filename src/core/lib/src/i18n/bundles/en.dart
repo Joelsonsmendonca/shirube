@@ -637,8 +637,8 @@ const Map<String, String> enBundle = <String, String>{
   'cues.empty': 'Finish your first row or switch to All to browse every hint.',
   'cues.tap_to_flip': 'Tap to toggle illustration and plain kana',
   'cues.quick_quiz': 'Practise reading',
-  'sprint.title': 'Reading practice',
-  'sprint.short': 'Reading practice',
+  'sprint.title': 'Sound practice',
+  'sprint.short': 'Sound practice',
   'sprint.subtitle':
       'Practise recognizing the kana you studied, at your own pace.',
   'sprint.scope_all': 'All studied',

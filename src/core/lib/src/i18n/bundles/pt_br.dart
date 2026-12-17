@@ -650,8 +650,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'cues.empty': 'Estude a primeira fileira ou toque em Todos para explorar.',
   'cues.tap_to_flip': 'Toque para alternar entre desenho e kana puro',
   'cues.quick_quiz': 'Treinar leitura',
-  'sprint.title': 'Treino de leitura',
-  'sprint.short': 'Treino de leitura',
+  'sprint.title': 'Treino de sons',
+  'sprint.short': 'Treino de sons',
   'sprint.subtitle':
       'Pratique reconhecer os kanas que você já estudou, no seu ritmo.',
   'sprint.scope_all': 'Tudo estudado',

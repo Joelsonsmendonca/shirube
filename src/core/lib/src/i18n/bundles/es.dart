@@ -655,8 +655,8 @@ const Map<String, String> esBundle = <String, String>{
   'cues.empty': 'Termina la primera fila o cambia a Todos para explorar.',
   'cues.tap_to_flip': 'Toca para alternar entre dibujo y kana puro',
   'cues.quick_quiz': 'Practicar lectura',
-  'sprint.title': 'Práctica de lectura',
-  'sprint.short': 'Práctica de lectura',
+  'sprint.title': 'Práctica de sonidos',
+  'sprint.short': 'Práctica de sonidos',
   'sprint.subtitle':
       'Practica reconocer los kanas que ya estudiaste, a tu ritmo.',
   'sprint.scope_all': 'Todo estudiado',
