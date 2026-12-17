@@ -85,7 +85,7 @@ Flutter/Dart unified client + pure Dart domain + optional Go backend under `src/
 - **Every UI decision must maximize learning and retention:**
   - **One cognitive task per screen:** remove decorative clutter during recall so working memory stays focused on the character, sound, and stroke motion.
   - **Visual continuity across the 3 steps:** anchor the mnemonic shape, KanjiVG stroke guides, and freehand canvas in the same spatial frame so visual association transfers directly into motor memory.
-  - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good`).
+  - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good / Easy`, the same four ratings as Anki).
   - **Built for daily 40-minute cadence:** make starting the next batch or due FSRS review a single thumb/stylus tap, keep controls ergonomically reachable for S Pen use without accidental palm hits, and keep typography crisp and legible across `pt-BR`, `en`, `es`, and future community locales.
 
 ## Workflow & Discipline
