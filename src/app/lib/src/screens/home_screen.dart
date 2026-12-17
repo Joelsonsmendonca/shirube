@@ -643,7 +643,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 22),
             ],
-            if (!isDesktop && script != 'kanji') ...<Widget>[
+            if (!isDesktop && script != 'kanji' && !c.hiraganaComplete) ...<Widget>[
               _PlacementCard(
                 controller: c,
                 script: script,
@@ -712,7 +712,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 12),
                 _ListenCard(controller: c),
               ],
-              if (script != 'kanji') ...<Widget>[
+              if (script != 'kanji' && !c.hiraganaComplete) ...<Widget>[
                 const SizedBox(height: 12),
                 _PlacementCard(
                   controller: c,
@@ -825,7 +825,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             setState(() => _selectedScript = next.first);
                           },
                         ),
-                        if (!c.kanjiOpen)
+                        if (!c.kanjiOpen && !c.hiraganaComplete)
                           TextButton.icon(
                             onPressed: () => _openPlacement(context, script),
                             icon: const Icon(Icons.lock_open_rounded, size: 15),
