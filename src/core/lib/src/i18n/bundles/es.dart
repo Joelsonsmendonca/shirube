@@ -77,6 +77,7 @@ const Map<String, String> esBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Pares confusos',
   'home.batch_items_count': '{count} caracteres',
+  'study.step_of': 'Paso {current} de {total}',
   'study.start_session': 'Empezar práctica',
   'study.continue_batch': 'Continuar grupo',
   'study.due_summary': '{count} repasos pendientes hoy',

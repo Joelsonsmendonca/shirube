@@ -77,6 +77,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Pares confusos',
   'home.batch_items_count': '{count} caracteres',
+  'study.step_of': 'Etapa {current} de {total}',
   'study.start_session': 'Começar prática',
   'study.continue_batch': 'Continuar lote',
   'study.due_summary': '{count} revisões pendentes hoje',

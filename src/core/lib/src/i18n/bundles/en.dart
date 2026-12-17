@@ -76,6 +76,7 @@ const Map<String, String> enBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Confusable pairs',
   'home.batch_items_count': '{count} characters',
+  'study.step_of': 'Step {current} of {total}',
   'study.start_session': 'Start practice',
   'study.continue_batch': 'Continue batch',
   'study.due_summary': '{count} reviews due today',

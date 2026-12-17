@@ -60,6 +60,15 @@ class KanaStudioSession {
 
   KanaStudioPhase get phase => _phase;
 
+  int get phaseNumber => switch (_phase) {
+        KanaStudioPhase.visualCue => 1,
+        KanaStudioPhase.cueCheck => 2,
+        KanaStudioPhase.guided => 3,
+        KanaStudioPhase.freehand => 4,
+      };
+
+  static const int phaseCount = 4;
+
   bool get isComplete => _complete;
 
   int get batchLength => _batchItems.length;

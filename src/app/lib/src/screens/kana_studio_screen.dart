@@ -445,7 +445,7 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '$stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
+                  '${c.t('study.step_of', <String, Object>{'current': _session.phaseNumber, 'total': KanaStudioSession.phaseCount})} · $stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
                 ),
               ),
               bottom: PreferredSize(
