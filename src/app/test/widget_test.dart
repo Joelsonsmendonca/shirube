@@ -36,7 +36,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Shirube'), findsOneWidget);
-    expect(find.text('Começar prática'), findsOneWidget);
+    expect(find.text('Próximo passo'), findsOneWidget);
 
     for (final themeId in ShirubeThemeId.values) {
       await controller.setTheme(themeId);
@@ -46,11 +46,11 @@ void main() {
 
     await controller.setLocale('en');
     await tester.pumpAndSettle();
-    expect(find.text('Start practice'), findsOneWidget);
+    expect(find.text('Next step'), findsOneWidget);
 
     await controller.setLocale('es');
     await tester.pumpAndSettle();
-    expect(find.text('Empezar práctica'), findsOneWidget);
+    expect(find.text('Siguiente paso'), findsOneWidget);
   });
 
   testWidgets('unlocks real mini-words after completing first vowel batch',
@@ -78,9 +78,9 @@ void main() {
 
     // The suggested lesson card sits above the batch, so the button can start
     // below the fold of the 800x600 test surface.
-    await tester.ensureVisible(find.text('Começar prática'));
+    await tester.ensureVisible(find.text('Próximo passo'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Começar prática'));
+    await tester.tap(find.text('Próximo passo'));
     await tester.pumpAndSettle();
 
     // Phase 1: Walk through the 5 visual cues of row_a.

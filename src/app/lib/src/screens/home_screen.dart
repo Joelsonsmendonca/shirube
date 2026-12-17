@@ -556,31 +556,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenWeakPoints: () => _openWeakPoints(context),
               ),
               const SizedBox(height: 10),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('sprint.short'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openVisualCues(context, script: script),
-                      icon:
-                          const Icon(Icons.lightbulb_outline_rounded, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('cues.title'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                ],
+              _MoreTrainingTile(
+                controller: c,
+                onOpenSprint: () => _openSprint(context),
+                onOpenCues: () => _openVisualCues(context, script: script),
               ),
               if (suggested != null) ...<Widget>[
                 const SizedBox(height: 12),
@@ -648,31 +627,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenWeakPoints: () => _openWeakPoints(context),
               ),
               const SizedBox(height: 10),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.menu_book_rounded, size: 17),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('sprint.short'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openVisualCues(context, script: script),
-                      icon:
-                          const Icon(Icons.lightbulb_outline_rounded, size: 17),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('cues.title'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                ],
+              _MoreTrainingTile(
+                controller: c,
+                onOpenSprint: () => _openSprint(context),
+                onOpenCues: () => _openVisualCues(context, script: script),
               ),
               const SizedBox(height: 12),
               _NotebookSideCard(
@@ -978,9 +936,7 @@ class _WindingUnitPath extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final palette = context.palette;
-    final startLabel = c.batchProgress.completedBatchIds.isEmpty
-        ? c.t('study.start_session')
-        : c.t('study.continue_batch');
+    final startLabel = c.t('home.next_step');
 
     final rows = <Widget>[];
     for (var i = 0; i < unit.batches.length; i++) {
@@ -1593,6 +1549,39 @@ class _UpdateBanner extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _MoreTrainingTile extends StatelessWidget {
+  const _MoreTrainingTile({
+    required this.controller,
+    required this.onOpenSprint,
+    required this.onOpenCues,
+  });
+
+  final AppController controller;
+  final VoidCallback onOpenSprint;
+  final VoidCallback onOpenCues;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    return ExpansionTile(
+      key: const Key('home.more_training'),
+      title: Text(c.t('home.more_training')),
+      children: <Widget>[
+        ListTile(
+          leading: const Icon(Icons.graphic_eq_rounded),
+          title: Text(c.t('sprint.short')),
+          onTap: onOpenSprint,
+        ),
+        ListTile(
+          leading: const Icon(Icons.lightbulb_outline_rounded),
+          title: Text(c.t('cues.title')),
+          onTap: onOpenCues,
+        ),
+      ],
     );
   }
 }

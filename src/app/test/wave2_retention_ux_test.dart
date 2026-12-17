@@ -98,6 +98,8 @@ void main() {
     // No "Mnemônico" jargon anywhere on Home.
     expect(find.textContaining('Mnemôn'), findsNothing);
 
+    await tester.tap(find.text('Mais treino').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Dicas visuais').first);
     await tester.pumpAndSettle();
     expect(find.byType(VisualCuesScreen), findsOneWidget);
@@ -108,8 +110,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Mostrar desenho'), findsOneWidget);
 
-    // Jump straight from Visual Cues into Reading Practice.
-    await tester.tap(find.text('Treino de leitura'));
+    // Reading practice is reached from the Study screen, not from Visual Cues.
+    Navigator.of(tester.element(find.byType(VisualCuesScreen))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Treino de sons'));
     await tester.pumpAndSettle();
     expect(find.byType(KanaSprintScreen), findsOneWidget);
     expect(find.text('Ver dica visual'), findsOneWidget);
