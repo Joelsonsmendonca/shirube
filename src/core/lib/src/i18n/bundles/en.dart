@@ -398,6 +398,7 @@ const Map<String, String> enBundle = <String, String>{
   'lesson.exit': 'Leave lesson',
   'lesson.progress': 'Screen {n} of {total}',
   'grammar.completed': 'Done',
+  'grammar.level_pre_n5': 'Before N5',
   'words.practice': 'Practise',
   'words.draw': 'Write by hand',
   'words.drill_listen': 'Listen and pick what the word means.',

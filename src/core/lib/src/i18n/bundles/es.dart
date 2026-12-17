@@ -411,6 +411,7 @@ const Map<String, String> esBundle = <String, String>{
   'lesson.exit': 'Salir de la clase',
   'lesson.progress': 'Pantalla {n} de {total}',
   'grammar.completed': 'Completada',
+  'grammar.level_pre_n5': 'Antes del N5',
   'words.practice': 'Practicar',
   'words.draw': 'Escribir a mano',
   'words.drill_listen': 'Escucha y elige lo que significa la palabra.',

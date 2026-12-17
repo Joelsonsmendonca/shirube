@@ -410,6 +410,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'lesson.exit': 'Sair da aula',
   'lesson.progress': 'Tela {n} de {total}',
   'grammar.completed': 'Concluída',
+  'grammar.level_pre_n5': 'Antes do N5',
   'words.practice': 'Praticar',
   'words.draw': 'Escrever à mão',
   'words.drill_listen': 'Ouça e escolha o que a palavra quer dizer.',
