@@ -638,7 +638,6 @@ const Map<String, String> enBundle = <String, String>{
   'cues.all_script': 'All ({count})',
   'cues.empty': 'Finish your first row or switch to All to browse every hint.',
   'cues.tap_to_flip': 'Tap to toggle illustration and plain kana',
-  'cues.quick_quiz': 'Practise reading',
   'sprint.title': 'Sound practice',
   'sprint.short': 'Sound practice',
   'sprint.subtitle':

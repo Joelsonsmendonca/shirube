@@ -651,7 +651,6 @@ const Map<String, String> ptBrBundle = <String, String>{
   'cues.all_script': 'Todos ({count})',
   'cues.empty': 'Estude a primeira fileira ou toque em Todos para explorar.',
   'cues.tap_to_flip': 'Toque para alternar entre desenho e kana puro',
-  'cues.quick_quiz': 'Treinar leitura',
   'sprint.title': 'Treino de sons',
   'sprint.short': 'Treino de sons',
   'sprint.subtitle':

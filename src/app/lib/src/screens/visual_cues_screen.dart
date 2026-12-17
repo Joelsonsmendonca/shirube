@@ -9,7 +9,6 @@ import '../state/app_controller.dart';
 import '../theme/shirube_theme.dart';
 import '../widgets/kanjivg_glyph_view.dart';
 import '../widgets/mnemonic_visual_overlay.dart';
-import 'kana_sprint_screen.dart';
 
 /// Dedicated full-stage screen for browsing, flipping (illustration <-> plain
 /// kana), listening to, and customizing visual hints for every Kana.
@@ -135,19 +134,6 @@ class _VisualCuesScreenState extends State<VisualCuesScreen> {
     ctrl.dispose();
   }
 
-  void _openSprint() {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => KanaSprintScreen(
-          controller: widget.controller,
-          initialScope: _script == 'katakana'
-              ? KanaSprintScope.katakana
-              : KanaSprintScope.hiragana,
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -182,13 +168,6 @@ class _VisualCuesScreenState extends State<VisualCuesScreen> {
               ? widget.initialBatch!.titleFor(c.uiLocale)
               : c.t('cues.title'),
         ),
-        actions: <Widget>[
-          TextButton.icon(
-            onPressed: _openSprint,
-            icon: const Icon(Icons.menu_book_rounded, size: 18),
-            label: Text(c.t('sprint.short')),
-          ),
-        ],
       ),
       body: SafeArea(
         top: false,
