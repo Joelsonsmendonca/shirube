@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_app/src/app.dart';
@@ -33,7 +34,7 @@ Future<void> _openSheet(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('caught up with no mistakes, the list says so instead of opening',
+  testWidgets('a good review still leaves weak spots to practise, so the session opens',
       (tester) async {
     final c = await _started();
     await c.recordReview(
@@ -43,15 +44,13 @@ void main() {
     await tester.pumpWidget(ShirubeApp(controller: c));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('home.recent_mistakes')));
+    await tester.tap(find.text('Treinar pontos fracos').first);
     await tester.pumpAndSettle();
 
-    expect(
-        find.text('Você não tem erros recentes para treinar.'), findsOneWidget);
-    expect(find.byType(ReviewSessionScreen), findsNothing);
+    expect(find.byType(ReviewSessionScreen), findsOneWidget);
   });
 
-  testWidgets('a forgotten character opens a recent mistakes session',
+  testWidgets('a forgotten character opens the weak spots session',
       (tester) async {
     final c = await _started();
     await c.recordReview(
@@ -61,7 +60,7 @@ void main() {
     await tester.pumpWidget(ShirubeApp(controller: c));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('home.recent_mistakes')));
+    await tester.tap(find.text('Treinar pontos fracos').first);
     await tester.pumpAndSettle();
 
     expect(find.byType(ReviewSessionScreen), findsOneWidget);

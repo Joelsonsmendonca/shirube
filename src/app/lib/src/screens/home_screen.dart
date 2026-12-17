@@ -83,15 +83,12 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _openRecentMistakes(BuildContext context) => _openCustomReview(
-        context,
-        widget.controller.recentMistakeTasks(),
-        'review.mistakes_empty',
-      );
-
   Future<void> _openWeakPoints(BuildContext context) async {
     final c = widget.controller;
-    final tasks = c.weakPointReviewTasks();
+    final tasks = ReviewPlan.mergeTasks(
+      c.weakPointReviewTasks(),
+      c.recentMistakeTasks(),
+    );
     if (tasks.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(c.t('review.weak_empty'))),
@@ -217,21 +214,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {
                   Navigator.of(ctx).pop();
                   _openWeakPoints(context);
-                },
-              ),
-              ListTile(
-                key: const Key('review.recent_mistakes'),
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.history_rounded, color: palette.hankoSeal),
-                title: Text(c.t('review.mistakes_title')),
-                subtitle: Text(
-                  c.t('review.mistakes_subtitle'),
-                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _openRecentMistakes(context);
                 },
               ),
             ],
@@ -572,7 +554,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
-                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
               Row(
@@ -665,7 +646,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
-                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
               Row(
@@ -1229,14 +1209,12 @@ class _ReviewCard extends StatelessWidget {
     required this.onOpenReview,
     required this.onOpenFilter,
     required this.onOpenWeakPoints,
-    required this.onOpenMistakes,
   });
 
   final AppController controller;
   final VoidCallback onOpenReview;
   final VoidCallback onOpenFilter;
   final VoidCallback onOpenWeakPoints;
-  final VoidCallback onOpenMistakes;
 
   @override
   Widget build(BuildContext context) {
@@ -1340,12 +1318,6 @@ class _ReviewCard extends StatelessWidget {
                   onPressed: onOpenWeakPoints,
                   icon: const Icon(Icons.track_changes_rounded, size: 16),
                   label: Text(c.t('review.weak_title')),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('home.recent_mistakes'),
-                  onPressed: onOpenMistakes,
-                  icon: const Icon(Icons.history_rounded, size: 16),
-                  label: Text(c.t('review.mistakes_title')),
                 ),
               ],
             ),

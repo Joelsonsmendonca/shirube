@@ -560,10 +560,6 @@ const Map<String, String> esBundle = <String, String>{
   'review.short_subtitle': 'Unos cinco minutos: los próximos {count} repasos.',
   'review.short_empty':
       'No hay nada pendiente ahora, así que no hay sesión corta para empezar.',
-  'review.mistakes_title': 'Errores recientes',
-  'review.mistakes_subtitle':
-      'Caracteres que olvidaste en los últimos 7 días y no has recordado después.',
-  'review.mistakes_empty': 'No tienes errores recientes para practicar.',
   'review.weak_title': 'Practicar puntos débiles',
   'review.weak_subtitle':
       'Enfócate en los caracteres y palabras que más fallas.',
