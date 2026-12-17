@@ -1,4 +1,5 @@
 const Map<String, String> esBundle = <String, String>{
+  'words.polite_form': 'Forma cortés: {form}',
   'words.save_reading': 'Guardar palabra',
   'words.saved_reading': 'Guardada',
   'words.my_words': 'Mis palabras',

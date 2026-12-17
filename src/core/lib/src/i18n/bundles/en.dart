@@ -1,4 +1,5 @@
 const Map<String, String> enBundle = <String, String>{
+  'words.polite_form': 'Polite form: {form}',
   'words.save_reading': 'Save word',
   'words.saved_reading': 'Saved',
   'words.my_words': 'My words',

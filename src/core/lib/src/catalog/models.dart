@@ -190,6 +190,7 @@ class WordEntry {
     required this.translations,
     this.kana,
     this.example,
+    this.politeForm,
   });
 
   final String id;
@@ -200,6 +201,9 @@ class WordEntry {
   final Map<String, String> translations;
   final String? kana;
   final WordExample? example;
+
+  /// Only verbs: the ます form that the example sentence uses.
+  final String? politeForm;
 
   String translationFor(String locale, {String fallbackLocale = 'en'}) =>
       LocaleRegistry.resolveLocalizedMap(

@@ -21,7 +21,8 @@
           "es": "Como sushi."
         },
         "audio": "w_taberu"
-      }
+      },
+      "politeForm": "たべます"
     },
     {
       "id": "ja:word:nomu",
@@ -43,7 +44,8 @@
           "es": "Bebo té verde."
         },
         "audio": "w_nomu"
-      }
+      },
+      "politeForm": "のみます"
     },
     {
       "id": "ja:word:miru",
@@ -65,7 +67,8 @@
           "es": "Veo una película."
         },
         "audio": "w_miru"
-      }
+      },
+      "politeForm": "みます"
     },
     {
       "id": "ja:word:kiku",
@@ -87,7 +90,8 @@
           "es": "Escucho música."
         },
         "audio": "w_kiku"
-      }
+      },
+      "politeForm": "ききます"
     },
     {
       "id": "ja:word:yomu",
@@ -109,7 +113,8 @@
           "es": "Leo manga."
         },
         "audio": "w_yomu"
-      }
+      },
+      "politeForm": "よみます"
     },
     {
       "id": "ja:word:kaku",
@@ -131,7 +136,8 @@
           "es": "Escribo una carta."
         },
         "audio": "w_kaku"
-      }
+      },
+      "politeForm": "かきます"
     },
     {
       "id": "ja:word:hanasu",
@@ -153,7 +159,8 @@
           "es": "Hablo en japonés."
         },
         "audio": "w_hanasu"
-      }
+      },
+      "politeForm": "はなします"
     },
     {
       "id": "ja:word:iku",
@@ -175,7 +182,8 @@
           "es": "Voy a la escuela."
         },
         "audio": "w_iku"
-      }
+      },
+      "politeForm": "いきます"
     },
     {
       "id": "ja:word:kuru",
@@ -197,7 +205,8 @@
           "es": "Viene un amigo."
         },
         "audio": "w_kuru"
-      }
+      },
+      "politeForm": "きます"
     },
     {
       "id": "ja:word:kaeru",
@@ -219,7 +228,8 @@
           "es": "Vuelvo a casa."
         },
         "audio": "w_kaeru"
-      }
+      },
+      "politeForm": "かえります"
     },
     {
       "id": "ja:word:neru",
@@ -241,7 +251,8 @@
           "es": "Me acuesto temprano."
         },
         "audio": "w_neru"
-      }
+      },
+      "politeForm": "ねます"
     },
     {
       "id": "ja:word:okiru",
@@ -263,7 +274,8 @@
           "es": "Me levanto temprano todas las mañanas."
         },
         "audio": "w_okiru"
-      }
+      },
+      "politeForm": "おきます"
     },
     {
       "id": "ja:word:au",
@@ -285,7 +297,8 @@
           "es": "Me encuentro con un amigo."
         },
         "audio": "w_au"
-      }
+      },
+      "politeForm": "あいます"
     },
     {
       "id": "ja:word:kau",
@@ -307,7 +320,8 @@
           "es": "Compro pan."
         },
         "audio": "w_kau"
-      }
+      },
+      "politeForm": "かいます"
     },
     {
       "id": "ja:word:aruku",
@@ -329,7 +343,8 @@
           "es": "Camino hasta la estación."
         },
         "audio": "w_aruku"
-      }
+      },
+      "politeForm": "あるきます"
     },
     {
       "id": "ja:word:oyogu",
@@ -351,7 +366,8 @@
           "es": "Nado en el mar."
         },
         "audio": "w_oyogu"
-      }
+      },
+      "politeForm": "およぎます"
     },
     {
       "id": "ja:word:matsu",
@@ -373,7 +389,8 @@
           "es": "Espero aquí."
         },
         "audio": "w_matsu"
-      }
+      },
+      "politeForm": "まちます"
     }
   ]
 }

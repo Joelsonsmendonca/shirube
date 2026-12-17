@@ -30,6 +30,7 @@ class StudyContentCodec {
               'reading',
               'translations',
               'example',
+              'politeForm',
             }),
             ids),
     ]);
@@ -668,7 +669,17 @@ class StudyContentCodec {
           ? null
           : _wordExample(_Obj(o.raw['example'], '${o.path}.example',
               const <String>{'sentence', 'reading', 'translations', 'audio'})),
+      politeForm: _politeForm(o),
     );
+  }
+
+  static String? _politeForm(_Obj o) {
+    if (o.raw['politeForm'] == null) return null;
+    final form = o.string('politeForm');
+    if (!_kana.hasMatch(form) || !form.endsWith('ます')) {
+      o.fail('politeForm');
+    }
+    return form;
   }
 
   static WordExample _wordExample(_Obj o) => WordExample(

@@ -1,4 +1,5 @@
 const Map<String, String> ptBrBundle = <String, String>{
+  'words.polite_form': 'Forma educada: {form}',
   'words.save_reading': 'Salvar palavra',
   'words.saved_reading': 'Salva',
   'words.my_words': 'Minhas palavras',
