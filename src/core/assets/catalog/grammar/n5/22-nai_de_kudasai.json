@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:nai_de_kudasai",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 22,
+    "titles": {
+      "en": "〜ないでください: please don't do it",
+      "pt-BR": "〜ないでください: por favor, não faça",
+      "es": "〜ないでください: por favor, no lo hagas"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its ない form, then add でください: a polite request not to do something.",
+          "pt-BR": "Coloque o verbo na forma ない e depois でください: um pedido educado para não fazer algo.",
+          "es": "Pon el verbo en forma ない y luego でください: una petición educada de no hacer algo."
+        },
+        "pattern": "Vない + でください"
+      },
+      {
+        "body": {
+          "en": "It is the opposite of ～てください (please do). Compare てください with ないでください.",
+          "pt-BR": "É o oposto de ～てください (por favor, faça). Compare てください com ないでください.",
+          "es": "Es lo contrario de ～てください (por favor, haz). Compara てください con ないでください."
+        },
+        "pattern": "～てください ↔ ～ないでください"
+      },
+      {
+        "body": {
+          "en": "Use it for rules and warnings in shops, trains and classes.",
+          "pt-BR": "Use para regras e avisos em lojas, trens e aulas.",
+          "es": "Úsalo para reglas y avisos en tiendas, trenes y clases."
+        },
+        "pattern": "ここで しゃしんを とらないでください"
+      },
+      {
+        "body": {
+          "en": "The verb takes its ない form before ないで: とる becomes とらない, はなす becomes はなさない, わすれる becomes わすれない.",
+          "pt-BR": "O verbo vai na forma ない antes de ないで: とる vira とらない, はなす vira はなさない, わすれる vira わすれない.",
+          "es": "El verbo va en forma ない antes de ないで: とる pasa a とらない, はなす pasa a はなさない, わすれる pasa a わすれない."
+        },
+        "pattern": "とる → とらない"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "ここ で しゃしん を とらないでください。",
+        "audio": "nai_de_kudasai_1",
+        "tokens": [
+          {
+            "surface": "ここ",
+            "reading": "koko",
+            "gloss": {
+              "en": "here",
+              "pt-BR": "aqui",
+              "es": "aquí"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the place of the action",
+              "pt-BR": "marca o lugar da ação",
+              "es": "marca el lugar de la acción"
+            }
+          },
+          {
+            "surface": "しゃしん",
+            "reading": "shashin",
+            "gloss": {
+              "en": "photo",
+              "pt-BR": "foto",
+              "es": "foto"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "とらないでください",
+            "reading": "toranaide kudasai",
+            "gloss": {
+              "en": "please don't take",
+              "pt-BR": "por favor, não tire",
+              "es": "por favor, no tomes"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please don't take photos here.",
+          "pt-BR": "Por favor, não tire fotos aqui.",
+          "es": "Por favor, no tomes fotos aquí."
+        }
+      },
+      {
+        "sentence": "そこ に はいらないでください。",
+        "audio": "nai_de_kudasai_2",
+        "tokens": [
+          {
+            "surface": "そこ",
+            "reading": "soko",
+            "gloss": {
+              "en": "there",
+              "pt-BR": "ali",
+              "es": "allí"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "はいらないでください",
+            "reading": "hairanaide kudasai",
+            "gloss": {
+              "en": "please don't enter",
+              "pt-BR": "por favor, não entre",
+              "es": "por favor, no entres"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please don't enter there.",
+          "pt-BR": "Por favor, não entre aí.",
+          "es": "Por favor, no entres allí."
+        }
+      },
+      {
+        "sentence": "おおきい こえ で はなさないでください。",
+        "audio": "nai_de_kudasai_3",
+        "tokens": [
+          {
+            "surface": "おおきい",
+            "reading": "ookii",
+            "gloss": {
+              "en": "big",
+              "pt-BR": "alta",
+              "es": "alta"
+            }
+          },
+          {
+            "surface": "こえ",
+            "reading": "koe",
+            "gloss": {
+              "en": "voice",
+              "pt-BR": "voz",
+              "es": "voz"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "with / in",
+              "pt-BR": "com / em",
+              "es": "con / en"
+            }
+          },
+          {
+            "surface": "はなさないでください",
+            "reading": "hanasanaide kudasai",
+            "gloss": {
+              "en": "please don't speak",
+              "pt-BR": "por favor, não fale",
+              "es": "por favor, no hables"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please don't speak in a loud voice.",
+          "pt-BR": "Por favor, não fale em voz alta.",
+          "es": "Por favor, no hables en voz alta."
+        }
+      },
+      {
+        "sentence": "わすれないでください。",
+        "audio": "nai_de_kudasai_4",
+        "tokens": [
+          {
+            "surface": "わすれないでください",
+            "reading": "wasurenaide kudasai",
+            "gloss": {
+              "en": "please don't forget",
+              "pt-BR": "por favor, não esqueça",
+              "es": "por favor, no lo olvides"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Please don't forget.",
+          "pt-BR": "Por favor, não esqueça.",
+          "es": "Por favor, no lo olvides."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nai_de_kudasai:drill_1",
+        "prompt": {
+          "en": "Complete: please don’t take photos here.",
+          "pt-BR": "Complete: por favor, não tire fotos aqui.",
+          "es": "Completa: por favor, no tomes fotos aquí."
+        },
+        "sentence": "ここ で しゃしん を とら＿ください。",
+        "options": [
+          "ないで",
+          "ました",
+          "たい"
+        ],
+        "answer": "ないで",
+        "why": {
+          "en": "とる becomes とらない before ないでください.",
+          "pt-BR": "とる vira とらない antes de ないでください.",
+          "es": "とる pasa a とらない antes de ないでください."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nai_de_kudasai:drill_2",
+        "prompt": {
+          "en": "Complete: please don’t forget.",
+          "pt-BR": "Complete: por favor, não esqueça.",
+          "es": "Completa: por favor, no lo olvides."
+        },
+        "sentence": "わすれ＿ください。",
+        "options": [
+          "ないで",
+          "ました",
+          "たい"
+        ],
+        "answer": "ないで",
+        "why": {
+          "en": "わすれる becomes わすれない, then でください.",
+          "pt-BR": "わすれる vira わすれない, depois でください.",
+          "es": "わすれる pasa a わすれない, luego でください."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nai_de_kudasai:drill_3",
+        "prompt": {
+          "en": "Complete: please don’t enter there.",
+          "pt-BR": "Complete: por favor, não entre aí.",
+          "es": "Completa: por favor, no entres allí."
+        },
+        "sentence": "そこ に はいら＿ください。",
+        "options": [
+          "ないで",
+          "ましょう",
+          "でした"
+        ],
+        "answer": "ないで",
+        "why": {
+          "en": "はいる becomes はいらない, then でください.",
+          "pt-BR": "はいる vira はいらない, depois でください.",
+          "es": "はいる pasa a はいらない, luego でください."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:nai_de_kudasai:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ここ で しゃしん を とらないでください。",
+        "options": [
+          {
+            "en": "Please don't take photos here.",
+            "pt-BR": "Por favor, não tire fotos aqui.",
+            "es": "Por favor, no tomes fotos aquí."
+          },
+          {
+            "en": "Please take photos here.",
+            "pt-BR": "Por favor, tire fotos aqui.",
+            "es": "Por favor, toma fotos aquí."
+          },
+          {
+            "en": "I did not take photos here.",
+            "pt-BR": "Eu não tirei fotos aqui.",
+            "es": "No tomé fotos aquí."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Please don't take photos here.",
+          "pt-BR": "Por favor, não tire fotos aqui.",
+          "es": "Por favor, no tomes fotos aquí."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:nai_de_kudasai:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わすれないでください。",
+        "options": [
+          {
+            "en": "Please forget it.",
+            "pt-BR": "Por favor, esqueça.",
+            "es": "Por favor, olvídalo."
+          },
+          {
+            "en": "Please don't forget.",
+            "pt-BR": "Por favor, não esqueça.",
+            "es": "Por favor, no lo olvides."
+          },
+          {
+            "en": "I forgot it.",
+            "pt-BR": "Eu esqueci.",
+            "es": "Lo olvidé."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Please don't forget.",
+          "pt-BR": "Por favor, não esqueça.",
+          "es": "Por favor, no lo olvides."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:nai_de_kudasai:build_1",
+        "prompt": {
+          "en": "Build the sentence: Please don't take photos here.",
+          "pt-BR": "Monte a frase: Por favor, não tire fotos aqui.",
+          "es": "Arma la frase: Por favor, no tomes fotos aquí."
+        },
+        "blocks": [
+          "ここ",
+          "で",
+          "しゃしん",
+          "を",
+          "とらないでください"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "で marks where the action happens.",
+          "pt-BR": "で marca onde a ação acontece.",
+          "es": "で marca dónde ocurre la acción."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:nai_de_kudasai:build_2",
+        "prompt": {
+          "en": "Build the sentence: Please don't speak in a loud voice.",
+          "pt-BR": "Monte a frase: Por favor, não fale em voz alta.",
+          "es": "Arma la frase: Por favor, no hables en voz alta."
+        },
+        "blocks": [
+          "おおきい",
+          "こえ",
+          "で",
+          "はなさないでください"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "The manner of speaking is marked with で.",
+          "pt-BR": "O modo de falar é marcado com で.",
+          "es": "La manera de hablar se marca con で."
+        }
+      }
+    ]
+  }
+}

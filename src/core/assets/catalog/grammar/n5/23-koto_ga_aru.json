@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:koto_ga_aru",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 23,
+    "titles": {
+      "en": "〜たことがある: having done something before",
+      "pt-BR": "〜たことがある: já ter feito algo",
+      "es": "〜たことがある: haber hecho algo antes"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its past た form and add ことがあります: I have done it at least once.",
+          "pt-BR": "Coloque o verbo na forma passada た e acrescente ことがあります: já fiz isso pelo menos uma vez.",
+          "es": "Pon el verbo en pasado (forma た) y añade ことがあります: lo he hecho al menos una vez."
+        },
+        "pattern": "Vた + ことがあります"
+      },
+      {
+        "body": {
+          "en": "For never, use ことがありません: ～たことがありません means I have never done it.",
+          "pt-BR": "Para nunca, use ことがありません: ～たことがありません significa nunca fiz isso.",
+          "es": "Para nunca, usa ことがありません: ～たことがありません significa nunca lo he hecho."
+        },
+        "pattern": "Vた + ことがありません"
+      },
+      {
+        "body": {
+          "en": "The た form is the same as the past tense: いく becomes いった, たべる becomes たべた.",
+          "pt-BR": "A forma た é a mesma do passado: いく vira いった, たべる vira たべた.",
+          "es": "La forma た es la misma del pasado: いく pasa a いった, たべる pasa a たべた."
+        },
+        "pattern": "いく → いった"
+      },
+      {
+        "body": {
+          "en": "Use it for life experiences, not for something that happened yesterday; for that use the simple past.",
+          "pt-BR": "Use para experiências de vida, não para algo que aconteceu ontem; para isso use o passado simples.",
+          "es": "Úsalo para experiencias de vida, no para algo que pasó ayer; para eso usa el pasado simple."
+        },
+        "pattern": "きのう いきました"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "わたし は にほん に いった ことがあります。",
+        "audio": "koto_ga_aru_1",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "にほん",
+            "reading": "nihon",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "いった",
+            "reading": "itta",
+            "gloss": {
+              "en": "went (past of いく)",
+              "pt-BR": "fui (passado de いく)",
+              "es": "fui (pasado de いく)"
+            }
+          },
+          {
+            "surface": "ことがあります",
+            "reading": "koto ga arimasu",
+            "gloss": {
+              "en": "have had the experience",
+              "pt-BR": "já tive essa experiência",
+              "es": "he tenido esa experiencia"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have been to Japan.",
+          "pt-BR": "Eu já fui ao Japão.",
+          "es": "He estado en Japón."
+        }
+      },
+      {
+        "sentence": "すし を たべた ことがあります。",
+        "audio": "koto_ga_aru_2",
+        "tokens": [
+          {
+            "surface": "すし",
+            "reading": "sushi",
+            "gloss": {
+              "en": "sushi",
+              "pt-BR": "sushi",
+              "es": "sushi"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "たべた",
+            "reading": "tabeta",
+            "gloss": {
+              "en": "ate (past of たべる)",
+              "pt-BR": "comi (passado de たべる)",
+              "es": "comí (pasado de たべる)"
+            }
+          },
+          {
+            "surface": "ことがあります",
+            "reading": "koto ga arimasu",
+            "gloss": {
+              "en": "have had the experience",
+              "pt-BR": "já tive essa experiência",
+              "es": "he tenido esa experiencia"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have eaten sushi.",
+          "pt-BR": "Eu já comi sushi.",
+          "es": "He comido sushi."
+        }
+      },
+      {
+        "sentence": "にほんご を はなした ことがありません。",
+        "audio": "koto_ga_aru_3",
+        "tokens": [
+          {
+            "surface": "にほんご",
+            "reading": "nihongo",
+            "gloss": {
+              "en": "Japanese",
+              "pt-BR": "japonês",
+              "es": "japonés"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "はなした",
+            "reading": "hanashita",
+            "gloss": {
+              "en": "spoke (past of はなす)",
+              "pt-BR": "falei (passado de はなす)",
+              "es": "hablé (pasado de はなす)"
+            }
+          },
+          {
+            "surface": "ことがありません",
+            "reading": "koto ga arimasen",
+            "gloss": {
+              "en": "have never had the experience",
+              "pt-BR": "nunca tive essa experiência",
+              "es": "nunca he tenido esa experiencia"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have never spoken Japanese.",
+          "pt-BR": "Eu nunca falei japonês.",
+          "es": "Nunca he hablado japonés."
+        }
+      },
+      {
+        "sentence": "ねこ を みた ことがあります。",
+        "audio": "koto_ga_aru_4",
+        "tokens": [
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "みた",
+            "reading": "mita",
+            "gloss": {
+              "en": "saw (past of みる)",
+              "pt-BR": "vi (passado de みる)",
+              "es": "vi (pasado de みる)"
+            }
+          },
+          {
+            "surface": "ことがあります",
+            "reading": "koto ga arimasu",
+            "gloss": {
+              "en": "have had the experience",
+              "pt-BR": "já tive essa experiência",
+              "es": "he tenido esa experiencia"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have seen a cat.",
+          "pt-BR": "Eu já vi um gato.",
+          "es": "He visto un gato."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:koto_ga_aru:drill_1",
+        "prompt": {
+          "en": "Complete: I have eaten sushi.",
+          "pt-BR": "Complete: eu já comi sushi.",
+          "es": "Completa: he comido sushi."
+        },
+        "sentence": "すし を たべ＿ ことがあります。",
+        "options": [
+          "た",
+          "ます",
+          "ない"
+        ],
+        "answer": "た",
+        "why": {
+          "en": "たべ + た = たべた, the past form.",
+          "pt-BR": "たべ + た = たべた, a forma passada.",
+          "es": "たべ + た = たべた, la forma pasada."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:koto_ga_aru:drill_2",
+        "prompt": {
+          "en": "Complete: I have never spoken Japanese.",
+          "pt-BR": "Complete: eu nunca falei japonês.",
+          "es": "Completa: nunca he hablado japonés."
+        },
+        "sentence": "にほんご を はなし＿ ことが ありません。",
+        "options": [
+          "た",
+          "て",
+          "ます"
+        ],
+        "answer": "た",
+        "why": {
+          "en": "はなし + た = はなした.",
+          "pt-BR": "はなし + た = はなした.",
+          "es": "はなし + た = はなした."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:koto_ga_aru:drill_3",
+        "prompt": {
+          "en": "Complete: I have been to Japan.",
+          "pt-BR": "Complete: eu já fui ao Japão.",
+          "es": "Completa: he estado en Japón."
+        },
+        "sentence": "にほん に いっ＿ ことがあります。",
+        "options": [
+          "た",
+          "て",
+          "ない"
+        ],
+        "answer": "た",
+        "why": {
+          "en": "いっ + た = いった, the past of いく.",
+          "pt-BR": "いっ + た = いった, o passado de いく.",
+          "es": "いっ + た = いった, el pasado de いく."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:koto_ga_aru:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "すし を たべた ことがあります。",
+        "options": [
+          {
+            "en": "I have eaten sushi.",
+            "pt-BR": "Eu já comi sushi.",
+            "es": "He comido sushi."
+          },
+          {
+            "en": "I will eat sushi.",
+            "pt-BR": "Vou comer sushi.",
+            "es": "Voy a comer sushi."
+          },
+          {
+            "en": "I eat sushi every day.",
+            "pt-BR": "Eu como sushi todo dia.",
+            "es": "Como sushi todos los días."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "I have eaten sushi.",
+          "pt-BR": "Eu já comi sushi.",
+          "es": "He comido sushi."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:koto_ga_aru:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "にほんご を はなした ことがありません。",
+        "options": [
+          {
+            "en": "I have spoken Japanese.",
+            "pt-BR": "Eu já falei japonês.",
+            "es": "He hablado japonés."
+          },
+          {
+            "en": "I have never spoken Japanese.",
+            "pt-BR": "Eu nunca falei japonês.",
+            "es": "Nunca he hablado japonés."
+          },
+          {
+            "en": "I did not speak Japanese yesterday.",
+            "pt-BR": "Eu não falei japonês ontem.",
+            "es": "No hablé japonés ayer."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I have never spoken Japanese.",
+          "pt-BR": "Eu nunca falei japonês.",
+          "es": "Nunca he hablado japonés."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:koto_ga_aru:build_1",
+        "prompt": {
+          "en": "Build the sentence: I have been to Japan.",
+          "pt-BR": "Monte a frase: Eu já fui ao Japão.",
+          "es": "Arma la frase: He estado en Japón."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "にほん",
+          "に",
+          "いった",
+          "ことがあります"
+        ],
+        "extra": [
+          "の"
+        ],
+        "why": {
+          "en": "いった is the past of いく.",
+          "pt-BR": "いった é o passado de いく.",
+          "es": "いった es el pasado de いく."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:koto_ga_aru:build_2",
+        "prompt": {
+          "en": "Build the sentence: I have eaten sushi.",
+          "pt-BR": "Monte a frase: Eu já comi sushi.",
+          "es": "Arma la frase: He comido sushi."
+        },
+        "blocks": [
+          "すし",
+          "を",
+          "たべた",
+          "ことがあります"
+        ],
+        "extra": [
+          "ない"
+        ],
+        "why": {
+          "en": "たべた is the past of たべる.",
+          "pt-BR": "たべた é o passado de たべる.",
+          "es": "たべた es el pasado de たべる."
+        }
+      }
+    ]
+  }
+}

@@ -39,7 +39,10 @@
     "grammar/n5/17-question_words.json",
     "grammar/n5/18-tsu_counter.json",
     "grammar/n5/19-te_kudasai.json",
-    "grammar/n5/20-adjectives_past.json"
+    "grammar/n5/20-adjectives_past.json",
+    "grammar/n5/21-te_iru.json",
+    "grammar/n5/22-nai_de_kudasai.json",
+    "grammar/n5/23-koto_ga_aru.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",
