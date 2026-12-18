@@ -40,7 +40,7 @@ void main() {
 
   test('every shipped polite form is the verb used in its example sentence', () {
     final verbs = loadTestContent().words.where((w) => w.politeForm != null);
-    expect(verbs, hasLength(17));
+    expect(verbs, hasLength(93));
     for (final verb in verbs) {
       expect(verb.politeForm, endsWith('ます'), reason: verb.id);
       expect(verb.example?.sentence, contains(verb.politeForm), reason: verb.id);

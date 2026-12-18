@@ -1,0 +1,1457 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:aoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あおい",
+   "reading": "aoi",
+   "translations": {
+    "en": "blue (describing a thing)",
+    "pt-BR": "azul (descrevendo algo)",
+    "es": "azul (describiendo algo)"
+   },
+   "example": {
+    "sentence": "あおい そら が きれい です。",
+    "reading": "aoi sora ga kirei desu.",
+    "translations": {
+     "en": "The blue sky is beautiful.",
+     "pt-BR": "O céu azul está lindo.",
+     "es": "El cielo azul es precioso."
+    },
+    "audio": "w_aoi"
+   }
+  },
+  {
+   "id": "ja:word:akai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あかい",
+   "reading": "akai",
+   "translations": {
+    "en": "red (describing a thing)",
+    "pt-BR": "vermelho (descrevendo algo)",
+    "es": "rojo (describiendo algo)"
+   },
+   "example": {
+    "sentence": "あかい りんご を かいました。",
+    "reading": "akai ringo o kaimashita.",
+    "translations": {
+     "en": "I bought a red apple.",
+     "pt-BR": "Comprei uma maçã vermelha.",
+     "es": "Compré una manzana roja."
+    },
+    "audio": "w_akai"
+   }
+  },
+  {
+   "id": "ja:word:kiiroi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きいろい",
+   "reading": "kiiroi",
+   "translations": {
+    "en": "yellow (describing a thing)",
+    "pt-BR": "amarelo (descrevendo algo)",
+    "es": "amarillo (describiendo algo)"
+   },
+   "example": {
+    "sentence": "きいろい はな が さいて います。",
+    "reading": "kiiroi hana ga saite imasu.",
+    "translations": {
+     "en": "Yellow flowers are blooming.",
+     "pt-BR": "Há flores amarelas desabrochando.",
+     "es": "Hay flores amarillas abiertas."
+    },
+    "audio": "w_kiiroi"
+   }
+  },
+  {
+   "id": "ja:word:kuroi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "くろい",
+   "reading": "kuroi",
+   "translations": {
+    "en": "black (describing a thing)",
+    "pt-BR": "preto (descrevendo algo)",
+    "es": "negro (describiendo algo)"
+   },
+   "example": {
+    "sentence": "くろい くつ を はきます。",
+    "reading": "kuroi kutsu o hakimasu.",
+    "translations": {
+     "en": "I wear black shoes.",
+     "pt-BR": "Uso sapatos pretos.",
+     "es": "Llevo zapatos negros."
+    },
+    "audio": "w_kuroi"
+   }
+  },
+  {
+   "id": "ja:word:shiroi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しろい",
+   "reading": "shiroi",
+   "translations": {
+    "en": "white (describing a thing)",
+    "pt-BR": "branco (descrevendo algo)",
+    "es": "blanco (describiendo algo)"
+   },
+   "example": {
+    "sentence": "しろい ねこ が います。",
+    "reading": "shiroi neko ga imasu.",
+    "translations": {
+     "en": "There is a white cat.",
+     "pt-BR": "Há um gato branco.",
+     "es": "Hay un gato blanco."
+    },
+    "audio": "w_shiroi"
+   }
+  },
+  {
+   "id": "ja:word:chairo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちゃいろ",
+   "reading": "chairo",
+   "translations": {
+    "en": "brown",
+    "pt-BR": "marrom",
+    "es": "marrón"
+   },
+   "example": {
+    "sentence": "ちゃいろ の かばん が ほしい です。",
+    "reading": "chairo no kaban ga hoshii desu.",
+    "translations": {
+     "en": "I want a brown bag.",
+     "pt-BR": "Quero uma bolsa marrom.",
+     "es": "Quiero un bolso marrón."
+    },
+    "audio": "w_chairo"
+   }
+  },
+  {
+   "id": "ja:word:midori",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みどり",
+   "reading": "midori",
+   "translations": {
+    "en": "green",
+    "pt-BR": "verde",
+    "es": "verde"
+   },
+   "example": {
+    "sentence": "みどり の やま が みえます。",
+    "reading": "midori no yama ga miemasu.",
+    "translations": {
+     "en": "I can see green mountains.",
+     "pt-BR": "Dá para ver montanhas verdes.",
+     "es": "Se ven montañas verdes."
+    },
+    "audio": "w_midori"
+   }
+  },
+  {
+   "id": "ja:word:akarui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あかるい",
+   "reading": "akarui",
+   "translations": {
+    "en": "bright",
+    "pt-BR": "claro, iluminado",
+    "es": "luminoso"
+   },
+   "example": {
+    "sentence": "この へや は あかるい です。",
+    "reading": "kono heya wa akarui desu.",
+    "translations": {
+     "en": "This room is bright.",
+     "pt-BR": "Este quarto é bem iluminado.",
+     "es": "Esta habitación es luminosa."
+    },
+    "audio": "w_akarui"
+   }
+  },
+  {
+   "id": "ja:word:atatakai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あたたかい",
+   "reading": "atatakai",
+   "translations": {
+    "en": "warm",
+    "pt-BR": "morno, ameno",
+    "es": "cálido"
+   },
+   "example": {
+    "sentence": "きょう は あたたかい です ね。",
+    "reading": "kyou wa atatakai desu ne.",
+    "translations": {
+     "en": "It's warm today, isn't it?",
+     "pt-BR": "Hoje está ameno, né?",
+     "es": "Hoy hace buen tiempo, ¿verdad?"
+    },
+    "audio": "w_atatakai"
+   }
+  },
+  {
+   "id": "ja:word:abunai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あぶない",
+   "reading": "abunai",
+   "translations": {
+    "en": "dangerous",
+    "pt-BR": "perigoso",
+    "es": "peligroso"
+   },
+   "example": {
+    "sentence": "あぶない です から、さわらないで ください。",
+    "reading": "abunai desu kara, sawaranaide kudasai.",
+    "translations": {
+     "en": "It's dangerous, so please don't touch it.",
+     "pt-BR": "É perigoso, então não mexa, por favor.",
+     "es": "Es peligroso, así que no lo toques."
+    },
+    "audio": "w_abunai"
+   }
+  },
+  {
+   "id": "ja:word:amai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あまい",
+   "reading": "amai",
+   "translations": {
+    "en": "sweet",
+    "pt-BR": "doce",
+    "es": "dulce"
+   },
+   "example": {
+    "sentence": "この ケーキ は あまい です。",
+    "reading": "kono keeki wa amai desu.",
+    "translations": {
+     "en": "This cake is sweet.",
+     "pt-BR": "Este bolo é doce.",
+     "es": "Este pastel es dulce."
+    },
+    "audio": "w_amai"
+   }
+  },
+  {
+   "id": "ja:word:isogashii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いそがしい",
+   "reading": "isogashii",
+   "translations": {
+    "en": "busy",
+    "pt-BR": "ocupado",
+    "es": "ocupado"
+   },
+   "example": {
+    "sentence": "ちち は いつも いそがしい です。",
+    "reading": "chichi wa itsumo isogashii desu.",
+    "translations": {
+     "en": "My father is always busy.",
+     "pt-BR": "Meu pai está sempre ocupado.",
+     "es": "Mi padre siempre está ocupado."
+    },
+    "audio": "w_isogashii"
+   }
+  },
+  {
+   "id": "ja:word:itai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いたい",
+   "reading": "itai",
+   "translations": {
+    "en": "painful",
+    "pt-BR": "dolorido",
+    "es": "doloroso"
+   },
+   "example": {
+    "sentence": "あたま が いたい です。",
+    "reading": "atama ga itai desu.",
+    "translations": {
+     "en": "I have a headache.",
+     "pt-BR": "Estou com dor de cabeça.",
+     "es": "Me duele la cabeza."
+    },
+    "audio": "w_itai"
+   }
+  },
+  {
+   "id": "ja:word:usui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "うすい",
+   "reading": "usui",
+   "translations": {
+    "en": "thin; light (taste)",
+    "pt-BR": "fino; fraco (sabor)",
+    "es": "delgado; suave (sabor)"
+   },
+   "example": {
+    "sentence": "この スープ は うすい です。",
+    "reading": "kono suupu wa usui desu.",
+    "translations": {
+     "en": "This soup is bland.",
+     "pt-BR": "Esta sopa está fraca.",
+     "es": "Esta sopa está sosa."
+    },
+    "audio": "w_usui"
+   }
+  },
+  {
+   "id": "ja:word:urusai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "うるさい",
+   "reading": "urusai",
+   "translations": {
+    "en": "noisy",
+    "pt-BR": "barulhento",
+    "es": "ruidoso"
+   },
+   "example": {
+    "sentence": "となり の へや が うるさい です。",
+    "reading": "tonari no heya ga urusai desu.",
+    "translations": {
+     "en": "The room next door is noisy.",
+     "pt-BR": "O quarto ao lado está barulhento.",
+     "es": "La habitación de al lado es ruidosa."
+    },
+    "audio": "w_urusai"
+   }
+  },
+  {
+   "id": "ja:word:ooi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おおい",
+   "reading": "ooi",
+   "translations": {
+    "en": "many",
+    "pt-BR": "muitos",
+    "es": "muchos"
+   },
+   "example": {
+    "sentence": "この まち は ひと が おおい です。",
+    "reading": "kono machi wa hito ga ooi desu.",
+    "translations": {
+     "en": "There are many people in this town.",
+     "pt-BR": "Esta cidade tem muita gente.",
+     "es": "Esta ciudad tiene mucha gente."
+    },
+    "audio": "w_ooi"
+   }
+  },
+  {
+   "id": "ja:word:ookina",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おおきな",
+   "reading": "ookina",
+   "translations": {
+    "en": "big (before a noun)",
+    "pt-BR": "grande (antes do substantivo)",
+    "es": "grande (antes del sustantivo)"
+   },
+   "example": {
+    "sentence": "おおきな いえ に すんで います。",
+    "reading": "ookina ie ni sunde imasu.",
+    "translations": {
+     "en": "I live in a big house.",
+     "pt-BR": "Moro numa casa grande.",
+     "es": "Vivo en una casa grande."
+    },
+    "audio": "w_ookina"
+   }
+  },
+  {
+   "id": "ja:word:chiisana",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちいさな",
+   "reading": "chiisana",
+   "translations": {
+    "en": "small (before a noun)",
+    "pt-BR": "pequeno (antes do substantivo)",
+    "es": "pequeño (antes del sustantivo)"
+   },
+   "example": {
+    "sentence": "ちいさな こえ で はなしました。",
+    "reading": "chiisana koe de hanashimashita.",
+    "translations": {
+     "en": "I spoke in a small voice.",
+     "pt-BR": "Falei baixinho.",
+     "es": "Hablé en voz baja."
+    },
+    "audio": "w_chiisana"
+   }
+  },
+  {
+   "id": "ja:word:osoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おそい",
+   "reading": "osoi",
+   "translations": {
+    "en": "slow; late",
+    "pt-BR": "lento; tarde",
+    "es": "lento; tarde"
+   },
+   "example": {
+    "sentence": "バス が おそい です。",
+    "reading": "basu ga osoi desu.",
+    "translations": {
+     "en": "The bus is late.",
+     "pt-BR": "O ônibus está atrasado.",
+     "es": "El autobús llega tarde."
+    },
+    "audio": "w_osoi"
+   }
+  },
+  {
+   "id": "ja:word:omoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おもい",
+   "reading": "omoi",
+   "translations": {
+    "en": "heavy",
+    "pt-BR": "pesado",
+    "es": "pesado"
+   },
+   "example": {
+    "sentence": "この にもつ は おもい です。",
+    "reading": "kono nimotsu wa omoi desu.",
+    "translations": {
+     "en": "This luggage is heavy.",
+     "pt-BR": "Esta bagagem é pesada.",
+     "es": "Este equipaje pesa."
+    },
+    "audio": "w_omoi"
+   }
+  },
+  {
+   "id": "ja:word:karui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かるい",
+   "reading": "karui",
+   "translations": {
+    "en": "light (weight)",
+    "pt-BR": "leve",
+    "es": "ligero"
+   },
+   "example": {
+    "sentence": "この かばん は かるい です。",
+    "reading": "kono kaban wa karui desu.",
+    "translations": {
+     "en": "This bag is light.",
+     "pt-BR": "Esta bolsa é leve.",
+     "es": "Este bolso es ligero."
+    },
+    "audio": "w_karui"
+   }
+  },
+  {
+   "id": "ja:word:omoshiroi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おもしろい",
+   "reading": "omoshiroi",
+   "translations": {
+    "en": "interesting, funny",
+    "pt-BR": "interessante, engraçado",
+    "es": "interesante, divertido"
+   },
+   "example": {
+    "sentence": "この まんが は おもしろい です。",
+    "reading": "kono manga wa omoshiroi desu.",
+    "translations": {
+     "en": "This manga is funny.",
+     "pt-BR": "Este mangá é engraçado.",
+     "es": "Este manga es divertido."
+    },
+    "audio": "w_omoshiroi"
+   }
+  },
+  {
+   "id": "ja:word:tsumaranai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つまらない",
+   "reading": "tsumaranai",
+   "translations": {
+    "en": "boring",
+    "pt-BR": "chato",
+    "es": "aburrido"
+   },
+   "example": {
+    "sentence": "その えいが は つまらなかった です。",
+    "reading": "sono eiga wa tsumaranakatta desu.",
+    "translations": {
+     "en": "That movie was boring.",
+     "pt-BR": "Aquele filme foi chato.",
+     "es": "Esa película fue aburrida."
+    },
+    "audio": "w_tsumaranai"
+   }
+  },
+  {
+   "id": "ja:word:karai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "からい",
+   "reading": "karai",
+   "translations": {
+    "en": "spicy",
+    "pt-BR": "apimentado",
+    "es": "picante"
+   },
+   "example": {
+    "sentence": "この カレー は からい です。",
+    "reading": "kono karee wa karai desu.",
+    "translations": {
+     "en": "This curry is spicy.",
+     "pt-BR": "Este curry é apimentado.",
+     "es": "Este curry es picante."
+    },
+    "audio": "w_karai"
+   }
+  },
+  {
+   "id": "ja:word:kawaii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かわいい",
+   "reading": "kawaii",
+   "translations": {
+    "en": "cute",
+    "pt-BR": "fofo",
+    "es": "lindo"
+   },
+   "example": {
+    "sentence": "かわいい いぬ です ね。",
+    "reading": "kawaii inu desu ne.",
+    "translations": {
+     "en": "What a cute dog.",
+     "pt-BR": "Que cachorro fofo.",
+     "es": "Qué perro tan lindo."
+    },
+    "audio": "w_kawaii"
+   }
+  },
+  {
+   "id": "ja:word:kitanai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きたない",
+   "reading": "kitanai",
+   "translations": {
+    "en": "dirty",
+    "pt-BR": "sujo",
+    "es": "sucio"
+   },
+   "example": {
+    "sentence": "へや が きたない です。",
+    "reading": "heya ga kitanai desu.",
+    "translations": {
+     "en": "The room is dirty.",
+     "pt-BR": "O quarto está sujo.",
+     "es": "La habitación está sucia."
+    },
+    "audio": "w_kitanai"
+   }
+  },
+  {
+   "id": "ja:word:sukunai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すくない",
+   "reading": "sukunai",
+   "translations": {
+    "en": "few",
+    "pt-BR": "poucos",
+    "es": "pocos"
+   },
+   "example": {
+    "sentence": "やすみ が すくない です。",
+    "reading": "yasumi ga sukunai desu.",
+    "translations": {
+     "en": "There are few days off.",
+     "pt-BR": "Há poucas folgas.",
+     "es": "Hay pocos días libres."
+    },
+    "audio": "w_sukunai"
+   }
+  },
+  {
+   "id": "ja:word:suzushii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すずしい",
+   "reading": "suzushii",
+   "translations": {
+    "en": "cool (weather)",
+    "pt-BR": "fresco",
+    "es": "fresco"
+   },
+   "example": {
+    "sentence": "あき は すずしい です。",
+    "reading": "aki wa suzushii desu.",
+    "translations": {
+     "en": "Autumn is cool.",
+     "pt-BR": "O outono é fresco.",
+     "es": "El otoño es fresco."
+    },
+    "audio": "w_suzushii"
+   }
+  },
+  {
+   "id": "ja:word:semai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せまい",
+   "reading": "semai",
+   "translations": {
+    "en": "narrow, small (space)",
+    "pt-BR": "estreito, apertado",
+    "es": "estrecho, pequeño"
+   },
+   "example": {
+    "sentence": "わたし の へや は せまい です。",
+    "reading": "watashi no heya wa semai desu.",
+    "translations": {
+     "en": "My room is small.",
+     "pt-BR": "Meu quarto é apertado.",
+     "es": "Mi habitación es pequeña."
+    },
+    "audio": "w_semai"
+   }
+  },
+  {
+   "id": "ja:word:hiroi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひろい",
+   "reading": "hiroi",
+   "translations": {
+    "en": "wide, spacious",
+    "pt-BR": "amplo, espaçoso",
+    "es": "amplio"
+   },
+   "example": {
+    "sentence": "この こうえん は ひろい です。",
+    "reading": "kono kouen wa hiroi desu.",
+    "translations": {
+     "en": "This park is spacious.",
+     "pt-BR": "Este parque é amplo.",
+     "es": "Este parque es amplio."
+    },
+    "audio": "w_hiroi"
+   }
+  },
+  {
+   "id": "ja:word:tanoshii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たのしい",
+   "reading": "tanoshii",
+   "translations": {
+    "en": "fun",
+    "pt-BR": "divertido",
+    "es": "divertido"
+   },
+   "example": {
+    "sentence": "りょこう は たのしかった です。",
+    "reading": "ryokou wa tanoshikatta desu.",
+    "translations": {
+     "en": "The trip was fun.",
+     "pt-BR": "A viagem foi divertida.",
+     "es": "El viaje fue divertido."
+    },
+    "audio": "w_tanoshii"
+   }
+  },
+  {
+   "id": "ja:word:chikai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちかい",
+   "reading": "chikai",
+   "translations": {
+    "en": "near",
+    "pt-BR": "perto",
+    "es": "cerca"
+   },
+   "example": {
+    "sentence": "えき は ちかい です。",
+    "reading": "eki wa chikai desu.",
+    "translations": {
+     "en": "The station is near.",
+     "pt-BR": "A estação é perto.",
+     "es": "La estación está cerca."
+    },
+    "audio": "w_chikai"
+   }
+  },
+  {
+   "id": "ja:word:tooi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とおい",
+   "reading": "tooi",
+   "translations": {
+    "en": "far",
+    "pt-BR": "longe",
+    "es": "lejos"
+   },
+   "example": {
+    "sentence": "がっこう は いえ から とおい です。",
+    "reading": "gakkou wa ie kara tooi desu.",
+    "translations": {
+     "en": "School is far from home.",
+     "pt-BR": "A escola é longe de casa.",
+     "es": "La escuela está lejos de casa."
+    },
+    "audio": "w_tooi"
+   }
+  },
+  {
+   "id": "ja:word:tsumetai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つめたい",
+   "reading": "tsumetai",
+   "translations": {
+    "en": "cold (to the touch)",
+    "pt-BR": "gelado",
+    "es": "frío (al tacto)"
+   },
+   "example": {
+    "sentence": "つめたい みず を のみたい です。",
+    "reading": "tsumetai mizu o nomitai desu.",
+    "translations": {
+     "en": "I want to drink cold water.",
+     "pt-BR": "Quero beber água gelada.",
+     "es": "Quiero beber agua fría."
+    },
+    "audio": "w_tsumetai"
+   }
+  },
+  {
+   "id": "ja:word:nurui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぬるい",
+   "reading": "nurui",
+   "translations": {
+    "en": "lukewarm",
+    "pt-BR": "morno",
+    "es": "tibio"
+   },
+   "example": {
+    "sentence": "この おちゃ は ぬるい です。",
+    "reading": "kono ocha wa nurui desu.",
+    "translations": {
+     "en": "This tea is lukewarm.",
+     "pt-BR": "Este chá está morno.",
+     "es": "Este té está tibio."
+    },
+    "audio": "w_nurui"
+   }
+  },
+  {
+   "id": "ja:word:tsuyoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つよい",
+   "reading": "tsuyoi",
+   "translations": {
+    "en": "strong",
+    "pt-BR": "forte",
+    "es": "fuerte"
+   },
+   "example": {
+    "sentence": "きょう は かぜ が つよい です。",
+    "reading": "kyou wa kaze ga tsuyoi desu.",
+    "translations": {
+     "en": "The wind is strong today.",
+     "pt-BR": "Hoje o vento está forte.",
+     "es": "Hoy el viento es fuerte."
+    },
+    "audio": "w_tsuyoi"
+   }
+  },
+  {
+   "id": "ja:word:yowai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よわい",
+   "reading": "yowai",
+   "translations": {
+    "en": "weak",
+    "pt-BR": "fraco",
+    "es": "débil"
+   },
+   "example": {
+    "sentence": "わたし は さむさ に よわい です。",
+    "reading": "watashi wa samusa ni yowai desu.",
+    "translations": {
+     "en": "I can't handle the cold.",
+     "pt-BR": "Sou fraco para o frio.",
+     "es": "No aguanto el frío."
+    },
+    "audio": "w_yowai"
+   }
+  },
+  {
+   "id": "ja:word:nagai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ながい",
+   "reading": "nagai",
+   "translations": {
+    "en": "long",
+    "pt-BR": "longo, comprido",
+    "es": "largo"
+   },
+   "example": {
+    "sentence": "かのじょ の かみ は ながい です。",
+    "reading": "kanojo no kami wa nagai desu.",
+    "translations": {
+     "en": "Her hair is long.",
+     "pt-BR": "O cabelo dela é comprido.",
+     "es": "Su pelo es largo."
+    },
+    "audio": "w_nagai"
+   }
+  },
+  {
+   "id": "ja:word:mijikai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みじかい",
+   "reading": "mijikai",
+   "translations": {
+    "en": "short (length)",
+    "pt-BR": "curto",
+    "es": "corto"
+   },
+   "example": {
+    "sentence": "この えんぴつ は みじかい です。",
+    "reading": "kono enpitsu wa mijikai desu.",
+    "translations": {
+     "en": "This pencil is short.",
+     "pt-BR": "Este lápis é curto.",
+     "es": "Este lápiz es corto."
+    },
+    "audio": "w_mijikai"
+   }
+  },
+  {
+   "id": "ja:word:hikui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひくい",
+   "reading": "hikui",
+   "translations": {
+    "en": "low, short (height)",
+    "pt-BR": "baixo",
+    "es": "bajo"
+   },
+   "example": {
+    "sentence": "おとうと は せ が ひくい です。",
+    "reading": "otouto wa se ga hikui desu.",
+    "translations": {
+     "en": "My younger brother is short.",
+     "pt-BR": "Meu irmão mais novo é baixo.",
+     "es": "Mi hermano menor es bajo."
+    },
+    "audio": "w_hikui"
+   }
+  },
+  {
+   "id": "ja:word:futoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふとい",
+   "reading": "futoi",
+   "translations": {
+    "en": "thick, fat",
+    "pt-BR": "grosso",
+    "es": "grueso"
+   },
+   "example": {
+    "sentence": "ふとい ペン で かいて ください。",
+    "reading": "futoi pen de kaite kudasai.",
+    "translations": {
+     "en": "Please write with a thick pen.",
+     "pt-BR": "Escreva com uma caneta grossa, por favor.",
+     "es": "Escribe con un bolígrafo grueso, por favor."
+    },
+    "audio": "w_futoi"
+   }
+  },
+  {
+   "id": "ja:word:hosoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ほそい",
+   "reading": "hosoi",
+   "translations": {
+    "en": "thin, slender",
+    "pt-BR": "fino",
+    "es": "delgado"
+   },
+   "example": {
+    "sentence": "ほそい みち を あるきました。",
+    "reading": "hosoi michi o arukimashita.",
+    "translations": {
+     "en": "I walked down a narrow path.",
+     "pt-BR": "Andei por um caminho estreito.",
+     "es": "Caminé por un camino estrecho."
+    },
+    "audio": "w_hosoi"
+   }
+  },
+  {
+   "id": "ja:word:hayai_early",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はやい",
+   "reading": "hayai",
+   "translations": {
+    "en": "early",
+    "pt-BR": "cedo",
+    "es": "temprano"
+   },
+   "example": {
+    "sentence": "あさ はやい じかん に おきます。",
+    "reading": "asa hayai jikan ni okimasu.",
+    "translations": {
+     "en": "I get up early in the morning.",
+     "pt-BR": "Acordo cedo de manhã.",
+     "es": "Me levanto temprano por la mañana."
+    },
+    "audio": "w_hayai_early"
+   }
+  },
+  {
+   "id": "ja:word:hayai_fast",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はやい",
+   "reading": "hayai",
+   "translations": {
+    "en": "fast",
+    "pt-BR": "rápido",
+    "es": "rápido"
+   },
+   "example": {
+    "sentence": "しんかんせん は とても はやい です。",
+    "reading": "shinkansen wa totemo hayai desu.",
+    "translations": {
+     "en": "The bullet train is very fast.",
+     "pt-BR": "O trem-bala é muito rápido.",
+     "es": "El tren bala es muy rápido."
+    },
+    "audio": "w_hayai_fast"
+   }
+  },
+  {
+   "id": "ja:word:mazui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まずい",
+   "reading": "mazui",
+   "translations": {
+    "en": "tastes bad",
+    "pt-BR": "ruim (sabor)",
+    "es": "malo (sabor)"
+   },
+   "example": {
+    "sentence": "この パン は まずい です。",
+    "reading": "kono pan wa mazui desu.",
+    "translations": {
+     "en": "This bread tastes bad.",
+     "pt-BR": "Este pão é ruim.",
+     "es": "Este pan sabe mal."
+    },
+    "audio": "w_mazui"
+   }
+  },
+  {
+   "id": "ja:word:marui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まるい",
+   "reading": "marui",
+   "translations": {
+    "en": "round",
+    "pt-BR": "redondo",
+    "es": "redondo"
+   },
+   "example": {
+    "sentence": "まるい テーブル が あります。",
+    "reading": "marui teeburu ga arimasu.",
+    "translations": {
+     "en": "There is a round table.",
+     "pt-BR": "Há uma mesa redonda.",
+     "es": "Hay una mesa redonda."
+    },
+    "audio": "w_marui"
+   }
+  },
+  {
+   "id": "ja:word:muzukashii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "むずかしい",
+   "reading": "muzukashii",
+   "translations": {
+    "en": "difficult",
+    "pt-BR": "difícil",
+    "es": "difícil"
+   },
+   "example": {
+    "sentence": "この もんだい は むずかしい です。",
+    "reading": "kono mondai wa muzukashii desu.",
+    "translations": {
+     "en": "This problem is difficult.",
+     "pt-BR": "Este problema é difícil.",
+     "es": "Este problema es difícil."
+    },
+    "audio": "w_muzukashii"
+   }
+  },
+  {
+   "id": "ja:word:yasashii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やさしい",
+   "reading": "yasashii",
+   "translations": {
+    "en": "easy",
+    "pt-BR": "fácil",
+    "es": "fácil"
+   },
+   "example": {
+    "sentence": "この テスト は やさしかった です。",
+    "reading": "kono tesuto wa yasashikatta desu.",
+    "translations": {
+     "en": "This test was easy.",
+     "pt-BR": "Esta prova foi fácil.",
+     "es": "Este examen fue fácil."
+    },
+    "audio": "w_yasashii"
+   }
+  },
+  {
+   "id": "ja:word:wakai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わかい",
+   "reading": "wakai",
+   "translations": {
+    "en": "young",
+    "pt-BR": "jovem",
+    "es": "joven"
+   },
+   "example": {
+    "sentence": "せんせい は わかい です。",
+    "reading": "sensei wa wakai desu.",
+    "translations": {
+     "en": "The teacher is young.",
+     "pt-BR": "O professor é jovem.",
+     "es": "El profesor es joven."
+    },
+    "audio": "w_wakai"
+   }
+  },
+  {
+   "id": "ja:word:warui",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わるい",
+   "reading": "warui",
+   "translations": {
+    "en": "bad",
+    "pt-BR": "ruim",
+    "es": "malo"
+   },
+   "example": {
+    "sentence": "てんき が わるい です。",
+    "reading": "tenki ga warui desu.",
+    "translations": {
+     "en": "The weather is bad.",
+     "pt-BR": "O tempo está ruim.",
+     "es": "Hace mal tiempo."
+    },
+    "audio": "w_warui"
+   }
+  },
+  {
+   "id": "ja:word:hoshii",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ほしい",
+   "reading": "hoshii",
+   "translations": {
+    "en": "want (a thing)",
+    "pt-BR": "querer (algo)",
+    "es": "querer (algo)"
+   },
+   "example": {
+    "sentence": "あたらしい くつ が ほしい です。",
+    "reading": "atarashii kutsu ga hoshii desu.",
+    "translations": {
+     "en": "I want new shoes.",
+     "pt-BR": "Quero sapatos novos.",
+     "es": "Quiero zapatos nuevos."
+    },
+    "audio": "w_hoshii"
+   }
+  },
+  {
+   "id": "ja:word:iya",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いや",
+   "reading": "iya",
+   "translations": {
+    "en": "unpleasant, no thanks",
+    "pt-BR": "desagradável, não quero",
+    "es": "desagradable, no quiero"
+   },
+   "example": {
+    "sentence": "あめ の ひ は いや です。",
+    "reading": "ame no hi wa iya desu.",
+    "translations": {
+     "en": "I hate rainy days.",
+     "pt-BR": "Detesto dias de chuva.",
+     "es": "Odio los días de lluvia."
+    },
+    "audio": "w_iya"
+   }
+  },
+  {
+   "id": "ja:word:onaji",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おなじ",
+   "reading": "onaji",
+   "translations": {
+    "en": "same",
+    "pt-BR": "mesmo, igual",
+    "es": "mismo, igual"
+   },
+   "example": {
+    "sentence": "わたし も おなじ もの を ください。",
+    "reading": "watashi mo onaji mono o kudasai.",
+    "translations": {
+     "en": "I'll have the same, please.",
+     "pt-BR": "Para mim o mesmo, por favor.",
+     "es": "Para mí lo mismo, por favor."
+    },
+    "audio": "w_onaji"
+   }
+  },
+  {
+   "id": "ja:word:kirei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きれい",
+   "reading": "kirei",
+   "translations": {
+    "en": "pretty; clean",
+    "pt-BR": "bonito; limpo",
+    "es": "bonito; limpio"
+   },
+   "example": {
+    "sentence": "この はな は きれい です ね。",
+    "reading": "kono hana wa kirei desu ne.",
+    "translations": {
+     "en": "This flower is pretty, isn't it?",
+     "pt-BR": "Esta flor é bonita, né?",
+     "es": "Esta flor es bonita, ¿verdad?"
+    },
+    "audio": "w_kirei"
+   }
+  },
+  {
+   "id": "ja:word:shizuka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しずか",
+   "reading": "shizuka",
+   "translations": {
+    "en": "quiet",
+    "pt-BR": "silencioso",
+    "es": "tranquilo"
+   },
+   "example": {
+    "sentence": "としょかん は しずか です。",
+    "reading": "toshokan wa shizuka desu.",
+    "translations": {
+     "en": "The library is quiet.",
+     "pt-BR": "A biblioteca é silenciosa.",
+     "es": "La biblioteca es tranquila."
+    },
+    "audio": "w_shizuka"
+   }
+  },
+  {
+   "id": "ja:word:nigiyaka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にぎやか",
+   "reading": "nigiyaka",
+   "translations": {
+    "en": "lively",
+    "pt-BR": "animado",
+    "es": "animado"
+   },
+   "example": {
+    "sentence": "まつり は にぎやか でした。",
+    "reading": "matsuri wa nigiyaka deshita.",
+    "translations": {
+     "en": "The festival was lively.",
+     "pt-BR": "O festival estava animado.",
+     "es": "El festival estaba animado."
+    },
+    "audio": "w_nigiyaka"
+   }
+  },
+  {
+   "id": "ja:word:jouzu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じょうず",
+   "reading": "jouzu",
+   "translations": {
+    "en": "good at",
+    "pt-BR": "habilidoso",
+    "es": "hábil"
+   },
+   "example": {
+    "sentence": "あね は ピアノ が じょうず です。",
+    "reading": "ane wa piano ga jouzu desu.",
+    "translations": {
+     "en": "My older sister is good at piano.",
+     "pt-BR": "Minha irmã mais velha toca piano bem.",
+     "es": "Mi hermana mayor toca bien el piano."
+    },
+    "audio": "w_jouzu"
+   }
+  },
+  {
+   "id": "ja:word:heta",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "へた",
+   "reading": "heta",
+   "translations": {
+    "en": "bad at",
+    "pt-BR": "ruim em",
+    "es": "torpe"
+   },
+   "example": {
+    "sentence": "わたし は うた が へた です。",
+    "reading": "watashi wa uta ga heta desu.",
+    "translations": {
+     "en": "I'm bad at singing.",
+     "pt-BR": "Sou ruim de canto.",
+     "es": "Canto mal."
+    },
+    "audio": "w_heta"
+   }
+  },
+  {
+   "id": "ja:word:joubu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じょうぶ",
+   "reading": "joubu",
+   "translations": {
+    "en": "sturdy, healthy",
+    "pt-BR": "resistente, saudável",
+    "es": "resistente, sano"
+   },
+   "example": {
+    "sentence": "この かばん は じょうぶ です。",
+    "reading": "kono kaban wa joubu desu.",
+    "translations": {
+     "en": "This bag is sturdy.",
+     "pt-BR": "Esta bolsa é resistente.",
+     "es": "Este bolso es resistente."
+    },
+    "audio": "w_joubu"
+   }
+  },
+  {
+   "id": "ja:word:daisuki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だいすき",
+   "reading": "daisuki",
+   "translations": {
+    "en": "love, really like",
+    "pt-BR": "adorar",
+    "es": "encantar"
+   },
+   "example": {
+    "sentence": "わたし は ねこ が だいすき です。",
+    "reading": "watashi wa neko ga daisuki desu.",
+    "translations": {
+     "en": "I love cats.",
+     "pt-BR": "Eu adoro gatos.",
+     "es": "Me encantan los gatos."
+    },
+    "audio": "w_daisuki"
+   }
+  },
+  {
+   "id": "ja:word:taisetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たいせつ",
+   "reading": "taisetsu",
+   "translations": {
+    "en": "important, precious",
+    "pt-BR": "importante, precioso",
+    "es": "importante, valioso"
+   },
+   "example": {
+    "sentence": "かぞく は たいせつ です。",
+    "reading": "kazoku wa taisetsu desu.",
+    "translations": {
+     "en": "Family is important.",
+     "pt-BR": "A família é importante.",
+     "es": "La familia es importante."
+    },
+    "audio": "w_taisetsu"
+   }
+  },
+  {
+   "id": "ja:word:taihen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たいへん",
+   "reading": "taihen",
+   "translations": {
+    "en": "hard, terrible; very",
+    "pt-BR": "difícil, terrível; muito",
+    "es": "duro, terrible; muy"
+   },
+   "example": {
+    "sentence": "しごと が たいへん です。",
+    "reading": "shigoto ga taihen desu.",
+    "translations": {
+     "en": "Work is hard.",
+     "pt-BR": "O trabalho está puxado.",
+     "es": "El trabajo es duro."
+    },
+    "audio": "w_taihen"
+   }
+  },
+  {
+   "id": "ja:word:hima",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひま",
+   "reading": "hima",
+   "translations": {
+    "en": "free (time)",
+    "pt-BR": "livre, desocupado",
+    "es": "libre (tiempo)"
+   },
+   "example": {
+    "sentence": "あした は ひま です か。",
+    "reading": "ashita wa hima desu ka.",
+    "translations": {
+     "en": "Are you free tomorrow?",
+     "pt-BR": "Você está livre amanhã?",
+     "es": "¿Estás libre mañana?"
+    },
+    "audio": "w_hima"
+   }
+  },
+  {
+   "id": "ja:word:benri",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "べんり",
+   "reading": "benri",
+   "translations": {
+    "en": "convenient",
+    "pt-BR": "prático",
+    "es": "práctico"
+   },
+   "example": {
+    "sentence": "この まち は べんり です。",
+    "reading": "kono machi wa benri desu.",
+    "translations": {
+     "en": "This town is convenient.",
+     "pt-BR": "Esta cidade é prática.",
+     "es": "Esta ciudad es práctica."
+    },
+    "audio": "w_benri"
+   }
+  },
+  {
+   "id": "ja:word:yuumei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆうめい",
+   "reading": "yuumei",
+   "translations": {
+    "en": "famous",
+    "pt-BR": "famoso",
+    "es": "famoso"
+   },
+   "example": {
+    "sentence": "この みせ は ゆうめい です。",
+    "reading": "kono mise wa yuumei desu.",
+    "translations": {
+     "en": "This shop is famous.",
+     "pt-BR": "Esta loja é famosa.",
+     "es": "Esta tienda es famosa."
+    },
+    "audio": "w_yuumei"
+   }
+  },
+  {
+   "id": "ja:word:rippa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "りっぱ",
+   "reading": "rippa",
+   "translations": {
+    "en": "splendid",
+    "pt-BR": "esplêndido",
+    "es": "espléndido"
+   },
+   "example": {
+    "sentence": "りっぱ な たてもの です ね。",
+    "reading": "rippa na tatemono desu ne.",
+    "translations": {
+     "en": "It's a splendid building.",
+     "pt-BR": "É um prédio esplêndido.",
+     "es": "Es un edificio espléndido."
+    },
+    "audio": "w_rippa"
+   }
+  }
+ ]
+}

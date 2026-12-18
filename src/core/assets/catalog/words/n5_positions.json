@@ -1,0 +1,467 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:shita",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "した",
+   "reading": "shita",
+   "translations": {
+    "en": "below, under",
+    "pt-BR": "embaixo",
+    "es": "debajo"
+   },
+   "example": {
+    "sentence": "つくえ の した に ねこ が います。",
+    "reading": "tsukue no shita ni neko ga imasu.",
+    "translations": {
+     "en": "There is a cat under the desk.",
+     "pt-BR": "Há um gato embaixo da mesa.",
+     "es": "Hay un gato debajo del escritorio."
+    },
+    "audio": "w_shita"
+   }
+  },
+  {
+   "id": "ja:word:naka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なか",
+   "reading": "naka",
+   "translations": {
+    "en": "inside",
+    "pt-BR": "dentro",
+    "es": "dentro"
+   },
+   "example": {
+    "sentence": "かばん の なか に ほん が あります。",
+    "reading": "kaban no naka ni hon ga arimasu.",
+    "translations": {
+     "en": "There's a book inside the bag.",
+     "pt-BR": "Há um livro dentro da bolsa.",
+     "es": "Hay un libro dentro del bolso."
+    },
+    "audio": "w_naka"
+   }
+  },
+  {
+   "id": "ja:word:soto",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そと",
+   "reading": "soto",
+   "translations": {
+    "en": "outside",
+    "pt-BR": "fora",
+    "es": "fuera"
+   },
+   "example": {
+    "sentence": "そと は さむい です。",
+    "reading": "soto wa samui desu.",
+    "translations": {
+     "en": "It's cold outside.",
+     "pt-BR": "Lá fora está frio.",
+     "es": "Afuera hace frío."
+    },
+    "audio": "w_soto"
+   }
+  },
+  {
+   "id": "ja:word:mae",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まえ",
+   "reading": "mae",
+   "translations": {
+    "en": "front; before",
+    "pt-BR": "frente; antes",
+    "es": "delante; antes"
+   },
+   "example": {
+    "sentence": "えき の まえ で あいましょう。",
+    "reading": "eki no mae de aimashou.",
+    "translations": {
+     "en": "Let's meet in front of the station.",
+     "pt-BR": "Vamos nos encontrar na frente da estação.",
+     "es": "Veámonos delante de la estación."
+    },
+    "audio": "w_mae"
+   }
+  },
+  {
+   "id": "ja:word:ushiro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "うしろ",
+   "reading": "ushiro",
+   "translations": {
+    "en": "behind",
+    "pt-BR": "atrás",
+    "es": "detrás"
+   },
+   "example": {
+    "sentence": "わたし の うしろ に だれか います。",
+    "reading": "watashi no ushiro ni dareka imasu.",
+    "translations": {
+     "en": "Someone is behind me.",
+     "pt-BR": "Tem alguém atrás de mim.",
+     "es": "Hay alguien detrás de mí."
+    },
+    "audio": "w_ushiro"
+   }
+  },
+  {
+   "id": "ja:word:migi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みぎ",
+   "reading": "migi",
+   "translations": {
+    "en": "right",
+    "pt-BR": "direita",
+    "es": "derecha"
+   },
+   "example": {
+    "sentence": "みぎ に まがって ください。",
+    "reading": "migi ni magatte kudasai.",
+    "translations": {
+     "en": "Please turn right.",
+     "pt-BR": "Vire à direita, por favor.",
+     "es": "Gira a la derecha, por favor."
+    },
+    "audio": "w_migi"
+   }
+  },
+  {
+   "id": "ja:word:hidari",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひだり",
+   "reading": "hidari",
+   "translations": {
+    "en": "left",
+    "pt-BR": "esquerda",
+    "es": "izquierda"
+   },
+   "example": {
+    "sentence": "ひだり の て で かきます。",
+    "reading": "hidari no te de kakimasu.",
+    "translations": {
+     "en": "I write with my left hand.",
+     "pt-BR": "Escrevo com a mão esquerda.",
+     "es": "Escribo con la mano izquierda."
+    },
+    "audio": "w_hidari"
+   }
+  },
+  {
+   "id": "ja:word:yoko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よこ",
+   "reading": "yoko",
+   "translations": {
+    "en": "side, beside",
+    "pt-BR": "lado",
+    "es": "al lado"
+   },
+   "example": {
+    "sentence": "ベッド の よこ に つくえ が あります。",
+    "reading": "beddo no yoko ni tsukue ga arimasu.",
+    "translations": {
+     "en": "There's a desk beside the bed.",
+     "pt-BR": "Há uma mesa ao lado da cama.",
+     "es": "Hay un escritorio al lado de la cama."
+    },
+    "audio": "w_yoko"
+   }
+  },
+  {
+   "id": "ja:word:tonari",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "となり",
+   "reading": "tonari",
+   "translations": {
+    "en": "next door, next to",
+    "pt-BR": "vizinho, ao lado",
+    "es": "vecino, al lado"
+   },
+   "example": {
+    "sentence": "となり の ひと は やさしい です。",
+    "reading": "tonari no hito wa yasashii desu.",
+    "translations": {
+     "en": "The person next door is kind.",
+     "pt-BR": "O vizinho é gentil.",
+     "es": "El vecino es amable."
+    },
+    "audio": "w_tonari"
+   }
+  },
+  {
+   "id": "ja:word:chikaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちかく",
+   "reading": "chikaku",
+   "translations": {
+    "en": "nearby",
+    "pt-BR": "perto",
+    "es": "cerca"
+   },
+   "example": {
+    "sentence": "えき の ちかく に すんで います。",
+    "reading": "eki no chikaku ni sunde imasu.",
+    "translations": {
+     "en": "I live near the station.",
+     "pt-BR": "Moro perto da estação.",
+     "es": "Vivo cerca de la estación."
+    },
+    "audio": "w_chikaku"
+   }
+  },
+  {
+   "id": "ja:word:soba",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そば",
+   "reading": "soba",
+   "translations": {
+    "en": "beside",
+    "pt-BR": "ao lado",
+    "es": "al lado"
+   },
+   "example": {
+    "sentence": "まど の そば に すわりました。",
+    "reading": "mado no soba ni suwarimashita.",
+    "translations": {
+     "en": "I sat by the window.",
+     "pt-BR": "Sentei perto da janela.",
+     "es": "Me senté junto a la ventana."
+    },
+    "audio": "w_soba"
+   }
+  },
+  {
+   "id": "ja:word:mukou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "むこう",
+   "reading": "mukou",
+   "translations": {
+    "en": "the other side, over there",
+    "pt-BR": "do outro lado",
+    "es": "al otro lado"
+   },
+   "example": {
+    "sentence": "かわ の むこう に やま が あります。",
+    "reading": "kawa no mukou ni yama ga arimasu.",
+    "translations": {
+     "en": "There are mountains on the other side of the river.",
+     "pt-BR": "Do outro lado do rio há montanhas.",
+     "es": "Al otro lado del río hay montañas."
+    },
+    "audio": "w_mukou"
+   }
+  },
+  {
+   "id": "ja:word:kado",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かど",
+   "reading": "kado",
+   "translations": {
+    "en": "corner",
+    "pt-BR": "esquina",
+    "es": "esquina"
+   },
+   "example": {
+    "sentence": "かど の みせ で パン を かいました。",
+    "reading": "kado no mise de pan o kaimashita.",
+    "translations": {
+     "en": "I bought bread at the shop on the corner.",
+     "pt-BR": "Comprei pão na loja da esquina.",
+     "es": "Compré pan en la tienda de la esquina."
+    },
+    "audio": "w_kado"
+   }
+  },
+  {
+   "id": "ja:word:higashi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひがし",
+   "reading": "higashi",
+   "translations": {
+    "en": "east",
+    "pt-BR": "leste",
+    "es": "este"
+   },
+   "example": {
+    "sentence": "たいよう は ひがし から でます。",
+    "reading": "taiyou wa higashi kara demasu.",
+    "translations": {
+     "en": "The sun rises in the east.",
+     "pt-BR": "O sol nasce no leste.",
+     "es": "El sol sale por el este."
+    },
+    "audio": "w_higashi"
+   }
+  },
+  {
+   "id": "ja:word:nishi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にし",
+   "reading": "nishi",
+   "translations": {
+    "en": "west",
+    "pt-BR": "oeste",
+    "es": "oeste"
+   },
+   "example": {
+    "sentence": "にし の そら が あかい です。",
+    "reading": "nishi no sora ga akai desu.",
+    "translations": {
+     "en": "The western sky is red.",
+     "pt-BR": "O céu a oeste está vermelho.",
+     "es": "El cielo del oeste está rojo."
+    },
+    "audio": "w_nishi"
+   }
+  },
+  {
+   "id": "ja:word:minami",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みなみ",
+   "reading": "minami",
+   "translations": {
+    "en": "south",
+    "pt-BR": "sul",
+    "es": "sur"
+   },
+   "example": {
+    "sentence": "みなみ の くに は あたたかい です。",
+    "reading": "minami no kuni wa atatakai desu.",
+    "translations": {
+     "en": "Southern countries are warm.",
+     "pt-BR": "Os países do sul são quentes.",
+     "es": "Los países del sur son cálidos."
+    },
+    "audio": "w_minami"
+   }
+  },
+  {
+   "id": "ja:word:kita",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きた",
+   "reading": "kita",
+   "translations": {
+    "en": "north",
+    "pt-BR": "norte",
+    "es": "norte"
+   },
+   "example": {
+    "sentence": "ほっかいどう は にほん の きた に あります。",
+    "reading": "hokkaidou wa nihon no kita ni arimasu.",
+    "translations": {
+     "en": "Hokkaido is in the north of Japan.",
+     "pt-BR": "Hokkaido fica no norte do Japão.",
+     "es": "Hokkaido está en el norte de Japón."
+    },
+    "audio": "w_kita"
+   }
+  },
+  {
+   "id": "ja:word:tate",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たて",
+   "reading": "tate",
+   "translations": {
+    "en": "length, vertical",
+    "pt-BR": "vertical, comprimento",
+    "es": "vertical, largo"
+   },
+   "example": {
+    "sentence": "なまえ を たて に かいて ください。",
+    "reading": "namae o tate ni kaite kudasai.",
+    "translations": {
+     "en": "Please write your name vertically.",
+     "pt-BR": "Escreva o nome na vertical, por favor.",
+     "es": "Escribe tu nombre en vertical, por favor."
+    },
+    "audio": "w_tate"
+   }
+  },
+  {
+   "id": "ja:word:saki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さき",
+   "reading": "saki",
+   "translations": {
+    "en": "ahead, first",
+    "pt-BR": "antes, à frente",
+    "es": "antes, delante"
+   },
+   "example": {
+    "sentence": "さき に たべて ください。",
+    "reading": "saki ni tabete kudasai.",
+    "translations": {
+     "en": "Please go ahead and eat.",
+     "pt-BR": "Pode comer primeiro.",
+     "es": "Come tú primero, por favor."
+    },
+    "audio": "w_saki"
+   }
+  },
+  {
+   "id": "ja:word:tsugi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つぎ",
+   "reading": "tsugi",
+   "translations": {
+    "en": "next",
+    "pt-BR": "próximo",
+    "es": "siguiente"
+   },
+   "example": {
+    "sentence": "つぎ の えき で おります。",
+    "reading": "tsugi no eki de orimasu.",
+    "translations": {
+     "en": "I get off at the next station.",
+     "pt-BR": "Desço na próxima estação.",
+     "es": "Me bajo en la próxima estación."
+    },
+    "audio": "w_tsugi"
+   }
+  },
+  {
+   "id": "ja:word:ato",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あと",
+   "reading": "ato",
+   "translations": {
+    "en": "after, later",
+    "pt-BR": "depois",
+    "es": "después"
+   },
+   "example": {
+    "sentence": "あと で でんわ します。",
+    "reading": "ato de denwa shimasu.",
+    "translations": {
+     "en": "I'll call later.",
+     "pt-BR": "Ligo depois.",
+     "es": "Llamo después."
+    },
+    "audio": "w_ato"
+   }
+  }
+ ]
+}

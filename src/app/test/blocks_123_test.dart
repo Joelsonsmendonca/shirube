@@ -123,11 +123,12 @@ void main() {
     );
     addTearDown(c.dispose);
 
+    // Knowing あ unlocks the kana card and the word ああ.
     await c.recordReview(itemId: 'ja:hiragana:a', rating: FsrsRating.good);
-    expect(c.pendingAnkiNotes.length, equals(1));
+    expect(c.pendingAnkiNotes.length, equals(2));
 
     final first = await c.exportPendingToAnki();
-    expect(first.addedCount, equals(1));
+    expect(first.addedCount, equals(2));
     expect(first.target, equals('ankiconnect'));
     expect(receivedActions, equals(<String>['createDeck', 'addNotes']));
 

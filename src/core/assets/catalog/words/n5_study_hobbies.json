@@ -1,0 +1,1303 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:imi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いみ",
+   "reading": "imi",
+   "translations": {
+    "en": "meaning",
+    "pt-BR": "significado",
+    "es": "significado"
+   },
+   "example": {
+    "sentence": "この ことば の いみ は なん です か。",
+    "reading": "kono kotoba no imi wa nan desu ka.",
+    "translations": {
+     "en": "What does this word mean?",
+     "pt-BR": "Qual é o significado desta palavra?",
+     "es": "¿Qué significa esta palabra?"
+    },
+    "audio": "w_imi"
+   }
+  },
+  {
+   "id": "ja:word:kotoba",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ことば",
+   "reading": "kotoba",
+   "translations": {
+    "en": "word, language",
+    "pt-BR": "palavra, língua",
+    "es": "palabra, idioma"
+   },
+   "example": {
+    "sentence": "あたらしい ことば を おぼえました。",
+    "reading": "atarashii kotoba o oboemashita.",
+    "translations": {
+     "en": "I learned a new word.",
+     "pt-BR": "Aprendi uma palavra nova.",
+     "es": "Aprendí una palabra nueva."
+    },
+    "audio": "w_kotoba"
+   }
+  },
+  {
+   "id": "ja:word:kanji",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かんじ",
+   "reading": "kanji",
+   "translations": {
+    "en": "kanji",
+    "pt-BR": "kanji",
+    "es": "kanji"
+   },
+   "example": {
+    "sentence": "かんじ を かく れんしゅう を します。",
+    "reading": "kanji o kaku renshuu o shimasu.",
+    "translations": {
+     "en": "I practice writing kanji.",
+     "pt-BR": "Pratico escrever kanji.",
+     "es": "Practico escribir kanji."
+    },
+    "audio": "w_kanji"
+   }
+  },
+  {
+   "id": "ja:word:hiragana",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひらがな",
+   "reading": "hiragana",
+   "translations": {
+    "en": "hiragana",
+    "pt-BR": "hiragana",
+    "es": "hiragana"
+   },
+   "example": {
+    "sentence": "なまえ を ひらがな で かいて ください。",
+    "reading": "namae o hiragana de kaite kudasai.",
+    "translations": {
+     "en": "Please write your name in hiragana.",
+     "pt-BR": "Escreva o nome em hiragana, por favor.",
+     "es": "Escribe tu nombre en hiragana, por favor."
+    },
+    "audio": "w_hiragana"
+   }
+  },
+  {
+   "id": "ja:word:katakana",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かたかな",
+   "reading": "katakana",
+   "translations": {
+    "en": "katakana",
+    "pt-BR": "katakana",
+    "es": "katakana"
+   },
+   "example": {
+    "sentence": "かたかな は むずかしく ない です。",
+    "reading": "katakana wa muzukashiku nai desu.",
+    "translations": {
+     "en": "Katakana isn't hard.",
+     "pt-BR": "Katakana não é difícil.",
+     "es": "El katakana no es difícil."
+    },
+    "audio": "w_katakana"
+   }
+  },
+  {
+   "id": "ja:word:sakubun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さくぶん",
+   "reading": "sakubun",
+   "translations": {
+    "en": "essay, composition",
+    "pt-BR": "redação",
+    "es": "redacción"
+   },
+   "example": {
+    "sentence": "にほんご で さくぶん を かきました。",
+    "reading": "nihongo de sakubun o kakimashita.",
+    "translations": {
+     "en": "I wrote an essay in Japanese.",
+     "pt-BR": "Escrevi uma redação em japonês.",
+     "es": "Escribí una redacción en japonés."
+    },
+    "audio": "w_sakubun"
+   }
+  },
+  {
+   "id": "ja:word:bunshou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぶんしょう",
+   "reading": "bunshou",
+   "translations": {
+    "en": "sentence, text",
+    "pt-BR": "texto",
+    "es": "texto"
+   },
+   "example": {
+    "sentence": "この ぶんしょう を よんで ください。",
+    "reading": "kono bunshou o yonde kudasai.",
+    "translations": {
+     "en": "Please read this text.",
+     "pt-BR": "Leia este texto, por favor.",
+     "es": "Lee este texto, por favor."
+    },
+    "audio": "w_bunshou"
+   }
+  },
+  {
+   "id": "ja:word:jisho",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じしょ",
+   "reading": "jisho",
+   "translations": {
+    "en": "dictionary",
+    "pt-BR": "dicionário",
+    "es": "diccionario"
+   },
+   "example": {
+    "sentence": "じしょ で しらべます。",
+    "reading": "jisho de shirabemasu.",
+    "translations": {
+     "en": "I look it up in the dictionary.",
+     "pt-BR": "Procuro no dicionário.",
+     "es": "Lo busco en el diccionario."
+    },
+    "audio": "w_jisho"
+   }
+  },
+  {
+   "id": "ja:word:jibiki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じびき",
+   "reading": "jibiki",
+   "translations": {
+    "en": "dictionary (old word)",
+    "pt-BR": "dicionário (palavra antiga)",
+    "es": "diccionario (palabra antigua)"
+   },
+   "example": {
+    "sentence": "そふ の じびき は ふるい です。",
+    "reading": "sofu no jibiki wa furui desu.",
+    "translations": {
+     "en": "My grandfather's dictionary is old.",
+     "pt-BR": "O dicionário do meu avô é velho.",
+     "es": "El diccionario de mi abuelo es viejo."
+    },
+    "audio": "w_jibiki"
+   }
+  },
+  {
+   "id": "ja:word:shitsumon",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しつもん",
+   "reading": "shitsumon",
+   "translations": {
+    "en": "question",
+    "pt-BR": "pergunta",
+    "es": "pregunta"
+   },
+   "example": {
+    "sentence": "しつもん が あります。",
+    "reading": "shitsumon ga arimasu.",
+    "translations": {
+     "en": "I have a question.",
+     "pt-BR": "Tenho uma pergunta.",
+     "es": "Tengo una pregunta."
+    },
+    "audio": "w_shitsumon"
+   }
+  },
+  {
+   "id": "ja:word:mondai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もんだい",
+   "reading": "mondai",
+   "translations": {
+    "en": "problem, question",
+    "pt-BR": "problema, questão",
+    "es": "problema, pregunta"
+   },
+   "example": {
+    "sentence": "この もんだい は やさしい です。",
+    "reading": "kono mondai wa yasashii desu.",
+    "translations": {
+     "en": "This question is easy.",
+     "pt-BR": "Esta questão é fácil.",
+     "es": "Esta pregunta es fácil."
+    },
+    "audio": "w_mondai"
+   }
+  },
+  {
+   "id": "ja:word:jugyou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じゅぎょう",
+   "reading": "jugyou",
+   "translations": {
+    "en": "class, lesson",
+    "pt-BR": "aula",
+    "es": "clase"
+   },
+   "example": {
+    "sentence": "じゅぎょう は くじ から です。",
+    "reading": "jugyou wa kuji kara desu.",
+    "translations": {
+     "en": "Class starts at nine.",
+     "pt-BR": "A aula começa às nove.",
+     "es": "La clase empieza a las nueve."
+    },
+    "audio": "w_jugyou"
+   }
+  },
+  {
+   "id": "ja:word:shukudai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しゅくだい",
+   "reading": "shukudai",
+   "translations": {
+    "en": "homework",
+    "pt-BR": "lição de casa",
+    "es": "tarea"
+   },
+   "example": {
+    "sentence": "しゅくだい が たくさん あります。",
+    "reading": "shukudai ga takusan arimasu.",
+    "translations": {
+     "en": "I have a lot of homework.",
+     "pt-BR": "Tenho muita lição de casa.",
+     "es": "Tengo mucha tarea."
+    },
+    "audio": "w_shukudai"
+   }
+  },
+  {
+   "id": "ja:word:tesuto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "テスト",
+   "reading": "tesuto",
+   "translations": {
+    "en": "test",
+    "pt-BR": "prova",
+    "es": "examen"
+   },
+   "example": {
+    "sentence": "あした テスト が あります。",
+    "reading": "ashita tesuto ga arimasu.",
+    "translations": {
+     "en": "There is a test tomorrow.",
+     "pt-BR": "Amanhã tem prova.",
+     "es": "Mañana hay examen."
+    },
+    "audio": "w_tesuto"
+   }
+  },
+  {
+   "id": "ja:word:renshuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "れんしゅう",
+   "reading": "renshuu",
+   "translations": {
+    "en": "practice",
+    "pt-BR": "treino, prática",
+    "es": "práctica"
+   },
+   "example": {
+    "sentence": "まいにち ピアノ の れんしゅう を します。",
+    "reading": "mainichi piano no renshuu o shimasu.",
+    "translations": {
+     "en": "I practice piano every day.",
+     "pt-BR": "Treino piano todo dia.",
+     "es": "Practico piano cada día."
+    },
+    "audio": "w_renshuu"
+   }
+  },
+  {
+   "id": "ja:word:nooto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ノート",
+   "reading": "nooto",
+   "translations": {
+    "en": "notebook",
+    "pt-BR": "caderno",
+    "es": "cuaderno"
+   },
+   "example": {
+    "sentence": "ノート に かいて ください。",
+    "reading": "nooto ni kaite kudasai.",
+    "translations": {
+     "en": "Please write it in your notebook.",
+     "pt-BR": "Escreva no caderno, por favor.",
+     "es": "Escríbelo en el cuaderno, por favor."
+    },
+    "audio": "w_nooto"
+   }
+  },
+  {
+   "id": "ja:word:kami",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かみ",
+   "reading": "kami",
+   "translations": {
+    "en": "paper",
+    "pt-BR": "papel",
+    "es": "papel"
+   },
+   "example": {
+    "sentence": "しろい かみ を いちまい ください。",
+    "reading": "shiroi kami o ichimai kudasai.",
+    "translations": {
+     "en": "One sheet of white paper, please.",
+     "pt-BR": "Uma folha de papel branco, por favor.",
+     "es": "Una hoja de papel blanco, por favor."
+    },
+    "audio": "w_kami"
+   }
+  },
+  {
+   "id": "ja:word:boorupen",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ボールペン",
+   "reading": "boorupen",
+   "translations": {
+    "en": "ballpoint pen",
+    "pt-BR": "caneta esferográfica",
+    "es": "bolígrafo"
+   },
+   "example": {
+    "sentence": "ボールペン で なまえ を かきます。",
+    "reading": "boorupen de namae o kakimasu.",
+    "translations": {
+     "en": "I write my name with a ballpoint pen.",
+     "pt-BR": "Escrevo o nome com caneta.",
+     "es": "Escribo mi nombre con bolígrafo."
+    },
+    "audio": "w_boorupen"
+   }
+  },
+  {
+   "id": "ja:word:mannenhitsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まんねんひつ",
+   "reading": "mannenhitsu",
+   "translations": {
+    "en": "fountain pen",
+    "pt-BR": "caneta-tinteiro",
+    "es": "pluma estilográfica"
+   },
+   "example": {
+    "sentence": "そふ は まんねんひつ を つかいます。",
+    "reading": "sofu wa mannenhitsu o tsukaimasu.",
+    "translations": {
+     "en": "My grandfather uses a fountain pen.",
+     "pt-BR": "Meu avô usa caneta-tinteiro.",
+     "es": "Mi abuelo usa pluma estilográfica."
+    },
+    "audio": "w_mannenhitsu"
+   }
+  },
+  {
+   "id": "ja:word:chizu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちず",
+   "reading": "chizu",
+   "translations": {
+    "en": "map",
+    "pt-BR": "mapa",
+    "es": "mapa"
+   },
+   "example": {
+    "sentence": "ちず を みて ください。",
+    "reading": "chizu o mite kudasai.",
+    "translations": {
+     "en": "Please look at the map.",
+     "pt-BR": "Olhe o mapa, por favor.",
+     "es": "Mira el mapa, por favor."
+    },
+    "audio": "w_chizu"
+   }
+  },
+  {
+   "id": "ja:word:karendaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "カレンダー",
+   "reading": "karendaa",
+   "translations": {
+    "en": "calendar",
+    "pt-BR": "calendário",
+    "es": "calendario"
+   },
+   "example": {
+    "sentence": "カレンダー に よてい を かきます。",
+    "reading": "karendaa ni yotei o kakimasu.",
+    "translations": {
+     "en": "I write plans on the calendar.",
+     "pt-BR": "Anoto os compromissos no calendário.",
+     "es": "Apunto los planes en el calendario."
+    },
+    "audio": "w_karendaa"
+   }
+  },
+  {
+   "id": "ja:word:shigoto",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しごと",
+   "reading": "shigoto",
+   "translations": {
+    "en": "work, job",
+    "pt-BR": "trabalho",
+    "es": "trabajo"
+   },
+   "example": {
+    "sentence": "しごと は なんじ に おわります か。",
+    "reading": "shigoto wa nanji ni owarimasu ka.",
+    "translations": {
+     "en": "What time does work end?",
+     "pt-BR": "A que horas termina o trabalho?",
+     "es": "¿A qué hora termina el trabajo?"
+    },
+    "audio": "w_shigoto"
+   }
+  },
+  {
+   "id": "ja:word:katei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かてい",
+   "reading": "katei",
+   "translations": {
+    "en": "household, home",
+    "pt-BR": "lar, família",
+    "es": "hogar"
+   },
+   "example": {
+    "sentence": "かてい で にほんご を はなします。",
+    "reading": "katei de nihongo o hanashimasu.",
+    "translations": {
+     "en": "We speak Japanese at home.",
+     "pt-BR": "Falamos japonês em casa.",
+     "es": "En casa hablamos japonés."
+    },
+    "audio": "w_katei"
+   }
+  },
+  {
+   "id": "ja:word:kekkon",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "けっこん",
+   "reading": "kekkon",
+   "translations": {
+    "en": "marriage",
+    "pt-BR": "casamento",
+    "es": "matrimonio"
+   },
+   "example": {
+    "sentence": "あね は らいげつ けっこん します。",
+    "reading": "ane wa raigetsu kekkon shimasu.",
+    "translations": {
+     "en": "My older sister is getting married next month.",
+     "pt-BR": "Minha irmã mais velha se casa mês que vem.",
+     "es": "Mi hermana mayor se casa el mes que viene."
+    },
+    "audio": "w_kekkon"
+   }
+  },
+  {
+   "id": "ja:word:hanashi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はなし",
+   "reading": "hanashi",
+   "translations": {
+    "en": "talk, story",
+    "pt-BR": "conversa, história",
+    "es": "charla, historia"
+   },
+   "example": {
+    "sentence": "おもしろい はなし を ききました。",
+    "reading": "omoshiroi hanashi o kikimashita.",
+    "translations": {
+     "en": "I heard an interesting story.",
+     "pt-BR": "Ouvi uma história interessante.",
+     "es": "Escuché una historia interesante."
+    },
+    "audio": "w_hanashi"
+   }
+  },
+  {
+   "id": "ja:word:tegami",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "てがみ",
+   "reading": "tegami",
+   "translations": {
+    "en": "letter",
+    "pt-BR": "carta",
+    "es": "carta"
+   },
+   "example": {
+    "sentence": "ともだち から てがみ が きました。",
+    "reading": "tomodachi kara tegami ga kimashita.",
+    "translations": {
+     "en": "A letter came from my friend.",
+     "pt-BR": "Chegou uma carta do meu amigo.",
+     "es": "Llegó una carta de mi amigo."
+    },
+    "audio": "w_tegami"
+   }
+  },
+  {
+   "id": "ja:word:hagaki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はがき",
+   "reading": "hagaki",
+   "translations": {
+    "en": "postcard",
+    "pt-BR": "cartão-postal",
+    "es": "postal"
+   },
+   "example": {
+    "sentence": "りょこう さき から はがき を だしました。",
+    "reading": "ryokou saki kara hagaki o dashimashita.",
+    "translations": {
+     "en": "I sent a postcard from my trip.",
+     "pt-BR": "Mandei um cartão-postal da viagem.",
+     "es": "Envié una postal desde el viaje."
+    },
+    "audio": "w_hagaki"
+   }
+  },
+  {
+   "id": "ja:word:fuutou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふうとう",
+   "reading": "fuutou",
+   "translations": {
+    "en": "envelope",
+    "pt-BR": "envelope",
+    "es": "sobre"
+   },
+   "example": {
+    "sentence": "ふうとう に きって を はります。",
+    "reading": "fuutou ni kitte o harimasu.",
+    "translations": {
+     "en": "I put a stamp on the envelope.",
+     "pt-BR": "Colo um selo no envelope.",
+     "es": "Pego un sello en el sobre."
+    },
+    "audio": "w_fuutou"
+   }
+  },
+  {
+   "id": "ja:word:kitte",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きって",
+   "reading": "kitte",
+   "translations": {
+    "en": "stamp",
+    "pt-BR": "selo",
+    "es": "sello"
+   },
+   "example": {
+    "sentence": "きって を さんまい ください。",
+    "reading": "kitte o sanmai kudasai.",
+    "translations": {
+     "en": "Three stamps, please.",
+     "pt-BR": "Três selos, por favor.",
+     "es": "Tres sellos, por favor."
+    },
+    "audio": "w_kitte"
+   }
+  },
+  {
+   "id": "ja:word:kippu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きっぷ",
+   "reading": "kippu",
+   "translations": {
+    "en": "ticket",
+    "pt-BR": "bilhete, passagem",
+    "es": "billete"
+   },
+   "example": {
+    "sentence": "えき で きっぷ を かいます。",
+    "reading": "eki de kippu o kaimasu.",
+    "translations": {
+     "en": "I buy a ticket at the station.",
+     "pt-BR": "Compro a passagem na estação.",
+     "es": "Compro el billete en la estación."
+    },
+    "audio": "w_kippu"
+   }
+  },
+  {
+   "id": "ja:word:shinbun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しんぶん",
+   "reading": "shinbun",
+   "translations": {
+    "en": "newspaper",
+    "pt-BR": "jornal",
+    "es": "periódico"
+   },
+   "example": {
+    "sentence": "ちち は まいあさ しんぶん を よみます。",
+    "reading": "chichi wa maiasa shinbun o yomimasu.",
+    "translations": {
+     "en": "My father reads the newspaper every morning.",
+     "pt-BR": "Meu pai lê o jornal toda manhã.",
+     "es": "Mi padre lee el periódico cada mañana."
+    },
+    "audio": "w_shinbun"
+   }
+  },
+  {
+   "id": "ja:word:zasshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ざっし",
+   "reading": "zasshi",
+   "translations": {
+    "en": "magazine",
+    "pt-BR": "revista",
+    "es": "revista"
+   },
+   "example": {
+    "sentence": "でんしゃ で ざっし を よみました。",
+    "reading": "densha de zasshi o yomimashita.",
+    "translations": {
+     "en": "I read a magazine on the train.",
+     "pt-BR": "Li uma revista no trem.",
+     "es": "Leí una revista en el tren."
+    },
+    "audio": "w_zasshi"
+   }
+  },
+  {
+   "id": "ja:word:nyuusu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ニュース",
+   "reading": "nyuusu",
+   "translations": {
+    "en": "news",
+    "pt-BR": "notícias",
+    "es": "noticias"
+   },
+   "example": {
+    "sentence": "テレビ で ニュース を みます。",
+    "reading": "terebi de nyuusu o mimasu.",
+    "translations": {
+     "en": "I watch the news on TV.",
+     "pt-BR": "Vejo o noticiário na TV.",
+     "es": "Veo las noticias en la tele."
+    },
+    "audio": "w_nyuusu"
+   }
+  },
+  {
+   "id": "ja:word:uta",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "うた",
+   "reading": "uta",
+   "translations": {
+    "en": "song",
+    "pt-BR": "música, canção",
+    "es": "canción"
+   },
+   "example": {
+    "sentence": "この うた を しって います か。",
+    "reading": "kono uta o shitte imasu ka.",
+    "translations": {
+     "en": "Do you know this song?",
+     "pt-BR": "Você conhece esta música?",
+     "es": "¿Conoces esta canción?"
+    },
+    "audio": "w_uta"
+   }
+  },
+  {
+   "id": "ja:word:ongaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おんがく",
+   "reading": "ongaku",
+   "translations": {
+    "en": "music",
+    "pt-BR": "música",
+    "es": "música"
+   },
+   "example": {
+    "sentence": "おんがく を ききながら べんきょう します。",
+    "reading": "ongaku o kikinagara benkyou shimasu.",
+    "translations": {
+     "en": "I study while listening to music.",
+     "pt-BR": "Estudo ouvindo música.",
+     "es": "Estudio escuchando música."
+    },
+    "audio": "w_ongaku"
+   }
+  },
+  {
+   "id": "ja:word:gitaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ギター",
+   "reading": "gitaa",
+   "translations": {
+    "en": "guitar",
+    "pt-BR": "violão, guitarra",
+    "es": "guitarra"
+   },
+   "example": {
+    "sentence": "ギター を ならいたい です。",
+    "reading": "gitaa o naraitai desu.",
+    "translations": {
+     "en": "I want to learn the guitar.",
+     "pt-BR": "Quero aprender violão.",
+     "es": "Quiero aprender guitarra."
+    },
+    "audio": "w_gitaa"
+   }
+  },
+  {
+   "id": "ja:word:rekoodo",
+   "language": "ja",
+   "script": "katakana",
+   "text": "レコード",
+   "reading": "rekoodo",
+   "translations": {
+    "en": "record",
+    "pt-BR": "disco",
+    "es": "disco"
+   },
+   "example": {
+    "sentence": "ちち は ふるい レコード を もって います。",
+    "reading": "chichi wa furui rekoodo o motte imasu.",
+    "translations": {
+     "en": "My father has old records.",
+     "pt-BR": "Meu pai tem discos antigos.",
+     "es": "Mi padre tiene discos viejos."
+    },
+    "audio": "w_rekoodo"
+   }
+  },
+  {
+   "id": "ja:word:teepu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "テープ",
+   "reading": "teepu",
+   "translations": {
+    "en": "tape",
+    "pt-BR": "fita",
+    "es": "cinta"
+   },
+   "example": {
+    "sentence": "テープ で かみ を はります。",
+    "reading": "teepu de kami o harimasu.",
+    "translations": {
+     "en": "I stick the paper with tape.",
+     "pt-BR": "Colo o papel com fita.",
+     "es": "Pego el papel con cinta."
+    },
+    "audio": "w_teepu"
+   }
+  },
+  {
+   "id": "ja:word:teepurekoodaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "テープレコーダー",
+   "reading": "teepurekoodaa",
+   "translations": {
+    "en": "tape recorder",
+    "pt-BR": "gravador de fita",
+    "es": "grabadora"
+   },
+   "example": {
+    "sentence": "テープレコーダー で こえ を とります。",
+    "reading": "teepurekoodaa de koe o torimasu.",
+    "translations": {
+     "en": "I record my voice on a tape recorder.",
+     "pt-BR": "Gravo minha voz no gravador.",
+     "es": "Grabo mi voz con la grabadora."
+    },
+    "audio": "w_teepurekoodaa"
+   }
+  },
+  {
+   "id": "ja:word:rajikase",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ラジカセ",
+   "reading": "rajikase",
+   "translations": {
+    "en": "boombox",
+    "pt-BR": "rádio-gravador",
+    "es": "radiocasete"
+   },
+   "example": {
+    "sentence": "ラジカセ で おんがく を ききます。",
+    "reading": "rajikase de ongaku o kikimasu.",
+    "translations": {
+     "en": "I listen to music on the boombox.",
+     "pt-BR": "Ouço música no rádio-gravador.",
+     "es": "Escucho música en el radiocasete."
+    },
+    "audio": "w_rajikase"
+   }
+  },
+  {
+   "id": "ja:word:firumu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "フィルム",
+   "reading": "firumu",
+   "translations": {
+    "en": "film (camera)",
+    "pt-BR": "filme (de câmera)",
+    "es": "carrete"
+   },
+   "example": {
+    "sentence": "カメラ に フィルム を いれます。",
+    "reading": "kamera ni firumu o iremasu.",
+    "translations": {
+     "en": "I put film in the camera.",
+     "pt-BR": "Coloco o filme na câmera.",
+     "es": "Pongo el carrete en la cámara."
+    },
+    "audio": "w_firumu"
+   }
+  },
+  {
+   "id": "ja:word:e_picture",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "え",
+   "reading": "e",
+   "translations": {
+    "en": "picture, painting",
+    "pt-BR": "quadro, desenho",
+    "es": "cuadro, dibujo"
+   },
+   "example": {
+    "sentence": "こども が え を かいて います。",
+    "reading": "kodomo ga e o kaite imasu.",
+    "translations": {
+     "en": "A child is drawing a picture.",
+     "pt-BR": "Uma criança está desenhando.",
+     "es": "Un niño está dibujando."
+    },
+    "audio": "w_e_picture"
+   }
+  },
+  {
+   "id": "ja:word:eiga",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "えいが",
+   "reading": "eiga",
+   "translations": {
+    "en": "movie",
+    "pt-BR": "filme",
+    "es": "película"
+   },
+   "example": {
+    "sentence": "えいが を みに いきましょう。",
+    "reading": "eiga o mini ikimashou.",
+    "translations": {
+     "en": "Let's go see a movie.",
+     "pt-BR": "Vamos ver um filme.",
+     "es": "Vamos a ver una película."
+    },
+    "audio": "w_eiga"
+   }
+  },
+  {
+   "id": "ja:word:supootsu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "スポーツ",
+   "reading": "supootsu",
+   "translations": {
+    "en": "sports",
+    "pt-BR": "esporte",
+    "es": "deporte"
+   },
+   "example": {
+    "sentence": "どんな スポーツ が すき です か。",
+    "reading": "donna supootsu ga suki desu ka.",
+    "translations": {
+     "en": "What sports do you like?",
+     "pt-BR": "De que esporte você gosta?",
+     "es": "¿Qué deportes te gustan?"
+    },
+    "audio": "w_supootsu"
+   }
+  },
+  {
+   "id": "ja:word:sanpo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さんぽ",
+   "reading": "sanpo",
+   "translations": {
+    "en": "walk, stroll",
+    "pt-BR": "passeio, caminhada",
+    "es": "paseo"
+   },
+   "example": {
+    "sentence": "いぬ と さんぽ に いきます。",
+    "reading": "inu to sanpo ni ikimasu.",
+    "translations": {
+     "en": "I go for a walk with my dog.",
+     "pt-BR": "Vou passear com o cachorro.",
+     "es": "Salgo a pasear con el perro."
+    },
+    "audio": "w_sanpo"
+   }
+  },
+  {
+   "id": "ja:word:ryokou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "りょこう",
+   "reading": "ryokou",
+   "translations": {
+    "en": "travel, trip",
+    "pt-BR": "viagem",
+    "es": "viaje"
+   },
+   "example": {
+    "sentence": "なつ に りょこう を します。",
+    "reading": "natsu ni ryokou o shimasu.",
+    "translations": {
+     "en": "I go on a trip in summer.",
+     "pt-BR": "No verão vou viajar.",
+     "es": "En verano me voy de viaje."
+    },
+    "audio": "w_ryokou"
+   }
+  },
+  {
+   "id": "ja:word:paatii",
+   "language": "ja",
+   "script": "katakana",
+   "text": "パーティー",
+   "reading": "paatii",
+   "translations": {
+    "en": "party",
+    "pt-BR": "festa",
+    "es": "fiesta"
+   },
+   "example": {
+    "sentence": "どようび に パーティー が あります。",
+    "reading": "doyoubi ni paatii ga arimasu.",
+    "translations": {
+     "en": "There's a party on Saturday.",
+     "pt-BR": "Tem festa no sábado.",
+     "es": "Hay una fiesta el sábado."
+    },
+    "audio": "w_paatii"
+   }
+  },
+  {
+   "id": "ja:word:petto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ペット",
+   "reading": "petto",
+   "translations": {
+    "en": "pet",
+    "pt-BR": "animal de estimação",
+    "es": "mascota"
+   },
+   "example": {
+    "sentence": "ペット を かって います か。",
+    "reading": "petto o katte imasu ka.",
+    "translations": {
+     "en": "Do you have a pet?",
+     "pt-BR": "Você tem animal de estimação?",
+     "es": "¿Tienes mascota?"
+    },
+    "audio": "w_petto"
+   }
+  },
+  {
+   "id": "ja:word:doubutsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どうぶつ",
+   "reading": "doubutsu",
+   "translations": {
+    "en": "animal",
+    "pt-BR": "animal",
+    "es": "animal"
+   },
+   "example": {
+    "sentence": "どうぶつ が すき です。",
+    "reading": "doubutsu ga suki desu.",
+    "translations": {
+     "en": "I like animals.",
+     "pt-BR": "Gosto de animais.",
+     "es": "Me gustan los animales."
+    },
+    "audio": "w_doubutsu"
+   }
+  },
+  {
+   "id": "ja:word:ki_tree",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "き",
+   "reading": "ki",
+   "translations": {
+    "en": "tree",
+    "pt-BR": "árvore",
+    "es": "árbol"
+   },
+   "example": {
+    "sentence": "にわ に おおきい き が あります。",
+    "reading": "niwa ni ookii ki ga arimasu.",
+    "translations": {
+     "en": "There is a big tree in the garden.",
+     "pt-BR": "Há uma árvore grande no jardim.",
+     "es": "Hay un árbol grande en el jardín."
+    },
+    "audio": "w_ki_tree"
+   }
+  },
+  {
+   "id": "ja:word:tenki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "てんき",
+   "reading": "tenki",
+   "translations": {
+    "en": "weather",
+    "pt-BR": "tempo, clima",
+    "es": "tiempo"
+   },
+   "example": {
+    "sentence": "きょう は いい てんき です ね。",
+    "reading": "kyou wa ii tenki desu ne.",
+    "translations": {
+     "en": "Nice weather today, isn't it?",
+     "pt-BR": "Hoje está um tempo bom, né?",
+     "es": "Hoy hace buen tiempo, ¿verdad?"
+    },
+    "audio": "w_tenki"
+   }
+  },
+  {
+   "id": "ja:word:hare",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はれ",
+   "reading": "hare",
+   "translations": {
+    "en": "sunny weather",
+    "pt-BR": "tempo ensolarado",
+    "es": "despejado"
+   },
+   "example": {
+    "sentence": "あした は はれ です。",
+    "reading": "ashita wa hare desu.",
+    "translations": {
+     "en": "Tomorrow will be sunny.",
+     "pt-BR": "Amanhã vai fazer sol.",
+     "es": "Mañana estará despejado."
+    },
+    "audio": "w_hare"
+   }
+  },
+  {
+   "id": "ja:word:kumori",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "くもり",
+   "reading": "kumori",
+   "translations": {
+    "en": "cloudy weather",
+    "pt-BR": "tempo nublado",
+    "es": "nublado"
+   },
+   "example": {
+    "sentence": "きょう は くもり です。",
+    "reading": "kyou wa kumori desu.",
+    "translations": {
+     "en": "It's cloudy today.",
+     "pt-BR": "Hoje está nublado.",
+     "es": "Hoy está nublado."
+    },
+    "audio": "w_kumori"
+   }
+  },
+  {
+   "id": "ja:word:hikouki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひこうき",
+   "reading": "hikouki",
+   "translations": {
+    "en": "airplane",
+    "pt-BR": "avião",
+    "es": "avión"
+   },
+   "example": {
+    "sentence": "ひこうき で にほん へ いきます。",
+    "reading": "hikouki de nihon e ikimasu.",
+    "translations": {
+     "en": "I go to Japan by plane.",
+     "pt-BR": "Vou ao Japão de avião.",
+     "es": "Voy a Japón en avión."
+    },
+    "audio": "w_hikouki"
+   }
+  },
+  {
+   "id": "ja:word:jidousha",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じどうしゃ",
+   "reading": "jidousha",
+   "translations": {
+    "en": "automobile",
+    "pt-BR": "automóvel",
+    "es": "automóvil"
+   },
+   "example": {
+    "sentence": "じどうしゃ の こうじょう で はたらいて います。",
+    "reading": "jidousha no koujou de hataraite imasu.",
+    "translations": {
+     "en": "I work at a car factory.",
+     "pt-BR": "Trabalho numa fábrica de automóveis.",
+     "es": "Trabajo en una fábrica de automóviles."
+    },
+    "audio": "w_jidousha"
+   }
+  },
+  {
+   "id": "ja:word:chikatetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちかてつ",
+   "reading": "chikatetsu",
+   "translations": {
+    "en": "subway",
+    "pt-BR": "metrô",
+    "es": "metro"
+   },
+   "example": {
+    "sentence": "ちかてつ で かいしゃ へ いきます。",
+    "reading": "chikatetsu de kaisha e ikimasu.",
+    "translations": {
+     "en": "I go to work by subway.",
+     "pt-BR": "Vou ao trabalho de metrô.",
+     "es": "Voy al trabajo en metro."
+    },
+    "audio": "w_chikatetsu"
+   }
+  },
+  {
+   "id": "ja:word:takushii",
+   "language": "ja",
+   "script": "katakana",
+   "text": "タクシー",
+   "reading": "takushii",
+   "translations": {
+    "en": "taxi",
+    "pt-BR": "táxi",
+    "es": "taxi"
+   },
+   "example": {
+    "sentence": "えき から タクシー に のりました。",
+    "reading": "eki kara takushii ni norimashita.",
+    "translations": {
+     "en": "I took a taxi from the station.",
+     "pt-BR": "Peguei um táxi na estação.",
+     "es": "Tomé un taxi desde la estación."
+    },
+    "audio": "w_takushii"
+   }
+  },
+  {
+   "id": "ja:word:rainen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "らいねん",
+   "reading": "rainen",
+   "translations": {
+    "en": "next year",
+    "pt-BR": "ano que vem",
+    "es": "el año que viene"
+   },
+   "example": {
+    "sentence": "らいねん だいがく に はいります。",
+    "reading": "rainen daigaku ni hairimasu.",
+    "translations": {
+     "en": "I'll enter university next year.",
+     "pt-BR": "Ano que vem entro na faculdade.",
+     "es": "El año que viene entro en la universidad."
+    },
+    "audio": "w_rainen"
+   }
+  },
+  {
+   "id": "ja:word:yori",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "より",
+   "reading": "yori",
+   "translations": {
+    "en": "than",
+    "pt-BR": "do que",
+    "es": "que"
+   },
+   "example": {
+    "sentence": "なつ より ふゆ が すき です。",
+    "reading": "natsu yori fuyu ga suki desu.",
+    "translations": {
+     "en": "I like winter more than summer.",
+     "pt-BR": "Gosto mais do inverno do que do verão.",
+     "es": "Me gusta más el invierno que el verano."
+    },
+    "audio": "w_yori"
+   }
+  }
+ ]
+}

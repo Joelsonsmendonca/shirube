@@ -1,0 +1,775 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:kore",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "これ",
+   "reading": "kore",
+   "translations": {
+    "en": "this (thing)",
+    "pt-BR": "isto",
+    "es": "esto"
+   },
+   "example": {
+    "sentence": "これ は わたし の ほん です。",
+    "reading": "kore wa watashi no hon desu.",
+    "translations": {
+     "en": "This is my book.",
+     "pt-BR": "Este é o meu livro.",
+     "es": "Este es mi libro."
+    },
+    "audio": "w_kore"
+   }
+  },
+  {
+   "id": "ja:word:sore",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "それ",
+   "reading": "sore",
+   "translations": {
+    "en": "that (near you)",
+    "pt-BR": "isso",
+    "es": "eso"
+   },
+   "example": {
+    "sentence": "それ は なん です か。",
+    "reading": "sore wa nan desu ka.",
+    "translations": {
+     "en": "What is that?",
+     "pt-BR": "O que é isso?",
+     "es": "¿Qué es eso?"
+    },
+    "audio": "w_sore"
+   }
+  },
+  {
+   "id": "ja:word:are",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あれ",
+   "reading": "are",
+   "translations": {
+    "en": "that (over there)",
+    "pt-BR": "aquilo",
+    "es": "aquello"
+   },
+   "example": {
+    "sentence": "あれ は ふじさん です。",
+    "reading": "are wa fujisan desu.",
+    "translations": {
+     "en": "That over there is Mount Fuji.",
+     "pt-BR": "Aquilo ali é o monte Fuji.",
+     "es": "Aquello es el monte Fuji."
+    },
+    "audio": "w_are"
+   }
+  },
+  {
+   "id": "ja:word:dore",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どれ",
+   "reading": "dore",
+   "translations": {
+    "en": "which one",
+    "pt-BR": "qual",
+    "es": "cuál"
+   },
+   "example": {
+    "sentence": "どれ が あなた の かさ です か。",
+    "reading": "dore ga anata no kasa desu ka.",
+    "translations": {
+     "en": "Which one is your umbrella?",
+     "pt-BR": "Qual é o seu guarda-chuva?",
+     "es": "¿Cuál es tu paraguas?"
+    },
+    "audio": "w_dore"
+   }
+  },
+  {
+   "id": "ja:word:kono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "この",
+   "reading": "kono",
+   "translations": {
+    "en": "this (before a noun)",
+    "pt-BR": "este, esta",
+    "es": "este, esta"
+   },
+   "example": {
+    "sentence": "この りんご は あまい です。",
+    "reading": "kono ringo wa amai desu.",
+    "translations": {
+     "en": "This apple is sweet.",
+     "pt-BR": "Esta maçã é doce.",
+     "es": "Esta manzana es dulce."
+    },
+    "audio": "w_kono"
+   }
+  },
+  {
+   "id": "ja:word:sono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "その",
+   "reading": "sono",
+   "translations": {
+    "en": "that (before a noun, near you)",
+    "pt-BR": "esse, essa",
+    "es": "ese, esa"
+   },
+   "example": {
+    "sentence": "その かばん は たかい です か。",
+    "reading": "sono kaban wa takai desu ka.",
+    "translations": {
+     "en": "Is that bag expensive?",
+     "pt-BR": "Essa bolsa é cara?",
+     "es": "¿Ese bolso es caro?"
+    },
+    "audio": "w_sono"
+   }
+  },
+  {
+   "id": "ja:word:ano",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あの",
+   "reading": "ano",
+   "translations": {
+    "en": "that (before a noun, over there)",
+    "pt-BR": "aquele, aquela",
+    "es": "aquel, aquella"
+   },
+   "example": {
+    "sentence": "あの ひと は だれ です か。",
+    "reading": "ano hito wa dare desu ka.",
+    "translations": {
+     "en": "Who is that person?",
+     "pt-BR": "Quem é aquela pessoa?",
+     "es": "¿Quién es aquella persona?"
+    },
+    "audio": "w_ano"
+   }
+  },
+  {
+   "id": "ja:word:dono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どの",
+   "reading": "dono",
+   "translations": {
+    "en": "which (before a noun)",
+    "pt-BR": "qual",
+    "es": "cuál"
+   },
+   "example": {
+    "sentence": "どの でんしゃ に のります か。",
+    "reading": "dono densha ni norimasu ka.",
+    "translations": {
+     "en": "Which train will you take?",
+     "pt-BR": "Em qual trem você vai?",
+     "es": "¿Qué tren vas a tomar?"
+    },
+    "audio": "w_dono"
+   }
+  },
+  {
+   "id": "ja:word:koko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ここ",
+   "reading": "koko",
+   "translations": {
+    "en": "here",
+    "pt-BR": "aqui",
+    "es": "aquí"
+   },
+   "example": {
+    "sentence": "ここ は わたし の へや です。",
+    "reading": "koko wa watashi no heya desu.",
+    "translations": {
+     "en": "This is my room.",
+     "pt-BR": "Aqui é o meu quarto.",
+     "es": "Aquí está mi habitación."
+    },
+    "audio": "w_koko"
+   }
+  },
+  {
+   "id": "ja:word:soko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そこ",
+   "reading": "soko",
+   "translations": {
+    "en": "there (near you)",
+    "pt-BR": "aí",
+    "es": "ahí"
+   },
+   "example": {
+    "sentence": "そこ に いす が あります。",
+    "reading": "soko ni isu ga arimasu.",
+    "translations": {
+     "en": "There is a chair there.",
+     "pt-BR": "Há uma cadeira aí.",
+     "es": "Hay una silla ahí."
+    },
+    "audio": "w_soko"
+   }
+  },
+  {
+   "id": "ja:word:asoko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あそこ",
+   "reading": "asoko",
+   "translations": {
+    "en": "over there",
+    "pt-BR": "ali",
+    "es": "allí"
+   },
+   "example": {
+    "sentence": "あそこ に えき が あります。",
+    "reading": "asoko ni eki ga arimasu.",
+    "translations": {
+     "en": "There is a station over there.",
+     "pt-BR": "Há uma estação ali.",
+     "es": "Hay una estación allí."
+    },
+    "audio": "w_asoko"
+   }
+  },
+  {
+   "id": "ja:word:doko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どこ",
+   "reading": "doko",
+   "translations": {
+    "en": "where",
+    "pt-BR": "onde",
+    "es": "dónde"
+   },
+   "example": {
+    "sentence": "ぎんこう は どこ です か。",
+    "reading": "ginkou wa doko desu ka.",
+    "translations": {
+     "en": "Where is the bank?",
+     "pt-BR": "Onde fica o banco?",
+     "es": "¿Dónde está el banco?"
+    },
+    "audio": "w_doko"
+   }
+  },
+  {
+   "id": "ja:word:kochira",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こちら",
+   "reading": "kochira",
+   "translations": {
+    "en": "this way",
+    "pt-BR": "por aqui",
+    "es": "por aquí"
+   },
+   "example": {
+    "sentence": "こちら へ どうぞ。",
+    "reading": "kochira e douzo.",
+    "translations": {
+     "en": "This way, please.",
+     "pt-BR": "Por aqui, por favor.",
+     "es": "Por aquí, por favor."
+    },
+    "audio": "w_kochira"
+   }
+  },
+  {
+   "id": "ja:word:sochira",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そちら",
+   "reading": "sochira",
+   "translations": {
+    "en": "that way (near you)",
+    "pt-BR": "por aí",
+    "es": "por ahí"
+   },
+   "example": {
+    "sentence": "そちら は さむい です か。",
+    "reading": "sochira wa samui desu ka.",
+    "translations": {
+     "en": "Is it cold where you are?",
+     "pt-BR": "Está frio aí?",
+     "es": "¿Hace frío ahí?"
+    },
+    "audio": "w_sochira"
+   }
+  },
+  {
+   "id": "ja:word:achira",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あちら",
+   "reading": "achira",
+   "translations": {
+    "en": "that way (over there)",
+    "pt-BR": "por ali",
+    "es": "por allá"
+   },
+   "example": {
+    "sentence": "でぐち は あちら です。",
+    "reading": "deguchi wa achira desu.",
+    "translations": {
+     "en": "The exit is over there.",
+     "pt-BR": "A saída é por ali.",
+     "es": "La salida es por allá."
+    },
+    "audio": "w_achira"
+   }
+  },
+  {
+   "id": "ja:word:dochira",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どちら",
+   "reading": "dochira",
+   "translations": {
+    "en": "which one, which way",
+    "pt-BR": "qual, onde",
+    "es": "cuál, dónde"
+   },
+   "example": {
+    "sentence": "どちら が いい です か。",
+    "reading": "dochira ga ii desu ka.",
+    "translations": {
+     "en": "Which one is better?",
+     "pt-BR": "Qual é melhor?",
+     "es": "¿Cuál es mejor?"
+    },
+    "audio": "w_dochira"
+   }
+  },
+  {
+   "id": "ja:word:kotchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こっち",
+   "reading": "kotchi",
+   "translations": {
+    "en": "this way (casual)",
+    "pt-BR": "pra cá",
+    "es": "por acá"
+   },
+   "example": {
+    "sentence": "こっち に きて ください。",
+    "reading": "kotchi ni kite kudasai.",
+    "translations": {
+     "en": "Please come this way.",
+     "pt-BR": "Venha pra cá, por favor.",
+     "es": "Ven por acá, por favor."
+    },
+    "audio": "w_kotchi"
+   }
+  },
+  {
+   "id": "ja:word:sotchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そっち",
+   "reading": "sotchi",
+   "translations": {
+    "en": "that way (casual)",
+    "pt-BR": "aí",
+    "es": "ahí"
+   },
+   "example": {
+    "sentence": "そっち は あぶない です よ。",
+    "reading": "sotchi wa abunai desu yo.",
+    "translations": {
+     "en": "It's dangerous over there.",
+     "pt-BR": "Aí é perigoso.",
+     "es": "Ahí es peligroso."
+    },
+    "audio": "w_sotchi"
+   }
+  },
+  {
+   "id": "ja:word:atchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あっち",
+   "reading": "atchi",
+   "translations": {
+    "en": "over there (casual)",
+    "pt-BR": "pra lá",
+    "es": "por allá"
+   },
+   "example": {
+    "sentence": "あっち に いきましょう。",
+    "reading": "atchi ni ikimashou.",
+    "translations": {
+     "en": "Let's go over there.",
+     "pt-BR": "Vamos pra lá.",
+     "es": "Vamos por allá."
+    },
+    "audio": "w_atchi"
+   }
+  },
+  {
+   "id": "ja:word:dotchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どっち",
+   "reading": "dotchi",
+   "translations": {
+    "en": "which one (casual)",
+    "pt-BR": "qual",
+    "es": "cuál"
+   },
+   "example": {
+    "sentence": "どっち が すき です か。",
+    "reading": "dotchi ga suki desu ka.",
+    "translations": {
+     "en": "Which one do you like?",
+     "pt-BR": "De qual você gosta?",
+     "es": "¿Cuál te gusta?"
+    },
+    "audio": "w_dotchi"
+   }
+  },
+  {
+   "id": "ja:word:konna",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こんな",
+   "reading": "konna",
+   "translations": {
+    "en": "like this",
+    "pt-BR": "assim, deste tipo",
+    "es": "así, como este"
+   },
+   "example": {
+    "sentence": "こんな かばん が ほしい です。",
+    "reading": "konna kaban ga hoshii desu.",
+    "translations": {
+     "en": "I want a bag like this.",
+     "pt-BR": "Quero uma bolsa assim.",
+     "es": "Quiero un bolso así."
+    },
+    "audio": "w_konna"
+   }
+  },
+  {
+   "id": "ja:word:donna",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どんな",
+   "reading": "donna",
+   "translations": {
+    "en": "what kind of",
+    "pt-BR": "que tipo de",
+    "es": "qué tipo de"
+   },
+   "example": {
+    "sentence": "どんな おんがく が すき です か。",
+    "reading": "donna ongaku ga suki desu ka.",
+    "translations": {
+     "en": "What kind of music do you like?",
+     "pt-BR": "De que tipo de música você gosta?",
+     "es": "¿Qué tipo de música te gusta?"
+    },
+    "audio": "w_donna"
+   }
+  },
+  {
+   "id": "ja:word:dou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どう",
+   "reading": "dou",
+   "translations": {
+    "en": "how",
+    "pt-BR": "como",
+    "es": "cómo"
+   },
+   "example": {
+    "sentence": "にほん は どう です か。",
+    "reading": "nihon wa dou desu ka.",
+    "translations": {
+     "en": "How do you like Japan?",
+     "pt-BR": "O que você está achando do Japão?",
+     "es": "¿Qué tal Japón?"
+    },
+    "audio": "w_dou"
+   }
+  },
+  {
+   "id": "ja:word:doushite",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どうして",
+   "reading": "doushite",
+   "translations": {
+    "en": "why",
+    "pt-BR": "por que",
+    "es": "por qué"
+   },
+   "example": {
+    "sentence": "どうして きのう こなかった んです か。",
+    "reading": "doushite kinou konakatta ndesu ka.",
+    "translations": {
+     "en": "Why didn't you come yesterday?",
+     "pt-BR": "Por que você não veio ontem?",
+     "es": "¿Por qué no viniste ayer?"
+    },
+    "audio": "w_doushite"
+   }
+  },
+  {
+   "id": "ja:word:naze",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なぜ",
+   "reading": "naze",
+   "translations": {
+    "en": "why",
+    "pt-BR": "por que",
+    "es": "por qué"
+   },
+   "example": {
+    "sentence": "なぜ たべません か。",
+    "reading": "naze tabemasen ka.",
+    "translations": {
+     "en": "Why don't you eat?",
+     "pt-BR": "Por que você não come?",
+     "es": "¿Por qué no comes?"
+    },
+    "audio": "w_naze"
+   }
+  },
+  {
+   "id": "ja:word:ikaga",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いかが",
+   "reading": "ikaga",
+   "translations": {
+    "en": "how about (polite)",
+    "pt-BR": "que tal (educado)",
+    "es": "qué tal (cortés)"
+   },
+   "example": {
+    "sentence": "コーヒー は いかが です か。",
+    "reading": "koohii wa ikaga desu ka.",
+    "translations": {
+     "en": "How about some coffee?",
+     "pt-BR": "Que tal um café?",
+     "es": "¿Qué tal un café?"
+    },
+    "audio": "w_ikaga"
+   }
+  },
+  {
+   "id": "ja:word:ikutsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いくつ",
+   "reading": "ikutsu",
+   "translations": {
+    "en": "how many, how old",
+    "pt-BR": "quantos, quantos anos",
+    "es": "cuántos, cuántos años"
+   },
+   "example": {
+    "sentence": "りんご は いくつ あります か。",
+    "reading": "ringo wa ikutsu arimasu ka.",
+    "translations": {
+     "en": "How many apples are there?",
+     "pt-BR": "Quantas maçãs há?",
+     "es": "¿Cuántas manzanas hay?"
+    },
+    "audio": "w_ikutsu"
+   }
+  },
+  {
+   "id": "ja:word:ikura",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いくら",
+   "reading": "ikura",
+   "translations": {
+    "en": "how much (price)",
+    "pt-BR": "quanto custa",
+    "es": "cuánto cuesta"
+   },
+   "example": {
+    "sentence": "これ は いくら です か。",
+    "reading": "kore wa ikura desu ka.",
+    "translations": {
+     "en": "How much is this?",
+     "pt-BR": "Quanto custa isto?",
+     "es": "¿Cuánto cuesta esto?"
+    },
+    "audio": "w_ikura"
+   }
+  },
+  {
+   "id": "ja:word:itsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いつ",
+   "reading": "itsu",
+   "translations": {
+    "en": "when",
+    "pt-BR": "quando",
+    "es": "cuándo"
+   },
+   "example": {
+    "sentence": "たんじょうび は いつ です か。",
+    "reading": "tanjoubi wa itsu desu ka.",
+    "translations": {
+     "en": "When is your birthday?",
+     "pt-BR": "Quando é o seu aniversário?",
+     "es": "¿Cuándo es tu cumpleaños?"
+    },
+    "audio": "w_itsu"
+   }
+  },
+  {
+   "id": "ja:word:dare",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だれ",
+   "reading": "dare",
+   "translations": {
+    "en": "who",
+    "pt-BR": "quem",
+    "es": "quién"
+   },
+   "example": {
+    "sentence": "これ は だれ の ペン です か。",
+    "reading": "kore wa dare no pen desu ka.",
+    "translations": {
+     "en": "Whose pen is this?",
+     "pt-BR": "De quem é esta caneta?",
+     "es": "¿De quién es este bolígrafo?"
+    },
+    "audio": "w_dare"
+   }
+  },
+  {
+   "id": "ja:word:dareka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だれか",
+   "reading": "dareka",
+   "translations": {
+    "en": "someone",
+    "pt-BR": "alguém",
+    "es": "alguien"
+   },
+   "example": {
+    "sentence": "だれか きて ください。",
+    "reading": "dareka kite kudasai.",
+    "translations": {
+     "en": "Somebody, please come.",
+     "pt-BR": "Alguém venha, por favor.",
+     "es": "Que venga alguien, por favor."
+    },
+    "audio": "w_dareka"
+   }
+  },
+  {
+   "id": "ja:word:donata",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どなた",
+   "reading": "donata",
+   "translations": {
+    "en": "who (polite)",
+    "pt-BR": "quem (educado)",
+    "es": "quién (cortés)"
+   },
+   "example": {
+    "sentence": "あの かた は どなた です か。",
+    "reading": "ano kata wa donata desu ka.",
+    "translations": {
+     "en": "Who is that person?",
+     "pt-BR": "Quem é aquela pessoa?",
+     "es": "¿Quién es aquella persona?"
+    },
+    "audio": "w_donata"
+   }
+  },
+  {
+   "id": "ja:word:nan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なん",
+   "reading": "nan",
+   "translations": {
+    "en": "what (before です and counters)",
+    "pt-BR": "o que (antes de です e contadores)",
+    "es": "qué (antes de です y contadores)"
+   },
+   "example": {
+    "sentence": "これ は なん です か。",
+    "reading": "kore wa nan desu ka.",
+    "translations": {
+     "en": "What is this?",
+     "pt-BR": "O que é isto?",
+     "es": "¿Qué es esto?"
+    },
+    "audio": "w_nan"
+   }
+  },
+  {
+   "id": "ja:word:hoka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ほか",
+   "reading": "hoka",
+   "translations": {
+    "en": "other",
+    "pt-BR": "outro",
+    "es": "otro"
+   },
+   "example": {
+    "sentence": "ほか の いろ も あります か。",
+    "reading": "hoka no iro mo arimasu ka.",
+    "translations": {
+     "en": "Do you have other colors too?",
+     "pt-BR": "Tem outras cores também?",
+     "es": "¿Hay otros colores también?"
+    },
+    "audio": "w_hoka"
+   }
+  },
+  {
+   "id": "ja:word:sou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そう",
+   "reading": "sou",
+   "translations": {
+    "en": "so, that way",
+    "pt-BR": "assim",
+    "es": "así"
+   },
+   "example": {
+    "sentence": "そう です か。",
+    "reading": "sou desu ka.",
+    "translations": {
+     "en": "Is that so?",
+     "pt-BR": "É mesmo?",
+     "es": "¿Ah, sí?"
+    },
+    "audio": "w_sou"
+   }
+  }
+ ]
+}

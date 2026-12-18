@@ -151,7 +151,7 @@ void main() {
     final lessonIds = content.lessons.map((l) => l.id).toSet();
 
     test('come before a batch or lesson that exists', () {
-      expect(content.writingLessons, hasLength(5));
+      expect(content.writingLessons, hasLength(6));
       for (final lesson in content.writingLessons) {
         expect(
             batchIds.contains(lesson.before) ||

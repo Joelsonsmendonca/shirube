@@ -43,7 +43,7 @@ void main() {
       (tester) async {
     final (c, _) = await bootMiniWords();
     await pumpMiniWords(tester, c);
-    await search(tester, 'azul');
+    await search(tester, 'casa');
     await tester.tap(find.byTooltip('Praticar'));
     await tester.pumpAndSettle();
 
@@ -53,7 +53,7 @@ void main() {
 
     expect(find.byType(WordPracticeScreen), findsNothing);
     expect(find.byTooltip('Praticar'), findsOneWidget);
-    expect(translation(wordBySlug(c, 'ao')), findsOneWidget);
+    expect(translation(wordBySlug(c, 'ie')), findsOneWidget);
   });
 
   testWidgets('the quick session offers five words and starts on them',
@@ -78,9 +78,10 @@ void main() {
   testWidgets('the quick session skips done words and counts what is left',
       (tester) async {
     final (c, _) = await bootMiniWords();
-    final done = <String>['iie', 'ai', 'ie'];
-    for (final slug in done) {
-      await c.recordWordAnswer(wordBySlug(c, slug), correct: true);
+    final all = c.unlockedMiniWords.toList();
+    final done = all.take(all.length - 4).map((w) => w.id).toSet();
+    for (final w in all.where((w) => done.contains(w.id))) {
+      await c.recordWordAnswer(w, correct: true);
     }
     await pumpMiniWords(tester, c);
 
@@ -92,8 +93,8 @@ void main() {
         tester.widget<WordPracticeScreen>(find.byType(WordPracticeScreen));
     expect(screen.title, 'Sessão rápida (4)');
     expect(screen.session.targetWords.map((w) => w.id), <String>[
-      for (final w in c.unlockedMiniWords)
-        if (!done.contains(w.id.split(':').last)) w.id,
+      for (final w in all)
+        if (!done.contains(w.id)) w.id,
     ]);
   });
 
@@ -137,7 +138,7 @@ void main() {
       (tester) async {
     final (c, _) = await bootMiniWords();
     final all = c.unlockedMiniWords.toList();
-    for (final w in all.take(5)) {
+    for (final w in all.take(all.length - 2)) {
       await c.recordWordAnswer(w, correct: true);
     }
     await pumpMiniWords(tester, c);
@@ -150,6 +151,6 @@ void main() {
         tester.widget<WordPracticeScreen>(find.byType(WordPracticeScreen));
     expect(screen.title, 'Sessão rápida (2)');
     expect(screen.session.targetWords.map((w) => w.id),
-        all.skip(5).map((w) => w.id));
+        all.skip(all.length - 2).map((w) => w.id));
   });
 }

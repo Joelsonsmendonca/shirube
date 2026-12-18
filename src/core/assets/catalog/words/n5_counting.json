@@ -1,0 +1,907 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:zero",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ゼロ",
+   "reading": "zero",
+   "translations": {
+    "en": "zero",
+    "pt-BR": "zero",
+    "es": "cero"
+   },
+   "example": {
+    "sentence": "ゼロ から はじめましょう。",
+    "reading": "zero kara hajimemashou.",
+    "translations": {
+     "en": "Let's start from zero.",
+     "pt-BR": "Vamos começar do zero.",
+     "es": "Empecemos desde cero."
+    },
+    "audio": "w_zero"
+   }
+  },
+  {
+   "id": "ja:word:rei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "れい",
+   "reading": "rei",
+   "translations": {
+    "en": "zero (formal)",
+    "pt-BR": "zero (formal)",
+    "es": "cero (formal)"
+   },
+   "example": {
+    "sentence": "しあい は さん たい れい でした。",
+    "reading": "shiai wa san tai rei deshita.",
+    "translations": {
+     "en": "The game ended three to zero.",
+     "pt-BR": "O jogo terminou três a zero.",
+     "es": "El partido terminó tres a cero."
+    },
+    "audio": "w_rei"
+   }
+  },
+  {
+   "id": "ja:word:ni_two",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "に",
+   "reading": "ni",
+   "translations": {
+    "en": "two",
+    "pt-BR": "dois",
+    "es": "dos"
+   },
+   "example": {
+    "sentence": "に たす に は よん です。",
+    "reading": "ni tasu ni wa yon desu.",
+    "translations": {
+     "en": "Two plus two is four.",
+     "pt-BR": "Dois mais dois são quatro.",
+     "es": "Dos más dos son cuatro."
+    },
+    "audio": "w_ni_two"
+   }
+  },
+  {
+   "id": "ja:word:shi_four",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "し",
+   "reading": "shi",
+   "translations": {
+    "en": "four",
+    "pt-BR": "quatro",
+    "es": "cuatro"
+   },
+   "example": {
+    "sentence": "し がつ に がっこう が はじまります。",
+    "reading": "shi gatsu ni gakkou ga hajimarimasu.",
+    "translations": {
+     "en": "School starts in April.",
+     "pt-BR": "As aulas começam em abril.",
+     "es": "Las clases empiezan en abril."
+    },
+    "audio": "w_shi_four"
+   }
+  },
+  {
+   "id": "ja:word:go_five",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ご",
+   "reading": "go",
+   "translations": {
+    "en": "five",
+    "pt-BR": "cinco",
+    "es": "cinco"
+   },
+   "example": {
+    "sentence": "ご じ に あいましょう。",
+    "reading": "go ji ni aimashou.",
+    "translations": {
+     "en": "Let's meet at five.",
+     "pt-BR": "Vamos nos encontrar às cinco.",
+     "es": "Veámonos a las cinco."
+    },
+    "audio": "w_go_five"
+   }
+  },
+  {
+   "id": "ja:word:shichi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しち",
+   "reading": "shichi",
+   "translations": {
+    "en": "seven",
+    "pt-BR": "sete",
+    "es": "siete"
+   },
+   "example": {
+    "sentence": "しち がつ は あつい です。",
+    "reading": "shichi gatsu wa atsui desu.",
+    "translations": {
+     "en": "July is hot.",
+     "pt-BR": "Julho é quente.",
+     "es": "Julio es caluroso."
+    },
+    "audio": "w_shichi"
+   }
+  },
+  {
+   "id": "ja:word:ku_nine",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "く",
+   "reading": "ku",
+   "translations": {
+    "en": "nine",
+    "pt-BR": "nove",
+    "es": "nueve"
+   },
+   "example": {
+    "sentence": "く じ に ねます。",
+    "reading": "ku ji ni nemasu.",
+    "translations": {
+     "en": "I go to bed at nine.",
+     "pt-BR": "Vou dormir às nove.",
+     "es": "Me acuesto a las nueve."
+    },
+    "audio": "w_ku_nine"
+   }
+  },
+  {
+   "id": "ja:word:hyaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひゃく",
+   "reading": "hyaku",
+   "translations": {
+    "en": "hundred",
+    "pt-BR": "cem",
+    "es": "cien"
+   },
+   "example": {
+    "sentence": "この ペン は ひゃく えん です。",
+    "reading": "kono pen wa hyaku en desu.",
+    "translations": {
+     "en": "This pen costs a hundred yen.",
+     "pt-BR": "Esta caneta custa cem ienes.",
+     "es": "Este bolígrafo cuesta cien yenes."
+    },
+    "audio": "w_hyaku"
+   }
+  },
+  {
+   "id": "ja:word:sen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せん",
+   "reading": "sen",
+   "translations": {
+    "en": "thousand",
+    "pt-BR": "mil",
+    "es": "mil"
+   },
+   "example": {
+    "sentence": "この ほん は せん えん です。",
+    "reading": "kono hon wa sen en desu.",
+    "translations": {
+     "en": "This book costs a thousand yen.",
+     "pt-BR": "Este livro custa mil ienes.",
+     "es": "Este libro cuesta mil yenes."
+    },
+    "audio": "w_sen"
+   }
+  },
+  {
+   "id": "ja:word:man",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まん",
+   "reading": "man",
+   "translations": {
+    "en": "ten thousand",
+    "pt-BR": "dez mil",
+    "es": "diez mil"
+   },
+   "example": {
+    "sentence": "いち まん えん を はらいました。",
+    "reading": "ichi man en o haraimashita.",
+    "translations": {
+     "en": "I paid ten thousand yen.",
+     "pt-BR": "Paguei dez mil ienes.",
+     "es": "Pagué diez mil yenes."
+    },
+    "audio": "w_man"
+   }
+  },
+  {
+   "id": "ja:word:en",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "えん",
+   "reading": "en",
+   "translations": {
+    "en": "yen",
+    "pt-BR": "iene",
+    "es": "yen"
+   },
+   "example": {
+    "sentence": "ぜんぶ で ごひゃく えん です。",
+    "reading": "zenbu de gohyaku en desu.",
+    "translations": {
+     "en": "It's five hundred yen in total.",
+     "pt-BR": "No total são quinhentos ienes.",
+     "es": "En total son quinientos yenes."
+    },
+    "audio": "w_en"
+   }
+  },
+  {
+   "id": "ja:word:hitotsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひとつ",
+   "reading": "hitotsu",
+   "translations": {
+    "en": "one (thing)",
+    "pt-BR": "um (objeto)",
+    "es": "uno (objeto)"
+   },
+   "example": {
+    "sentence": "りんご を ひとつ ください。",
+    "reading": "ringo o hitotsu kudasai.",
+    "translations": {
+     "en": "One apple, please.",
+     "pt-BR": "Uma maçã, por favor.",
+     "es": "Una manzana, por favor."
+    },
+    "audio": "w_hitotsu"
+   }
+  },
+  {
+   "id": "ja:word:futatsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふたつ",
+   "reading": "futatsu",
+   "translations": {
+    "en": "two (things)",
+    "pt-BR": "dois (objetos)",
+    "es": "dos (objetos)"
+   },
+   "example": {
+    "sentence": "たまご が ふたつ あります。",
+    "reading": "tamago ga futatsu arimasu.",
+    "translations": {
+     "en": "There are two eggs.",
+     "pt-BR": "Há dois ovos.",
+     "es": "Hay dos huevos."
+    },
+    "audio": "w_futatsu"
+   }
+  },
+  {
+   "id": "ja:word:mittsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みっつ",
+   "reading": "mittsu",
+   "translations": {
+    "en": "three (things)",
+    "pt-BR": "três (objetos)",
+    "es": "tres (objetos)"
+   },
+   "example": {
+    "sentence": "みかん を みっつ かいました。",
+    "reading": "mikan o mittsu kaimashita.",
+    "translations": {
+     "en": "I bought three mandarins.",
+     "pt-BR": "Comprei três tangerinas.",
+     "es": "Compré tres mandarinas."
+    },
+    "audio": "w_mittsu"
+   }
+  },
+  {
+   "id": "ja:word:yottsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よっつ",
+   "reading": "yottsu",
+   "translations": {
+    "en": "four (things)",
+    "pt-BR": "quatro (objetos)",
+    "es": "cuatro (objetos)"
+   },
+   "example": {
+    "sentence": "いす が よっつ あります。",
+    "reading": "isu ga yottsu arimasu.",
+    "translations": {
+     "en": "There are four chairs.",
+     "pt-BR": "Há quatro cadeiras.",
+     "es": "Hay cuatro sillas."
+    },
+    "audio": "w_yottsu"
+   }
+  },
+  {
+   "id": "ja:word:itsutsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いつつ",
+   "reading": "itsutsu",
+   "translations": {
+    "en": "five (things)",
+    "pt-BR": "cinco (objetos)",
+    "es": "cinco (objetos)"
+   },
+   "example": {
+    "sentence": "あめ を いつつ もらいました。",
+    "reading": "ame o itsutsu moraimashita.",
+    "translations": {
+     "en": "I got five candies.",
+     "pt-BR": "Ganhei cinco balas.",
+     "es": "Me dieron cinco caramelos."
+    },
+    "audio": "w_itsutsu"
+   }
+  },
+  {
+   "id": "ja:word:muttsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "むっつ",
+   "reading": "muttsu",
+   "translations": {
+    "en": "six (things)",
+    "pt-BR": "seis (objetos)",
+    "es": "seis (objetos)"
+   },
+   "example": {
+    "sentence": "コップ が むっつ あります。",
+    "reading": "koppu ga muttsu arimasu.",
+    "translations": {
+     "en": "There are six glasses.",
+     "pt-BR": "Há seis copos.",
+     "es": "Hay seis vasos."
+    },
+    "audio": "w_muttsu"
+   }
+  },
+  {
+   "id": "ja:word:nanatsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ななつ",
+   "reading": "nanatsu",
+   "translations": {
+    "en": "seven (things)",
+    "pt-BR": "sete (objetos)",
+    "es": "siete (objetos)"
+   },
+   "example": {
+    "sentence": "おさら を ななつ ならべました。",
+    "reading": "osara o nanatsu narabemashita.",
+    "translations": {
+     "en": "I set out seven plates.",
+     "pt-BR": "Arrumei sete pratos.",
+     "es": "Puse siete platos."
+    },
+    "audio": "w_nanatsu"
+   }
+  },
+  {
+   "id": "ja:word:yattsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やっつ",
+   "reading": "yattsu",
+   "translations": {
+    "en": "eight (things)",
+    "pt-BR": "oito (objetos)",
+    "es": "ocho (objetos)"
+   },
+   "example": {
+    "sentence": "はこ が やっつ あります。",
+    "reading": "hako ga yattsu arimasu.",
+    "translations": {
+     "en": "There are eight boxes.",
+     "pt-BR": "Há oito caixas.",
+     "es": "Hay ocho cajas."
+    },
+    "audio": "w_yattsu"
+   }
+  },
+  {
+   "id": "ja:word:kokonotsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ここのつ",
+   "reading": "kokonotsu",
+   "translations": {
+    "en": "nine (things)",
+    "pt-BR": "nove (objetos)",
+    "es": "nueve (objetos)"
+   },
+   "example": {
+    "sentence": "ここのつ の とき に およぎました。",
+    "reading": "kokonotsu no toki ni oyogimashita.",
+    "translations": {
+     "en": "I swam when I was nine.",
+     "pt-BR": "Nadei quando tinha nove anos.",
+     "es": "Nadé cuando tenía nueve años."
+    },
+    "audio": "w_kokonotsu"
+   }
+  },
+  {
+   "id": "ja:word:too",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とお",
+   "reading": "too",
+   "translations": {
+    "en": "ten (things)",
+    "pt-BR": "dez (objetos)",
+    "es": "diez (objetos)"
+   },
+   "example": {
+    "sentence": "とお まで かぞえて ください。",
+    "reading": "too made kazoete kudasai.",
+    "translations": {
+     "en": "Please count to ten.",
+     "pt-BR": "Conte até dez, por favor.",
+     "es": "Cuenta hasta diez, por favor."
+    },
+    "audio": "w_too"
+   }
+  },
+  {
+   "id": "ja:word:hitori",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひとり",
+   "reading": "hitori",
+   "translations": {
+    "en": "one person; alone",
+    "pt-BR": "uma pessoa; sozinho",
+    "es": "una persona; solo"
+   },
+   "example": {
+    "sentence": "ひとり で すんで います。",
+    "reading": "hitori de sunde imasu.",
+    "translations": {
+     "en": "I live alone.",
+     "pt-BR": "Moro sozinho.",
+     "es": "Vivo solo."
+    },
+    "audio": "w_hitori"
+   }
+  },
+  {
+   "id": "ja:word:futari",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふたり",
+   "reading": "futari",
+   "translations": {
+    "en": "two people",
+    "pt-BR": "duas pessoas",
+    "es": "dos personas"
+   },
+   "example": {
+    "sentence": "ふたり で えいが を みました。",
+    "reading": "futari de eiga o mimashita.",
+    "translations": {
+     "en": "The two of us watched a movie.",
+     "pt-BR": "Nós dois vimos um filme.",
+     "es": "Los dos vimos una película."
+    },
+    "audio": "w_futari"
+   }
+  },
+  {
+   "id": "ja:word:hatachi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はたち",
+   "reading": "hatachi",
+   "translations": {
+    "en": "twenty years old",
+    "pt-BR": "vinte anos de idade",
+    "es": "veinte años de edad"
+   },
+   "example": {
+    "sentence": "あね は はたち です。",
+    "reading": "ane wa hatachi desu.",
+    "translations": {
+     "en": "My older sister is twenty.",
+     "pt-BR": "Minha irmã mais velha tem vinte anos.",
+     "es": "Mi hermana mayor tiene veinte años."
+    },
+    "audio": "w_hatachi"
+   }
+  },
+  {
+   "id": "ja:word:kai_times",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かい",
+   "reading": "kai",
+   "translations": {
+    "en": "times (how often)",
+    "pt-BR": "vezes",
+    "es": "veces"
+   },
+   "example": {
+    "sentence": "いち にち に さん かい はみがき を します。",
+    "reading": "ichi nichi ni san kai hamigaki o shimasu.",
+    "translations": {
+     "en": "I brush my teeth three times a day.",
+     "pt-BR": "Escovo os dentes três vezes por dia.",
+     "es": "Me cepillo los dientes tres veces al día."
+    },
+    "audio": "w_kai_times"
+   }
+  },
+  {
+   "id": "ja:word:kai_floor",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かい",
+   "reading": "kai",
+   "translations": {
+    "en": "floor (of a building)",
+    "pt-BR": "andar",
+    "es": "piso"
+   },
+   "example": {
+    "sentence": "わたし の へや は さん がい です。",
+    "reading": "watashi no heya wa san gai desu.",
+    "translations": {
+     "en": "My room is on the third floor.",
+     "pt-BR": "Meu quarto fica no terceiro andar.",
+     "es": "Mi habitación está en el tercer piso."
+    },
+    "audio": "w_kai_floor"
+   }
+  },
+  {
+   "id": "ja:word:ko_counter",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こ",
+   "reading": "ko",
+   "translations": {
+    "en": "(counter for small things)",
+    "pt-BR": "(contador de coisas pequenas)",
+    "es": "(contador de cosas pequeñas)"
+   },
+   "example": {
+    "sentence": "たまご を じゅっ こ かいました。",
+    "reading": "tamago o ju ko kaimashita.",
+    "translations": {
+     "en": "I bought ten eggs.",
+     "pt-BR": "Comprei dez ovos.",
+     "es": "Compré diez huevos."
+    },
+    "audio": "w_ko_counter"
+   }
+  },
+  {
+   "id": "ja:word:sai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さい",
+   "reading": "sai",
+   "translations": {
+    "en": "years old",
+    "pt-BR": "anos (idade)",
+    "es": "años (edad)"
+   },
+   "example": {
+    "sentence": "おとうと は なな さい です。",
+    "reading": "otouto wa nana sai desu.",
+    "translations": {
+     "en": "My younger brother is seven.",
+     "pt-BR": "Meu irmão mais novo tem sete anos.",
+     "es": "Mi hermano menor tiene siete años."
+    },
+    "audio": "w_sai"
+   }
+  },
+  {
+   "id": "ja:word:satsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さつ",
+   "reading": "satsu",
+   "translations": {
+    "en": "(counter for books)",
+    "pt-BR": "(contador de livros)",
+    "es": "(contador de libros)"
+   },
+   "example": {
+    "sentence": "ほん を に さつ かりました。",
+    "reading": "hon o ni satsu karimashita.",
+    "translations": {
+     "en": "I borrowed two books.",
+     "pt-BR": "Peguei dois livros emprestados.",
+     "es": "Saqué dos libros prestados."
+    },
+    "audio": "w_satsu"
+   }
+  },
+  {
+   "id": "ja:word:dai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だい",
+   "reading": "dai",
+   "translations": {
+    "en": "(counter for machines)",
+    "pt-BR": "(contador de máquinas)",
+    "es": "(contador de máquinas)"
+   },
+   "example": {
+    "sentence": "くるま が に だい あります。",
+    "reading": "kuruma ga ni dai arimasu.",
+    "translations": {
+     "en": "There are two cars.",
+     "pt-BR": "Há dois carros.",
+     "es": "Hay dos coches."
+    },
+    "audio": "w_dai"
+   }
+  },
+  {
+   "id": "ja:word:hiki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひき",
+   "reading": "hiki",
+   "translations": {
+    "en": "(counter for small animals)",
+    "pt-BR": "(contador de animais pequenos)",
+    "es": "(contador de animales pequeños)"
+   },
+   "example": {
+    "sentence": "ねこ が さん びき います。",
+    "reading": "neko ga san biki imasu.",
+    "translations": {
+     "en": "There are three cats.",
+     "pt-BR": "Há três gatos.",
+     "es": "Hay tres gatos."
+    },
+    "audio": "w_hiki"
+   }
+  },
+  {
+   "id": "ja:word:mai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まい",
+   "reading": "mai",
+   "translations": {
+    "en": "(counter for flat things)",
+    "pt-BR": "(contador de coisas planas)",
+    "es": "(contador de cosas planas)"
+   },
+   "example": {
+    "sentence": "かみ を に まい ください。",
+    "reading": "kami o ni mai kudasai.",
+    "translations": {
+     "en": "Two sheets of paper, please.",
+     "pt-BR": "Duas folhas de papel, por favor.",
+     "es": "Dos hojas de papel, por favor."
+    },
+    "audio": "w_mai"
+   }
+  },
+  {
+   "id": "ja:word:ban_number",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ばん",
+   "reading": "ban",
+   "translations": {
+    "en": "number (in a series)",
+    "pt-BR": "número (numa sequência)",
+    "es": "número (en una serie)"
+   },
+   "example": {
+    "sentence": "いち ばん の バス に のって ください。",
+    "reading": "ichi ban no basu ni notte kudasai.",
+    "translations": {
+     "en": "Please take bus number one.",
+     "pt-BR": "Pegue o ônibus número um, por favor.",
+     "es": "Toma el autobús número uno, por favor."
+    },
+    "audio": "w_ban_number"
+   }
+  },
+  {
+   "id": "ja:word:bangou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ばんごう",
+   "reading": "bangou",
+   "translations": {
+    "en": "number",
+    "pt-BR": "número",
+    "es": "número"
+   },
+   "example": {
+    "sentence": "でんわ ばんごう を おしえて ください。",
+    "reading": "denwa bangou o oshiete kudasai.",
+    "translations": {
+     "en": "Please tell me your phone number.",
+     "pt-BR": "Me passe o seu número de telefone, por favor.",
+     "es": "Dame tu número de teléfono, por favor."
+    },
+    "audio": "w_bangou"
+   }
+  },
+  {
+   "id": "ja:word:do_degrees",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ど",
+   "reading": "do",
+   "translations": {
+    "en": "times; degrees",
+    "pt-BR": "vezes; graus",
+    "es": "veces; grados"
+   },
+   "example": {
+    "sentence": "きょう は さんじゅう ど です。",
+    "reading": "kyou wa sanjuu do desu.",
+    "translations": {
+     "en": "It's thirty degrees today.",
+     "pt-BR": "Hoje está fazendo trinta graus.",
+     "es": "Hoy hace treinta grados."
+    },
+    "audio": "w_do_degrees"
+   }
+  },
+  {
+   "id": "ja:word:nin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にん",
+   "reading": "nin",
+   "translations": {
+    "en": "(counter for people)",
+    "pt-BR": "(contador de pessoas)",
+    "es": "(contador de personas)"
+   },
+   "example": {
+    "sentence": "かぞく は ご にん です。",
+    "reading": "kazoku wa go nin desu.",
+    "translations": {
+     "en": "There are five people in my family.",
+     "pt-BR": "Minha família tem cinco pessoas.",
+     "es": "En mi familia somos cinco."
+    },
+    "audio": "w_nin"
+   }
+  },
+  {
+   "id": "ja:word:jin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じん",
+   "reading": "jin",
+   "translations": {
+    "en": "(person from a country)",
+    "pt-BR": "(pessoa de um país)",
+    "es": "(persona de un país)"
+   },
+   "example": {
+    "sentence": "わたし は ブラジル じん です。",
+    "reading": "watashi wa burajiru jin desu.",
+    "translations": {
+     "en": "I am Brazilian.",
+     "pt-BR": "Eu sou brasileiro.",
+     "es": "Soy brasileño."
+    },
+    "audio": "w_jin"
+   }
+  },
+  {
+   "id": "ja:word:kiro",
+   "language": "ja",
+   "script": "katakana",
+   "text": "キロ",
+   "reading": "kiro",
+   "translations": {
+    "en": "kilo (gram or meter)",
+    "pt-BR": "quilo, quilômetro",
+    "es": "kilo, kilómetro"
+   },
+   "example": {
+    "sentence": "えき まで いち キロ あります。",
+    "reading": "eki made ichi kiro arimasu.",
+    "translations": {
+     "en": "It's one kilometer to the station.",
+     "pt-BR": "Até a estação é um quilômetro.",
+     "es": "Hasta la estación hay un kilómetro."
+    },
+    "audio": "w_kiro"
+   }
+  },
+  {
+   "id": "ja:word:guramu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "グラム",
+   "reading": "guramu",
+   "translations": {
+    "en": "gram",
+    "pt-BR": "grama",
+    "es": "gramo"
+   },
+   "example": {
+    "sentence": "さとう を ひゃく グラム ください。",
+    "reading": "satou o hyaku guramu kudasai.",
+    "translations": {
+     "en": "A hundred grams of sugar, please.",
+     "pt-BR": "Cem gramas de açúcar, por favor.",
+     "es": "Cien gramos de azúcar, por favor."
+    },
+    "audio": "w_guramu"
+   }
+  },
+  {
+   "id": "ja:word:meetoru",
+   "language": "ja",
+   "script": "katakana",
+   "text": "メートル",
+   "reading": "meetoru",
+   "translations": {
+    "en": "meter",
+    "pt-BR": "metro",
+    "es": "metro"
+   },
+   "example": {
+    "sentence": "この プール は にじゅうご メートル です。",
+    "reading": "kono puuru wa nijuugo meetoru desu.",
+    "translations": {
+     "en": "This pool is twenty-five meters long.",
+     "pt-BR": "Esta piscina tem vinte e cinco metros.",
+     "es": "Esta piscina mide veinticinco metros."
+    },
+    "audio": "w_meetoru"
+   }
+  },
+  {
+   "id": "ja:word:peeji",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ページ",
+   "reading": "peeji",
+   "translations": {
+    "en": "page",
+    "pt-BR": "página",
+    "es": "página"
+   },
+   "example": {
+    "sentence": "じゅう ページ を よんで ください。",
+    "reading": "juu peeji o yonde kudasai.",
+    "translations": {
+     "en": "Please read page ten.",
+     "pt-BR": "Leia a página dez, por favor.",
+     "es": "Lee la página diez, por favor."
+    },
+    "audio": "w_peeji"
+   }
+  }
+ ]
+}

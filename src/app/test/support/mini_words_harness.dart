@@ -29,8 +29,8 @@ class MiniWordsAudio extends NoopAudioService {
   }
 }
 
-/// With [vowelsDone] the first vowel batch is complete, which unlocks seven
-/// real words in the same order the screen lists them.
+/// With [vowelsDone] the first vowel batch is complete, which unlocks
+/// fourteen real words in the same order the screen lists them.
 Future<(AppController, MiniWordsAudio)> bootMiniWords({
   bool vowelsDone = true,
 }) async {

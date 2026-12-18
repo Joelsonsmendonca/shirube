@@ -1,0 +1,1303 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:aa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ああ",
+   "reading": "aa",
+   "translations": {
+    "en": "ah, oh",
+    "pt-BR": "ah, oh",
+    "es": "ah, oh"
+   },
+   "example": {
+    "sentence": "ああ、そう です か。",
+    "reading": "aa, sou desu ka.",
+    "translations": {
+     "en": "Oh, I see.",
+     "pt-BR": "Ah, é mesmo?",
+     "es": "Ah, ¿sí?"
+    },
+    "audio": "w_aa"
+   }
+  },
+  {
+   "id": "ja:word:ee",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ええ",
+   "reading": "ee",
+   "translations": {
+    "en": "yes (relaxed)",
+    "pt-BR": "sim",
+    "es": "sí"
+   },
+   "example": {
+    "sentence": "ええ、いい です よ。",
+    "reading": "ee, ii desu yo.",
+    "translations": {
+     "en": "Yes, sure.",
+     "pt-BR": "Sim, pode ser.",
+     "es": "Sí, claro."
+    },
+    "audio": "w_ee"
+   }
+  },
+  {
+   "id": "ja:word:saa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さあ",
+   "reading": "saa",
+   "translations": {
+    "en": "well, come on",
+    "pt-BR": "bem, vamos",
+    "es": "bueno, vamos"
+   },
+   "example": {
+    "sentence": "さあ、いきましょう。",
+    "reading": "saa, ikimashou.",
+    "translations": {
+     "en": "Well, let's go.",
+     "pt-BR": "Bem, vamos.",
+     "es": "Bueno, vámonos."
+    },
+    "audio": "w_saa"
+   }
+  },
+  {
+   "id": "ja:word:shikashi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しかし",
+   "reading": "shikashi",
+   "translations": {
+    "en": "however",
+    "pt-BR": "porém",
+    "es": "sin embargo"
+   },
+   "example": {
+    "sentence": "しかし、あめ は ふりませんでした。",
+    "reading": "shikashi, ame wa furimasendeshita.",
+    "translations": {
+     "en": "However, it didn't rain.",
+     "pt-BR": "Porém, não choveu.",
+     "es": "Sin embargo, no llovió."
+    },
+    "audio": "w_shikashi"
+   }
+  },
+  {
+   "id": "ja:word:ja",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じゃ",
+   "reading": "ja",
+   "translations": {
+    "en": "well then",
+    "pt-BR": "então",
+    "es": "entonces"
+   },
+   "example": {
+    "sentence": "じゃ、また あした。",
+    "reading": "ja, mata ashita.",
+    "translations": {
+     "en": "Well then, see you tomorrow.",
+     "pt-BR": "Então, até amanhã.",
+     "es": "Entonces, hasta mañana."
+    },
+    "audio": "w_ja"
+   }
+  },
+  {
+   "id": "ja:word:deha",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "では",
+   "reading": "deha",
+   "translations": {
+    "en": "well then (formal)",
+    "pt-BR": "então (formal)",
+    "es": "entonces (formal)"
+   },
+   "example": {
+    "sentence": "では、また らいしゅう。",
+    "reading": "deha, mata raishuu.",
+    "translations": {
+     "en": "Well then, see you next week.",
+     "pt-BR": "Então, até a semana que vem.",
+     "es": "Entonces, hasta la próxima semana."
+    },
+    "audio": "w_deha"
+   }
+  },
+  {
+   "id": "ja:word:demo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "でも",
+   "reading": "demo",
+   "translations": {
+    "en": "but",
+    "pt-BR": "mas",
+    "es": "pero"
+   },
+   "example": {
+    "sentence": "でも、わたし は いきません。",
+    "reading": "demo, watashi wa ikimasen.",
+    "translations": {
+     "en": "But I'm not going.",
+     "pt-BR": "Mas eu não vou.",
+     "es": "Pero yo no voy."
+    },
+    "audio": "w_demo"
+   }
+  },
+  {
+   "id": "ja:word:sorekara",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "それから",
+   "reading": "sorekara",
+   "translations": {
+    "en": "and then",
+    "pt-BR": "e depois",
+    "es": "y después"
+   },
+   "example": {
+    "sentence": "それから、テレビ を みました。",
+    "reading": "sorekara, terebi o mimashita.",
+    "translations": {
+     "en": "And then I watched TV.",
+     "pt-BR": "E depois vi TV.",
+     "es": "Y después vi la tele."
+    },
+    "audio": "w_sorekara"
+   }
+  },
+  {
+   "id": "ja:word:soredeha",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "それでは",
+   "reading": "soredeha",
+   "translations": {
+    "en": "well then",
+    "pt-BR": "então",
+    "es": "entonces"
+   },
+   "example": {
+    "sentence": "それでは、さようなら。",
+    "reading": "soredeha, sayounara.",
+    "translations": {
+     "en": "Well then, goodbye.",
+     "pt-BR": "Então, tchau.",
+     "es": "Entonces, adiós."
+    },
+    "audio": "w_soredeha"
+   }
+  },
+  {
+   "id": "ja:word:soushite",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そうして",
+   "reading": "soushite",
+   "translations": {
+    "en": "and so, and then",
+    "pt-BR": "e assim",
+    "es": "y así"
+   },
+   "example": {
+    "sentence": "そうして、ふたり は ともだち に なりました。",
+    "reading": "soushite, futari wa tomodachi ni narimashita.",
+    "translations": {
+     "en": "And so the two became friends.",
+     "pt-BR": "E assim os dois ficaram amigos.",
+     "es": "Y así los dos se hicieron amigos."
+    },
+    "audio": "w_soushite"
+   }
+  },
+  {
+   "id": "ja:word:douzo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どうぞ",
+   "reading": "douzo",
+   "translations": {
+    "en": "please, go ahead",
+    "pt-BR": "por favor, fique à vontade",
+    "es": "adelante, por favor"
+   },
+   "example": {
+    "sentence": "どうぞ、すわって ください。",
+    "reading": "douzo, suwatte kudasai.",
+    "translations": {
+     "en": "Please, have a seat.",
+     "pt-BR": "Por favor, sente-se.",
+     "es": "Por favor, siéntate."
+    },
+    "audio": "w_douzo"
+   }
+  },
+  {
+   "id": "ja:word:doumo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どうも",
+   "reading": "doumo",
+   "translations": {
+    "en": "thanks; very",
+    "pt-BR": "obrigado; muito",
+    "es": "gracias; muy"
+   },
+   "example": {
+    "sentence": "どうも ありがとう。",
+    "reading": "doumo arigatou.",
+    "translations": {
+     "en": "Thank you very much.",
+     "pt-BR": "Muito obrigado.",
+     "es": "Muchas gracias."
+    },
+    "audio": "w_doumo"
+   }
+  },
+  {
+   "id": "ja:word:moshimoshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もしもし",
+   "reading": "moshimoshi",
+   "translations": {
+    "en": "hello (on the phone)",
+    "pt-BR": "alô",
+    "es": "¿diga? (al teléfono)"
+   },
+   "example": {
+    "sentence": "もしもし、たなか です。",
+    "reading": "moshimoshi, tanaka desu.",
+    "translations": {
+     "en": "Hello, this is Tanaka.",
+     "pt-BR": "Alô, aqui é o Tanaka.",
+     "es": "¿Diga? Habla Tanaka."
+    },
+    "audio": "w_moshimoshi"
+   }
+  },
+  {
+   "id": "ja:word:kudasai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ください",
+   "reading": "kudasai",
+   "translations": {
+    "en": "please give me",
+    "pt-BR": "por favor, me dê",
+    "es": "por favor, deme"
+   },
+   "example": {
+    "sentence": "みず を ください。",
+    "reading": "mizu o kudasai.",
+    "translations": {
+     "en": "Water, please.",
+     "pt-BR": "Água, por favor.",
+     "es": "Agua, por favor."
+    },
+    "audio": "w_kudasai"
+   }
+  },
+  {
+   "id": "ja:word:kekkou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "けっこう",
+   "reading": "kekkou",
+   "translations": {
+    "en": "fine, enough; quite",
+    "pt-BR": "tudo bem, já basta; bastante",
+    "es": "está bien, basta; bastante"
+   },
+   "example": {
+    "sentence": "いいえ、けっこう です。",
+    "reading": "iie, kekkou desu.",
+    "translations": {
+     "en": "No, thank you. I'm fine.",
+     "pt-BR": "Não, obrigado. Está bem assim.",
+     "es": "No, gracias. Así está bien."
+    },
+    "audio": "w_kekkou"
+   }
+  },
+  {
+   "id": "ja:word:daijoubu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だいじょうぶ",
+   "reading": "daijoubu",
+   "translations": {
+    "en": "all right",
+    "pt-BR": "tudo bem",
+    "es": "bien, sin problema"
+   },
+   "example": {
+    "sentence": "だいじょうぶ です か。",
+    "reading": "daijoubu desu ka.",
+    "translations": {
+     "en": "Are you all right?",
+     "pt-BR": "Você está bem?",
+     "es": "¿Estás bien?"
+    },
+    "audio": "w_daijoubu"
+   }
+  },
+  {
+   "id": "ja:word:mata",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "また",
+   "reading": "mata",
+   "translations": {
+    "en": "again",
+    "pt-BR": "de novo",
+    "es": "otra vez"
+   },
+   "example": {
+    "sentence": "また きて ください。",
+    "reading": "mata kite kudasai.",
+    "translations": {
+     "en": "Please come again.",
+     "pt-BR": "Volte sempre.",
+     "es": "Vuelve otra vez, por favor."
+    },
+    "audio": "w_mata"
+   }
+  },
+  {
+   "id": "ja:word:mou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もう",
+   "reading": "mou",
+   "translations": {
+    "en": "already; more",
+    "pt-BR": "já; mais",
+    "es": "ya; más"
+   },
+   "example": {
+    "sentence": "もう ひとつ ください。",
+    "reading": "mou hitotsu kudasai.",
+    "translations": {
+     "en": "One more, please.",
+     "pt-BR": "Mais um, por favor.",
+     "es": "Uno más, por favor."
+    },
+    "audio": "w_mou"
+   }
+  },
+  {
+   "id": "ja:word:mada",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まだ",
+   "reading": "mada",
+   "translations": {
+    "en": "still, not yet",
+    "pt-BR": "ainda",
+    "es": "todavía"
+   },
+   "example": {
+    "sentence": "まだ じかん が あります。",
+    "reading": "mada jikan ga arimasu.",
+    "translations": {
+     "en": "There is still time.",
+     "pt-BR": "Ainda há tempo.",
+     "es": "Todavía hay tiempo."
+    },
+    "audio": "w_mada"
+   }
+  },
+  {
+   "id": "ja:word:mouichido",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もういちど",
+   "reading": "mouichido",
+   "translations": {
+    "en": "once more",
+    "pt-BR": "mais uma vez",
+    "es": "una vez más"
+   },
+   "example": {
+    "sentence": "もういちど いって ください。",
+    "reading": "mouichido itte kudasai.",
+    "translations": {
+     "en": "Please say it once more.",
+     "pt-BR": "Diga mais uma vez, por favor.",
+     "es": "Dilo una vez más, por favor."
+    },
+    "audio": "w_mouichido"
+   }
+  },
+  {
+   "id": "ja:word:yoku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よく",
+   "reading": "yoku",
+   "translations": {
+    "en": "often; well",
+    "pt-BR": "com frequência; bem",
+    "es": "a menudo; bien"
+   },
+   "example": {
+    "sentence": "よく こうえん へ いきます。",
+    "reading": "yoku kouen e ikimasu.",
+    "translations": {
+     "en": "I often go to the park.",
+     "pt-BR": "Vou ao parque com frequência.",
+     "es": "Voy al parque a menudo."
+    },
+    "audio": "w_yoku"
+   }
+  },
+  {
+   "id": "ja:word:totemo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とても",
+   "reading": "totemo",
+   "translations": {
+    "en": "very",
+    "pt-BR": "muito",
+    "es": "muy"
+   },
+   "example": {
+    "sentence": "とても おいしい です。",
+    "reading": "totemo oishii desu.",
+    "translations": {
+     "en": "It's very tasty.",
+     "pt-BR": "Está muito gostoso.",
+     "es": "Está muy rico."
+    },
+    "audio": "w_totemo"
+   }
+  },
+  {
+   "id": "ja:word:takusan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たくさん",
+   "reading": "takusan",
+   "translations": {
+    "en": "a lot",
+    "pt-BR": "muito",
+    "es": "mucho"
+   },
+   "example": {
+    "sentence": "たくさん たべました。",
+    "reading": "takusan tabemashita.",
+    "translations": {
+     "en": "I ate a lot.",
+     "pt-BR": "Comi muito.",
+     "es": "Comí mucho."
+    },
+    "audio": "w_takusan"
+   }
+  },
+  {
+   "id": "ja:word:sukoshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すこし",
+   "reading": "sukoshi",
+   "translations": {
+    "en": "a little",
+    "pt-BR": "um pouco",
+    "es": "un poco"
+   },
+   "example": {
+    "sentence": "すこし まって ください。",
+    "reading": "sukoshi matte kudasai.",
+    "translations": {
+     "en": "Please wait a little.",
+     "pt-BR": "Espere um pouco, por favor.",
+     "es": "Espera un poco, por favor."
+    },
+    "audio": "w_sukoshi"
+   }
+  },
+  {
+   "id": "ja:word:chotto",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちょっと",
+   "reading": "chotto",
+   "translations": {
+    "en": "a bit",
+    "pt-BR": "um pouco",
+    "es": "un poco"
+   },
+   "example": {
+    "sentence": "ちょっと たかい です ね。",
+    "reading": "chotto takai desu ne.",
+    "translations": {
+     "en": "It's a bit expensive, isn't it?",
+     "pt-BR": "É um pouco caro, né?",
+     "es": "Es un poco caro, ¿verdad?"
+    },
+    "audio": "w_chotto"
+   }
+  },
+  {
+   "id": "ja:word:motto",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もっと",
+   "reading": "motto",
+   "translations": {
+    "en": "more",
+    "pt-BR": "mais",
+    "es": "más"
+   },
+   "example": {
+    "sentence": "もっと ゆっくり はなして ください。",
+    "reading": "motto yukkuri hanashite kudasai.",
+    "translations": {
+     "en": "Please speak more slowly.",
+     "pt-BR": "Fale mais devagar, por favor.",
+     "es": "Habla más despacio, por favor."
+    },
+    "audio": "w_motto"
+   }
+  },
+  {
+   "id": "ja:word:ichiban",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いちばん",
+   "reading": "ichiban",
+   "translations": {
+    "en": "the most, number one",
+    "pt-BR": "o mais, o primeiro",
+    "es": "el más, el primero"
+   },
+   "example": {
+    "sentence": "これ が いちばん すき です。",
+    "reading": "kore ga ichiban suki desu.",
+    "translations": {
+     "en": "I like this one best.",
+     "pt-BR": "Este é o que eu mais gosto.",
+     "es": "Este es el que más me gusta."
+    },
+    "audio": "w_ichiban"
+   }
+  },
+  {
+   "id": "ja:word:itsumo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いつも",
+   "reading": "itsumo",
+   "translations": {
+    "en": "always",
+    "pt-BR": "sempre",
+    "es": "siempre"
+   },
+   "example": {
+    "sentence": "いつも しちじ に おきます。",
+    "reading": "itsumo shichiji ni okimasu.",
+    "translations": {
+     "en": "I always get up at seven.",
+     "pt-BR": "Sempre acordo às sete.",
+     "es": "Siempre me levanto a las siete."
+    },
+    "audio": "w_itsumo"
+   }
+  },
+  {
+   "id": "ja:word:tokidoki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ときどき",
+   "reading": "tokidoki",
+   "translations": {
+    "en": "sometimes",
+    "pt-BR": "às vezes",
+    "es": "a veces"
+   },
+   "example": {
+    "sentence": "ときどき えいが を みます。",
+    "reading": "tokidoki eiga o mimasu.",
+    "translations": {
+     "en": "I sometimes watch movies.",
+     "pt-BR": "Às vezes vejo filmes.",
+     "es": "A veces veo películas."
+    },
+    "audio": "w_tokidoki"
+   }
+  },
+  {
+   "id": "ja:word:tabun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たぶん",
+   "reading": "tabun",
+   "translations": {
+    "en": "probably",
+    "pt-BR": "provavelmente",
+    "es": "probablemente"
+   },
+   "example": {
+    "sentence": "たぶん あした は はれます。",
+    "reading": "tabun ashita wa haremasu.",
+    "translations": {
+     "en": "It will probably be sunny tomorrow.",
+     "pt-BR": "Provavelmente amanhã vai fazer sol.",
+     "es": "Probablemente mañana hará sol."
+    },
+    "audio": "w_tabun"
+   }
+  },
+  {
+   "id": "ja:word:suguni",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すぐに",
+   "reading": "suguni",
+   "translations": {
+    "en": "right away",
+    "pt-BR": "logo, já",
+    "es": "enseguida"
+   },
+   "example": {
+    "sentence": "すぐに いきます。",
+    "reading": "suguni ikimasu.",
+    "translations": {
+     "en": "I'll go right away.",
+     "pt-BR": "Já vou.",
+     "es": "Voy enseguida."
+    },
+    "audio": "w_suguni"
+   }
+  },
+  {
+   "id": "ja:word:yukkurito",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆっくりと",
+   "reading": "yukkurito",
+   "translations": {
+    "en": "slowly",
+    "pt-BR": "devagar",
+    "es": "despacio"
+   },
+   "example": {
+    "sentence": "ゆっくりと あるきましょう。",
+    "reading": "yukkurito arukimashou.",
+    "translations": {
+     "en": "Let's walk slowly.",
+     "pt-BR": "Vamos andar devagar.",
+     "es": "Caminemos despacio."
+    },
+    "audio": "w_yukkurito"
+   }
+  },
+  {
+   "id": "ja:word:choudo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちょうど",
+   "reading": "choudo",
+   "translations": {
+    "en": "exactly",
+    "pt-BR": "exatamente",
+    "es": "exactamente"
+   },
+   "example": {
+    "sentence": "いま ちょうど さんじ です。",
+    "reading": "ima choudo sanji desu.",
+    "translations": {
+     "en": "It's exactly three o'clock now.",
+     "pt-BR": "Agora são exatamente três horas.",
+     "es": "Ahora son exactamente las tres."
+    },
+    "audio": "w_choudo"
+   }
+  },
+  {
+   "id": "ja:word:massugu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まっすぐ",
+   "reading": "massugu",
+   "translations": {
+    "en": "straight ahead",
+    "pt-BR": "reto",
+    "es": "recto"
+   },
+   "example": {
+    "sentence": "まっすぐ いって ください。",
+    "reading": "massugu itte kudasai.",
+    "translations": {
+     "en": "Please go straight ahead.",
+     "pt-BR": "Siga reto, por favor.",
+     "es": "Sigue recto, por favor."
+    },
+    "audio": "w_massugu"
+   }
+  },
+  {
+   "id": "ja:word:dandan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だんだん",
+   "reading": "dandan",
+   "translations": {
+    "en": "gradually",
+    "pt-BR": "aos poucos",
+    "es": "poco a poco"
+   },
+   "example": {
+    "sentence": "だんだん さむく なりました。",
+    "reading": "dandan samuku narimashita.",
+    "translations": {
+     "en": "It gradually got colder.",
+     "pt-BR": "Foi ficando frio aos poucos.",
+     "es": "Poco a poco hizo más frío."
+    },
+    "audio": "w_dandan"
+   }
+  },
+  {
+   "id": "ja:word:hontou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ほんとう",
+   "reading": "hontou",
+   "translations": {
+    "en": "true, real",
+    "pt-BR": "verdade",
+    "es": "verdad"
+   },
+   "example": {
+    "sentence": "それ は ほんとう です か。",
+    "reading": "sore wa hontou desu ka.",
+    "translations": {
+     "en": "Is that true?",
+     "pt-BR": "Isso é verdade?",
+     "es": "¿Eso es verdad?"
+    },
+    "audio": "w_hontou"
+   }
+  },
+  {
+   "id": "ja:word:iroiro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いろいろ",
+   "reading": "iroiro",
+   "translations": {
+    "en": "various",
+    "pt-BR": "vários",
+    "es": "varios"
+   },
+   "example": {
+    "sentence": "いろいろ な くに へ いきました。",
+    "reading": "iroiro na kuni e ikimashita.",
+    "translations": {
+     "en": "I went to various countries.",
+     "pt-BR": "Fui a vários países.",
+     "es": "Fui a varios países."
+    },
+    "audio": "w_iroiro"
+   }
+  },
+  {
+   "id": "ja:word:amari",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あまり",
+   "reading": "amari",
+   "translations": {
+    "en": "not very (with a negative)",
+    "pt-BR": "não muito",
+    "es": "no mucho"
+   },
+   "example": {
+    "sentence": "あまり たべません。",
+    "reading": "amari tabemasen.",
+    "translations": {
+     "en": "I don't eat much.",
+     "pt-BR": "Não como muito.",
+     "es": "No como mucho."
+    },
+    "audio": "w_amari"
+   }
+  },
+  {
+   "id": "ja:word:minna",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みんな",
+   "reading": "minna",
+   "translations": {
+    "en": "everyone",
+    "pt-BR": "todos",
+    "es": "todos"
+   },
+   "example": {
+    "sentence": "みんな で うたいましょう。",
+    "reading": "minna de utaimashou.",
+    "translations": {
+     "en": "Let's all sing together.",
+     "pt-BR": "Vamos todos cantar juntos.",
+     "es": "Cantemos todos juntos."
+    },
+    "audio": "w_minna"
+   }
+  },
+  {
+   "id": "ja:word:minasan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みなさん",
+   "reading": "minasan",
+   "translations": {
+    "en": "everyone (polite)",
+    "pt-BR": "todos (educado)",
+    "es": "todos (cortés)"
+   },
+   "example": {
+    "sentence": "みなさん、おはよう ございます。",
+    "reading": "minasan, ohayou gozaimasu.",
+    "translations": {
+     "en": "Good morning, everyone.",
+     "pt-BR": "Bom dia a todos.",
+     "es": "Buenos días a todos."
+    },
+    "audio": "w_minasan"
+   }
+  },
+  {
+   "id": "ja:word:zenbu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぜんぶ",
+   "reading": "zenbu",
+   "translations": {
+    "en": "all",
+    "pt-BR": "tudo",
+    "es": "todo"
+   },
+   "example": {
+    "sentence": "ぜんぶ で いくら です か。",
+    "reading": "zenbu de ikura desu ka.",
+    "translations": {
+     "en": "How much is it altogether?",
+     "pt-BR": "Quanto fica tudo?",
+     "es": "¿Cuánto es todo junto?"
+    },
+    "audio": "w_zenbu"
+   }
+  },
+  {
+   "id": "ja:word:oozei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おおぜい",
+   "reading": "oozei",
+   "translations": {
+    "en": "many people",
+    "pt-BR": "muita gente",
+    "es": "mucha gente"
+   },
+   "example": {
+    "sentence": "こうえん に ひと が おおぜい います。",
+    "reading": "kouen ni hito ga oozei imasu.",
+    "translations": {
+     "en": "There are many people in the park.",
+     "pt-BR": "Há muita gente no parque.",
+     "es": "Hay mucha gente en el parque."
+    },
+    "audio": "w_oozei"
+   }
+  },
+  {
+   "id": "ja:word:issho",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いっしょ",
+   "reading": "issho",
+   "translations": {
+    "en": "together",
+    "pt-BR": "junto",
+    "es": "juntos"
+   },
+   "example": {
+    "sentence": "いっしょ に かえりましょう。",
+    "reading": "issho ni kaerimashou.",
+    "translations": {
+     "en": "Let's go home together.",
+     "pt-BR": "Vamos voltar juntos.",
+     "es": "Volvamos juntos."
+    },
+    "audio": "w_issho"
+   }
+  },
+  {
+   "id": "ja:word:hajimete",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はじめて",
+   "reading": "hajimete",
+   "translations": {
+    "en": "for the first time",
+    "pt-BR": "pela primeira vez",
+    "es": "por primera vez"
+   },
+   "example": {
+    "sentence": "はじめて にほん へ きました。",
+    "reading": "hajimete nihon e kimashita.",
+    "translations": {
+     "en": "I came to Japan for the first time.",
+     "pt-BR": "Vim ao Japão pela primeira vez.",
+     "es": "Vine a Japón por primera vez."
+    },
+    "audio": "w_hajimete"
+   }
+  },
+  {
+   "id": "ja:word:hajime",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はじめ",
+   "reading": "hajime",
+   "translations": {
+    "en": "beginning",
+    "pt-BR": "começo",
+    "es": "comienzo"
+   },
+   "example": {
+    "sentence": "はじめ は むずかしかった です。",
+    "reading": "hajime wa muzukashikatta desu.",
+    "translations": {
+     "en": "It was hard at the beginning.",
+     "pt-BR": "No começo foi difícil.",
+     "es": "Al principio fue difícil."
+    },
+    "audio": "w_hajime"
+   }
+  },
+  {
+   "id": "ja:word:nado",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "など",
+   "reading": "nado",
+   "translations": {
+    "en": "and so on",
+    "pt-BR": "etc.",
+    "es": "etc."
+   },
+   "example": {
+    "sentence": "ペン や ノート など を かいました。",
+    "reading": "pen ya nooto nado o kaimashita.",
+    "translations": {
+     "en": "I bought pens, notebooks and so on.",
+     "pt-BR": "Comprei canetas, cadernos etc.",
+     "es": "Compré bolígrafos, cuadernos, etc."
+    },
+    "audio": "w_nado"
+   }
+  },
+  {
+   "id": "ja:word:dake",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だけ",
+   "reading": "dake",
+   "translations": {
+    "en": "only",
+    "pt-BR": "só",
+    "es": "solo"
+   },
+   "example": {
+    "sentence": "ひとつ だけ ください。",
+    "reading": "hitotsu dake kudasai.",
+    "translations": {
+     "en": "Just one, please.",
+     "pt-BR": "Só um, por favor.",
+     "es": "Solo uno, por favor."
+    },
+    "audio": "w_dake"
+   }
+  },
+  {
+   "id": "ja:word:zutsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ずつ",
+   "reading": "zutsu",
+   "translations": {
+    "en": "each",
+    "pt-BR": "cada um",
+    "es": "cada uno"
+   },
+   "example": {
+    "sentence": "ひとり ふたつ ずつ とって ください。",
+    "reading": "hitori futatsu zutsu totte kudasai.",
+    "translations": {
+     "en": "Please take two each.",
+     "pt-BR": "Peguem dois cada um, por favor.",
+     "es": "Tomen dos cada uno, por favor."
+    },
+    "audio": "w_zutsu"
+   }
+  },
+  {
+   "id": "ja:word:kurai_about",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "くらい",
+   "reading": "kurai",
+   "translations": {
+    "en": "about, around",
+    "pt-BR": "mais ou menos",
+    "es": "más o menos"
+   },
+   "example": {
+    "sentence": "えき まで じゅっぷん くらい です。",
+    "reading": "eki made juppun kurai desu.",
+    "translations": {
+     "en": "It's about ten minutes to the station.",
+     "pt-BR": "Até a estação são uns dez minutos.",
+     "es": "Hasta la estación son unos diez minutos."
+    },
+    "audio": "w_kurai_about"
+   }
+  },
+  {
+   "id": "ja:word:koro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ころ",
+   "reading": "koro",
+   "translations": {
+    "en": "around, the time when",
+    "pt-BR": "época, por volta de",
+    "es": "época, alrededor de"
+   },
+   "example": {
+    "sentence": "こども の ころ、よく およぎました。",
+    "reading": "kodomo no koro, yoku oyogimashita.",
+    "translations": {
+     "en": "When I was a child, I swam a lot.",
+     "pt-BR": "Quando eu era criança, nadava muito.",
+     "es": "De niño nadaba mucho."
+    },
+    "audio": "w_koro"
+   }
+  },
+  {
+   "id": "ja:word:sugi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すぎ",
+   "reading": "sugi",
+   "translations": {
+    "en": "past, after (time)",
+    "pt-BR": "passado de (horas)",
+    "es": "pasadas (horas)"
+   },
+   "example": {
+    "sentence": "いま くじ すぎ です。",
+    "reading": "ima kuji sugi desu.",
+    "translations": {
+     "en": "It's past nine now.",
+     "pt-BR": "Agora já passou das nove.",
+     "es": "Ahora son las nueve pasadas."
+    },
+    "audio": "w_sugi"
+   }
+  },
+  {
+   "id": "ja:word:chuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちゅう",
+   "reading": "chuu",
+   "translations": {
+    "en": "during, in the middle of",
+    "pt-BR": "durante, em meio a",
+    "es": "durante, en medio de"
+   },
+   "example": {
+    "sentence": "でんわ ちゅう です。",
+    "reading": "denwa chuu desu.",
+    "translations": {
+     "en": "They're on the phone.",
+     "pt-BR": "Está numa ligação.",
+     "es": "Está al teléfono."
+    },
+    "audio": "w_chuu"
+   }
+  },
+  {
+   "id": "ja:word:garu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がる",
+   "reading": "garu",
+   "translations": {
+    "en": "to show a feeling",
+    "pt-BR": "demonstrar um sentimento",
+    "es": "mostrar un sentimiento"
+   },
+   "example": {
+    "sentence": "いぬ が さむがって います。",
+    "reading": "inu ga samugatte imasu.",
+    "translations": {
+     "en": "The dog seems cold.",
+     "pt-BR": "O cachorro parece estar com frio.",
+     "es": "El perro parece tener frío."
+    },
+    "audio": "w_garu"
+   }
+  },
+  {
+   "id": "ja:word:tachi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たち",
+   "reading": "tachi",
+   "translations": {
+    "en": "(plural for people)",
+    "pt-BR": "(plural de pessoas)",
+    "es": "(plural de personas)"
+   },
+   "example": {
+    "sentence": "こども たち が あそんで います。",
+    "reading": "kodomo tachi ga asonde imasu.",
+    "translations": {
+     "en": "The children are playing.",
+     "pt-BR": "As crianças estão brincando.",
+     "es": "Los niños están jugando."
+    },
+    "audio": "w_tachi"
+   }
+  },
+  {
+   "id": "ja:word:nai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ない",
+   "reading": "nai",
+   "translations": {
+    "en": "there is not",
+    "pt-BR": "não há",
+    "es": "no hay"
+   },
+   "example": {
+    "sentence": "おかね が ない。",
+    "reading": "okane ga nai.",
+    "translations": {
+     "en": "I have no money.",
+     "pt-BR": "Não tenho dinheiro.",
+     "es": "No tengo dinero."
+    },
+    "audio": "w_nai"
+   }
+  },
+  {
+   "id": "ja:word:o_polite",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "お",
+   "reading": "o",
+   "translations": {
+    "en": "(polite prefix)",
+    "pt-BR": "(prefixo de cortesia)",
+    "es": "(prefijo de cortesía)"
+   },
+   "example": {
+    "sentence": "お なまえ は なん です か。",
+    "reading": "o namae wa nan desu ka.",
+    "translations": {
+     "en": "What is your name?",
+     "pt-BR": "Qual é o seu nome?",
+     "es": "¿Cómo te llamas?"
+    },
+    "audio": "w_o_polite"
+   }
+  },
+  {
+   "id": "ja:word:ya_shop",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "や",
+   "reading": "ya",
+   "translations": {
+    "en": "shop (after a noun)",
+    "pt-BR": "loja (depois de um substantivo)",
+    "es": "tienda (tras un sustantivo)"
+   },
+   "example": {
+    "sentence": "パンや で パン を かいました。",
+    "reading": "pan'ya de pan o kaimashita.",
+    "translations": {
+     "en": "I bought bread at the bakery.",
+     "pt-BR": "Comprei pão na padaria.",
+     "es": "Compré pan en la panadería."
+    },
+    "audio": "w_ya_shop"
+   }
+  },
+  {
+   "id": "ja:word:hen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "へん",
+   "reading": "hen",
+   "translations": {
+    "en": "area, around",
+    "pt-BR": "região, por perto",
+    "es": "zona, por aquí"
+   },
+   "example": {
+    "sentence": "この へん に ぎんこう は あります か。",
+    "reading": "kono hen ni ginkou wa arimasu ka.",
+    "translations": {
+     "en": "Is there a bank around here?",
+     "pt-BR": "Há um banco por aqui?",
+     "es": "¿Hay un banco por aquí?"
+    },
+    "audio": "w_hen"
+   }
+  },
+  {
+   "id": "ja:word:gawa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がわ",
+   "reading": "gawa",
+   "translations": {
+    "en": "side",
+    "pt-BR": "lado",
+    "es": "lado"
+   },
+   "example": {
+    "sentence": "みち の みぎ がわ に あります。",
+    "reading": "michi no migi gawa ni arimasu.",
+    "translations": {
+     "en": "It's on the right side of the road.",
+     "pt-BR": "Fica do lado direito da rua.",
+     "es": "Está en el lado derecho de la calle."
+    },
+    "audio": "w_gawa"
+   }
+  }
+ ]
+}

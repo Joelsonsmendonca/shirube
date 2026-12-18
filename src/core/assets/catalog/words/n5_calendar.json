@@ -1,0 +1,1281 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:tsuitachi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ついたち",
+   "reading": "tsuitachi",
+   "translations": {
+    "en": "the first (of the month)",
+    "pt-BR": "dia primeiro",
+    "es": "el día uno"
+   },
+   "example": {
+    "sentence": "しがつ ついたち に にほん へ いきます。",
+    "reading": "shigatsu tsuitachi ni nihon e ikimasu.",
+    "translations": {
+     "en": "I go to Japan on April first.",
+     "pt-BR": "Vou ao Japão no dia primeiro de abril.",
+     "es": "Voy a Japón el uno de abril."
+    },
+    "audio": "w_tsuitachi"
+   }
+  },
+  {
+   "id": "ja:word:futsuka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふつか",
+   "reading": "futsuka",
+   "translations": {
+    "en": "the second; two days",
+    "pt-BR": "dia dois; dois dias",
+    "es": "el día dos; dos días"
+   },
+   "example": {
+    "sentence": "ふつか かん やすみました。",
+    "reading": "futsuka kan yasumimashita.",
+    "translations": {
+     "en": "I took two days off.",
+     "pt-BR": "Tirei dois dias de folga.",
+     "es": "Descansé dos días."
+    },
+    "audio": "w_futsuka"
+   }
+  },
+  {
+   "id": "ja:word:mikka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みっか",
+   "reading": "mikka",
+   "translations": {
+    "en": "the third; three days",
+    "pt-BR": "dia três; três dias",
+    "es": "el día tres; tres días"
+   },
+   "example": {
+    "sentence": "みっか に テスト が あります。",
+    "reading": "mikka ni tesuto ga arimasu.",
+    "translations": {
+     "en": "There is a test on the third.",
+     "pt-BR": "Tem prova no dia três.",
+     "es": "Hay examen el día tres."
+    },
+    "audio": "w_mikka"
+   }
+  },
+  {
+   "id": "ja:word:yokka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よっか",
+   "reading": "yokka",
+   "translations": {
+    "en": "the fourth; four days",
+    "pt-BR": "dia quatro; quatro dias",
+    "es": "el día cuatro; cuatro días"
+   },
+   "example": {
+    "sentence": "よっか は にちようび です。",
+    "reading": "yokka wa nichiyoubi desu.",
+    "translations": {
+     "en": "The fourth is a Sunday.",
+     "pt-BR": "O dia quatro é domingo.",
+     "es": "El día cuatro es domingo."
+    },
+    "audio": "w_yokka"
+   }
+  },
+  {
+   "id": "ja:word:itsuka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いつか",
+   "reading": "itsuka",
+   "translations": {
+    "en": "the fifth; five days",
+    "pt-BR": "dia cinco; cinco dias",
+    "es": "el día cinco; cinco días"
+   },
+   "example": {
+    "sentence": "ごがつ いつか は こども の ひ です。",
+    "reading": "gogatsu itsuka wa kodomo no hi desu.",
+    "translations": {
+     "en": "May fifth is Children's Day.",
+     "pt-BR": "Cinco de maio é o Dia das Crianças.",
+     "es": "El cinco de mayo es el Día del Niño."
+    },
+    "audio": "w_itsuka"
+   }
+  },
+  {
+   "id": "ja:word:muika",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "むいか",
+   "reading": "muika",
+   "translations": {
+    "en": "the sixth; six days",
+    "pt-BR": "dia seis; seis dias",
+    "es": "el día seis; seis días"
+   },
+   "example": {
+    "sentence": "むいか に かえります。",
+    "reading": "muika ni kaerimasu.",
+    "translations": {
+     "en": "I'll be back on the sixth.",
+     "pt-BR": "Volto no dia seis.",
+     "es": "Vuelvo el día seis."
+    },
+    "audio": "w_muika"
+   }
+  },
+  {
+   "id": "ja:word:nanoka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なのか",
+   "reading": "nanoka",
+   "translations": {
+    "en": "the seventh; seven days",
+    "pt-BR": "dia sete; sete dias",
+    "es": "el día siete; siete días"
+   },
+   "example": {
+    "sentence": "しちがつ なのか は たなばた です。",
+    "reading": "shichigatsu nanoka wa tanabata desu.",
+    "translations": {
+     "en": "July seventh is Tanabata.",
+     "pt-BR": "Sete de julho é o Tanabata.",
+     "es": "El siete de julio es Tanabata."
+    },
+    "audio": "w_nanoka"
+   }
+  },
+  {
+   "id": "ja:word:youka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ようか",
+   "reading": "youka",
+   "translations": {
+    "en": "the eighth; eight days",
+    "pt-BR": "dia oito; oito dias",
+    "es": "el día ocho; ocho días"
+   },
+   "example": {
+    "sentence": "ようか に ともだち が きます。",
+    "reading": "youka ni tomodachi ga kimasu.",
+    "translations": {
+     "en": "A friend is coming on the eighth.",
+     "pt-BR": "Um amigo vem no dia oito.",
+     "es": "Un amigo viene el día ocho."
+    },
+    "audio": "w_youka"
+   }
+  },
+  {
+   "id": "ja:word:kokonoka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ここのか",
+   "reading": "kokonoka",
+   "translations": {
+    "en": "the ninth; nine days",
+    "pt-BR": "dia nove; nove dias",
+    "es": "el día nueve; nueve días"
+   },
+   "example": {
+    "sentence": "ここのか は わたし の たんじょうび です。",
+    "reading": "kokonoka wa watashi no tanjoubi desu.",
+    "translations": {
+     "en": "The ninth is my birthday.",
+     "pt-BR": "O dia nove é o meu aniversário.",
+     "es": "El día nueve es mi cumpleaños."
+    },
+    "audio": "w_kokonoka"
+   }
+  },
+  {
+   "id": "ja:word:tooka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とおか",
+   "reading": "tooka",
+   "translations": {
+    "en": "the tenth; ten days",
+    "pt-BR": "dia dez; dez dias",
+    "es": "el día diez; diez días"
+   },
+   "example": {
+    "sentence": "とおか かん りょこう しました。",
+    "reading": "tooka kan ryokou shimashita.",
+    "translations": {
+     "en": "I traveled for ten days.",
+     "pt-BR": "Viajei por dez dias.",
+     "es": "Viajé diez días."
+    },
+    "audio": "w_tooka"
+   }
+  },
+  {
+   "id": "ja:word:hatsuka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はつか",
+   "reading": "hatsuka",
+   "translations": {
+    "en": "the twentieth; twenty days",
+    "pt-BR": "dia vinte; vinte dias",
+    "es": "el día veinte; veinte días"
+   },
+   "example": {
+    "sentence": "はつか に きゅうりょう が でます。",
+    "reading": "hatsuka ni kyuuryou ga demasu.",
+    "translations": {
+     "en": "I get paid on the twentieth.",
+     "pt-BR": "Recebo o salário no dia vinte.",
+     "es": "Cobro el sueldo el día veinte."
+    },
+    "audio": "w_hatsuka"
+   }
+  },
+  {
+   "id": "ja:word:ichinichi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いちにち",
+   "reading": "ichinichi",
+   "translations": {
+    "en": "one day; all day",
+    "pt-BR": "um dia; o dia todo",
+    "es": "un día; todo el día"
+   },
+   "example": {
+    "sentence": "いちにち じゅう ねて いました。",
+    "reading": "ichinichi juu nete imashita.",
+    "translations": {
+     "en": "I slept all day.",
+     "pt-BR": "Dormi o dia todo.",
+     "es": "Dormí todo el día."
+    },
+    "audio": "w_ichinichi"
+   }
+  },
+  {
+   "id": "ja:word:hitotsuki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひとつき",
+   "reading": "hitotsuki",
+   "translations": {
+    "en": "one month",
+    "pt-BR": "um mês",
+    "es": "un mes"
+   },
+   "example": {
+    "sentence": "ひとつき に いっかい やま に のぼります。",
+    "reading": "hitotsuki ni ikkai yama ni noborimasu.",
+    "translations": {
+     "en": "I climb a mountain once a month.",
+     "pt-BR": "Subo uma montanha uma vez por mês.",
+     "es": "Subo una montaña una vez al mes."
+    },
+    "audio": "w_hitotsuki"
+   }
+  },
+  {
+   "id": "ja:word:getsuyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "げつようび",
+   "reading": "getsuyoubi",
+   "translations": {
+    "en": "Monday",
+    "pt-BR": "segunda-feira",
+    "es": "lunes"
+   },
+   "example": {
+    "sentence": "げつようび に がっこう へ いきます。",
+    "reading": "getsuyoubi ni gakkou e ikimasu.",
+    "translations": {
+     "en": "I go to school on Monday.",
+     "pt-BR": "Vou à escola na segunda-feira.",
+     "es": "Voy a la escuela el lunes."
+    },
+    "audio": "w_getsuyoubi"
+   }
+  },
+  {
+   "id": "ja:word:kayoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かようび",
+   "reading": "kayoubi",
+   "translations": {
+    "en": "Tuesday",
+    "pt-BR": "terça-feira",
+    "es": "martes"
+   },
+   "example": {
+    "sentence": "かようび は いそがしい です。",
+    "reading": "kayoubi wa isogashii desu.",
+    "translations": {
+     "en": "I am busy on Tuesday.",
+     "pt-BR": "Na terça-feira estou ocupado.",
+     "es": "El martes estoy ocupado."
+    },
+    "audio": "w_kayoubi"
+   }
+  },
+  {
+   "id": "ja:word:suiyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すいようび",
+   "reading": "suiyoubi",
+   "translations": {
+    "en": "Wednesday",
+    "pt-BR": "quarta-feira",
+    "es": "miércoles"
+   },
+   "example": {
+    "sentence": "すいようび に プール で およぎます。",
+    "reading": "suiyoubi ni puuru de oyogimasu.",
+    "translations": {
+     "en": "I swim in the pool on Wednesday.",
+     "pt-BR": "Nado na piscina na quarta-feira.",
+     "es": "Nado en la piscina el miércoles."
+    },
+    "audio": "w_suiyoubi"
+   }
+  },
+  {
+   "id": "ja:word:mokuyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もくようび",
+   "reading": "mokuyoubi",
+   "translations": {
+    "en": "Thursday",
+    "pt-BR": "quinta-feira",
+    "es": "jueves"
+   },
+   "example": {
+    "sentence": "もくようび に テスト が あります。",
+    "reading": "mokuyoubi ni tesuto ga arimasu.",
+    "translations": {
+     "en": "There is a test on Thursday.",
+     "pt-BR": "Tem prova na quinta-feira.",
+     "es": "Hay examen el jueves."
+    },
+    "audio": "w_mokuyoubi"
+   }
+  },
+  {
+   "id": "ja:word:kinyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きんようび",
+   "reading": "kin'youbi",
+   "translations": {
+    "en": "Friday",
+    "pt-BR": "sexta-feira",
+    "es": "viernes"
+   },
+   "example": {
+    "sentence": "きんようび の よる は ひま です。",
+    "reading": "kin'youbi no yoru wa hima desu.",
+    "translations": {
+     "en": "I am free on Friday night.",
+     "pt-BR": "Estou livre na sexta à noite.",
+     "es": "El viernes por la noche estoy libre."
+    },
+    "audio": "w_kinyoubi"
+   }
+  },
+  {
+   "id": "ja:word:doyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "どようび",
+   "reading": "doyoubi",
+   "translations": {
+    "en": "Saturday",
+    "pt-BR": "sábado",
+    "es": "sábado"
+   },
+   "example": {
+    "sentence": "どようび に かいもの に いきます。",
+    "reading": "doyoubi ni kaimono ni ikimasu.",
+    "translations": {
+     "en": "I go shopping on Saturday.",
+     "pt-BR": "Vou às compras no sábado.",
+     "es": "El sábado voy de compras."
+    },
+    "audio": "w_doyoubi"
+   }
+  },
+  {
+   "id": "ja:word:nichiyoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にちようび",
+   "reading": "nichiyoubi",
+   "translations": {
+    "en": "Sunday",
+    "pt-BR": "domingo",
+    "es": "domingo"
+   },
+   "example": {
+    "sentence": "にちようび は うち で やすみます。",
+    "reading": "nichiyoubi wa uchi de yasumimasu.",
+    "translations": {
+     "en": "On Sunday I rest at home.",
+     "pt-BR": "No domingo descanso em casa.",
+     "es": "El domingo descanso en casa."
+    },
+    "audio": "w_nichiyoubi"
+   }
+  },
+  {
+   "id": "ja:word:ototoi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おととい",
+   "reading": "ototoi",
+   "translations": {
+    "en": "the day before yesterday",
+    "pt-BR": "anteontem",
+    "es": "anteayer"
+   },
+   "example": {
+    "sentence": "おととい ともだち に あいました。",
+    "reading": "ototoi tomodachi ni aimashita.",
+    "translations": {
+     "en": "I met a friend the day before yesterday.",
+     "pt-BR": "Encontrei um amigo anteontem.",
+     "es": "Vi a un amigo anteayer."
+    },
+    "audio": "w_ototoi"
+   }
+  },
+  {
+   "id": "ja:word:asatte",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あさって",
+   "reading": "asatte",
+   "translations": {
+    "en": "the day after tomorrow",
+    "pt-BR": "depois de amanhã",
+    "es": "pasado mañana"
+   },
+   "example": {
+    "sentence": "あさって は やすみ です。",
+    "reading": "asatte wa yasumi desu.",
+    "translations": {
+     "en": "The day after tomorrow is a day off.",
+     "pt-BR": "Depois de amanhã é folga.",
+     "es": "Pasado mañana es día libre."
+    },
+    "audio": "w_asatte"
+   }
+  },
+  {
+   "id": "ja:word:kesa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "けさ",
+   "reading": "kesa",
+   "translations": {
+    "en": "this morning",
+    "pt-BR": "hoje de manhã",
+    "es": "esta mañana"
+   },
+   "example": {
+    "sentence": "けさ は パン を たべました。",
+    "reading": "kesa wa pan o tabemashita.",
+    "translations": {
+     "en": "I ate bread this morning.",
+     "pt-BR": "Comi pão hoje de manhã.",
+     "es": "Esta mañana comí pan."
+    },
+    "audio": "w_kesa"
+   }
+  },
+  {
+   "id": "ja:word:konban",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こんばん",
+   "reading": "konban",
+   "translations": {
+    "en": "this evening",
+    "pt-BR": "hoje à noite",
+    "es": "esta noche"
+   },
+   "example": {
+    "sentence": "こんばん えいが を みます。",
+    "reading": "konban eiga o mimasu.",
+    "translations": {
+     "en": "I'll watch a movie this evening.",
+     "pt-BR": "Hoje à noite vou ver um filme.",
+     "es": "Esta noche veré una película."
+    },
+    "audio": "w_konban"
+   }
+  },
+  {
+   "id": "ja:word:ban_evening",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ばん",
+   "reading": "ban",
+   "translations": {
+    "en": "evening, night",
+    "pt-BR": "noite",
+    "es": "noche"
+   },
+   "example": {
+    "sentence": "ばん に しゅくだい を します。",
+    "reading": "ban ni shukudai o shimasu.",
+    "translations": {
+     "en": "I do my homework in the evening.",
+     "pt-BR": "Faço a lição de casa à noite.",
+     "es": "Hago la tarea por la noche."
+    },
+    "audio": "w_ban_evening"
+   }
+  },
+  {
+   "id": "ja:word:yuugata",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆうがた",
+   "reading": "yuugata",
+   "translations": {
+    "en": "early evening",
+    "pt-BR": "fim de tarde",
+    "es": "atardecer"
+   },
+   "example": {
+    "sentence": "ゆうがた に さんぽ を します。",
+    "reading": "yuugata ni sanpo o shimasu.",
+    "translations": {
+     "en": "I take a walk in the early evening.",
+     "pt-BR": "Faço uma caminhada no fim da tarde.",
+     "es": "Doy un paseo al atardecer."
+    },
+    "audio": "w_yuugata"
+   }
+  },
+  {
+   "id": "ja:word:yuube",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆうべ",
+   "reading": "yuube",
+   "translations": {
+    "en": "last night",
+    "pt-BR": "ontem à noite",
+    "es": "anoche"
+   },
+   "example": {
+    "sentence": "ゆうべ は よく ねました。",
+    "reading": "yuube wa yoku nemashita.",
+    "translations": {
+     "en": "I slept well last night.",
+     "pt-BR": "Dormi bem ontem à noite.",
+     "es": "Anoche dormí bien."
+    },
+    "audio": "w_yuube"
+   }
+  },
+  {
+   "id": "ja:word:kongetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こんげつ",
+   "reading": "kongetsu",
+   "translations": {
+    "en": "this month",
+    "pt-BR": "este mês",
+    "es": "este mes"
+   },
+   "example": {
+    "sentence": "こんげつ は いそがしい です。",
+    "reading": "kongetsu wa isogashii desu.",
+    "translations": {
+     "en": "This month is busy.",
+     "pt-BR": "Este mês está corrido.",
+     "es": "Este mes estoy ocupado."
+    },
+    "audio": "w_kongetsu"
+   }
+  },
+  {
+   "id": "ja:word:konshuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こんしゅう",
+   "reading": "konshuu",
+   "translations": {
+    "en": "this week",
+    "pt-BR": "esta semana",
+    "es": "esta semana"
+   },
+   "example": {
+    "sentence": "こんしゅう は テスト が あります。",
+    "reading": "konshuu wa tesuto ga arimasu.",
+    "translations": {
+     "en": "There is a test this week.",
+     "pt-BR": "Esta semana tem prova.",
+     "es": "Esta semana hay examen."
+    },
+    "audio": "w_konshuu"
+   }
+  },
+  {
+   "id": "ja:word:kotoshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ことし",
+   "reading": "kotoshi",
+   "translations": {
+    "en": "this year",
+    "pt-BR": "este ano",
+    "es": "este año"
+   },
+   "example": {
+    "sentence": "ことし は にほん へ いきたい です。",
+    "reading": "kotoshi wa nihon e ikitai desu.",
+    "translations": {
+     "en": "I want to go to Japan this year.",
+     "pt-BR": "Este ano quero ir ao Japão.",
+     "es": "Este año quiero ir a Japón."
+    },
+    "audio": "w_kotoshi"
+   }
+  },
+  {
+   "id": "ja:word:sengetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せんげつ",
+   "reading": "sengetsu",
+   "translations": {
+    "en": "last month",
+    "pt-BR": "mês passado",
+    "es": "el mes pasado"
+   },
+   "example": {
+    "sentence": "せんげつ ひっこしました。",
+    "reading": "sengetsu hikkoshimashita.",
+    "translations": {
+     "en": "I moved last month.",
+     "pt-BR": "Me mudei no mês passado.",
+     "es": "Me mudé el mes pasado."
+    },
+    "audio": "w_sengetsu"
+   }
+  },
+  {
+   "id": "ja:word:senshuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せんしゅう",
+   "reading": "senshuu",
+   "translations": {
+    "en": "last week",
+    "pt-BR": "semana passada",
+    "es": "la semana pasada"
+   },
+   "example": {
+    "sentence": "せんしゅう は さむかった です。",
+    "reading": "senshuu wa samukatta desu.",
+    "translations": {
+     "en": "It was cold last week.",
+     "pt-BR": "Fez frio na semana passada.",
+     "es": "La semana pasada hizo frío."
+    },
+    "audio": "w_senshuu"
+   }
+  },
+  {
+   "id": "ja:word:kyonen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きょねん",
+   "reading": "kyonen",
+   "translations": {
+    "en": "last year",
+    "pt-BR": "ano passado",
+    "es": "el año pasado"
+   },
+   "example": {
+    "sentence": "きょねん にほん へ いきました。",
+    "reading": "kyonen nihon e ikimashita.",
+    "translations": {
+     "en": "I went to Japan last year.",
+     "pt-BR": "Fui ao Japão no ano passado.",
+     "es": "El año pasado fui a Japón."
+    },
+    "audio": "w_kyonen"
+   }
+  },
+  {
+   "id": "ja:word:ototoshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おととし",
+   "reading": "ototoshi",
+   "translations": {
+    "en": "the year before last",
+    "pt-BR": "retrasado (dois anos atrás)",
+    "es": "hace dos años"
+   },
+   "example": {
+    "sentence": "おととし けっこん しました。",
+    "reading": "ototoshi kekkon shimashita.",
+    "translations": {
+     "en": "I got married the year before last.",
+     "pt-BR": "Casei há dois anos.",
+     "es": "Me casé hace dos años."
+    },
+    "audio": "w_ototoshi"
+   }
+  },
+  {
+   "id": "ja:word:raigetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "らいげつ",
+   "reading": "raigetsu",
+   "translations": {
+    "en": "next month",
+    "pt-BR": "mês que vem",
+    "es": "el mes que viene"
+   },
+   "example": {
+    "sentence": "らいげつ りょこう に いきます。",
+    "reading": "raigetsu ryokou ni ikimasu.",
+    "translations": {
+     "en": "I'm going on a trip next month.",
+     "pt-BR": "Mês que vem vou viajar.",
+     "es": "El mes que viene me voy de viaje."
+    },
+    "audio": "w_raigetsu"
+   }
+  },
+  {
+   "id": "ja:word:raishuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "らいしゅう",
+   "reading": "raishuu",
+   "translations": {
+    "en": "next week",
+    "pt-BR": "semana que vem",
+    "es": "la semana que viene"
+   },
+   "example": {
+    "sentence": "らいしゅう また あいましょう。",
+    "reading": "raishuu mata aimashou.",
+    "translations": {
+     "en": "Let's meet again next week.",
+     "pt-BR": "Vamos nos ver de novo semana que vem.",
+     "es": "Veámonos otra vez la semana que viene."
+    },
+    "audio": "w_raishuu"
+   }
+  },
+  {
+   "id": "ja:word:sarainen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さらいねん",
+   "reading": "sarainen",
+   "translations": {
+    "en": "the year after next",
+    "pt-BR": "daqui a dois anos",
+    "es": "dentro de dos años"
+   },
+   "example": {
+    "sentence": "さらいねん だいがく を でます。",
+    "reading": "sarainen daigaku o demasu.",
+    "translations": {
+     "en": "I'll graduate from university the year after next.",
+     "pt-BR": "Me formo na faculdade daqui a dois anos.",
+     "es": "Me gradúo en la universidad dentro de dos años."
+    },
+    "audio": "w_sarainen"
+   }
+  },
+  {
+   "id": "ja:word:maiasa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まいあさ",
+   "reading": "maiasa",
+   "translations": {
+    "en": "every morning",
+    "pt-BR": "toda manhã",
+    "es": "cada mañana"
+   },
+   "example": {
+    "sentence": "まいあさ コーヒー を のみます。",
+    "reading": "maiasa koohii o nomimasu.",
+    "translations": {
+     "en": "I drink coffee every morning.",
+     "pt-BR": "Tomo café toda manhã.",
+     "es": "Tomo café cada mañana."
+    },
+    "audio": "w_maiasa"
+   }
+  },
+  {
+   "id": "ja:word:maiban",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まいばん",
+   "reading": "maiban",
+   "translations": {
+    "en": "every night",
+    "pt-BR": "toda noite",
+    "es": "cada noche"
+   },
+   "example": {
+    "sentence": "まいばん ほん を よみます。",
+    "reading": "maiban hon o yomimasu.",
+    "translations": {
+     "en": "I read a book every night.",
+     "pt-BR": "Leio um livro toda noite.",
+     "es": "Leo un libro cada noche."
+    },
+    "audio": "w_maiban"
+   }
+  },
+  {
+   "id": "ja:word:maishuu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まいしゅう",
+   "reading": "maishuu",
+   "translations": {
+    "en": "every week",
+    "pt-BR": "toda semana",
+    "es": "cada semana"
+   },
+   "example": {
+    "sentence": "まいしゅう プール へ いきます。",
+    "reading": "maishuu puuru e ikimasu.",
+    "translations": {
+     "en": "I go to the pool every week.",
+     "pt-BR": "Vou à piscina toda semana.",
+     "es": "Voy a la piscina cada semana."
+    },
+    "audio": "w_maishuu"
+   }
+  },
+  {
+   "id": "ja:word:maigetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まいげつ",
+   "reading": "maigetsu",
+   "translations": {
+    "en": "every month",
+    "pt-BR": "todo mês",
+    "es": "cada mes"
+   },
+   "example": {
+    "sentence": "まいげつ はは に てがみ を かきます。",
+    "reading": "maigetsu haha ni tegami o kakimasu.",
+    "translations": {
+     "en": "I write a letter to my mother every month.",
+     "pt-BR": "Escrevo uma carta para minha mãe todo mês.",
+     "es": "Escribo una carta a mi madre cada mes."
+    },
+    "audio": "w_maigetsu"
+   }
+  },
+  {
+   "id": "ja:word:mainen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まいねん",
+   "reading": "mainen",
+   "translations": {
+    "en": "every year",
+    "pt-BR": "todo ano",
+    "es": "cada año"
+   },
+   "example": {
+    "sentence": "まいねん なつ に うみ へ いきます。",
+    "reading": "mainen natsu ni umi e ikimasu.",
+    "translations": {
+     "en": "I go to the sea every summer.",
+     "pt-BR": "Todo ano vou à praia no verão.",
+     "es": "Cada año voy al mar en verano."
+    },
+    "audio": "w_mainen"
+   }
+  },
+  {
+   "id": "ja:word:gozen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ごぜん",
+   "reading": "gozen",
+   "translations": {
+    "en": "morning, a.m.",
+    "pt-BR": "manhã, antes do meio-dia",
+    "es": "por la mañana, a. m."
+   },
+   "example": {
+    "sentence": "ごぜん じゅうじ に あいましょう。",
+    "reading": "gozen juuji ni aimashou.",
+    "translations": {
+     "en": "Let's meet at ten in the morning.",
+     "pt-BR": "Vamos nos encontrar às dez da manhã.",
+     "es": "Veámonos a las diez de la mañana."
+    },
+    "audio": "w_gozen"
+   }
+  },
+  {
+   "id": "ja:word:gogo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ごご",
+   "reading": "gogo",
+   "translations": {
+    "en": "afternoon, p.m.",
+    "pt-BR": "tarde, depois do meio-dia",
+    "es": "por la tarde, p. m."
+   },
+   "example": {
+    "sentence": "ごご は としょかん で べんきょうします。",
+    "reading": "gogo wa toshokan de benkyoushimasu.",
+    "translations": {
+     "en": "I study at the library in the afternoon.",
+     "pt-BR": "À tarde estudo na biblioteca.",
+     "es": "Por la tarde estudio en la biblioteca."
+    },
+    "audio": "w_gogo"
+   }
+  },
+  {
+   "id": "ja:word:jikan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じかん",
+   "reading": "jikan",
+   "translations": {
+    "en": "time",
+    "pt-BR": "tempo, horas",
+    "es": "tiempo"
+   },
+   "example": {
+    "sentence": "じかん が ありません。",
+    "reading": "jikan ga arimasen.",
+    "translations": {
+     "en": "I don't have time.",
+     "pt-BR": "Não tenho tempo.",
+     "es": "No tengo tiempo."
+    },
+    "audio": "w_jikan"
+   }
+  },
+  {
+   "id": "ja:word:shuukan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しゅうかん",
+   "reading": "shuukan",
+   "translations": {
+    "en": "week (counter)",
+    "pt-BR": "semana (contador)",
+    "es": "semana (contador)"
+   },
+   "example": {
+    "sentence": "に しゅうかん にほん に いました。",
+    "reading": "ni shuukan nihon ni imashita.",
+    "translations": {
+     "en": "I was in Japan for two weeks.",
+     "pt-BR": "Fiquei duas semanas no Japão.",
+     "es": "Estuve dos semanas en Japón."
+    },
+    "audio": "w_shuukan"
+   }
+  },
+  {
+   "id": "ja:word:kagetsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かげつ",
+   "reading": "kagetsu",
+   "translations": {
+    "en": "month (counter)",
+    "pt-BR": "mês (contador)",
+    "es": "mes (contador)"
+   },
+   "example": {
+    "sentence": "さん かげつ まえ に きました。",
+    "reading": "san kagetsu mae ni kimashita.",
+    "translations": {
+     "en": "I came three months ago.",
+     "pt-BR": "Cheguei há três meses.",
+     "es": "Llegué hace tres meses."
+    },
+    "audio": "w_kagetsu"
+   }
+  },
+  {
+   "id": "ja:word:gatsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がつ",
+   "reading": "gatsu",
+   "translations": {
+    "en": "month (name)",
+    "pt-BR": "mês (nome)",
+    "es": "mes (nombre)"
+   },
+   "example": {
+    "sentence": "いま は なん がつ です か。",
+    "reading": "ima wa nan gatsu desu ka.",
+    "translations": {
+     "en": "What month is it now?",
+     "pt-BR": "Em que mês estamos?",
+     "es": "¿En qué mes estamos?"
+    },
+    "audio": "w_gatsu"
+   }
+  },
+  {
+   "id": "ja:word:nichi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にち",
+   "reading": "nichi",
+   "translations": {
+    "en": "day (date)",
+    "pt-BR": "dia (data)",
+    "es": "día (fecha)"
+   },
+   "example": {
+    "sentence": "きょう は なん にち です か。",
+    "reading": "kyou wa nan nichi desu ka.",
+    "translations": {
+     "en": "What's the date today?",
+     "pt-BR": "Que dia é hoje?",
+     "es": "¿Qué día es hoy?"
+    },
+    "audio": "w_nichi"
+   }
+  },
+  {
+   "id": "ja:word:nen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ねん",
+   "reading": "nen",
+   "translations": {
+    "en": "year",
+    "pt-BR": "ano",
+    "es": "año"
+   },
+   "example": {
+    "sentence": "なん ねん に うまれました か。",
+    "reading": "nan nen ni umaremashita ka.",
+    "translations": {
+     "en": "What year were you born?",
+     "pt-BR": "Em que ano você nasceu?",
+     "es": "¿En qué año naciste?"
+    },
+    "audio": "w_nen"
+   }
+  },
+  {
+   "id": "ja:word:ji_oclock",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じ",
+   "reading": "ji",
+   "translations": {
+    "en": "o'clock",
+    "pt-BR": "horas",
+    "es": "hora"
+   },
+   "example": {
+    "sentence": "いま なん じ です か。",
+    "reading": "ima nan ji desu ka.",
+    "translations": {
+     "en": "What time is it now?",
+     "pt-BR": "Que horas são agora?",
+     "es": "¿Qué hora es?"
+    },
+    "audio": "w_ji_oclock"
+   }
+  },
+  {
+   "id": "ja:word:fun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふん",
+   "reading": "fun",
+   "translations": {
+    "en": "minute",
+    "pt-BR": "minuto",
+    "es": "minuto"
+   },
+   "example": {
+    "sentence": "あと ご ふん まって ください。",
+    "reading": "ato go fun matte kudasai.",
+    "translations": {
+     "en": "Please wait five more minutes.",
+     "pt-BR": "Espere mais cinco minutos, por favor.",
+     "es": "Espera cinco minutos más, por favor."
+    },
+    "audio": "w_fun"
+   }
+  },
+  {
+   "id": "ja:word:han",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はん",
+   "reading": "han",
+   "translations": {
+    "en": "half (past)",
+    "pt-BR": "e meia",
+    "es": "y media"
+   },
+   "example": {
+    "sentence": "しちじ はん に おきます。",
+    "reading": "shichiji han ni okimasu.",
+    "translations": {
+     "en": "I get up at half past seven.",
+     "pt-BR": "Acordo às sete e meia.",
+     "es": "Me levanto a las siete y media."
+    },
+    "audio": "w_han"
+   }
+  },
+  {
+   "id": "ja:word:toki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とき",
+   "reading": "toki",
+   "translations": {
+    "en": "time, when",
+    "pt-BR": "quando, momento",
+    "es": "cuando, momento"
+   },
+   "example": {
+    "sentence": "こども の とき、よく あそびました。",
+    "reading": "kodomo no toki, yoku asobimashita.",
+    "translations": {
+     "en": "When I was a child, I played a lot.",
+     "pt-BR": "Quando eu era criança, brincava muito.",
+     "es": "De niño jugaba mucho."
+    },
+    "audio": "w_toki"
+   }
+  },
+  {
+   "id": "ja:word:toshi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とし",
+   "reading": "toshi",
+   "translations": {
+    "en": "year; age",
+    "pt-BR": "ano; idade",
+    "es": "año; edad"
+   },
+   "example": {
+    "sentence": "あたらしい とし に なりました。",
+    "reading": "atarashii toshi ni narimashita.",
+    "translations": {
+     "en": "A new year has begun.",
+     "pt-BR": "Começou um novo ano.",
+     "es": "Empezó un año nuevo."
+    },
+    "audio": "w_toshi"
+   }
+  },
+  {
+   "id": "ja:word:tanjoubi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たんじょうび",
+   "reading": "tanjoubi",
+   "translations": {
+    "en": "birthday",
+    "pt-BR": "aniversário",
+    "es": "cumpleaños"
+   },
+   "example": {
+    "sentence": "きょう は ちち の たんじょうび です。",
+    "reading": "kyou wa chichi no tanjoubi desu.",
+    "translations": {
+     "en": "Today is my father's birthday.",
+     "pt-BR": "Hoje é o aniversário do meu pai.",
+     "es": "Hoy es el cumpleaños de mi padre."
+    },
+    "audio": "w_tanjoubi"
+   }
+  },
+  {
+   "id": "ja:word:natsuyasumi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なつやすみ",
+   "reading": "natsuyasumi",
+   "translations": {
+    "en": "summer vacation",
+    "pt-BR": "férias de verão",
+    "es": "vacaciones de verano"
+   },
+   "example": {
+    "sentence": "なつやすみ は いつ から です か。",
+    "reading": "natsuyasumi wa itsu kara desu ka.",
+    "translations": {
+     "en": "When does summer vacation start?",
+     "pt-BR": "Quando começam as férias de verão?",
+     "es": "¿Cuándo empiezan las vacaciones de verano?"
+    },
+    "audio": "w_natsuyasumi"
+   }
+  },
+  {
+   "id": "ja:word:yasumi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やすみ",
+   "reading": "yasumi",
+   "translations": {
+    "en": "rest, day off, vacation",
+    "pt-BR": "descanso, folga, férias",
+    "es": "descanso, día libre, vacaciones"
+   },
+   "example": {
+    "sentence": "あした は やすみ です。",
+    "reading": "ashita wa yasumi desu.",
+    "translations": {
+     "en": "Tomorrow is a day off.",
+     "pt-BR": "Amanhã é folga.",
+     "es": "Mañana es día libre."
+    },
+    "audio": "w_yasumi"
+   }
+  }
+ ]
+}

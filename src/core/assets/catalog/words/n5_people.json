@@ -1,0 +1,533 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:okaasan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おかあさん",
+   "reading": "okaasan",
+   "translations": {
+    "en": "mother",
+    "pt-BR": "mãe",
+    "es": "madre"
+   },
+   "example": {
+    "sentence": "おかあさん は りょうり が じょうず です。",
+    "reading": "okaasan wa ryouri ga jouzu desu.",
+    "translations": {
+     "en": "Mom is good at cooking.",
+     "pt-BR": "A mamãe cozinha bem.",
+     "es": "Mamá cocina bien."
+    },
+    "audio": "w_okaasan"
+   }
+  },
+  {
+   "id": "ja:word:otousan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おとうさん",
+   "reading": "otousan",
+   "translations": {
+    "en": "father",
+    "pt-BR": "pai",
+    "es": "padre"
+   },
+   "example": {
+    "sentence": "おとうさん は かいしゃ で はたらいて います。",
+    "reading": "otousan wa kaisha de hataraite imasu.",
+    "translations": {
+     "en": "Dad works at a company.",
+     "pt-BR": "O papai trabalha numa empresa.",
+     "es": "Papá trabaja en una empresa."
+    },
+    "audio": "w_otousan"
+   }
+  },
+  {
+   "id": "ja:word:oniisan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おにいさん",
+   "reading": "oniisan",
+   "translations": {
+    "en": "older brother",
+    "pt-BR": "irmão mais velho",
+    "es": "hermano mayor"
+   },
+   "example": {
+    "sentence": "ともだち の おにいさん は せ が たかい です。",
+    "reading": "tomodachi no oniisan wa se ga takai desu.",
+    "translations": {
+     "en": "My friend's older brother is tall.",
+     "pt-BR": "O irmão mais velho do meu amigo é alto.",
+     "es": "El hermano mayor de mi amigo es alto."
+    },
+    "audio": "w_oniisan"
+   }
+  },
+  {
+   "id": "ja:word:oneesan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おねえさん",
+   "reading": "oneesan",
+   "translations": {
+    "en": "older sister",
+    "pt-BR": "irmã mais velha",
+    "es": "hermana mayor"
+   },
+   "example": {
+    "sentence": "おねえさん と いっしょ に かいもの に いきました。",
+    "reading": "oneesan to issho ni kaimono ni ikimashita.",
+    "translations": {
+     "en": "I went shopping with my older sister.",
+     "pt-BR": "Fui às compras com minha irmã mais velha.",
+     "es": "Fui de compras con mi hermana mayor."
+    },
+    "audio": "w_oneesan"
+   }
+  },
+  {
+   "id": "ja:word:ojiisan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おじいさん",
+   "reading": "ojiisan",
+   "translations": {
+    "en": "grandfather; old man",
+    "pt-BR": "avô; senhor idoso",
+    "es": "abuelo; señor mayor"
+   },
+   "example": {
+    "sentence": "おじいさん は まいあさ さんぽ します。",
+    "reading": "ojiisan wa maiasa sanpo shimasu.",
+    "translations": {
+     "en": "Grandpa takes a walk every morning.",
+     "pt-BR": "O vovô faz uma caminhada toda manhã.",
+     "es": "El abuelo da un paseo cada mañana."
+    },
+    "audio": "w_ojiisan"
+   }
+  },
+  {
+   "id": "ja:word:obaasan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おばあさん",
+   "reading": "obaasan",
+   "translations": {
+    "en": "grandmother; old woman",
+    "pt-BR": "avó; senhora idosa",
+    "es": "abuela; señora mayor"
+   },
+   "example": {
+    "sentence": "おばあさん に てがみ を かきました。",
+    "reading": "obaasan ni tegami o kakimashita.",
+    "translations": {
+     "en": "I wrote a letter to Grandma.",
+     "pt-BR": "Escrevi uma carta para a vovó.",
+     "es": "Le escribí una carta a la abuela."
+    },
+    "audio": "w_obaasan"
+   }
+  },
+  {
+   "id": "ja:word:ojisan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おじさん",
+   "reading": "ojisan",
+   "translations": {
+    "en": "uncle; middle-aged man",
+    "pt-BR": "tio; senhor",
+    "es": "tío; señor"
+   },
+   "example": {
+    "sentence": "おじさん は おおさか に すんで います。",
+    "reading": "ojisan wa oosaka ni sunde imasu.",
+    "translations": {
+     "en": "My uncle lives in Osaka.",
+     "pt-BR": "Meu tio mora em Osaka.",
+     "es": "Mi tío vive en Osaka."
+    },
+    "audio": "w_ojisan"
+   }
+  },
+  {
+   "id": "ja:word:obasan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おばさん",
+   "reading": "obasan",
+   "translations": {
+    "en": "aunt; middle-aged woman",
+    "pt-BR": "tia; senhora",
+    "es": "tía; señora"
+   },
+   "example": {
+    "sentence": "おばさん が おかし を くれました。",
+    "reading": "obasan ga okashi o kuremashita.",
+    "translations": {
+     "en": "My aunt gave me sweets.",
+     "pt-BR": "Minha tia me deu doces.",
+     "es": "Mi tía me dio dulces."
+    },
+    "audio": "w_obasan"
+   }
+  },
+  {
+   "id": "ja:word:okusan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おくさん",
+   "reading": "okusan",
+   "translations": {
+    "en": "(someone's) wife",
+    "pt-BR": "esposa (de alguém)",
+    "es": "esposa (de alguien)"
+   },
+   "example": {
+    "sentence": "たなかさん の おくさん は やさしい です。",
+    "reading": "tanakasan no okusan wa yasashii desu.",
+    "translations": {
+     "en": "Mr. Tanaka's wife is kind.",
+     "pt-BR": "A esposa do senhor Tanaka é gentil.",
+     "es": "La esposa del señor Tanaka es amable."
+    },
+    "audio": "w_okusan"
+   }
+  },
+  {
+   "id": "ja:word:otokonoko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おとこのこ",
+   "reading": "otokonoko",
+   "translations": {
+    "en": "boy",
+    "pt-BR": "menino",
+    "es": "niño"
+   },
+   "example": {
+    "sentence": "おとこのこ が こうえん で あそんで います。",
+    "reading": "otokonoko ga kouen de asonde imasu.",
+    "translations": {
+     "en": "A boy is playing in the park.",
+     "pt-BR": "Um menino está brincando no parque.",
+     "es": "Un niño está jugando en el parque."
+    },
+    "audio": "w_otokonoko"
+   }
+  },
+  {
+   "id": "ja:word:onnanoko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おんなのこ",
+   "reading": "onnanoko",
+   "translations": {
+    "en": "girl",
+    "pt-BR": "menina",
+    "es": "niña"
+   },
+   "example": {
+    "sentence": "おんなのこ が うた を うたって います。",
+    "reading": "onnanoko ga uta o utatte imasu.",
+    "translations": {
+     "en": "A girl is singing a song.",
+     "pt-BR": "Uma menina está cantando uma música.",
+     "es": "Una niña está cantando una canción."
+    },
+    "audio": "w_onnanoko"
+   }
+  },
+  {
+   "id": "ja:word:otona",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おとな",
+   "reading": "otona",
+   "translations": {
+    "en": "adult",
+    "pt-BR": "adulto",
+    "es": "adulto"
+   },
+   "example": {
+    "sentence": "おとな は せん えん です。",
+    "reading": "otona wa sen en desu.",
+    "translations": {
+     "en": "It's a thousand yen for adults.",
+     "pt-BR": "Para adultos são mil ienes.",
+     "es": "Para adultos son mil yenes."
+    },
+    "audio": "w_otona"
+   }
+  },
+  {
+   "id": "ja:word:kyoudai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きょうだい",
+   "reading": "kyoudai",
+   "translations": {
+    "en": "siblings",
+    "pt-BR": "irmãos",
+    "es": "hermanos"
+   },
+   "example": {
+    "sentence": "きょうだい は います か。",
+    "reading": "kyoudai wa imasu ka.",
+    "translations": {
+     "en": "Do you have any siblings?",
+     "pt-BR": "Você tem irmãos?",
+     "es": "¿Tienes hermanos?"
+    },
+    "audio": "w_kyoudai"
+   }
+  },
+  {
+   "id": "ja:word:ryoushin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "りょうしん",
+   "reading": "ryoushin",
+   "translations": {
+    "en": "parents",
+    "pt-BR": "pais",
+    "es": "padres"
+   },
+   "example": {
+    "sentence": "りょうしん は げんき です。",
+    "reading": "ryoushin wa genki desu.",
+    "translations": {
+     "en": "My parents are well.",
+     "pt-BR": "Meus pais estão bem.",
+     "es": "Mis padres están bien."
+    },
+    "audio": "w_ryoushin"
+   }
+  },
+  {
+   "id": "ja:word:gaikokujin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がいこくじん",
+   "reading": "gaikokujin",
+   "translations": {
+    "en": "foreigner",
+    "pt-BR": "estrangeiro",
+    "es": "extranjero"
+   },
+   "example": {
+    "sentence": "この まち に は がいこくじん が おおい です。",
+    "reading": "kono machi ni wa gaikokujin ga ooi desu.",
+    "translations": {
+     "en": "There are many foreigners in this town.",
+     "pt-BR": "Há muitos estrangeiros nesta cidade.",
+     "es": "Hay muchos extranjeros en esta ciudad."
+    },
+    "audio": "w_gaikokujin"
+   }
+  },
+  {
+   "id": "ja:word:gaikoku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がいこく",
+   "reading": "gaikoku",
+   "translations": {
+    "en": "foreign country",
+    "pt-BR": "país estrangeiro",
+    "es": "país extranjero"
+   },
+   "example": {
+    "sentence": "がいこく へ いった こと が あります か。",
+    "reading": "gaikoku e itta koto ga arimasu ka.",
+    "translations": {
+     "en": "Have you ever been abroad?",
+     "pt-BR": "Você já foi para o exterior?",
+     "es": "¿Has estado en el extranjero?"
+    },
+    "audio": "w_gaikoku"
+   }
+  },
+  {
+   "id": "ja:word:ryuugakusei",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "りゅうがくせい",
+   "reading": "ryuugakusei",
+   "translations": {
+    "en": "exchange student",
+    "pt-BR": "estudante de intercâmbio",
+    "es": "estudiante de intercambio"
+   },
+   "example": {
+    "sentence": "わたし は りゅうがくせい です。",
+    "reading": "watashi wa ryuugakusei desu.",
+    "translations": {
+     "en": "I am an exchange student.",
+     "pt-BR": "Sou estudante de intercâmbio.",
+     "es": "Soy estudiante de intercambio."
+    },
+    "audio": "w_ryuugakusei"
+   }
+  },
+  {
+   "id": "ja:word:seito",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せいと",
+   "reading": "seito",
+   "translations": {
+    "en": "pupil",
+    "pt-BR": "aluno",
+    "es": "alumno"
+   },
+   "example": {
+    "sentence": "せいと が きょうしつ に います。",
+    "reading": "seito ga kyoushitsu ni imasu.",
+    "translations": {
+     "en": "The pupils are in the classroom.",
+     "pt-BR": "Os alunos estão na sala de aula.",
+     "es": "Los alumnos están en el aula."
+    },
+    "audio": "w_seito"
+   }
+  },
+  {
+   "id": "ja:word:omawarisan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おまわりさん",
+   "reading": "omawarisan",
+   "translations": {
+    "en": "police officer (friendly)",
+    "pt-BR": "policial",
+    "es": "policía"
+   },
+   "example": {
+    "sentence": "おまわりさん に みち を ききました。",
+    "reading": "omawarisan ni michi o kikimashita.",
+    "translations": {
+     "en": "I asked a police officer for directions.",
+     "pt-BR": "Pedi informação a um policial.",
+     "es": "Le pregunté el camino a un policía."
+    },
+    "audio": "w_omawarisan"
+   }
+  },
+  {
+   "id": "ja:word:keikan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "けいかん",
+   "reading": "keikan",
+   "translations": {
+    "en": "police officer",
+    "pt-BR": "policial",
+    "es": "agente de policía"
+   },
+   "example": {
+    "sentence": "けいかん が こうばん に います。",
+    "reading": "keikan ga kouban ni imasu.",
+    "translations": {
+     "en": "There is a police officer at the police box.",
+     "pt-BR": "Há um policial no posto policial.",
+     "es": "Hay un agente en el puesto de policía."
+    },
+    "audio": "w_keikan"
+   }
+  },
+  {
+   "id": "ja:word:hito",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひと",
+   "reading": "hito",
+   "translations": {
+    "en": "person",
+    "pt-BR": "pessoa",
+    "es": "persona"
+   },
+   "example": {
+    "sentence": "あそこ に ひと が います。",
+    "reading": "asoko ni hito ga imasu.",
+    "translations": {
+     "en": "There is a person over there.",
+     "pt-BR": "Há uma pessoa ali.",
+     "es": "Hay una persona allí."
+    },
+    "audio": "w_hito"
+   }
+  },
+  {
+   "id": "ja:word:watakushi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わたくし",
+   "reading": "watakushi",
+   "translations": {
+    "en": "I (formal)",
+    "pt-BR": "eu (formal)",
+    "es": "yo (formal)"
+   },
+   "example": {
+    "sentence": "わたくし は やまだ です。",
+    "reading": "watakushi wa yamada desu.",
+    "translations": {
+     "en": "I am Yamada.",
+     "pt-BR": "Eu sou Yamada.",
+     "es": "Soy Yamada."
+    },
+    "audio": "w_watakushi"
+   }
+  },
+  {
+   "id": "ja:word:jibun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "じぶん",
+   "reading": "jibun",
+   "translations": {
+    "en": "oneself",
+    "pt-BR": "si mesmo",
+    "es": "uno mismo"
+   },
+   "example": {
+    "sentence": "じぶん で つくりました。",
+    "reading": "jibun de tsukurimashita.",
+    "translations": {
+     "en": "I made it myself.",
+     "pt-BR": "Eu mesmo fiz.",
+     "es": "Lo hice yo mismo."
+    },
+    "audio": "w_jibun"
+   }
+  },
+  {
+   "id": "ja:word:kata",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かた",
+   "reading": "kata",
+   "translations": {
+    "en": "person (polite)",
+    "pt-BR": "pessoa (educado)",
+    "es": "persona (cortés)"
+   },
+   "example": {
+    "sentence": "あの かた は せんせい です。",
+    "reading": "ano kata wa sensei desu.",
+    "translations": {
+     "en": "That person is a teacher.",
+     "pt-BR": "Aquela pessoa é professora.",
+     "es": "Esa persona es profesora."
+    },
+    "audio": "w_kata"
+   }
+  }
+ ]
+}

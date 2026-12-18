@@ -17,7 +17,20 @@
     "words/colors.json",
     "words/adjectives.json",
     "words/verbs.json",
-    "words/leisure.json"
+    "words/leisure.json",
+    "words/n5_pointing.json",
+    "words/n5_expressions.json",
+    "words/n5_counting.json",
+    "words/n5_calendar.json",
+    "words/n5_people.json",
+    "words/n5_places.json",
+    "words/n5_positions.json",
+    "words/n5_adjectives.json",
+    "words/n5_verbs_1.json",
+    "words/n5_verbs_2.json",
+    "words/n5_food.json",
+    "words/n5_clothes_body.json",
+    "words/n5_study_hobbies.json"
   ],
   "grammar": [
     "grammar/pre-n5/01-wa_desu.json",
@@ -71,7 +84,8 @@
     "writing/02-dakuten.json",
     "writing/03-small_tsu_long_vowels.json",
     "writing/04-yoon.json",
-    "writing/05-particle_readings.json"
+    "writing/05-particle_readings.json",
+    "writing/06-small_vowels.json"
   ],
   "readingVocab": "reading/vocab.json",
   "readingDictionary": "reading/dictionary.json",
