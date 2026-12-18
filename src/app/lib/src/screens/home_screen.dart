@@ -678,7 +678,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: Image.asset(
-                            'assets/images/shirube_logo.png',
+                            'assets/images/shirube_logo.webp',
                             width: 38,
                             height: 38,
                             cacheWidth: 114,
