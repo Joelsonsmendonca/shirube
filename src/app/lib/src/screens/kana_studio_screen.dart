@@ -429,6 +429,12 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
               unawaited(_rateAndAdvance(FsrsRating.good));
             }
           },
+          const SingleActivator(LogicalKeyboardKey.digit4): () {
+            if (phase == KanaStudioPhase.freehand &&
+                _freehandComparison != null) {
+              unawaited(_rateAndAdvance(FsrsRating.easy));
+            }
+          },
         },
         child: Focus(
           autofocus: true,
@@ -445,7 +451,10 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '${c.t('study.step_of', <String, Object>{'current': _session.phaseNumber, 'total': KanaStudioSession.phaseCount})} · $stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
+                  '${c.t('study.step_of', <String, Object>{
+                        'current': _session.phaseNumber,
+                        'total': KanaStudioSession.phaseCount
+                      })} · $stepTitle · ${_session.phaseCurrentIndex}/${_session.phaseTotal}',
                 ),
               ),
               bottom: PreferredSize(
@@ -1346,6 +1355,20 @@ class _KanaStudioScreenState extends State<KanaStudioScreen> {
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(c.t('rating.good')),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                  ),
+                  onPressed: () => _rateAndAdvance(FsrsRating.easy),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(c.t('rating.easy')),
                   ),
                 ),
               ),
