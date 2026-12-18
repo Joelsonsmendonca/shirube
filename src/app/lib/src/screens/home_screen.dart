@@ -603,7 +603,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 22),
             ],
-            if (!isDesktop && script != 'kanji' && !c.hiraganaComplete) ...<Widget>[
+            if (!isDesktop &&
+                script != 'kanji' &&
+                !c.hiraganaComplete) ...<Widget>[
               _PlacementCard(
                 controller: c,
                 script: script,

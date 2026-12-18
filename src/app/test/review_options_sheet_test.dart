@@ -33,7 +33,8 @@ Future<void> _openSheet(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('a good review still leaves weak spots to practise, so the session opens',
+  testWidgets(
+      'a good review still leaves weak spots to practise, so the session opens',
       (tester) async {
     final c = await _started();
     await c.recordReview(

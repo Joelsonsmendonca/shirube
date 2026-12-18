@@ -25,8 +25,7 @@ String _words(String? politeForm) => jsonEncode(<String, Object?>{
 
 void main() {
   test('a verb can carry its polite form, and other words have none', () {
-    final verb =
-        StudyContentCodec.parseWords(_words('たべます')).single;
+    final verb = StudyContentCodec.parseWords(_words('たべます')).single;
     expect(verb.politeForm, 'たべます');
 
     final plain = StudyContentCodec.parseWords(_words(null)).single;
@@ -38,12 +37,14 @@ void main() {
         throwsA(isA<DomainError>()));
   });
 
-  test('every shipped polite form is the verb used in its example sentence', () {
+  test('every shipped polite form is the verb used in its example sentence',
+      () {
     final verbs = loadTestContent().words.where((w) => w.politeForm != null);
     expect(verbs, hasLength(93));
     for (final verb in verbs) {
       expect(verb.politeForm, endsWith('ます'), reason: verb.id);
-      expect(verb.example?.sentence, contains(verb.politeForm), reason: verb.id);
+      expect(verb.example?.sentence, contains(verb.politeForm),
+          reason: verb.id);
     }
   });
 }

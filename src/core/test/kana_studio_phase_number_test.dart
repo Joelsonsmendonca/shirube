@@ -14,7 +14,8 @@ void main() {
       () {
     final session = KanaStudioSession.build(
       batchItems: items,
-      distractorPool: catalog.items.where((i) => i.script == 'hiragana').toList(),
+      distractorPool:
+          catalog.items.where((i) => i.script == 'hiragana').toList(),
       random: Random(3),
     );
     final seen = <int>[];

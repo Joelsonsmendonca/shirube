@@ -21,8 +21,8 @@ void main() {
 
     final merged = ReviewPlan.mergeTasks(weak, mistakes);
 
-    expect(merged.map((t) => t.itemId),
-        ['ja:word:a', 'ja:word:b', 'ja:word:c']);
+    expect(
+        merged.map((t) => t.itemId), ['ja:word:a', 'ja:word:b', 'ja:word:c']);
     expect(identical(merged[1], weak[1]), isTrue);
   });
 }
