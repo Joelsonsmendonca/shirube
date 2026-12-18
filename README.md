@@ -36,7 +36,7 @@ Shirube is designed to **complement Anki — not replace it**. It gives zero-beg
 
 ## Install
 
-- **Android (Google Play):** Shirube is published on Google Play.
+- **Android (Google Play):** [Shirube on Google Play](https://play.google.com/store/apps/details?id=org.shirube.shirube_app), currently in closed testing, so the page opens only for enrolled testers.
 - **Android (ARM64 APK):** Download the latest `.apk` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest) or import this GitHub repository into [Obtainium](https://obtainium.imranr.dev/) to track APK updates.
 - **Linux (x64):** `.deb` package or portable `.tar.gz` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest). The portable build plays its AAC audio through GStreamer, so it needs the good plugins and an AAC decoder (`gst-libav` or the bad plugins), which the `.deb` installs for you.
 - **Windows (x64):** `.exe` installer from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
