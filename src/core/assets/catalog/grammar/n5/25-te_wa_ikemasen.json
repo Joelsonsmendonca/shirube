@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:te_wa_ikemasen",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 25,
+    "titles": {
+      "en": "〜てはいけません: you must not do it",
+      "pt-BR": "〜てはいけません: não pode fazer",
+      "es": "〜てはいけません: no se puede hacer"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its て form and add はいけません: you must not do it.",
+          "pt-BR": "Coloque o verbo na forma て e acrescente はいけません: não pode fazer.",
+          "es": "Pon el verbo en forma て y añade はいけません: no se puede hacer."
+        },
+        "pattern": "Vて + はいけません"
+      },
+      {
+        "body": {
+          "en": "It is firmer than ～ないでください because it states a rule. Here は is read wa.",
+          "pt-BR": "É mais firme que ～ないでください porque declara uma regra. Aqui は se lê wa.",
+          "es": "Es más firme que ～ないでください porque dice una regla. Aquí は se lee wa."
+        },
+        "pattern": "たべては いけません"
+      },
+      {
+        "body": {
+          "en": "When someone asks ～てもいいですか and the answer is no, say いいえ, then ～てはいけません.",
+          "pt-BR": "Quando alguém pergunta ～てもいいですか e a resposta é não, diga いいえ e depois ～てはいけません.",
+          "es": "Cuando alguien pregunta ～てもいいですか y la respuesta es no, di いいえ y luego ～てはいけません."
+        },
+        "pattern": "いいえ、すっては いけません"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "ここ で たばこ を すっては いけません。",
+        "audio": "te_wa_ikemasen_1",
+        "tokens": [
+          {
+            "surface": "ここ",
+            "reading": "koko",
+            "gloss": {
+              "en": "here",
+              "pt-BR": "aqui",
+              "es": "aquí"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the place of the action",
+              "pt-BR": "marca o lugar da ação",
+              "es": "marca el lugar de la acción"
+            }
+          },
+          {
+            "surface": "たばこ",
+            "reading": "tabako",
+            "gloss": {
+              "en": "cigarette",
+              "pt-BR": "cigarro",
+              "es": "cigarrillo"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "すっては",
+            "reading": "sutte wa",
+            "gloss": {
+              "en": "smoke (て form + は)",
+              "pt-BR": "fumar (forma て + は)",
+              "es": "fumar (forma て + は)"
+            }
+          },
+          {
+            "surface": "いけません",
+            "reading": "ikemasen",
+            "gloss": {
+              "en": "is not allowed",
+              "pt-BR": "não pode",
+              "es": "no se puede"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You must not smoke here.",
+          "pt-BR": "Não pode fumar aqui.",
+          "es": "No se puede fumar aquí."
+        }
+      },
+      {
+        "sentence": "としょかん で たべては いけません。",
+        "audio": "te_wa_ikemasen_2",
+        "tokens": [
+          {
+            "surface": "としょかん",
+            "reading": "toshokan",
+            "gloss": {
+              "en": "library",
+              "pt-BR": "biblioteca",
+              "es": "biblioteca"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the place of the action",
+              "pt-BR": "marca o lugar da ação",
+              "es": "marca el lugar de la acción"
+            }
+          },
+          {
+            "surface": "たべては",
+            "reading": "tabete wa",
+            "gloss": {
+              "en": "eat (て form + は)",
+              "pt-BR": "comer (forma て + は)",
+              "es": "comer (forma て + は)"
+            }
+          },
+          {
+            "surface": "いけません",
+            "reading": "ikemasen",
+            "gloss": {
+              "en": "is not allowed",
+              "pt-BR": "não pode",
+              "es": "no se puede"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You must not eat in the library.",
+          "pt-BR": "Não pode comer na biblioteca.",
+          "es": "No se puede comer en la biblioteca."
+        }
+      },
+      {
+        "sentence": "この みず を のんでは いけません。",
+        "audio": "te_wa_ikemasen_3",
+        "tokens": [
+          {
+            "surface": "この",
+            "reading": "kono",
+            "gloss": {
+              "en": "this",
+              "pt-BR": "esta",
+              "es": "esta"
+            }
+          },
+          {
+            "surface": "みず",
+            "reading": "mizu",
+            "gloss": {
+              "en": "water",
+              "pt-BR": "água",
+              "es": "agua"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "のんでは",
+            "reading": "nonde wa",
+            "gloss": {
+              "en": "drink (て form + は)",
+              "pt-BR": "beber (forma て + は)",
+              "es": "beber (forma て + は)"
+            }
+          },
+          {
+            "surface": "いけません",
+            "reading": "ikemasen",
+            "gloss": {
+              "en": "is not allowed",
+              "pt-BR": "não pode",
+              "es": "no se puede"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You must not drink this water.",
+          "pt-BR": "Não pode beber esta água.",
+          "es": "No se puede beber esta agua."
+        }
+      },
+      {
+        "sentence": "せんせい の へや に はいっては いけません。",
+        "audio": "te_wa_ikemasen_4",
+        "tokens": [
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "へや",
+            "reading": "heya",
+            "gloss": {
+              "en": "room",
+              "pt-BR": "sala",
+              "es": "sala"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "はいっては",
+            "reading": "haitte wa",
+            "gloss": {
+              "en": "enter (て form + は)",
+              "pt-BR": "entrar (forma て + は)",
+              "es": "entrar (forma て + は)"
+            }
+          },
+          {
+            "surface": "いけません",
+            "reading": "ikemasen",
+            "gloss": {
+              "en": "is not allowed",
+              "pt-BR": "não pode",
+              "es": "no se puede"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You must not go into the teacher's room.",
+          "pt-BR": "Não pode entrar na sala do professor.",
+          "es": "No se puede entrar en la sala del profesor."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:drill_1",
+        "prompt": {
+          "en": "Complete: you must not smoke here.",
+          "pt-BR": "Complete: não pode fumar aqui.",
+          "es": "Completa: no se puede fumar aquí."
+        },
+        "sentence": "ここ で たばこ を すって＿いけません。",
+        "options": [
+          "は",
+          "も",
+          "を"
+        ],
+        "answer": "は",
+        "why": {
+          "en": "The て form plus は plus いけません forbids it.",
+          "pt-BR": "A forma て mais は mais いけません proíbe.",
+          "es": "La forma て más は más いけません lo prohíbe."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:drill_2",
+        "prompt": {
+          "en": "Complete: you must not eat in the library.",
+          "pt-BR": "Complete: não pode comer na biblioteca.",
+          "es": "Completa: no se puede comer en la biblioteca."
+        },
+        "sentence": "としょかん で たべては ＿。",
+        "options": [
+          "いけません",
+          "いいです",
+          "ください"
+        ],
+        "answer": "いけません",
+        "why": {
+          "en": "いけません means it is not allowed.",
+          "pt-BR": "いけません quer dizer que não é permitido.",
+          "es": "いけません quiere decir que no está permitido."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:drill_3",
+        "prompt": {
+          "en": "Complete: you must not drink this water.",
+          "pt-BR": "Complete: não pode beber esta água.",
+          "es": "Completa: no se puede beber esta agua."
+        },
+        "sentence": "この みず を のん＿は いけません。",
+        "options": [
+          "で",
+          "て",
+          "だ"
+        ],
+        "answer": "で",
+        "why": {
+          "en": "のむ becomes のんで: verbs ending in む take で, not て.",
+          "pt-BR": "のむ vira のんで: verbos terminados em む levam で, não て.",
+          "es": "のむ pasa a のんで: los verbos en む llevan で, no て."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "としょかん で たべては いけません。",
+        "options": [
+          {
+            "en": "You may eat in the library.",
+            "pt-BR": "Pode comer na biblioteca.",
+            "es": "Puedes comer en la biblioteca."
+          },
+          {
+            "en": "I ate in the library.",
+            "pt-BR": "Eu comi na biblioteca.",
+            "es": "Comí en la biblioteca."
+          },
+          {
+            "en": "You must not eat in the library.",
+            "pt-BR": "Não pode comer na biblioteca.",
+            "es": "No se puede comer en la biblioteca."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "You must not eat in the library.",
+          "pt-BR": "Não pode comer na biblioteca.",
+          "es": "No se puede comer en la biblioteca."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "せんせい の へや に はいっては いけません。",
+        "options": [
+          {
+            "en": "You must not go into the teacher's room.",
+            "pt-BR": "Não pode entrar na sala do professor.",
+            "es": "No se puede entrar en la sala del profesor."
+          },
+          {
+            "en": "Please come into the teacher's room.",
+            "pt-BR": "Por favor, entre na sala do professor.",
+            "es": "Por favor, entra en la sala del profesor."
+          },
+          {
+            "en": "The teacher is in the room.",
+            "pt-BR": "O professor está na sala.",
+            "es": "El profesor está en la sala."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "You must not go into the teacher's room.",
+          "pt-BR": "Não pode entrar na sala do professor.",
+          "es": "No se puede entrar en la sala del profesor."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:build_1",
+        "prompt": {
+          "en": "Build the sentence: You must not smoke here.",
+          "pt-BR": "Monte a frase: Não pode fumar aqui.",
+          "es": "Arma la frase: No se puede fumar aquí."
+        },
+        "blocks": [
+          "ここ",
+          "で",
+          "たばこ",
+          "を",
+          "すっては",
+          "いけません"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "で marks the place where the rule applies.",
+          "pt-BR": "で marca o lugar onde vale a regra.",
+          "es": "で marca el lugar donde vale la regla."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_wa_ikemasen:build_2",
+        "prompt": {
+          "en": "Build the sentence: You must not drink this water.",
+          "pt-BR": "Monte a frase: Não pode beber esta água.",
+          "es": "Arma la frase: No se puede beber esta agua."
+        },
+        "blocks": [
+          "この",
+          "みず",
+          "を",
+          "のんでは",
+          "いけません"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "を marks what you drink.",
+          "pt-BR": "を marca o que você bebe.",
+          "es": "を marca lo que bebes."
+        }
+      }
+    ]
+  }
+}

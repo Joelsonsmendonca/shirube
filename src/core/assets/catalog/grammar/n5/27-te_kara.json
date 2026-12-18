@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:te_kara",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 27,
+    "titles": {
+      "en": "〜てから: after doing it",
+      "pt-BR": "〜てから: depois de fazer",
+      "es": "〜てから: después de hacerlo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the first verb in its て form and add から: after doing A, do B.",
+          "pt-BR": "Coloque o primeiro verbo na forma て e acrescente から: depois de fazer A, faça B.",
+          "es": "Pon el primer verbo en forma て y añade から: después de hacer A, haz B."
+        },
+        "pattern": "Vて + から"
+      },
+      {
+        "body": {
+          "en": "The order is strict: the action before てから always happens first.",
+          "pt-BR": "A ordem é fixa: a ação antes de てから sempre acontece primeiro.",
+          "es": "El orden es fijo: la acción antes de てから siempre ocurre primero."
+        },
+        "pattern": "たべてから ねます"
+      },
+      {
+        "body": {
+          "en": "The tense goes on the last verb, so ～てから works for past and future.",
+          "pt-BR": "O tempo verbal vai no último verbo, então ～てから serve para passado e futuro.",
+          "es": "El tiempo va en el último verbo, así que ～てから sirve para pasado y futuro."
+        },
+        "pattern": "かえってから みました"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "て を あらってから ごはん を たべます。",
+        "audio": "te_kara_1",
+        "tokens": [
+          {
+            "surface": "て",
+            "reading": "te",
+            "gloss": {
+              "en": "hand",
+              "pt-BR": "mão",
+              "es": "mano"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あらってから",
+            "reading": "aratte kara",
+            "gloss": {
+              "en": "after washing",
+              "pt-BR": "depois de lavar",
+              "es": "después de lavar"
+            }
+          },
+          {
+            "surface": "ごはん",
+            "reading": "gohan",
+            "gloss": {
+              "en": "meal",
+              "pt-BR": "refeição",
+              "es": "comida"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "たべます",
+            "reading": "tabemasu",
+            "gloss": {
+              "en": "eat",
+              "pt-BR": "como",
+              "es": "como"
+            }
+          }
+        ],
+        "translations": {
+          "en": "After washing my hands, I eat.",
+          "pt-BR": "Depois de lavar as mãos, eu como.",
+          "es": "Después de lavarme las manos, como."
+        }
+      },
+      {
+        "sentence": "しゅくだい を してから あそびます。",
+        "audio": "te_kara_2",
+        "tokens": [
+          {
+            "surface": "しゅくだい",
+            "reading": "shukudai",
+            "gloss": {
+              "en": "homework",
+              "pt-BR": "lição de casa",
+              "es": "tarea"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "してから",
+            "reading": "shite kara",
+            "gloss": {
+              "en": "after doing",
+              "pt-BR": "depois de fazer",
+              "es": "después de hacer"
+            }
+          },
+          {
+            "surface": "あそびます",
+            "reading": "asobimasu",
+            "gloss": {
+              "en": "play",
+              "pt-BR": "brinco",
+              "es": "juego"
+            }
+          }
+        ],
+        "translations": {
+          "en": "After doing my homework, I play.",
+          "pt-BR": "Depois de fazer a lição de casa, eu brinco.",
+          "es": "Después de hacer la tarea, juego."
+        }
+      },
+      {
+        "sentence": "うち に かえってから テレビ を みました。",
+        "audio": "te_kara_3",
+        "tokens": [
+          {
+            "surface": "うち",
+            "reading": "uchi",
+            "gloss": {
+              "en": "home",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "かえってから",
+            "reading": "kaette kara",
+            "gloss": {
+              "en": "after going back",
+              "pt-BR": "depois de voltar",
+              "es": "después de volver"
+            }
+          },
+          {
+            "surface": "テレビ",
+            "reading": "terebi",
+            "gloss": {
+              "en": "TV",
+              "pt-BR": "TV",
+              "es": "tele"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "みました",
+            "reading": "mimashita",
+            "gloss": {
+              "en": "watched",
+              "pt-BR": "vi",
+              "es": "vi"
+            }
+          }
+        ],
+        "translations": {
+          "en": "After going home, I watched TV.",
+          "pt-BR": "Depois de voltar para casa, eu vi TV.",
+          "es": "Después de volver a casa, vi la tele."
+        }
+      },
+      {
+        "sentence": "シャワー を あびてから ねます。",
+        "audio": "te_kara_4",
+        "tokens": [
+          {
+            "surface": "シャワー",
+            "reading": "shawaa",
+            "gloss": {
+              "en": "shower",
+              "pt-BR": "chuveiro",
+              "es": "ducha"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あびてから",
+            "reading": "abite kara",
+            "gloss": {
+              "en": "after taking",
+              "pt-BR": "depois de tomar",
+              "es": "después de darme"
+            }
+          },
+          {
+            "surface": "ねます",
+            "reading": "nemasu",
+            "gloss": {
+              "en": "go to bed",
+              "pt-BR": "durmo",
+              "es": "me acuesto"
+            }
+          }
+        ],
+        "translations": {
+          "en": "After taking a shower, I go to bed.",
+          "pt-BR": "Depois de tomar banho, eu vou dormir.",
+          "es": "Después de ducharme, me acuesto."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_kara:drill_1",
+        "prompt": {
+          "en": "Complete: after doing my homework, I play.",
+          "pt-BR": "Complete: depois de fazer a lição de casa, eu brinco.",
+          "es": "Completa: después de hacer la tarea, juego."
+        },
+        "sentence": "しゅくだい を して＿ あそびます。",
+        "options": [
+          "から",
+          "まで",
+          "より"
+        ],
+        "answer": "から",
+        "why": {
+          "en": "てから means after doing it.",
+          "pt-BR": "てから quer dizer depois de fazer.",
+          "es": "てから quiere decir después de hacerlo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_kara:drill_2",
+        "prompt": {
+          "en": "Complete: after washing my hands, I eat.",
+          "pt-BR": "Complete: depois de lavar as mãos, eu como.",
+          "es": "Completa: después de lavarme las manos, como."
+        },
+        "sentence": "て を あら＿から ごはん を たべます。",
+        "options": [
+          "って",
+          "いて",
+          "んで"
+        ],
+        "answer": "って",
+        "why": {
+          "en": "あらう becomes あらって.",
+          "pt-BR": "あらう vira あらって.",
+          "es": "あらう pasa a あらって."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_kara:drill_3",
+        "prompt": {
+          "en": "Complete: after taking a shower, I go to bed.",
+          "pt-BR": "Complete: depois de tomar banho, vou dormir.",
+          "es": "Completa: después de ducharme, me acuesto."
+        },
+        "sentence": "シャワー を あび＿から ねます。",
+        "options": [
+          "て",
+          "た",
+          "ない"
+        ],
+        "answer": "て",
+        "why": {
+          "en": "から follows the て form, not the た form.",
+          "pt-BR": "から vem depois da forma て, não da forma た.",
+          "es": "から va después de la forma て, no de la forma た."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_kara:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "うち に かえってから テレビ を みました。",
+        "options": [
+          {
+            "en": "After going home, I watched TV.",
+            "pt-BR": "Depois de voltar para casa, eu vi TV.",
+            "es": "Después de volver a casa, vi la tele."
+          },
+          {
+            "en": "I watched TV before going home.",
+            "pt-BR": "Eu vi TV antes de voltar para casa.",
+            "es": "Vi la tele antes de volver a casa."
+          },
+          {
+            "en": "I go home because I watch TV.",
+            "pt-BR": "Eu volto para casa porque vejo TV.",
+            "es": "Vuelvo a casa porque veo la tele."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "After going home, I watched TV.",
+          "pt-BR": "Depois de voltar para casa, eu vi TV.",
+          "es": "Después de volver a casa, vi la tele."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_kara:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "しゅくだい を してから あそびます。",
+        "options": [
+          {
+            "en": "I do my homework after playing.",
+            "pt-BR": "Faço a lição de casa depois de brincar.",
+            "es": "Hago la tarea después de jugar."
+          },
+          {
+            "en": "After doing my homework, I play.",
+            "pt-BR": "Depois de fazer a lição de casa, eu brinco.",
+            "es": "Después de hacer la tarea, juego."
+          },
+          {
+            "en": "I don't play.",
+            "pt-BR": "Eu não brinco.",
+            "es": "No juego."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "After doing my homework, I play.",
+          "pt-BR": "Depois de fazer a lição de casa, eu brinco.",
+          "es": "Después de hacer la tarea, juego."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_kara:build_1",
+        "prompt": {
+          "en": "Build the sentence: After washing my hands, I eat.",
+          "pt-BR": "Monte a frase: Depois de lavar as mãos, eu como.",
+          "es": "Arma la frase: Después de lavarme las manos, como."
+        },
+        "blocks": [
+          "て",
+          "を",
+          "あらってから",
+          "ごはん",
+          "を",
+          "たべます"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "The first action takes the て form plus から.",
+          "pt-BR": "A primeira ação leva a forma て mais から.",
+          "es": "La primera acción lleva la forma て más から."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_kara:build_2",
+        "prompt": {
+          "en": "Build the sentence: After taking a shower, I go to bed.",
+          "pt-BR": "Monte a frase: Depois de tomar banho, eu vou dormir.",
+          "es": "Arma la frase: Después de ducharme, me acuesto."
+        },
+        "blocks": [
+          "シャワー",
+          "を",
+          "あびてから",
+          "ねます"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "を marks the shower you take.",
+          "pt-BR": "を marca o banho que você toma.",
+          "es": "を marca la ducha que tomas."
+        }
+      }
+    ]
+  }
+}

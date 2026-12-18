@@ -42,7 +42,12 @@
     "grammar/n5/20-adjectives_past.json",
     "grammar/n5/21-te_iru.json",
     "grammar/n5/22-nai_de_kudasai.json",
-    "grammar/n5/23-koto_ga_aru.json"
+    "grammar/n5/23-koto_ga_aru.json",
+    "grammar/n5/24-te_mo_ii.json",
+    "grammar/n5/25-te_wa_ikemasen.json",
+    "grammar/n5/26-mashou_ka.json",
+    "grammar/n5/27-te_kara.json",
+    "grammar/n5/28-mae_ni.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",

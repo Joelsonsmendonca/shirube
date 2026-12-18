@@ -77,7 +77,9 @@
   },
   {
    "name": "～ましょうか",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:mashou_ka"
+   ]
   },
   {
    "name": "～てください",
@@ -87,11 +89,15 @@
   },
   {
    "name": "～てもいいです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:te_mo_ii"
+   ]
   },
   {
    "name": "～てはいけません",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:te_wa_ikemasen"
+   ]
   },
   {
    "name": "～から",
@@ -191,11 +197,15 @@
   },
   {
    "name": "～まえに",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:mae_ni"
+   ]
   },
   {
    "name": "～てから",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:te_kara"
+   ]
   }
  ],
  "kanji": [

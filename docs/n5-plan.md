@@ -33,11 +33,11 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G1 Permission, prohibition and sequence
 
-- [ ] ～てもいいです
-- [ ] ～てはいけません
-- [ ] ～ましょうか
-- [ ] ～てから
-- [ ] ～まえに
+- [x] ～てもいいです
+- [x] ～てはいけません
+- [x] ～ましょうか
+- [x] ～てから
+- [x] ～まえに
 
 ### G2 Reasons and explanations
 
