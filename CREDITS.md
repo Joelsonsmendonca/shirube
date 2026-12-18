@@ -10,6 +10,12 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 - **License:** [Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/)
 - **Usage:** Stroke order, stroke direction, and SVG vector paths (`0..109` viewBox) for Hiragana, Katakana, and Kanji. The embedded Kana and first-grade Kanji stroke SVGs in `src/core/assets/kanjivg/` (Kanji from release `r20260714`) are KanjiVG files and remain subject to CC BY-SA 3.0.
 
+### Tanos JLPT N5 lists
+- **Source:** [Tanos JLPT resources](http://www.tanos.co.uk/jlpt/), via the copy in `tools/ref/n5.json` of [asfiowilma/jelly-jlpt](https://github.com/asfiowilma/jelly-jlpt) (MIT)
+- **Author:** Jonathan Waller
+- **License:** [Creative Commons Attribution (CC BY)](https://creativecommons.org/licenses/by/4.0/)
+- **Usage:** The N5 grammar points, kanji and vocabulary in `src/core/tool/jlpt/tanos_n5.json`, used to measure what the app teaches. Only the list of items is used; every lesson, sentence and translation in the app is written for Shirube.
+
 ### KANJIDIC2 & Curated Reading Dictionary
 - **Source:** [Electronic Dictionary Research and Development Group (EDRDG)](https://www.edrdg.org/)
 - **License:** [Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/)

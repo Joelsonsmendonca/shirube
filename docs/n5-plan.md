@@ -14,7 +14,7 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ## Steps
 
-- [ ] **Step 0. Reference and tracker.** Ship the Tanos N5 list in the catalog, credit it in CREDITS.md, and add a core coverage report that lists what is still missing. The step ends when the report matches the counts above.
+- [x] **Step 0. Reference and tracker.** Ship the Tanos N5 list (`src/core/tool/jlpt/tanos_n5.json`), credit it in CREDITS.md, and add a coverage report (`dart run tool/n5_coverage.dart` in `src/core`) plus a test whose ceilings only go down. The step ends when the report matches the counts above.
 - [ ] **Steps 1 to 6. Grammar, batches G1 to G6.** Each lesson follows the current lesson schema: steps, at least four examples with audio, exercises with a `why`, three locales. Lessons only use kana already taught and words the app has.
 - [ ] **Step 7. Kanji.** The missing kanji with KanjiVG strokes, readings, mnemonics in three locales and audio.
 - [ ] **Steps 8 to 19. Vocabulary in themed batches of about 50 words.** Every word gets its own example sentence (no reuse of lesson sentences), three translations and audio. Words that only live in the story glossary become study words.
