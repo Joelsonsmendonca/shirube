@@ -9,6 +9,6 @@ void main() {
       () async {
     final content = await loadStudyContent(rootBundle);
     expect(content.words, hasLength(195));
-    expect(content.lessons, hasLength(43));
+    expect(content.lessons, hasLength(45));
   });
 }

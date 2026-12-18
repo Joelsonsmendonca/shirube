@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:mada_te_imasen",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 45,
+    "titles": {
+      "en": "まだ〜ていません: not yet",
+      "pt-BR": "まだ〜ていません: ainda não",
+      "es": "まだ〜ていません: todavía no"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "まだ with ～ていません says not yet: まだ たべていません, I have not eaten yet.",
+          "pt-BR": "まだ com ～ていません diz ainda não: まだ たべていません, ainda não comi.",
+          "es": "まだ con ～ていません dice todavía no: まだ たべていません, todavía no he comido."
+        },
+        "pattern": "まだ + Vて + いません"
+      },
+      {
+        "body": {
+          "en": "To もう ～ましたか (did you already?) answer はい、もう ～ました or いいえ、まだ です.",
+          "pt-BR": "Para もう ～ましたか (já fez?) responda はい、もう ～ました ou いいえ、まだ です.",
+          "es": "A もう ～ましたか (¿ya lo hiciste?) responde はい、もう ～ました o いいえ、まだ です."
+        },
+        "pattern": "もう たべましたか → いいえ、まだ です"
+      },
+      {
+        "body": {
+          "en": "Do not use ませんでした here: it means you did not do it then, not that it is still pending.",
+          "pt-BR": "Não use ませんでした aqui: isso quer dizer que não fez naquela vez, não que ainda está pendente.",
+          "es": "No uses ませんでした aquí: significa que no lo hiciste entonces, no que sigue pendiente."
+        },
+        "pattern": "まだ 〜ていません ≠ 〜ませんでした"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "まだ ひるごはん を たべていません。",
+        "audio": "mada_te_imasen_1",
+        "tokens": [
+          {
+            "surface": "まだ",
+            "reading": "mada",
+            "gloss": {
+              "en": "not yet / still",
+              "pt-BR": "ainda",
+              "es": "todavía"
+            }
+          },
+          {
+            "surface": "ひるごはん",
+            "reading": "hirugohan",
+            "gloss": {
+              "en": "lunch",
+              "pt-BR": "almoço",
+              "es": "almuerzo"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "たべていません",
+            "reading": "tabeteimasen",
+            "gloss": {
+              "en": "have not eaten",
+              "pt-BR": "não comi",
+              "es": "no he comido"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I haven't eaten lunch yet.",
+          "pt-BR": "Ainda não almocei.",
+          "es": "Todavía no he almorzado."
+        }
+      },
+      {
+        "sentence": "もう しゅくだい を しました か。",
+        "audio": "mada_te_imasen_2",
+        "tokens": [
+          {
+            "surface": "もう",
+            "reading": "mou",
+            "gloss": {
+              "en": "already",
+              "pt-BR": "já",
+              "es": "ya"
+            }
+          },
+          {
+            "surface": "しゅくだい",
+            "reading": "shukudai",
+            "gloss": {
+              "en": "homework",
+              "pt-BR": "lição de casa",
+              "es": "tarea"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "しました",
+            "reading": "shimashita",
+            "gloss": {
+              "en": "did",
+              "pt-BR": "fez",
+              "es": "hiciste"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Have you already done your homework?",
+          "pt-BR": "Você já fez a lição de casa?",
+          "es": "¿Ya hiciste la tarea?"
+        }
+      },
+      {
+        "sentence": "いいえ、 まだ です。",
+        "audio": "mada_te_imasen_3",
+        "tokens": [
+          {
+            "surface": "いいえ",
+            "reading": "iie",
+            "gloss": {
+              "en": "no",
+              "pt-BR": "não",
+              "es": "no"
+            }
+          },
+          {
+            "surface": "まだ",
+            "reading": "mada",
+            "gloss": {
+              "en": "not yet / still",
+              "pt-BR": "ainda",
+              "es": "todavía"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "No, not yet.",
+          "pt-BR": "Não, ainda não.",
+          "es": "No, todavía no."
+        }
+      },
+      {
+        "sentence": "ともだち は まだ きていません。",
+        "audio": "mada_te_imasen_4",
+        "tokens": [
+          {
+            "surface": "ともだち",
+            "reading": "tomodachi",
+            "gloss": {
+              "en": "friend",
+              "pt-BR": "amigo",
+              "es": "amigo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "まだ",
+            "reading": "mada",
+            "gloss": {
+              "en": "not yet / still",
+              "pt-BR": "ainda",
+              "es": "todavía"
+            }
+          },
+          {
+            "surface": "きていません",
+            "reading": "kiteimasen",
+            "gloss": {
+              "en": "has not come",
+              "pt-BR": "não chegou",
+              "es": "no ha llegado"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My friend hasn't come yet.",
+          "pt-BR": "Meu amigo ainda não chegou.",
+          "es": "Mi amigo todavía no ha llegado."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mada_te_imasen:drill_1",
+        "prompt": {
+          "en": "Complete: I haven't eaten lunch yet.",
+          "pt-BR": "Complete: ainda não almocei.",
+          "es": "Completa: todavía no he almorzado."
+        },
+        "sentence": "まだ ひるごはん を たべて＿。",
+        "options": [
+          "いません",
+          "いました",
+          "います"
+        ],
+        "answer": "いません",
+        "why": {
+          "en": "まだ with ～ていません means not yet.",
+          "pt-BR": "まだ com ～ていません quer dizer ainda não.",
+          "es": "まだ con ～ていません quiere decir todavía no."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mada_te_imasen:drill_2",
+        "prompt": {
+          "en": "Complete the answer: no, not yet.",
+          "pt-BR": "Complete a resposta: não, ainda não.",
+          "es": "Completa la respuesta: no, todavía no."
+        },
+        "sentence": "もう しゅくだい を しました か。 いいえ、＿ です。",
+        "options": [
+          "まだ",
+          "もう",
+          "いつも"
+        ],
+        "answer": "まだ",
+        "why": {
+          "en": "いいえ、まだ です answers not yet.",
+          "pt-BR": "いいえ、まだ です responde ainda não.",
+          "es": "いいえ、まだ です responde todavía no."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mada_te_imasen:drill_3",
+        "prompt": {
+          "en": "Complete: my friend hasn't come yet.",
+          "pt-BR": "Complete: meu amigo ainda não chegou.",
+          "es": "Completa: mi amigo todavía no ha llegado."
+        },
+        "sentence": "ともだち は ＿ きていません。",
+        "options": [
+          "まだ",
+          "もう",
+          "よく"
+        ],
+        "answer": "まだ",
+        "why": {
+          "en": "まだ goes with ～ていません for not yet.",
+          "pt-BR": "まだ acompanha ～ていません para ainda não.",
+          "es": "まだ acompaña a ～ていません para todavía no."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mada_te_imasen:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "まだ ひるごはん を たべていません。",
+        "options": [
+          {
+            "en": "I already ate lunch.",
+            "pt-BR": "Já almocei.",
+            "es": "Ya almorcé."
+          },
+          {
+            "en": "I haven't eaten lunch yet.",
+            "pt-BR": "Ainda não almocei.",
+            "es": "Todavía no he almorzado."
+          },
+          {
+            "en": "I don't eat lunch.",
+            "pt-BR": "Eu não almoço.",
+            "es": "No almuerzo."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I haven't eaten lunch yet.",
+          "pt-BR": "Ainda não almocei.",
+          "es": "Todavía no he almorzado."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mada_te_imasen:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ともだち は まだ きていません。",
+        "options": [
+          {
+            "en": "My friend already came.",
+            "pt-BR": "Meu amigo já chegou.",
+            "es": "Mi amigo ya llegó."
+          },
+          {
+            "en": "My friend will not come.",
+            "pt-BR": "Meu amigo não vai vir.",
+            "es": "Mi amigo no vendrá."
+          },
+          {
+            "en": "My friend hasn't come yet.",
+            "pt-BR": "Meu amigo ainda não chegou.",
+            "es": "Mi amigo todavía no ha llegado."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "My friend hasn't come yet.",
+          "pt-BR": "Meu amigo ainda não chegou.",
+          "es": "Mi amigo todavía no ha llegado."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mada_te_imasen:build_1",
+        "prompt": {
+          "en": "Build the sentence: I haven't eaten lunch yet.",
+          "pt-BR": "Monte a frase: Ainda não almocei.",
+          "es": "Arma la frase: Todavía no he almorzado."
+        },
+        "blocks": [
+          "まだ",
+          "ひるごはん",
+          "を",
+          "たべていません"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "まだ comes first and ～ていません last.",
+          "pt-BR": "まだ vem primeiro e ～ていません por último.",
+          "es": "まだ va primero y ～ていません al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mada_te_imasen:build_2",
+        "prompt": {
+          "en": "Build the sentence: My friend hasn't come yet.",
+          "pt-BR": "Monte a frase: Meu amigo ainda não chegou.",
+          "es": "Arma la frase: Mi amigo todavía no ha llegado."
+        },
+        "blocks": [
+          "ともだち",
+          "は",
+          "まだ",
+          "きていません"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "は marks the topic: my friend.",
+          "pt-BR": "は marca o tópico: meu amigo.",
+          "es": "は marca el tema: mi amigo."
+        }
+      }
+    ]
+  }
+}

@@ -143,7 +143,9 @@
   },
   {
    "name": "まだ～ていません",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:mada_te_imasen"
+   ]
   },
   {
    "name": "～のほうが～より",
@@ -219,7 +221,9 @@
   },
   {
    "name": "～なくちゃいけない",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:nakucha"
+   ]
   },
   {
    "name": "でしょう",

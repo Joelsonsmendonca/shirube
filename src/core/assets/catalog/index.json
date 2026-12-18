@@ -62,7 +62,9 @@
     "grammar/n5/40-ni_iku.json",
     "grammar/n5/41-tsumori.json",
     "grammar/n5/42-tari_tari.json",
-    "grammar/n5/43-ya.json"
+    "grammar/n5/43-ya.json",
+    "grammar/n5/44-nakucha.json",
+    "grammar/n5/45-mada_te_imasen.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",

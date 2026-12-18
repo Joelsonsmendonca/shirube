@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:nakucha",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 44,
+    "titles": {
+      "en": "〜なくちゃいけない: I have to",
+      "pt-BR": "〜なくちゃいけない: preciso",
+      "es": "〜なくちゃいけない: tengo que"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say you have to do something, take the ない form, drop い and add くちゃ いけない.",
+          "pt-BR": "Para dizer que precisa fazer algo, pegue a forma ない, tire o い e acrescente くちゃ いけない.",
+          "es": "Para decir que tienes que hacer algo, toma la forma ない, quita la い y añade くちゃ いけない."
+        },
+        "pattern": "Vない − い + くちゃ いけない"
+      },
+      {
+        "body": {
+          "en": "This is casual speech for friends and family; the polite version is なければ いけません.",
+          "pt-BR": "Isso é fala informal para amigos e família; a versão educada é なければ いけません.",
+          "es": "Es habla informal para amigos y familia; la versión educada es なければ いけません."
+        },
+        "pattern": "のまなければ いけません"
+      },
+      {
+        "body": {
+          "en": "In everyday talk the end is often dropped: もう かえらなくちゃ means I have to go home now.",
+          "pt-BR": "Na conversa do dia a dia o final costuma sumir: もう かえらなくちゃ quer dizer preciso ir para casa agora.",
+          "es": "En la charla diaria el final suele caer: もう かえらなくちゃ quiere decir tengo que irme a casa ya."
+        },
+        "pattern": "もう かえらなくちゃ"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "あした は はやく おきなくちゃ いけない。",
+        "audio": "nakucha_1",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "はやく",
+            "reading": "hayaku",
+            "gloss": {
+              "en": "early",
+              "pt-BR": "cedo",
+              "es": "temprano"
+            }
+          },
+          {
+            "surface": "おきなくちゃ",
+            "reading": "okinakucha",
+            "gloss": {
+              "en": "have to get up",
+              "pt-BR": "preciso acordar",
+              "es": "tengo que levantarme"
+            }
+          },
+          {
+            "surface": "いけない",
+            "reading": "ikenai",
+            "gloss": {
+              "en": "(or it is not okay)",
+              "pt-BR": "(senão não dá)",
+              "es": "(si no, no está bien)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have to get up early tomorrow.",
+          "pt-BR": "Amanhã preciso acordar cedo.",
+          "es": "Mañana tengo que levantarme temprano."
+        }
+      },
+      {
+        "sentence": "しゅくだい を しなくちゃ いけない。",
+        "audio": "nakucha_2",
+        "tokens": [
+          {
+            "surface": "しゅくだい",
+            "reading": "shukudai",
+            "gloss": {
+              "en": "homework",
+              "pt-BR": "lição de casa",
+              "es": "tarea"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "しなくちゃ",
+            "reading": "shinakucha",
+            "gloss": {
+              "en": "have to do",
+              "pt-BR": "preciso fazer",
+              "es": "tengo que hacer"
+            }
+          },
+          {
+            "surface": "いけない",
+            "reading": "ikenai",
+            "gloss": {
+              "en": "(or it is not okay)",
+              "pt-BR": "(senão não dá)",
+              "es": "(si no, no está bien)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have to do my homework.",
+          "pt-BR": "Preciso fazer a lição de casa.",
+          "es": "Tengo que hacer la tarea."
+        }
+      },
+      {
+        "sentence": "くすり を のまなければ いけません。",
+        "audio": "nakucha_3",
+        "tokens": [
+          {
+            "surface": "くすり",
+            "reading": "kusuri",
+            "gloss": {
+              "en": "medicine",
+              "pt-BR": "remédio",
+              "es": "medicina"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "のまなければ",
+            "reading": "nomanakereba",
+            "gloss": {
+              "en": "have to take",
+              "pt-BR": "preciso tomar",
+              "es": "tengo que tomar"
+            }
+          },
+          {
+            "surface": "いけません",
+            "reading": "ikemasen",
+            "gloss": {
+              "en": "(or it is not okay)",
+              "pt-BR": "(senão não dá)",
+              "es": "(si no, no está bien)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I must take my medicine.",
+          "pt-BR": "Preciso tomar o remédio.",
+          "es": "Tengo que tomar la medicina."
+        }
+      },
+      {
+        "sentence": "もう かえらなくちゃ。",
+        "audio": "nakucha_4",
+        "tokens": [
+          {
+            "surface": "もう",
+            "reading": "mou",
+            "gloss": {
+              "en": "now (already)",
+              "pt-BR": "já",
+              "es": "ya"
+            }
+          },
+          {
+            "surface": "かえらなくちゃ",
+            "reading": "kaeranakucha",
+            "gloss": {
+              "en": "have to go home",
+              "pt-BR": "preciso ir para casa",
+              "es": "tengo que irme a casa"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have to go home now.",
+          "pt-BR": "Preciso ir para casa agora.",
+          "es": "Tengo que irme a casa ya."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nakucha:drill_1",
+        "prompt": {
+          "en": "Complete: I have to get up early tomorrow.",
+          "pt-BR": "Complete: amanhã preciso acordar cedo.",
+          "es": "Completa: mañana tengo que levantarme temprano."
+        },
+        "sentence": "あした は はやく おき＿ いけない。",
+        "options": [
+          "なくちゃ",
+          "ないで",
+          "たり"
+        ],
+        "answer": "なくちゃ",
+        "why": {
+          "en": "なくちゃ いけない means you have to.",
+          "pt-BR": "なくちゃ いけない quer dizer que precisa.",
+          "es": "なくちゃ いけない quiere decir que tienes que."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nakucha:drill_2",
+        "prompt": {
+          "en": "Complete: I have to do my homework.",
+          "pt-BR": "Complete: preciso fazer a lição de casa.",
+          "es": "Completa: tengo que hacer la tarea."
+        },
+        "sentence": "しゅくだい を し＿ いけない。",
+        "options": [
+          "なくちゃ",
+          "ても",
+          "たら"
+        ],
+        "answer": "なくちゃ",
+        "why": {
+          "en": "しない becomes しなくちゃ: I have to do it.",
+          "pt-BR": "しない vira しなくちゃ: preciso fazer.",
+          "es": "しない pasa a しなくちゃ: tengo que hacerlo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:nakucha:drill_3",
+        "prompt": {
+          "en": "Complete politely: I must take my medicine.",
+          "pt-BR": "Complete com educação: preciso tomar o remédio.",
+          "es": "Completa con educación: tengo que tomar la medicina."
+        },
+        "sentence": "くすり を のまなければ ＿。",
+        "options": [
+          "いけません",
+          "いいです",
+          "ください"
+        ],
+        "answer": "いけません",
+        "why": {
+          "en": "なければ いけません is the polite way to say you must.",
+          "pt-BR": "なければ いけません é a forma educada de dizer que precisa.",
+          "es": "なければ いけません es la forma educada de decir que tienes que."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:nakucha:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "しゅくだい を しなくちゃ いけない。",
+        "options": [
+          {
+            "en": "I don't have to do my homework.",
+            "pt-BR": "Não preciso fazer a lição de casa.",
+            "es": "No tengo que hacer la tarea."
+          },
+          {
+            "en": "I did my homework.",
+            "pt-BR": "Fiz a lição de casa.",
+            "es": "Hice la tarea."
+          },
+          {
+            "en": "I have to do my homework.",
+            "pt-BR": "Preciso fazer a lição de casa.",
+            "es": "Tengo que hacer la tarea."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I have to do my homework.",
+          "pt-BR": "Preciso fazer a lição de casa.",
+          "es": "Tengo que hacer la tarea."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:nakucha:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "もう かえらなくちゃ。",
+        "options": [
+          {
+            "en": "I have to go home now.",
+            "pt-BR": "Preciso ir para casa agora.",
+            "es": "Tengo que irme a casa ya."
+          },
+          {
+            "en": "I don't want to go home.",
+            "pt-BR": "Não quero ir para casa.",
+            "es": "No quiero irme a casa."
+          },
+          {
+            "en": "Shall we go home?",
+            "pt-BR": "Vamos para casa?",
+            "es": "¿Nos vamos a casa?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "I have to go home now.",
+          "pt-BR": "Preciso ir para casa agora.",
+          "es": "Tengo que irme a casa ya."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:nakucha:build_1",
+        "prompt": {
+          "en": "Build the sentence: I have to get up early tomorrow.",
+          "pt-BR": "Monte a frase: Amanhã preciso acordar cedo.",
+          "es": "Arma la frase: Mañana tengo que levantarme temprano."
+        },
+        "blocks": [
+          "あした",
+          "は",
+          "はやく",
+          "おきなくちゃ",
+          "いけない"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "はやく comes before the verb.",
+          "pt-BR": "はやく vem antes do verbo.",
+          "es": "はやく va antes del verbo."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:nakucha:build_2",
+        "prompt": {
+          "en": "Build the sentence: I must take my medicine.",
+          "pt-BR": "Monte a frase: Preciso tomar o remédio.",
+          "es": "Arma la frase: Tengo que tomar la medicina."
+        },
+        "blocks": [
+          "くすり",
+          "を",
+          "のまなければ",
+          "いけません"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "を marks the medicine you must take.",
+          "pt-BR": "を marca o remédio que precisa tomar.",
+          "es": "を marca la medicina que tienes que tomar."
+        }
+      }
+    ]
+  }
+}

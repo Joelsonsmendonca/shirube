@@ -8,14 +8,14 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 | List | Tanos N5 | Taught today | To add |
 |---|---|---|---|
-| Grammar | 40 | 17 | 23 |
+| Grammar | 40 | 17 (all 40 after steps 1 to 6) | 23 |
 | Kanji | 79 | 49 | 30 |
 | Vocabulary | 767 | 159 as study words | 545 new + 63 that only exist in the story glossary |
 
 ## Steps
 
 - [x] **Step 0. Reference and tracker.** Ship the Tanos N5 list (`src/core/tool/jlpt/tanos_n5.json`), credit it in CREDITS.md, and add a coverage report (`dart run tool/n5_coverage.dart` in `src/core`) plus a test whose ceilings only go down. The step ends when the report matches the counts above.
-- [ ] **Steps 1 to 6. Grammar, batches G1 to G6.** Each lesson follows the current lesson schema: steps, at least four examples with audio, exercises with a `why`, three locales. Lessons only use kana already taught and words the app has.
+- [x] **Steps 1 to 6. Grammar, batches G1 to G6.** Each lesson follows the current lesson schema: steps, at least four examples with audio, exercises with a `why`, three locales. Lessons only use kana already taught and words the app has.
 - [ ] **Step 7. Kanji.** The missing kanji with KanjiVG strokes, readings, mnemonics in three locales and audio.
 - [ ] **Steps 8 to 19. Vocabulary in themed batches of about 50 words.** Every word gets its own example sentence (no reuse of lesson sentences), three translations and audio. Words that only live in the story glossary become study words.
 - [ ] **Step 20. Closing check.** Coverage report at 100%, audio library rebuilt, APK size measured, every test green; the coverage test then becomes blocking so the list cannot regress.
@@ -69,8 +69,8 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G6 Obligation and not yet
 
-- [ ] ～なくちゃいけない
-- [ ] まだ～ていません
+- [x] ～なくちゃいけない
+- [x] まだ～ていません
 
 ## Kanji to add (30)
 
