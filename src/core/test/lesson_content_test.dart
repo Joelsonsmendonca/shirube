@@ -14,7 +14,7 @@ void main() {
   ];
 
   test('grammar lessons are 3 to 5 screens and 6 to 8 exercises', () {
-    expect(content.lessons, hasLength(39));
+    expect(content.lessons, hasLength(43));
     for (final lesson in content.lessons) {
       expect(lesson.steps.length, inInclusiveRange(3, 5), reason: lesson.id);
       expect(lesson.exercises.length, inInclusiveRange(6, 8),

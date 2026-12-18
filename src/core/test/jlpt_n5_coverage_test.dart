@@ -5,7 +5,7 @@ import 'support/content.dart';
 
 /// Ceilings only go down: each batch that teaches more of N5 lowers them, so
 /// nothing already covered can silently drop out of the catalog.
-const int _grammarGaps = 6;
+const int _grammarGaps = 2;
 const int _kanjiGaps = 30;
 const int _vocabGaps = 608;
 

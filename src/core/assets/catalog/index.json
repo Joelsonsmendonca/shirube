@@ -58,7 +58,11 @@
     "grammar/n5/36-naka_de_ichiban.json",
     "grammar/n5/37-naru.json",
     "grammar/n5/38-sugiru.json",
-    "grammar/n5/39-hou_ga_ii.json"
+    "grammar/n5/39-hou_ga_ii.json",
+    "grammar/n5/40-ni_iku.json",
+    "grammar/n5/41-tsumori.json",
+    "grammar/n5/42-tari_tari.json",
+    "grammar/n5/43-ya.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",

@@ -113,7 +113,9 @@
   },
   {
    "name": "～にいく",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:ni_iku"
+   ]
   },
   {
    "name": "ないでください",
@@ -157,7 +159,9 @@
   },
   {
    "name": "つもりです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:tsumori"
+   ]
   },
   {
    "name": "～く/ ～になる",
@@ -173,7 +177,9 @@
   },
   {
    "name": "～たり …～たりする",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:tari_tari"
+   ]
   },
   {
    "name": "～たことがある",
@@ -183,7 +189,9 @@
   },
   {
    "name": "や",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:ya"
+   ]
   },
   {
    "name": "～んです",

@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:ya",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 43,
+    "titles": {
+      "en": "や: and, among others",
+      "pt-BR": "や: e, entre outros",
+      "es": "や: y, entre otros"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "や joins nouns like と, but it means among other things: the list is not complete.",
+          "pt-BR": "や liga substantivos como と, mas quer dizer entre outros: a lista não está completa.",
+          "es": "や une sustantivos como と, pero quiere decir entre otros: la lista no está completa."
+        },
+        "pattern": "A や B"
+      },
+      {
+        "body": {
+          "en": "と lists everything; や gives a few examples. Add など at the end to stress there is more.",
+          "pt-BR": "と lista tudo; や dá alguns exemplos. Acrescente など no fim para reforçar que há mais.",
+          "es": "と enumera todo; や da algunos ejemplos. Añade など al final para recalcar que hay más."
+        },
+        "pattern": "A や B など"
+      },
+      {
+        "body": {
+          "en": "や only joins nouns, never verbs or adjectives.",
+          "pt-BR": "や só liga substantivos, nunca verbos ou adjetivos.",
+          "es": "や solo une sustantivos, nunca verbos ni adjetivos."
+        },
+        "pattern": "パン や たまご"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "つくえ の うえ に ほん や ペン が あります。",
+        "audio": "ya_1",
+        "tokens": [
+          {
+            "surface": "つくえ",
+            "reading": "tsukue",
+            "gloss": {
+              "en": "desk",
+              "pt-BR": "mesa",
+              "es": "escritorio"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "うえ",
+            "reading": "ue",
+            "gloss": {
+              "en": "top",
+              "pt-BR": "em cima",
+              "es": "encima"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks where something is",
+              "pt-BR": "marca onde algo está",
+              "es": "marca dónde está algo"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "や",
+            "reading": "ya",
+            "gloss": {
+              "en": "and (among others)",
+              "pt-BR": "e (entre outros)",
+              "es": "y (entre otros)"
+            }
+          },
+          {
+            "surface": "ペン",
+            "reading": "pen",
+            "gloss": {
+              "en": "pen",
+              "pt-BR": "caneta",
+              "es": "bolígrafo"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "あります",
+            "reading": "arimasu",
+            "gloss": {
+              "en": "there are",
+              "pt-BR": "há",
+              "es": "hay"
+            }
+          }
+        ],
+        "translations": {
+          "en": "On the desk there are books, pens and other things.",
+          "pt-BR": "Em cima da mesa há livros, canetas e outras coisas.",
+          "es": "Sobre el escritorio hay libros, bolígrafos y otras cosas."
+        }
+      },
+      {
+        "sentence": "パン や たまご を かいました。",
+        "audio": "ya_2",
+        "tokens": [
+          {
+            "surface": "パン",
+            "reading": "pan",
+            "gloss": {
+              "en": "bread",
+              "pt-BR": "pão",
+              "es": "pan"
+            }
+          },
+          {
+            "surface": "や",
+            "reading": "ya",
+            "gloss": {
+              "en": "and (among others)",
+              "pt-BR": "e (entre outros)",
+              "es": "y (entre otros)"
+            }
+          },
+          {
+            "surface": "たまご",
+            "reading": "tamago",
+            "gloss": {
+              "en": "egg",
+              "pt-BR": "ovo",
+              "es": "huevo"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "かいました",
+            "reading": "kaimashita",
+            "gloss": {
+              "en": "bought",
+              "pt-BR": "comprei",
+              "es": "compré"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I bought bread, eggs and other things.",
+          "pt-BR": "Comprei pão, ovos e outras coisas.",
+          "es": "Compré pan, huevos y otras cosas."
+        }
+      },
+      {
+        "sentence": "やすみ に きょうと や おおさか へ いきました。",
+        "audio": "ya_3",
+        "tokens": [
+          {
+            "surface": "やすみ",
+            "reading": "yasumi",
+            "gloss": {
+              "en": "holiday",
+              "pt-BR": "folga",
+              "es": "vacaciones"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the time",
+              "pt-BR": "marca o tempo",
+              "es": "marca el tiempo"
+            }
+          },
+          {
+            "surface": "きょうと",
+            "reading": "kyouto",
+            "gloss": {
+              "en": "Kyoto",
+              "pt-BR": "Kyoto",
+              "es": "Kioto"
+            }
+          },
+          {
+            "surface": "や",
+            "reading": "ya",
+            "gloss": {
+              "en": "and (among others)",
+              "pt-BR": "e (entre outros)",
+              "es": "y (entre otros)"
+            }
+          },
+          {
+            "surface": "おおさか",
+            "reading": "oosaka",
+            "gloss": {
+              "en": "Osaka",
+              "pt-BR": "Osaka",
+              "es": "Osaka"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction",
+              "pt-BR": "marca a direção",
+              "es": "marca la dirección"
+            }
+          },
+          {
+            "surface": "いきました",
+            "reading": "ikimashita",
+            "gloss": {
+              "en": "went",
+              "pt-BR": "fui",
+              "es": "fui"
+            }
+          }
+        ],
+        "translations": {
+          "en": "On my holiday I went to Kyoto, Osaka and other places.",
+          "pt-BR": "Na folga fui a Kyoto, Osaka e outros lugares.",
+          "es": "En las vacaciones fui a Kioto, Osaka y otros lugares."
+        }
+      },
+      {
+        "sentence": "へや に テレビ や いす など が あります。",
+        "audio": "ya_4",
+        "tokens": [
+          {
+            "surface": "へや",
+            "reading": "heya",
+            "gloss": {
+              "en": "room",
+              "pt-BR": "quarto",
+              "es": "habitación"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks where something is",
+              "pt-BR": "marca onde algo está",
+              "es": "marca dónde está algo"
+            }
+          },
+          {
+            "surface": "テレビ",
+            "reading": "terebi",
+            "gloss": {
+              "en": "TV",
+              "pt-BR": "TV",
+              "es": "tele"
+            }
+          },
+          {
+            "surface": "や",
+            "reading": "ya",
+            "gloss": {
+              "en": "and (among others)",
+              "pt-BR": "e (entre outros)",
+              "es": "y (entre otros)"
+            }
+          },
+          {
+            "surface": "いす",
+            "reading": "isu",
+            "gloss": {
+              "en": "chair",
+              "pt-BR": "cadeira",
+              "es": "silla"
+            }
+          },
+          {
+            "surface": "など",
+            "reading": "nado",
+            "gloss": {
+              "en": "and so on",
+              "pt-BR": "etc.",
+              "es": "etc."
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "あります",
+            "reading": "arimasu",
+            "gloss": {
+              "en": "there are",
+              "pt-BR": "há",
+              "es": "hay"
+            }
+          }
+        ],
+        "translations": {
+          "en": "In the room there are a TV, chairs and so on.",
+          "pt-BR": "No quarto há uma TV, cadeiras etc.",
+          "es": "En la habitación hay una tele, sillas, etc."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ya:drill_1",
+        "prompt": {
+          "en": "Complete: I bought bread, eggs and other things.",
+          "pt-BR": "Complete: comprei pão, ovos e outras coisas.",
+          "es": "Completa: compré pan, huevos y otras cosas."
+        },
+        "sentence": "パン ＿ たまご を かいました。",
+        "options": [
+          "や",
+          "を",
+          "で"
+        ],
+        "answer": "や",
+        "why": {
+          "en": "や joins nouns and hints that there is more.",
+          "pt-BR": "や liga substantivos e indica que há mais.",
+          "es": "や une sustantivos e indica que hay más."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ya:drill_2",
+        "prompt": {
+          "en": "Complete: there are a TV, chairs and so on.",
+          "pt-BR": "Complete: há uma TV, cadeiras etc.",
+          "es": "Completa: hay una tele, sillas, etc."
+        },
+        "sentence": "へや に テレビ や いす ＿ が あります。",
+        "options": [
+          "など",
+          "まで",
+          "から"
+        ],
+        "answer": "など",
+        "why": {
+          "en": "など means and so on.",
+          "pt-BR": "など quer dizer etc.",
+          "es": "など quiere decir etc."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ya:drill_3",
+        "prompt": {
+          "en": "Complete with the particle that means among other things.",
+          "pt-BR": "Complete com a partícula que quer dizer entre outros.",
+          "es": "Completa con la partícula que quiere decir entre otros."
+        },
+        "sentence": "ほん ＿ ペン が あります。",
+        "options": [
+          "や",
+          "を",
+          "で"
+        ],
+        "answer": "や",
+        "why": {
+          "en": "と lists everything, や gives only some examples.",
+          "pt-BR": "と lista tudo, や dá só alguns exemplos.",
+          "es": "と enumera todo, や da solo algunos ejemplos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ya:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "つくえ の うえ に ほん や ペン が あります。",
+        "options": [
+          {
+            "en": "There is only a book on the desk.",
+            "pt-BR": "Só há um livro na mesa.",
+            "es": "Solo hay un libro en el escritorio."
+          },
+          {
+            "en": "On the desk there are books, pens and other things.",
+            "pt-BR": "Em cima da mesa há livros, canetas e outras coisas.",
+            "es": "Sobre el escritorio hay libros, bolígrafos y otras cosas."
+          },
+          {
+            "en": "I put the pen under the desk.",
+            "pt-BR": "Coloquei a caneta debaixo da mesa.",
+            "es": "Puse el bolígrafo debajo del escritorio."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "On the desk there are books, pens and other things.",
+          "pt-BR": "Em cima da mesa há livros, canetas e outras coisas.",
+          "es": "Sobre el escritorio hay libros, bolígrafos y otras cosas."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ya:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "やすみ に きょうと や おおさか へ いきました。",
+        "options": [
+          {
+            "en": "On my holiday I went to Kyoto, Osaka and other places.",
+            "pt-BR": "Na folga fui a Kyoto, Osaka e outros lugares.",
+            "es": "En las vacaciones fui a Kioto, Osaka y otros lugares."
+          },
+          {
+            "en": "I live in Kyoto and Osaka.",
+            "pt-BR": "Moro em Kyoto e Osaka.",
+            "es": "Vivo en Kioto y Osaka."
+          },
+          {
+            "en": "I want to go to Kyoto.",
+            "pt-BR": "Quero ir a Kyoto.",
+            "es": "Quiero ir a Kioto."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "On my holiday I went to Kyoto, Osaka and other places.",
+          "pt-BR": "Na folga fui a Kyoto, Osaka e outros lugares.",
+          "es": "En las vacaciones fui a Kioto, Osaka y otros lugares."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ya:build_1",
+        "prompt": {
+          "en": "Build the sentence: I bought bread, eggs and other things.",
+          "pt-BR": "Monte a frase: Comprei pão, ovos e outras coisas.",
+          "es": "Arma la frase: Compré pan, huevos y otras cosas."
+        },
+        "blocks": [
+          "パン",
+          "や",
+          "たまご",
+          "を",
+          "かいました"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "を marks what you bought.",
+          "pt-BR": "を marca o que você comprou.",
+          "es": "を marca lo que compraste."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ya:build_2",
+        "prompt": {
+          "en": "Build the sentence: In the room there are a TV, chairs and so on.",
+          "pt-BR": "Monte a frase: No quarto há uma TV, cadeiras etc.",
+          "es": "Arma la frase: En la habitación hay una tele, sillas, etc."
+        },
+        "blocks": [
+          "へや",
+          "に",
+          "テレビ",
+          "や",
+          "いす",
+          "など",
+          "が",
+          "あります"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "など closes the list before が.",
+          "pt-BR": "など fecha a lista antes de が.",
+          "es": "など cierra la lista antes de が."
+        }
+      }
+    ]
+  }
+}

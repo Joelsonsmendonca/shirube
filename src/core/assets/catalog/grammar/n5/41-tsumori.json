@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:tsumori",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 41,
+    "titles": {
+      "en": "〜つもりです: I plan to",
+      "pt-BR": "〜つもりです: pretendo",
+      "es": "〜つもりです: pienso hacerlo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "つもり means intention: dictionary form plus つもりです means I plan to do it.",
+          "pt-BR": "つもり quer dizer intenção: forma de dicionário mais つもりです quer dizer pretendo fazer.",
+          "es": "つもり quiere decir intención: forma de diccionario más つもりです quiere decir pienso hacerlo."
+        },
+        "pattern": "Vる + つもりです"
+      },
+      {
+        "body": {
+          "en": "For a plan not to do something, use the ない form: でかけない つもりです.",
+          "pt-BR": "Para planejar não fazer algo, use a forma ない: でかけない つもりです.",
+          "es": "Para planear no hacer algo, usa la forma ない: でかけない つもりです."
+        },
+        "pattern": "Vない + つもりです"
+      },
+      {
+        "body": {
+          "en": "It states a plan already decided, firmer than ～たい.",
+          "pt-BR": "Expressa um plano já decidido, mais firme que ～たい.",
+          "es": "Expresa un plan ya decidido, más firme que ～たい."
+        },
+        "pattern": "らいねん にほん へ いく つもりです"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "らいねん にほん へ いく つもり です。",
+        "audio": "tsumori_1",
+        "tokens": [
+          {
+            "surface": "らいねん",
+            "reading": "rainen",
+            "gloss": {
+              "en": "next year",
+              "pt-BR": "ano que vem",
+              "es": "el próximo año"
+            }
+          },
+          {
+            "surface": "にほん",
+            "reading": "nihon",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction",
+              "pt-BR": "marca a direção",
+              "es": "marca la dirección"
+            }
+          },
+          {
+            "surface": "いく",
+            "reading": "iku",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "ir",
+              "es": "ir"
+            }
+          },
+          {
+            "surface": "つもり",
+            "reading": "tsumori",
+            "gloss": {
+              "en": "plan",
+              "pt-BR": "plano",
+              "es": "plan"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I plan to go to Japan next year.",
+          "pt-BR": "Pretendo ir ao Japão no ano que vem.",
+          "es": "Pienso ir a Japón el próximo año."
+        }
+      },
+      {
+        "sentence": "なつやすみ に うみ で およぐ つもり です。",
+        "audio": "tsumori_2",
+        "tokens": [
+          {
+            "surface": "なつやすみ",
+            "reading": "natsuyasumi",
+            "gloss": {
+              "en": "summer vacation",
+              "pt-BR": "férias de verão",
+              "es": "vacaciones de verano"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the time",
+              "pt-BR": "marca o tempo",
+              "es": "marca el tiempo"
+            }
+          },
+          {
+            "surface": "うみ",
+            "reading": "umi",
+            "gloss": {
+              "en": "sea",
+              "pt-BR": "mar",
+              "es": "mar"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the place of the action",
+              "pt-BR": "marca o lugar da ação",
+              "es": "marca el lugar de la acción"
+            }
+          },
+          {
+            "surface": "およぐ",
+            "reading": "oyogu",
+            "gloss": {
+              "en": "swim",
+              "pt-BR": "nadar",
+              "es": "nadar"
+            }
+          },
+          {
+            "surface": "つもり",
+            "reading": "tsumori",
+            "gloss": {
+              "en": "plan",
+              "pt-BR": "plano",
+              "es": "plan"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I plan to swim in the sea during summer vacation.",
+          "pt-BR": "Pretendo nadar no mar nas férias de verão.",
+          "es": "Pienso nadar en el mar en las vacaciones de verano."
+        }
+      },
+      {
+        "sentence": "きょう は でかけない つもり です。",
+        "audio": "tsumori_3",
+        "tokens": [
+          {
+            "surface": "きょう",
+            "reading": "kyou",
+            "gloss": {
+              "en": "today",
+              "pt-BR": "hoje",
+              "es": "hoy"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "でかけない",
+            "reading": "dekakenai",
+            "gloss": {
+              "en": "not go out",
+              "pt-BR": "não sair",
+              "es": "no salir"
+            }
+          },
+          {
+            "surface": "つもり",
+            "reading": "tsumori",
+            "gloss": {
+              "en": "plan",
+              "pt-BR": "plano",
+              "es": "plan"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I don't plan to go out today.",
+          "pt-BR": "Não pretendo sair hoje.",
+          "es": "Hoy no pienso salir."
+        }
+      },
+      {
+        "sentence": "あした なに を する つもり です か。",
+        "audio": "tsumori_4",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "なに",
+            "reading": "nani",
+            "gloss": {
+              "en": "what",
+              "pt-BR": "o que",
+              "es": "qué"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "する",
+            "reading": "suru",
+            "gloss": {
+              "en": "do",
+              "pt-BR": "fazer",
+              "es": "hacer"
+            }
+          },
+          {
+            "surface": "つもり",
+            "reading": "tsumori",
+            "gloss": {
+              "en": "plan",
+              "pt-BR": "plano",
+              "es": "plan"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "What do you plan to do tomorrow?",
+          "pt-BR": "O que você pretende fazer amanhã?",
+          "es": "¿Qué piensas hacer mañana?"
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tsumori:drill_1",
+        "prompt": {
+          "en": "Complete: I plan to go to Japan next year.",
+          "pt-BR": "Complete: pretendo ir ao Japão no ano que vem.",
+          "es": "Completa: pienso ir a Japón el próximo año."
+        },
+        "sentence": "らいねん にほん へ いく ＿ です。",
+        "options": [
+          "つもり",
+          "ほう",
+          "まえ"
+        ],
+        "answer": "つもり",
+        "why": {
+          "en": "つもり means a plan or intention.",
+          "pt-BR": "つもり quer dizer plano ou intenção.",
+          "es": "つもり quiere decir plan o intención."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tsumori:drill_2",
+        "prompt": {
+          "en": "Complete: I plan to swim in the sea.",
+          "pt-BR": "Complete: pretendo nadar no mar.",
+          "es": "Completa: pienso nadar en el mar."
+        },
+        "sentence": "なつやすみ に うみ で ＿ つもり です。",
+        "options": [
+          "およぐ",
+          "およいで",
+          "およぎ"
+        ],
+        "answer": "およぐ",
+        "why": {
+          "en": "The verb stays in the dictionary form before つもり.",
+          "pt-BR": "O verbo fica na forma de dicionário antes de つもり.",
+          "es": "El verbo queda en forma de diccionario antes de つもり."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tsumori:drill_3",
+        "prompt": {
+          "en": "Complete: I don't plan to go out today.",
+          "pt-BR": "Complete: não pretendo sair hoje.",
+          "es": "Completa: hoy no pienso salir."
+        },
+        "sentence": "きょう は でかけ＿ つもり です。",
+        "options": [
+          "ない",
+          "た",
+          "て"
+        ],
+        "answer": "ない",
+        "why": {
+          "en": "The ない form plans not to do it.",
+          "pt-BR": "A forma ない planeja não fazer.",
+          "es": "La forma ない planea no hacerlo."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tsumori:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "らいねん にほん へ いく つもり です。",
+        "options": [
+          {
+            "en": "I went to Japan last year.",
+            "pt-BR": "Fui ao Japão no ano passado.",
+            "es": "Fui a Japón el año pasado."
+          },
+          {
+            "en": "I live in Japan.",
+            "pt-BR": "Moro no Japão.",
+            "es": "Vivo en Japón."
+          },
+          {
+            "en": "I plan to go to Japan next year.",
+            "pt-BR": "Pretendo ir ao Japão no ano que vem.",
+            "es": "Pienso ir a Japón el próximo año."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I plan to go to Japan next year.",
+          "pt-BR": "Pretendo ir ao Japão no ano que vem.",
+          "es": "Pienso ir a Japón el próximo año."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tsumori:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あした なに を する つもり です か。",
+        "options": [
+          {
+            "en": "What did you do yesterday?",
+            "pt-BR": "O que você fez ontem?",
+            "es": "¿Qué hiciste ayer?"
+          },
+          {
+            "en": "What do you plan to do tomorrow?",
+            "pt-BR": "O que você pretende fazer amanhã?",
+            "es": "¿Qué piensas hacer mañana?"
+          },
+          {
+            "en": "What do you want to eat tomorrow?",
+            "pt-BR": "O que você quer comer amanhã?",
+            "es": "¿Qué quieres comer mañana?"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "What do you plan to do tomorrow?",
+          "pt-BR": "O que você pretende fazer amanhã?",
+          "es": "¿Qué piensas hacer mañana?"
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tsumori:build_1",
+        "prompt": {
+          "en": "Build the sentence: I plan to swim in the sea during summer vacation.",
+          "pt-BR": "Monte a frase: Pretendo nadar no mar nas férias de verão.",
+          "es": "Arma la frase: Pienso nadar en el mar en las vacaciones de verano."
+        },
+        "blocks": [
+          "なつやすみ",
+          "に",
+          "うみ",
+          "で",
+          "およぐ",
+          "つもり",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "で marks where you will swim.",
+          "pt-BR": "で marca onde você vai nadar.",
+          "es": "で marca dónde vas a nadar."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tsumori:build_2",
+        "prompt": {
+          "en": "Build the sentence: I don't plan to go out today.",
+          "pt-BR": "Monte a frase: Não pretendo sair hoje.",
+          "es": "Arma la frase: Hoy no pienso salir."
+        },
+        "blocks": [
+          "きょう",
+          "は",
+          "でかけない",
+          "つもり",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "でかけない is the ない form before つもり.",
+          "pt-BR": "でかけない é a forma ない antes de つもり.",
+          "es": "でかけない es la forma ない antes de つもり."
+        }
+      }
+    ]
+  }
+}

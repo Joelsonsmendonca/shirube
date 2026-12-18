@@ -62,10 +62,10 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G5 Purpose, plans and lists
 
-- [ ] ～にいく (purpose)
-- [ ] つもりです
-- [ ] ～たり …～たりする
-- [ ] や
+- [x] ～にいく (purpose)
+- [x] つもりです
+- [x] ～たり …～たりする
+- [x] や
 
 ### G6 Obligation and not yet
 
