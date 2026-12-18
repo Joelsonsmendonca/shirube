@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:no_ga_suki",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 33,
+    "titles": {
+      "en": "〜のがすきです: I like doing it",
+      "pt-BR": "〜のがすきです: gosto de fazer",
+      "es": "〜のがすきです: me gusta hacerlo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To like doing something, turn the verb into a thing with の: よむ の が すき です.",
+          "pt-BR": "Para gostar de fazer algo, transforme o verbo em coisa com の: よむ の が すき です.",
+          "es": "Para decir que te gusta hacer algo, convierte el verbo en cosa con の: よむ の が すき です."
+        },
+        "pattern": "Vる + の が すきです"
+      },
+      {
+        "body": {
+          "en": "You know すき with nouns, like ねこ が すき. The の lets a whole action take the place of the noun.",
+          "pt-BR": "Você já conhece すき com substantivos, como ねこ が すき. O の deixa uma ação inteira ocupar o lugar do substantivo.",
+          "es": "Ya conoces すき con sustantivos, como ねこ が すき. El の deja que una acción entera ocupe el lugar del sustantivo."
+        },
+        "pattern": "ねこ が すき ↔ よむ の が すき"
+      },
+      {
+        "body": {
+          "en": "The opposite is きらい: はしる の が きらい です means I do not like running.",
+          "pt-BR": "O contrário é きらい: はしる の が きらい です quer dizer não gosto de correr.",
+          "es": "Lo contrario es きらい: はしる の が きらい です quiere decir no me gusta correr."
+        },
+        "pattern": "Vる + の が きらいです"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "ほん を よむ の が すき です。",
+        "audio": "no_ga_suki_1",
+        "tokens": [
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "よむ",
+            "reading": "yomu",
+            "gloss": {
+              "en": "read",
+              "pt-BR": "ler",
+              "es": "leer"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like reading books.",
+          "pt-BR": "Gosto de ler livros.",
+          "es": "Me gusta leer libros."
+        }
+      },
+      {
+        "sentence": "わたし は うた を うたう の が すき です。",
+        "audio": "no_ga_suki_2",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "うた",
+            "reading": "uta",
+            "gloss": {
+              "en": "song",
+              "pt-BR": "música",
+              "es": "canción"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "うたう",
+            "reading": "utau",
+            "gloss": {
+              "en": "sing",
+              "pt-BR": "cantar",
+              "es": "cantar"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like singing songs.",
+          "pt-BR": "Eu gosto de cantar músicas.",
+          "es": "Me gusta cantar canciones."
+        }
+      },
+      {
+        "sentence": "はしる の が きらい です。",
+        "audio": "no_ga_suki_3",
+        "tokens": [
+          {
+            "surface": "はしる",
+            "reading": "hashiru",
+            "gloss": {
+              "en": "run",
+              "pt-BR": "correr",
+              "es": "correr"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "きらい",
+            "reading": "kirai",
+            "gloss": {
+              "en": "disliked",
+              "pt-BR": "não gosto",
+              "es": "no me gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I don't like running.",
+          "pt-BR": "Não gosto de correr.",
+          "es": "No me gusta correr."
+        }
+      },
+      {
+        "sentence": "りょうり を つくる の が すき です か。",
+        "audio": "no_ga_suki_4",
+        "tokens": [
+          {
+            "surface": "りょうり",
+            "reading": "ryouri",
+            "gloss": {
+              "en": "cooking",
+              "pt-BR": "comida",
+              "es": "comida"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "つくる",
+            "reading": "tsukuru",
+            "gloss": {
+              "en": "make",
+              "pt-BR": "fazer",
+              "es": "hacer"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Do you like cooking?",
+          "pt-BR": "Você gosta de cozinhar?",
+          "es": "¿Te gusta cocinar?"
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:no_ga_suki:drill_1",
+        "prompt": {
+          "en": "Complete: I like reading books.",
+          "pt-BR": "Complete: gosto de ler livros.",
+          "es": "Completa: me gusta leer libros."
+        },
+        "sentence": "ほん を よむ ＿ が すき です。",
+        "options": [
+          "の",
+          "を",
+          "に"
+        ],
+        "answer": "の",
+        "why": {
+          "en": "の turns よむ into a thing you can like.",
+          "pt-BR": "の transforma よむ em uma coisa de que se pode gostar.",
+          "es": "の convierte よむ en una cosa que puede gustar."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:no_ga_suki:drill_2",
+        "prompt": {
+          "en": "Complete: I like singing songs.",
+          "pt-BR": "Complete: gosto de cantar músicas.",
+          "es": "Completa: me gusta cantar canciones."
+        },
+        "sentence": "うた を ＿ の が すき です。",
+        "options": [
+          "うたう",
+          "うたいます",
+          "うたって"
+        ],
+        "answer": "うたう",
+        "why": {
+          "en": "The verb before の stays in the dictionary form.",
+          "pt-BR": "O verbo antes de の fica na forma de dicionário.",
+          "es": "El verbo antes de の queda en forma de diccionario."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:no_ga_suki:drill_3",
+        "prompt": {
+          "en": "Complete: I don't like running.",
+          "pt-BR": "Complete: não gosto de correr.",
+          "es": "Completa: no me gusta correr."
+        },
+        "sentence": "はしる の が ＿ です。",
+        "options": [
+          "きらい",
+          "すき",
+          "じょうず"
+        ],
+        "answer": "きらい",
+        "why": {
+          "en": "きらい is the opposite of すき.",
+          "pt-BR": "きらい é o contrário de すき.",
+          "es": "きらい es lo contrario de すき."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:no_ga_suki:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ほん を よむ の が すき です。",
+        "options": [
+          {
+            "en": "I read books often.",
+            "pt-BR": "Leio livros com frequência.",
+            "es": "Leo libros a menudo."
+          },
+          {
+            "en": "I like reading books.",
+            "pt-BR": "Gosto de ler livros.",
+            "es": "Me gusta leer libros."
+          },
+          {
+            "en": "I like books but not reading.",
+            "pt-BR": "Gosto de livros, mas não de ler.",
+            "es": "Me gustan los libros, pero no leer."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I like reading books.",
+          "pt-BR": "Gosto de ler livros.",
+          "es": "Me gusta leer libros."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:no_ga_suki:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "りょうり を つくる の が すき です か。",
+        "options": [
+          {
+            "en": "Did you cook?",
+            "pt-BR": "Você cozinhou?",
+            "es": "¿Cocinaste?"
+          },
+          {
+            "en": "Please cook.",
+            "pt-BR": "Por favor, cozinhe.",
+            "es": "Por favor, cocina."
+          },
+          {
+            "en": "Do you like cooking?",
+            "pt-BR": "Você gosta de cozinhar?",
+            "es": "¿Te gusta cocinar?"
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Do you like cooking?",
+          "pt-BR": "Você gosta de cozinhar?",
+          "es": "¿Te gusta cocinar?"
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:no_ga_suki:build_1",
+        "prompt": {
+          "en": "Build the sentence: I like singing songs.",
+          "pt-BR": "Monte a frase: Eu gosto de cantar músicas.",
+          "es": "Arma la frase: Me gusta cantar canciones."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "うた",
+          "を",
+          "うたう",
+          "の",
+          "が",
+          "すき",
+          "です"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "は marks the topic, and が marks what is liked.",
+          "pt-BR": "は marca o tópico e が marca aquilo de que se gosta.",
+          "es": "は marca el tema y が marca lo que gusta."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:no_ga_suki:build_2",
+        "prompt": {
+          "en": "Build the sentence: I don't like running.",
+          "pt-BR": "Monte a frase: Não gosto de correr.",
+          "es": "Arma la frase: No me gusta correr."
+        },
+        "blocks": [
+          "はしる",
+          "の",
+          "が",
+          "きらい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "が marks what is disliked.",
+          "pt-BR": "が marca aquilo de que não se gosta.",
+          "es": "が marca lo que no gusta."
+        }
+      }
+    ]
+  }
+}

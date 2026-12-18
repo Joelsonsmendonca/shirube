@@ -51,7 +51,11 @@
     "grammar/n5/29-kara_reason.json",
     "grammar/n5/30-node.json",
     "grammar/n5/31-n_desu.json",
-    "grammar/n5/32-deshou.json"
+    "grammar/n5/32-deshou.json",
+    "grammar/n5/33-no_ga_suki.json",
+    "grammar/n5/34-jouzu_heta.json",
+    "grammar/n5/35-hou_ga_yori.json",
+    "grammar/n5/36-naka_de_ichiban.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",

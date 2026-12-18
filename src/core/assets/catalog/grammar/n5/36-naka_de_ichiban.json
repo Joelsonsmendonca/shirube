@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:naka_de_ichiban",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 36,
+    "titles": {
+      "en": "〜のなかで〜がいちばん: the most",
+      "pt-BR": "〜のなかで〜がいちばん: o mais",
+      "es": "〜のなかで〜がいちばん: el más"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say the most, put いちばん before the adjective: いちばん たかい is the most expensive.",
+          "pt-BR": "Para dizer o mais, coloque いちばん antes do adjetivo: いちばん たかい é o mais caro.",
+          "es": "Para decir el más, pon いちばん antes del adjetivo: いちばん たかい es el más caro."
+        },
+        "pattern": "いちばん + adjective"
+      },
+      {
+        "body": {
+          "en": "Mark the group with の なか で: within the group, A is the most.",
+          "pt-BR": "Marque o grupo com の なか で: dentro do grupo, A é o mais.",
+          "es": "Marca el grupo con の なか で: dentro del grupo, A es el más."
+        },
+        "pattern": "N の なか で A が いちばん …"
+      },
+      {
+        "body": {
+          "en": "To ask, put なに, どこ or だれ before が いちばん.",
+          "pt-BR": "Para perguntar, coloque なに, どこ ou だれ antes de が いちばん.",
+          "es": "Para preguntar, pon なに, どこ o だれ antes de が いちばん."
+        },
+        "pattern": "… で なに が いちばん すき です か"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "くだもの の なか で りんご が いちばん すき です。",
+        "audio": "naka_de_ichiban_1",
+        "tokens": [
+          {
+            "surface": "くだもの",
+            "reading": "kudamono",
+            "gloss": {
+              "en": "fruit",
+              "pt-BR": "fruta",
+              "es": "fruta"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "なか",
+            "reading": "naka",
+            "gloss": {
+              "en": "among",
+              "pt-BR": "entre",
+              "es": "entre"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the group compared",
+              "pt-BR": "marca o grupo comparado",
+              "es": "marca el grupo comparado"
+            }
+          },
+          {
+            "surface": "りんご",
+            "reading": "ringo",
+            "gloss": {
+              "en": "apple",
+              "pt-BR": "maçã",
+              "es": "manzana"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いちばん",
+            "reading": "ichiban",
+            "gloss": {
+              "en": "most",
+              "pt-BR": "mais",
+              "es": "más"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Of all fruits, I like apples best.",
+          "pt-BR": "De todas as frutas, gosto mais de maçã.",
+          "es": "De todas las frutas, la manzana es la que más me gusta."
+        }
+      },
+      {
+        "sentence": "かぞく の なか で ちち が いちばん はやく おきます。",
+        "audio": "naka_de_ichiban_2",
+        "tokens": [
+          {
+            "surface": "かぞく",
+            "reading": "kazoku",
+            "gloss": {
+              "en": "family",
+              "pt-BR": "família",
+              "es": "familia"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "なか",
+            "reading": "naka",
+            "gloss": {
+              "en": "among",
+              "pt-BR": "entre",
+              "es": "entre"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the group compared",
+              "pt-BR": "marca o grupo comparado",
+              "es": "marca el grupo comparado"
+            }
+          },
+          {
+            "surface": "ちち",
+            "reading": "chichi",
+            "gloss": {
+              "en": "my father",
+              "pt-BR": "meu pai",
+              "es": "mi padre"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いちばん",
+            "reading": "ichiban",
+            "gloss": {
+              "en": "most",
+              "pt-BR": "mais",
+              "es": "más"
+            }
+          },
+          {
+            "surface": "はやく",
+            "reading": "hayaku",
+            "gloss": {
+              "en": "early",
+              "pt-BR": "cedo",
+              "es": "temprano"
+            }
+          },
+          {
+            "surface": "おきます",
+            "reading": "okimasu",
+            "gloss": {
+              "en": "gets up",
+              "pt-BR": "acorda",
+              "es": "se levanta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "In my family, my father gets up earliest.",
+          "pt-BR": "Na minha família, meu pai é quem acorda mais cedo.",
+          "es": "En mi familia, mi padre es el que se levanta más temprano."
+        }
+      },
+      {
+        "sentence": "にほん で どこ が いちばん すき です か。",
+        "audio": "naka_de_ichiban_3",
+        "tokens": [
+          {
+            "surface": "にほん",
+            "reading": "nihon",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the group compared",
+              "pt-BR": "marca o grupo comparado",
+              "es": "marca el grupo comparado"
+            }
+          },
+          {
+            "surface": "どこ",
+            "reading": "doko",
+            "gloss": {
+              "en": "where",
+              "pt-BR": "onde",
+              "es": "dónde"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いちばん",
+            "reading": "ichiban",
+            "gloss": {
+              "en": "most",
+              "pt-BR": "mais",
+              "es": "más"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Where in Japan do you like best?",
+          "pt-BR": "De que lugar do Japão você gosta mais?",
+          "es": "¿Qué lugar de Japón te gusta más?"
+        }
+      },
+      {
+        "sentence": "いちねん で はちがつ が いちばん あつい です。",
+        "audio": "naka_de_ichiban_4",
+        "tokens": [
+          {
+            "surface": "いちねん",
+            "reading": "ichinen",
+            "gloss": {
+              "en": "one year",
+              "pt-BR": "um ano",
+              "es": "un año"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the group compared",
+              "pt-BR": "marca o grupo comparado",
+              "es": "marca el grupo comparado"
+            }
+          },
+          {
+            "surface": "はちがつ",
+            "reading": "hachigatsu",
+            "gloss": {
+              "en": "August",
+              "pt-BR": "agosto",
+              "es": "agosto"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いちばん",
+            "reading": "ichiban",
+            "gloss": {
+              "en": "most",
+              "pt-BR": "mais",
+              "es": "más"
+            }
+          },
+          {
+            "surface": "あつい",
+            "reading": "atsui",
+            "gloss": {
+              "en": "hot",
+              "pt-BR": "quente",
+              "es": "caluroso"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "August is the hottest month of the year.",
+          "pt-BR": "Agosto é o mês mais quente do ano.",
+          "es": "Agosto es el mes más caluroso del año."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naka_de_ichiban:drill_1",
+        "prompt": {
+          "en": "Complete: of all fruits, I like apples best.",
+          "pt-BR": "Complete: de todas as frutas, gosto mais de maçã.",
+          "es": "Completa: de todas las frutas, la manzana es la que más me gusta."
+        },
+        "sentence": "くだもの の なか で りんご が ＿ すき です。",
+        "options": [
+          "いちばん",
+          "より",
+          "ほう"
+        ],
+        "answer": "いちばん",
+        "why": {
+          "en": "いちばん means the most.",
+          "pt-BR": "いちばん quer dizer o mais.",
+          "es": "いちばん quiere decir el más."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naka_de_ichiban:drill_2",
+        "prompt": {
+          "en": "Complete: in my family, my father gets up earliest.",
+          "pt-BR": "Complete: na minha família, meu pai acorda mais cedo.",
+          "es": "Completa: en mi familia, mi padre se levanta más temprano."
+        },
+        "sentence": "かぞく の なか ＿ ちち が いちばん はやく おきます。",
+        "options": [
+          "で",
+          "に",
+          "を"
+        ],
+        "answer": "で",
+        "why": {
+          "en": "で marks the group being compared.",
+          "pt-BR": "で marca o grupo comparado.",
+          "es": "で marca el grupo comparado."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naka_de_ichiban:drill_3",
+        "prompt": {
+          "en": "Complete: where in Japan do you like best?",
+          "pt-BR": "Complete: de que lugar do Japão você gosta mais?",
+          "es": "Completa: ¿qué lugar de Japón te gusta más?"
+        },
+        "sentence": "にほん で ＿ が いちばん すき です か。",
+        "options": [
+          "どこ",
+          "どちら",
+          "いつ"
+        ],
+        "answer": "どこ",
+        "why": {
+          "en": "どこ asks which place; どちら is only for two options.",
+          "pt-BR": "どこ pergunta qual lugar; どちら é só para duas opções.",
+          "es": "どこ pregunta qué lugar; どちら es solo para dos opciones."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:naka_de_ichiban:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "くだもの の なか で りんご が いちばん すき です。",
+        "options": [
+          {
+            "en": "I don't like apples.",
+            "pt-BR": "Não gosto de maçã.",
+            "es": "No me gustan las manzanas."
+          },
+          {
+            "en": "Of all fruits, I like apples best.",
+            "pt-BR": "De todas as frutas, gosto mais de maçã.",
+            "es": "De todas las frutas, la manzana es la que más me gusta."
+          },
+          {
+            "en": "Apples are the biggest fruit.",
+            "pt-BR": "A maçã é a maior fruta.",
+            "es": "La manzana es la fruta más grande."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Of all fruits, I like apples best.",
+          "pt-BR": "De todas as frutas, gosto mais de maçã.",
+          "es": "De todas las frutas, la manzana es la que más me gusta."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:naka_de_ichiban:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "いちねん で はちがつ が いちばん あつい です。",
+        "options": [
+          {
+            "en": "August is cold.",
+            "pt-BR": "Agosto é frio.",
+            "es": "Agosto es frío."
+          },
+          {
+            "en": "It was hot all year.",
+            "pt-BR": "Fez calor o ano todo.",
+            "es": "Hizo calor todo el año."
+          },
+          {
+            "en": "August is the hottest month of the year.",
+            "pt-BR": "Agosto é o mês mais quente do ano.",
+            "es": "Agosto es el mes más caluroso del año."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "August is the hottest month of the year.",
+          "pt-BR": "Agosto é o mês mais quente do ano.",
+          "es": "Agosto es el mes más caluroso del año."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:naka_de_ichiban:build_1",
+        "prompt": {
+          "en": "Build the sentence: In my family, my father gets up earliest.",
+          "pt-BR": "Monte a frase: Na minha família, meu pai é quem acorda mais cedo.",
+          "es": "Arma la frase: En mi familia, mi padre es el que se levanta más temprano."
+        },
+        "blocks": [
+          "かぞく",
+          "の",
+          "なか",
+          "で",
+          "ちち",
+          "が",
+          "いちばん",
+          "はやく",
+          "おきます"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "の なか で marks the group: the family.",
+          "pt-BR": "の なか で marca o grupo: a família.",
+          "es": "の なか で marca el grupo: la familia."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:naka_de_ichiban:build_2",
+        "prompt": {
+          "en": "Build the sentence: August is the hottest month of the year.",
+          "pt-BR": "Monte a frase: Agosto é o mês mais quente do ano.",
+          "es": "Arma la frase: Agosto es el mes más caluroso del año."
+        },
+        "blocks": [
+          "いちねん",
+          "で",
+          "はちがつ",
+          "が",
+          "いちばん",
+          "あつい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "いちばん comes right before あつい.",
+          "pt-BR": "いちばん vem logo antes de あつい.",
+          "es": "いちばん va justo antes de あつい."
+        }
+      }
+    ]
+  }
+}

@@ -123,15 +123,21 @@
   },
   {
    "name": "～のがすきです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:no_ga_suki"
+   ]
   },
   {
    "name": "～のがじょうずです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:jouzu_heta"
+   ]
   },
   {
    "name": "～のがへたです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:jouzu_heta"
+   ]
   },
   {
    "name": "まだ～ていません",
@@ -139,11 +145,15 @@
   },
   {
    "name": "～のほうが～より",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:hou_ga_yori"
+   ]
   },
   {
    "name": "～のなかで～がいちばん～",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:naka_de_ichiban"
+   ]
   },
   {
    "name": "つもりです",

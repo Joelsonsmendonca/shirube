@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:jouzu_heta",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 34,
+    "titles": {
+      "en": "〜のがじょうず / へた: good or bad at it",
+      "pt-BR": "〜のがじょうず / へた: bom ou ruim em algo",
+      "es": "〜のがじょうず / へた: bueno o malo en algo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To say someone is good at doing something, use の が じょうず です.",
+          "pt-BR": "Para dizer que alguém é bom em fazer algo, use の が じょうず です.",
+          "es": "Para decir que alguien hace algo bien, usa の が じょうず です."
+        },
+        "pattern": "Vる + の が じょうずです"
+      },
+      {
+        "body": {
+          "en": "The opposite is へた: うたう の が へた です means I am bad at singing.",
+          "pt-BR": "O contrário é へた: うたう の が へた です quer dizer sou ruim em cantar.",
+          "es": "Lo contrario es へた: うたう の が へた です quiere decir canto mal."
+        },
+        "pattern": "Vる + の が へたです"
+      },
+      {
+        "body": {
+          "en": "じょうず praises other people; about yourself Japanese speakers often say へた to sound humble.",
+          "pt-BR": "じょうず elogia os outros; sobre si mesmo, os japoneses costumam dizer へた para soar humildes.",
+          "es": "じょうず elogia a otros; sobre uno mismo, los japoneses suelen decir へた para sonar humildes."
+        },
+        "pattern": "にほんご が じょうず です ね"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "あに は りょうり を つくる の が じょうず です。",
+        "audio": "jouzu_heta_1",
+        "tokens": [
+          {
+            "surface": "あに",
+            "reading": "ani",
+            "gloss": {
+              "en": "my older brother",
+              "pt-BR": "meu irmão mais velho",
+              "es": "mi hermano mayor"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "りょうり",
+            "reading": "ryouri",
+            "gloss": {
+              "en": "cooking",
+              "pt-BR": "comida",
+              "es": "comida"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "つくる",
+            "reading": "tsukuru",
+            "gloss": {
+              "en": "make",
+              "pt-BR": "fazer",
+              "es": "hacer"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "じょうず",
+            "reading": "jouzu",
+            "gloss": {
+              "en": "good at",
+              "pt-BR": "bom em",
+              "es": "bueno en"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My older brother is good at cooking.",
+          "pt-BR": "Meu irmão mais velho cozinha bem.",
+          "es": "Mi hermano mayor cocina bien."
+        }
+      },
+      {
+        "sentence": "わたし は え を かく の が へた です。",
+        "audio": "jouzu_heta_2",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "え",
+            "reading": "e",
+            "gloss": {
+              "en": "picture",
+              "pt-BR": "desenho",
+              "es": "dibujo"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "かく",
+            "reading": "kaku",
+            "gloss": {
+              "en": "draw",
+              "pt-BR": "desenhar",
+              "es": "dibujar"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "へた",
+            "reading": "heta",
+            "gloss": {
+              "en": "bad at",
+              "pt-BR": "ruim em",
+              "es": "malo en"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I'm bad at drawing.",
+          "pt-BR": "Sou ruim em desenhar.",
+          "es": "Dibujo mal."
+        }
+      },
+      {
+        "sentence": "ともだち は およぐ の が じょうず です。",
+        "audio": "jouzu_heta_3",
+        "tokens": [
+          {
+            "surface": "ともだち",
+            "reading": "tomodachi",
+            "gloss": {
+              "en": "friend",
+              "pt-BR": "amigo",
+              "es": "amigo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "およぐ",
+            "reading": "oyogu",
+            "gloss": {
+              "en": "swim",
+              "pt-BR": "nadar",
+              "es": "nadar"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "じょうず",
+            "reading": "jouzu",
+            "gloss": {
+              "en": "good at",
+              "pt-BR": "bom em",
+              "es": "bueno en"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My friend is good at swimming.",
+          "pt-BR": "Meu amigo nada bem.",
+          "es": "Mi amigo nada bien."
+        }
+      },
+      {
+        "sentence": "わたし は うたう の が へた です。",
+        "audio": "jouzu_heta_4",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "うたう",
+            "reading": "utau",
+            "gloss": {
+              "en": "sing",
+              "pt-BR": "cantar",
+              "es": "cantar"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "turns the verb into a thing",
+              "pt-BR": "transforma o verbo em coisa",
+              "es": "convierte el verbo en cosa"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "へた",
+            "reading": "heta",
+            "gloss": {
+              "en": "bad at",
+              "pt-BR": "ruim em",
+              "es": "malo en"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I'm bad at singing.",
+          "pt-BR": "Sou ruim em cantar.",
+          "es": "Canto mal."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:jouzu_heta:drill_1",
+        "prompt": {
+          "en": "Complete: my older brother is good at cooking.",
+          "pt-BR": "Complete: meu irmão mais velho cozinha bem.",
+          "es": "Completa: mi hermano mayor cocina bien."
+        },
+        "sentence": "あに は りょうり を つくる の が ＿ です。",
+        "options": [
+          "じょうず",
+          "へた",
+          "きらい"
+        ],
+        "answer": "じょうず",
+        "why": {
+          "en": "じょうず means good at it.",
+          "pt-BR": "じょうず quer dizer bom nisso.",
+          "es": "じょうず quiere decir bueno en eso."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:jouzu_heta:drill_2",
+        "prompt": {
+          "en": "Complete: I'm bad at drawing.",
+          "pt-BR": "Complete: sou ruim em desenhar.",
+          "es": "Completa: dibujo mal."
+        },
+        "sentence": "わたし は え を かく の が ＿ です。",
+        "options": [
+          "へた",
+          "じょうず",
+          "すき"
+        ],
+        "answer": "へた",
+        "why": {
+          "en": "へた means bad at it.",
+          "pt-BR": "へた quer dizer ruim nisso.",
+          "es": "へた quiere decir malo en eso."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:jouzu_heta:drill_3",
+        "prompt": {
+          "en": "Complete: my friend is good at swimming.",
+          "pt-BR": "Complete: meu amigo nada bem.",
+          "es": "Completa: mi amigo nada bien."
+        },
+        "sentence": "ともだち は およぐ ＿ が じょうず です。",
+        "options": [
+          "の",
+          "を",
+          "と"
+        ],
+        "answer": "の",
+        "why": {
+          "en": "の turns およぐ into a thing before が.",
+          "pt-BR": "の transforma およぐ em coisa antes de が.",
+          "es": "の convierte およぐ en cosa antes de が."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:jouzu_heta:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わたし は え を かく の が へた です。",
+        "options": [
+          {
+            "en": "I'm good at drawing.",
+            "pt-BR": "Sou bom em desenhar.",
+            "es": "Dibujo bien."
+          },
+          {
+            "en": "I like drawing.",
+            "pt-BR": "Gosto de desenhar.",
+            "es": "Me gusta dibujar."
+          },
+          {
+            "en": "I'm bad at drawing.",
+            "pt-BR": "Sou ruim em desenhar.",
+            "es": "Dibujo mal."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I'm bad at drawing.",
+          "pt-BR": "Sou ruim em desenhar.",
+          "es": "Dibujo mal."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:jouzu_heta:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ともだち は およぐ の が じょうず です。",
+        "options": [
+          {
+            "en": "My friend is good at swimming.",
+            "pt-BR": "Meu amigo nada bem.",
+            "es": "Mi amigo nada bien."
+          },
+          {
+            "en": "My friend doesn't swim.",
+            "pt-BR": "Meu amigo não nada.",
+            "es": "Mi amigo no nada."
+          },
+          {
+            "en": "My friend likes swimming.",
+            "pt-BR": "Meu amigo gosta de nadar.",
+            "es": "A mi amigo le gusta nadar."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "My friend is good at swimming.",
+          "pt-BR": "Meu amigo nada bem.",
+          "es": "Mi amigo nada bien."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:jouzu_heta:build_1",
+        "prompt": {
+          "en": "Build the sentence: My older brother is good at cooking.",
+          "pt-BR": "Monte a frase: Meu irmão mais velho cozinha bem.",
+          "es": "Arma la frase: Mi hermano mayor cocina bien."
+        },
+        "blocks": [
+          "あに",
+          "は",
+          "りょうり",
+          "を",
+          "つくる",
+          "の",
+          "が",
+          "じょうず",
+          "です"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "の turns つくる into a thing, then が じょうず.",
+          "pt-BR": "の transforma つくる em coisa, depois vem が じょうず.",
+          "es": "の convierte つくる en cosa, luego va が じょうず."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:jouzu_heta:build_2",
+        "prompt": {
+          "en": "Build the sentence: I'm bad at singing.",
+          "pt-BR": "Monte a frase: Sou ruim em cantar.",
+          "es": "Arma la frase: Canto mal."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "うたう",
+          "の",
+          "が",
+          "へた",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "へた comes right before です.",
+          "pt-BR": "へた vem logo antes de です.",
+          "es": "へた va justo antes de です."
+        }
+      }
+    ]
+  }
+}

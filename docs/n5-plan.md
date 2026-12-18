@@ -48,11 +48,11 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G3 Likes, skills and comparison
 
-- [ ] ～のがすきです
-- [ ] ～のがじょうずです
-- [ ] ～のがへたです
-- [ ] ～のほうが～より
-- [ ] ～のなかで～がいちばん～
+- [x] ～のがすきです
+- [x] ～のがじょうずです
+- [x] ～のがへたです
+- [x] ～のほうが～より
+- [x] ～のなかで～がいちばん～
 
 ### G4 Change, excess and advice
 
