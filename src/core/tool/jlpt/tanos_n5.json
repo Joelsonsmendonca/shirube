@@ -161,7 +161,9 @@
   },
   {
    "name": "～く/ ～になる",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:naru"
+   ]
   },
   {
    "name": "stem +たいです",
@@ -191,11 +193,15 @@
   },
   {
    "name": "～すぎる",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:sugiru"
+   ]
   },
   {
    "name": "～ほうがいい",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:hou_ga_ii"
+   ]
   },
   {
    "name": "ので",

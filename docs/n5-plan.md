@@ -56,9 +56,9 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G4 Change, excess and advice
 
-- [ ] ～く / ～になる
-- [ ] ～すぎる
-- [ ] ～ほうがいい
+- [x] ～く / ～になる
+- [x] ～すぎる
+- [x] ～ほうがいい
 
 ### G5 Purpose, plans and lists
 
