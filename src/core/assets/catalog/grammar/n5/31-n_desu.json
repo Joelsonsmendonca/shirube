@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:n_desu",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 31,
+    "titles": {
+      "en": "〜んです: explaining",
+      "pt-BR": "〜んです: explicar",
+      "es": "〜んです: explicar"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Add んです to explain or to ask for an explanation: the thing is that.",
+          "pt-BR": "Acrescente んです para explicar ou pedir uma explicação: é que.",
+          "es": "Añade んです para explicar o pedir una explicación: es que."
+        },
+        "pattern": "V / いA + んです"
+      },
+      {
+        "body": {
+          "en": "A question with んですか shows interest: どうした んですか asks what happened.",
+          "pt-BR": "Uma pergunta com んですか mostra interesse: どうした んですか pergunta o que aconteceu.",
+          "es": "Una pregunta con んですか muestra interés: どうした んですか pregunta qué pasó."
+        },
+        "pattern": "どうした んですか"
+      },
+      {
+        "body": {
+          "en": "After a noun or a な adjective use なんです: やすみ なんです.",
+          "pt-BR": "Depois de substantivo ou adjetivo な use なんです: やすみ なんです.",
+          "es": "Tras un sustantivo o adjetivo な usa なんです: やすみ なんです."
+        },
+        "pattern": "N + なんです"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "どうした んです か。",
+        "audio": "n_desu_1",
+        "tokens": [
+          {
+            "surface": "どうした",
+            "reading": "dou shita",
+            "gloss": {
+              "en": "what happened",
+              "pt-BR": "o que aconteceu",
+              "es": "qué pasó"
+            }
+          },
+          {
+            "surface": "んです",
+            "reading": "n desu",
+            "gloss": {
+              "en": "the thing is (explains)",
+              "pt-BR": "é que (explica)",
+              "es": "es que (explica)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "What happened?",
+          "pt-BR": "O que aconteceu?",
+          "es": "¿Qué pasó?"
+        }
+      },
+      {
+        "sentence": "あたま が いたい んです。",
+        "audio": "n_desu_2",
+        "tokens": [
+          {
+            "surface": "あたま",
+            "reading": "atama",
+            "gloss": {
+              "en": "head",
+              "pt-BR": "cabeça",
+              "es": "cabeza"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いたい",
+            "reading": "itai",
+            "gloss": {
+              "en": "hurts",
+              "pt-BR": "dói",
+              "es": "duele"
+            }
+          },
+          {
+            "surface": "んです",
+            "reading": "n desu",
+            "gloss": {
+              "en": "the thing is (explains)",
+              "pt-BR": "é que (explica)",
+              "es": "es que (explica)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "My head hurts, you see.",
+          "pt-BR": "É que estou com dor de cabeça.",
+          "es": "Es que me duele la cabeza."
+        }
+      },
+      {
+        "sentence": "どこ に いく んです か。",
+        "audio": "n_desu_3",
+        "tokens": [
+          {
+            "surface": "どこ",
+            "reading": "doko",
+            "gloss": {
+              "en": "where",
+              "pt-BR": "onde",
+              "es": "dónde"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "いく",
+            "reading": "iku",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "ir",
+              "es": "ir"
+            }
+          },
+          {
+            "surface": "んです",
+            "reading": "n desu",
+            "gloss": {
+              "en": "the thing is (explains)",
+              "pt-BR": "é que (explica)",
+              "es": "es que (explica)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Where are you going?",
+          "pt-BR": "Aonde você vai?",
+          "es": "¿Adónde vas?"
+        }
+      },
+      {
+        "sentence": "きょう は やすみ なんです。",
+        "audio": "n_desu_4",
+        "tokens": [
+          {
+            "surface": "きょう",
+            "reading": "kyou",
+            "gloss": {
+              "en": "today",
+              "pt-BR": "hoje",
+              "es": "hoy"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "やすみ",
+            "reading": "yasumi",
+            "gloss": {
+              "en": "day off",
+              "pt-BR": "folga",
+              "es": "día libre"
+            }
+          },
+          {
+            "surface": "なんです",
+            "reading": "nan desu",
+            "gloss": {
+              "en": "the thing is (after a noun)",
+              "pt-BR": "é que (depois de substantivo)",
+              "es": "es que (tras sustantivo)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Today is my day off, you see.",
+          "pt-BR": "É que hoje é minha folga.",
+          "es": "Es que hoy es mi día libre."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:n_desu:drill_1",
+        "prompt": {
+          "en": "Complete: my head hurts, you see.",
+          "pt-BR": "Complete: é que estou com dor de cabeça.",
+          "es": "Completa: es que me duele la cabeza."
+        },
+        "sentence": "あたま が いたい ＿。",
+        "options": [
+          "んです",
+          "なんです",
+          "ましょう"
+        ],
+        "answer": "んです",
+        "why": {
+          "en": "An い adjective takes んです directly.",
+          "pt-BR": "Um adjetivo い leva んです direto.",
+          "es": "Un adjetivo い lleva んです directamente."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:n_desu:drill_2",
+        "prompt": {
+          "en": "Complete: today is my day off, you see.",
+          "pt-BR": "Complete: é que hoje é minha folga.",
+          "es": "Completa: es que hoy es mi día libre."
+        },
+        "sentence": "きょう は やすみ ＿。",
+        "options": [
+          "なんです",
+          "んです",
+          "いんです"
+        ],
+        "answer": "なんです",
+        "why": {
+          "en": "A noun takes な before んです.",
+          "pt-BR": "Um substantivo leva な antes de んです.",
+          "es": "Un sustantivo lleva な antes de んです."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:n_desu:drill_3",
+        "prompt": {
+          "en": "Complete: what happened?",
+          "pt-BR": "Complete: o que aconteceu?",
+          "es": "Completa: ¿qué pasó?"
+        },
+        "sentence": "どうした んです ＿。",
+        "options": [
+          "か",
+          "を",
+          "に"
+        ],
+        "answer": "か",
+        "why": {
+          "en": "か makes it a question that asks for an explanation.",
+          "pt-BR": "か transforma em pergunta que pede explicação.",
+          "es": "か la vuelve una pregunta que pide explicación."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:n_desu:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あたま が いたい んです。",
+        "options": [
+          {
+            "en": "I like my head.",
+            "pt-BR": "Eu gosto da minha cabeça.",
+            "es": "Me gusta mi cabeza."
+          },
+          {
+            "en": "My head hurts, you see.",
+            "pt-BR": "É que estou com dor de cabeça.",
+            "es": "Es que me duele la cabeza."
+          },
+          {
+            "en": "Does your head hurt?",
+            "pt-BR": "Sua cabeça dói?",
+            "es": "¿Te duele la cabeza?"
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "My head hurts, you see.",
+          "pt-BR": "É que estou com dor de cabeça.",
+          "es": "Es que me duele la cabeza."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:n_desu:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "どこ に いく んです か。",
+        "options": [
+          {
+            "en": "Where are you going?",
+            "pt-BR": "Aonde você vai?",
+            "es": "¿Adónde vas?"
+          },
+          {
+            "en": "Where did you go?",
+            "pt-BR": "Aonde você foi?",
+            "es": "¿Adónde fuiste?"
+          },
+          {
+            "en": "Where is it?",
+            "pt-BR": "Onde fica?",
+            "es": "¿Dónde está?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Where are you going?",
+          "pt-BR": "Aonde você vai?",
+          "es": "¿Adónde vas?"
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:n_desu:build_1",
+        "prompt": {
+          "en": "Build the sentence: Where are you going?",
+          "pt-BR": "Monte a frase: Aonde você vai?",
+          "es": "Arma la frase: ¿Adónde vas?"
+        },
+        "blocks": [
+          "どこ",
+          "に",
+          "いく",
+          "んです",
+          "か"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "に marks where you are going.",
+          "pt-BR": "に marca para onde você vai.",
+          "es": "に marca adónde vas."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:n_desu:build_2",
+        "prompt": {
+          "en": "Build the sentence: Today is my day off, you see.",
+          "pt-BR": "Monte a frase: É que hoje é minha folga.",
+          "es": "Arma la frase: Es que hoy es mi día libre."
+        },
+        "blocks": [
+          "きょう",
+          "は",
+          "やすみ",
+          "なんです"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "やすみ is a noun, so it takes なんです.",
+          "pt-BR": "やすみ é substantivo, então leva なんです.",
+          "es": "やすみ es sustantivo, así que lleva なんです."
+        }
+      }
+    ]
+  }
+}

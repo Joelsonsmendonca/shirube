@@ -101,7 +101,9 @@
   },
   {
    "name": "～から",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:kara_reason"
+   ]
   },
   {
    "name": "～ている",
@@ -173,7 +175,9 @@
   },
   {
    "name": "～んです",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:n_desu"
+   ]
   },
   {
    "name": "～すぎる",
@@ -185,7 +189,9 @@
   },
   {
    "name": "ので",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:node"
+   ]
   },
   {
    "name": "～なくちゃいけない",
@@ -193,7 +199,9 @@
   },
   {
    "name": "でしょう",
-   "lessons": []
+   "lessons": [
+    "ja:grammar:deshou"
+   ]
   },
   {
    "name": "～まえに",

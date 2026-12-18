@@ -41,10 +41,10 @@ Reference lists: 40 grammar points, 79 kanji and 767 vocabulary entries, taken f
 
 ### G2 Reasons and explanations
 
-- [ ] ～から (because)
-- [ ] ので
-- [ ] ～んです
-- [ ] でしょう
+- [x] ～から (because)
+- [x] ので
+- [x] ～んです
+- [x] でしょう
 
 ### G3 Likes, skills and comparison
 

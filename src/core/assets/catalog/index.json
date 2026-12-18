@@ -47,7 +47,11 @@
     "grammar/n5/25-te_wa_ikemasen.json",
     "grammar/n5/26-mashou_ka.json",
     "grammar/n5/27-te_kara.json",
-    "grammar/n5/28-mae_ni.json"
+    "grammar/n5/28-mae_ni.json",
+    "grammar/n5/29-kara_reason.json",
+    "grammar/n5/30-node.json",
+    "grammar/n5/31-n_desu.json",
+    "grammar/n5/32-deshou.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",
