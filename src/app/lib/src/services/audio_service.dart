@@ -1,6 +1,14 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart';
+import 'package:shirube_core/shirube_core.dart';
+
+Future<AudioManifest> loadAudioManifest(AssetBundle bundle) async {
+  final raw = await bundle.loadString('assets/audio/manifest.json');
+  return AudioManifest.fromJson(jsonDecode(raw) as Map<String, Object?>);
+}
 
 abstract interface class AudioService {
   double get playbackRate;
@@ -46,6 +54,9 @@ class NoopAudioService implements AudioService {
 }
 
 class OfflineAudioService implements AudioService {
+  OfflineAudioService(this._manifest);
+
+  final AudioManifest _manifest;
   AudioPlayer? _player;
   double _rate = 1.0;
 
@@ -66,31 +77,37 @@ class OfflineAudioService implements AudioService {
 
   @override
   Future<bool> playKanaReading(String reading) async {
-    return _playAsset('audio/kana_${reading.toLowerCase()}.mp3');
+    return _playClip('kana_${reading.toLowerCase()}');
   }
 
   @override
   Future<bool> playWordId(String wordId) async {
     final slug = wordId.split(':').last.toLowerCase();
-    return _playAsset('audio/word_$slug.mp3');
+    return _playClip('word_$slug');
   }
 
   @override
   Future<bool> playKanjiId(String kanjiId) async {
     final slug = kanjiId.split(':').last.toLowerCase();
-    return _playAsset('audio/kanji_$slug.mp3');
+    return _playClip('kanji_$slug');
   }
 
   @override
-  Future<bool> playSentence(String audioId) =>
-      _playAsset('audio/sentence_$audioId.mp3');
+  Future<bool> playSentence(String audioId) => _playClip('sentence_$audioId');
 
-  Future<bool> _playAsset(String assetPath) async {
+  AssetSource? _source(String key) {
+    final path = _manifest.pathFor(key);
+    return path == null ? null : AssetSource('audio/$path');
+  }
+
+  Future<bool> _playClip(String key) async {
+    final source = _source(key);
+    if (source == null) return false;
     try {
       final player = _getOrCreatePlayer();
       await player.stop();
       await player.setPlaybackRate(_rate);
-      await player.play(AssetSource(assetPath));
+      await player.play(source);
       if (_rate != 1.0) {
         await player.setPlaybackRate(_rate);
       }
@@ -113,6 +130,8 @@ class OfflineAudioService implements AudioService {
 
   @override
   Future<bool> narrate(String id) async {
+    final source = _source('sentence_$id');
+    if (source == null) return false;
     final voice = AudioPlayer();
     final done = Completer<bool>();
     _voice = voice;
@@ -123,7 +142,7 @@ class OfflineAudioService implements AudioService {
       if (!done.isCompleted) done.complete(false);
     });
     try {
-      await voice.setSource(AssetSource('audio/sentence_$id.mp3'));
+      await voice.setSource(source);
       if (done.isCompleted) return false;
       await voice.setPlaybackRate(_rate);
       if (done.isCompleted) return false;

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -12,6 +13,11 @@ Uint8List? _diskAsset(String path) {
   final file = File(path);
   return file.existsSync() ? file.readAsBytesSync() : null;
 }
+
+final AudioManifest _audio = AudioManifest.fromJson(
+  jsonDecode(File('../app/assets/audio/manifest.json').readAsStringSync())
+      as Map<String, Object?>,
+);
 
 StorySiteBuild _build({AssetReader readAsset = _diskAsset}) => StorySite(
       content: loadTestContent(),
@@ -126,20 +132,19 @@ void main() {
         final story = content.readings.singleWhere((r) => r.id == id);
         final page = build.files[StorySite.pagePath(story, siteLocales.first)]!;
         for (final line in story.scenes.expand((s) => s.lines)) {
-          final target = 'stories/assets/audio/sentence_${line.audio}.mp3';
+          final path = _audio.pathFor('sentence_${line.audio}')!;
+          final target = 'stories/assets/audio/${path.split('/').last}';
           expect(page, contains('data-audio="../../$target"'));
-          expect(build.copies[target],
-              '../app/assets/audio/sentence_${line.audio}.mp3');
+          expect(build.copies[target], '../app/assets/audio/$path');
         }
       }
     });
 
     test('drops the listen button and the art when the asset is missing', () {
       final bare = _build(
-        readAsset: (path) =>
-            path.contains('sentence_') || path.endsWith('.webp')
-                ? null
-                : _diskAsset(path),
+        readAsset: (path) => path.endsWith('.m4a') || path.endsWith('.webp')
+            ? null
+            : _diskAsset(path),
       );
 
       for (final page in bare.files.entries
@@ -149,7 +154,7 @@ void main() {
         expect(page, isNot(contains('<figure>')));
         expect(page, contains('<p class="tr">'));
       }
-      expect(bare.copies.keys.where((k) => k.contains('sentence_')), isEmpty);
+      expect(bare.copies.keys.where((k) => k.endsWith('.m4a')), isEmpty);
       expect(bare.copies.keys.where((k) => k.endsWith('.webp')), isEmpty);
     });
 

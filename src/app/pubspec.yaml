@@ -35,6 +35,7 @@ flutter:
   assets:
     - assets/kanjivg/
     - assets/audio/
+    - assets/audio/library/
     - assets/images/
     - assets/images/stories/
   fonts:

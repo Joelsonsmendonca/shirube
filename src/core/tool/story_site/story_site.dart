@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:shirube_core/shirube_core.dart';
@@ -107,6 +108,25 @@ class StorySite {
       '${storyDir(story, locale)}index.html';
 
   Uint8List? _asset(String sourcePath) => readAsset(sourcePath);
+
+  late final AudioManifest? _audioManifest = () {
+    final bytes = _asset('${_appAssets}assets/audio/manifest.json');
+    if (bytes == null) return null;
+    return AudioManifest.fromJson(
+        jsonDecode(utf8.decode(bytes)) as Map<String, Object?>);
+  }();
+
+  /// The app source and site target of a bundled clip; null drops the control.
+  ({String source, String target})? _clip(String key) {
+    final path = _audioManifest?.pathFor(key);
+    if (path == null) return null;
+    final source = '${_appAssets}assets/audio/$path';
+    if (_asset(source) == null) return null;
+    return (
+      source: source,
+      target: 'stories/assets/audio/${path.split('/').last}'
+    );
+  }
 }
 
 class _StoryPage {
@@ -295,9 +315,7 @@ class _StoryPage {
   }
 
   String _line(GrammarExample line) {
-    final audioSource =
-        '${StorySite._appAssets}assets/audio/sentence_${line.audio}.mp3';
-    final hasAudio = site._asset(audioSource) != null;
+    final clip = site._clip('sentence_${line.audio}');
     final b = StringBuffer()..writeln('<div class="line">');
     b.write('<p class="jp" lang="ja">');
     for (final (i, token) in line.tokens.indexed) {
@@ -306,11 +324,10 @@ class _StoryPage {
     }
     b.writeln('</p>');
     b.writeln('<div class="line-tools js-only">');
-    if (hasAudio) {
-      final target = 'stories/assets/audio/sentence_${line.audio}.mp3';
-      copies[target] = audioSource;
+    if (clip != null) {
+      copies[clip.target] = clip.source;
       b.writeln(
-          '<button type="button" class="play" data-audio="$_root${esc(target)}" '
+          '<button type="button" class="play" data-audio="$_root${esc(clip.target)}" '
           'aria-label="${esc(t('site.listen_line'))}">${esc(t('lesson.listen'))}</button>');
     }
     b.writeln('<button type="button" class="tr-toggle" aria-expanded="false" '
@@ -329,11 +346,10 @@ class _StoryPage {
     if (id == null) return null;
     final audio = site.content.readingVocab[id]?.audio;
     if (audio == null) return null;
-    final source = '${StorySite._appAssets}assets/audio/word_$audio.mp3';
-    if (site._asset(source) == null) return null;
-    final target = 'stories/assets/audio/word_$audio.mp3';
-    copies[target] = source;
-    return '$_root$target';
+    final clip = site._clip('word_$audio');
+    if (clip == null) return null;
+    copies[clip.target] = clip.source;
+    return '$_root${clip.target}';
   }
 
   String _glossary() {

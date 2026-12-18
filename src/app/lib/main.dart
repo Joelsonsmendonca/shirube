@@ -19,10 +19,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await SqliteLocalStore.open();
   final content = await loadStudyContent(rootBundle);
+  final audioManifest = await loadAudioManifest(rootBundle);
   final controller = AppController(
     content: content,
     store: store,
-    audio: OfflineAudioService(),
+    audio: OfflineAudioService(audioManifest),
     reminders: LocalReminderService(),
     vault: OsSecureVault(),
     voiceRecorder: DeviceVoiceRecorder.system(),

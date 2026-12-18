@@ -13,6 +13,7 @@ import 'package:shirube_app/src/state/app_controller.dart';
 import 'package:shirube_app/src/theme/shirube_theme.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import 'support/audio_clips.dart';
 import 'support/real_fonts.dart';
 import 'support/test_content.dart';
 
@@ -90,8 +91,7 @@ void main() {
       () {
     for (final kanji in testContent().kanji) {
       final slug = kanji.id.split(':').last;
-      expect(File('assets/audio/kanji_$slug.mp3').existsSync(), isTrue,
-          reason: kanji.symbol);
+      expect(hasClip('kanji_$slug'), isTrue, reason: kanji.symbol);
     }
     final core =
         Directory('../core/assets/kanjivg').listSync().whereType<File>();

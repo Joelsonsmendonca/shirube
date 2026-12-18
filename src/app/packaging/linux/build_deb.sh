@@ -43,7 +43,7 @@ Version: ${VERSION}
 Section: education
 Priority: optional
 Architecture: amd64
-Depends: libgtk-3-0, libsqlite3-0, libsecret-1-0, libgstreamer1.0-0
+Depends: libgtk-3-0, libsqlite3-0, libsecret-1-0, libgstreamer1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-libav
 Maintainer: Shirube Contributors <noreply@users.noreply.github.com>
 Description: Open-source, local-first Japanese learning companion
  Visual mnemonics, KanjiVG stroke tracing, dynamic mini-words,
