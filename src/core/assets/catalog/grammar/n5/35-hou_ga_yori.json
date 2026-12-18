@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:hou_ga_yori",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 35,
+    "titles": {
+      "en": "〜のほうが〜より: comparing two things",
+      "pt-BR": "〜のほうが〜より: comparar duas coisas",
+      "es": "〜のほうが〜より: comparar dos cosas"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To compare two things say A の ほう が B より and the adjective: A is more than B.",
+          "pt-BR": "Para comparar duas coisas diga A の ほう が B より e o adjetivo: A é mais que B.",
+          "es": "Para comparar dos cosas di A の ほう が B より y el adjetivo: A es más que B."
+        },
+        "pattern": "A の ほう が B より …"
+      },
+      {
+        "body": {
+          "en": "より means than and marks the thing that loses the comparison.",
+          "pt-BR": "より quer dizer do que e marca a coisa que perde a comparação.",
+          "es": "より quiere decir que y marca la cosa que pierde la comparación."
+        },
+        "pattern": "B より"
+      },
+      {
+        "body": {
+          "en": "To ask, use A と B と どちら が: which one is more?",
+          "pt-BR": "Para perguntar, use A と B と どちら が: qual é mais?",
+          "es": "Para preguntar, usa A と B と どちら が: ¿cuál es más?"
+        },
+        "pattern": "A と B と どちら が …"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "いぬ の ほう が ねこ より おおきい です。",
+        "audio": "hou_ga_yori_1",
+        "tokens": [
+          {
+            "surface": "いぬ",
+            "reading": "inu",
+            "gloss": {
+              "en": "dog",
+              "pt-BR": "cão",
+              "es": "perro"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "side (in comparisons)",
+              "pt-BR": "lado (em comparações)",
+              "es": "lado (al comparar)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "ねこ",
+            "reading": "neko",
+            "gloss": {
+              "en": "cat",
+              "pt-BR": "gato",
+              "es": "gato"
+            }
+          },
+          {
+            "surface": "より",
+            "reading": "yori",
+            "gloss": {
+              "en": "than",
+              "pt-BR": "do que",
+              "es": "que"
+            }
+          },
+          {
+            "surface": "おおきい",
+            "reading": "ookii",
+            "gloss": {
+              "en": "big",
+              "pt-BR": "grande",
+              "es": "grande"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Dogs are bigger than cats.",
+          "pt-BR": "Cães são maiores que gatos.",
+          "es": "Los perros son más grandes que los gatos."
+        }
+      },
+      {
+        "sentence": "バス より でんしゃ の ほう が はやい です。",
+        "audio": "hou_ga_yori_2",
+        "tokens": [
+          {
+            "surface": "バス",
+            "reading": "basu",
+            "gloss": {
+              "en": "bus",
+              "pt-BR": "ônibus",
+              "es": "autobús"
+            }
+          },
+          {
+            "surface": "より",
+            "reading": "yori",
+            "gloss": {
+              "en": "than",
+              "pt-BR": "do que",
+              "es": "que"
+            }
+          },
+          {
+            "surface": "でんしゃ",
+            "reading": "densha",
+            "gloss": {
+              "en": "train",
+              "pt-BR": "trem",
+              "es": "tren"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "side (in comparisons)",
+              "pt-BR": "lado (em comparações)",
+              "es": "lado (al comparar)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "はやい",
+            "reading": "hayai",
+            "gloss": {
+              "en": "fast",
+              "pt-BR": "rápido",
+              "es": "rápido"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The train is faster than the bus.",
+          "pt-BR": "O trem é mais rápido que o ônibus.",
+          "es": "El tren es más rápido que el autobús."
+        }
+      },
+      {
+        "sentence": "コーヒー と おちゃ と どちら が すき です か。",
+        "audio": "hou_ga_yori_3",
+        "tokens": [
+          {
+            "surface": "コーヒー",
+            "reading": "koohii",
+            "gloss": {
+              "en": "coffee",
+              "pt-BR": "café",
+              "es": "café"
+            }
+          },
+          {
+            "surface": "と",
+            "reading": "to",
+            "gloss": {
+              "en": "and (joins nouns)",
+              "pt-BR": "e (liga substantivos)",
+              "es": "y (une sustantivos)"
+            }
+          },
+          {
+            "surface": "おちゃ",
+            "reading": "ocha",
+            "gloss": {
+              "en": "green tea",
+              "pt-BR": "chá verde",
+              "es": "té verde"
+            }
+          },
+          {
+            "surface": "と",
+            "reading": "to",
+            "gloss": {
+              "en": "and (joins nouns)",
+              "pt-BR": "e (liga substantivos)",
+              "es": "y (une sustantivos)"
+            }
+          },
+          {
+            "surface": "どちら",
+            "reading": "dochira",
+            "gloss": {
+              "en": "which (of two)",
+              "pt-BR": "qual (de dois)",
+              "es": "cuál (de dos)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Which do you like more, coffee or green tea?",
+          "pt-BR": "Do que você gosta mais, café ou chá verde?",
+          "es": "¿Qué te gusta más, el café o el té verde?"
+        }
+      },
+      {
+        "sentence": "おちゃ の ほう が すき です。",
+        "audio": "hou_ga_yori_4",
+        "tokens": [
+          {
+            "surface": "おちゃ",
+            "reading": "ocha",
+            "gloss": {
+              "en": "green tea",
+              "pt-BR": "chá verde",
+              "es": "té verde"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "side (in comparisons)",
+              "pt-BR": "lado (em comparações)",
+              "es": "lado (al comparar)"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "すき",
+            "reading": "suki",
+            "gloss": {
+              "en": "liked",
+              "pt-BR": "gosto",
+              "es": "gusta"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I like green tea more.",
+          "pt-BR": "Gosto mais de chá verde.",
+          "es": "Me gusta más el té verde."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_yori:drill_1",
+        "prompt": {
+          "en": "Complete: dogs are bigger than cats.",
+          "pt-BR": "Complete: cães são maiores que gatos.",
+          "es": "Completa: los perros son más grandes que los gatos."
+        },
+        "sentence": "いぬ の ほう が ねこ ＿ おおきい です。",
+        "options": [
+          "より",
+          "から",
+          "まで"
+        ],
+        "answer": "より",
+        "why": {
+          "en": "より means than.",
+          "pt-BR": "より quer dizer do que.",
+          "es": "より quiere decir que."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_yori:drill_2",
+        "prompt": {
+          "en": "Complete: the train is faster than the bus.",
+          "pt-BR": "Complete: o trem é mais rápido que o ônibus.",
+          "es": "Completa: el tren es más rápido que el autobús."
+        },
+        "sentence": "バス より でんしゃ の ＿ が はやい です。",
+        "options": [
+          "ほう",
+          "もの",
+          "こと"
+        ],
+        "answer": "ほう",
+        "why": {
+          "en": "の ほう が marks the winner of the comparison.",
+          "pt-BR": "の ほう が marca o vencedor da comparação.",
+          "es": "の ほう が marca el ganador de la comparación."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_yori:drill_3",
+        "prompt": {
+          "en": "Complete: which do you like more, coffee or green tea?",
+          "pt-BR": "Complete: do que você gosta mais, café ou chá verde?",
+          "es": "Completa: ¿qué te gusta más, el café o el té verde?"
+        },
+        "sentence": "コーヒー と おちゃ と ＿ が すき です か。",
+        "options": [
+          "どちら",
+          "どこ",
+          "だれ"
+        ],
+        "answer": "どちら",
+        "why": {
+          "en": "どちら asks which one of two.",
+          "pt-BR": "どちら pergunta qual de dois.",
+          "es": "どちら pregunta cuál de dos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:hou_ga_yori:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "いぬ の ほう が ねこ より おおきい です。",
+        "options": [
+          {
+            "en": "Cats are bigger than dogs.",
+            "pt-BR": "Gatos são maiores que cães.",
+            "es": "Los gatos son más grandes que los perros."
+          },
+          {
+            "en": "Dogs and cats are big.",
+            "pt-BR": "Cães e gatos são grandes.",
+            "es": "Los perros y los gatos son grandes."
+          },
+          {
+            "en": "Dogs are bigger than cats.",
+            "pt-BR": "Cães são maiores que gatos.",
+            "es": "Los perros son más grandes que los gatos."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "Dogs are bigger than cats.",
+          "pt-BR": "Cães são maiores que gatos.",
+          "es": "Los perros son más grandes que los gatos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:hou_ga_yori:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "バス より でんしゃ の ほう が はやい です。",
+        "options": [
+          {
+            "en": "The train is faster than the bus.",
+            "pt-BR": "O trem é mais rápido que o ônibus.",
+            "es": "El tren es más rápido que el autobús."
+          },
+          {
+            "en": "The bus is faster than the train.",
+            "pt-BR": "O ônibus é mais rápido que o trem.",
+            "es": "El autobús es más rápido que el tren."
+          },
+          {
+            "en": "The train and the bus are slow.",
+            "pt-BR": "O trem e o ônibus são lentos.",
+            "es": "El tren y el autobús son lentos."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The train is faster than the bus.",
+          "pt-BR": "O trem é mais rápido que o ônibus.",
+          "es": "El tren es más rápido que el autobús."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:hou_ga_yori:build_1",
+        "prompt": {
+          "en": "Build the sentence: Dogs are bigger than cats.",
+          "pt-BR": "Monte a frase: Cães são maiores que gatos.",
+          "es": "Arma la frase: Los perros son más grandes que los gatos."
+        },
+        "blocks": [
+          "いぬ",
+          "の",
+          "ほう",
+          "が",
+          "ねこ",
+          "より",
+          "おおきい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "より follows ねこ, the thing that loses.",
+          "pt-BR": "より vem depois de ねこ, a coisa que perde.",
+          "es": "より va después de ねこ, la cosa que pierde."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:hou_ga_yori:build_2",
+        "prompt": {
+          "en": "Build the sentence: I like green tea more.",
+          "pt-BR": "Monte a frase: Gosto mais de chá verde.",
+          "es": "Arma la frase: Me gusta más el té verde."
+        },
+        "blocks": [
+          "おちゃ",
+          "の",
+          "ほう",
+          "が",
+          "すき",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "の ほう が marks the side you choose.",
+          "pt-BR": "の ほう が marca o lado que você escolhe.",
+          "es": "の ほう が marca el lado que eliges."
+        }
+      }
+    ]
+  }
+}

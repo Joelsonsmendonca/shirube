@@ -1,0 +1,1039 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:asagohan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "あさごはん",
+   "reading": "asagohan",
+   "translations": {
+    "en": "breakfast",
+    "pt-BR": "café da manhã",
+    "es": "desayuno"
+   },
+   "example": {
+    "sentence": "あさごはん に パン を たべます。",
+    "reading": "asagohan ni pan o tabemasu.",
+    "translations": {
+     "en": "I eat bread for breakfast.",
+     "pt-BR": "Como pão no café da manhã.",
+     "es": "Desayuno pan."
+    },
+    "audio": "w_asagohan"
+   }
+  },
+  {
+   "id": "ja:word:hirugohan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひるごはん",
+   "reading": "hirugohan",
+   "translations": {
+    "en": "lunch",
+    "pt-BR": "almoço",
+    "es": "almuerzo"
+   },
+   "example": {
+    "sentence": "ひるごはん は なに に します か。",
+    "reading": "hirugohan wa nani ni shimasu ka.",
+    "translations": {
+     "en": "What will you have for lunch?",
+     "pt-BR": "O que vai ser o almoço?",
+     "es": "¿Qué vas a almorzar?"
+    },
+    "audio": "w_hirugohan"
+   }
+  },
+  {
+   "id": "ja:word:bangohan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ばんごはん",
+   "reading": "bangohan",
+   "translations": {
+    "en": "dinner",
+    "pt-BR": "jantar",
+    "es": "cena"
+   },
+   "example": {
+    "sentence": "ばんごはん を つくりましょう。",
+    "reading": "bangohan o tsukurimashou.",
+    "translations": {
+     "en": "Let's make dinner.",
+     "pt-BR": "Vamos fazer o jantar.",
+     "es": "Hagamos la cena."
+    },
+    "audio": "w_bangohan"
+   }
+  },
+  {
+   "id": "ja:word:yuuhan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆうはん",
+   "reading": "yuuhan",
+   "translations": {
+    "en": "dinner",
+    "pt-BR": "jantar",
+    "es": "cena"
+   },
+   "example": {
+    "sentence": "ゆうはん は しちじ です。",
+    "reading": "yuuhan wa shichiji desu.",
+    "translations": {
+     "en": "Dinner is at seven.",
+     "pt-BR": "O jantar é às sete.",
+     "es": "La cena es a las siete."
+    },
+    "audio": "w_yuuhan"
+   }
+  },
+  {
+   "id": "ja:word:obentou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おべんとう",
+   "reading": "obentou",
+   "translations": {
+    "en": "boxed lunch",
+    "pt-BR": "marmita (bentô)",
+    "es": "fiambrera (bento)"
+   },
+   "example": {
+    "sentence": "はは が おべんとう を つくりました。",
+    "reading": "haha ga obentou o tsukurimashita.",
+    "translations": {
+     "en": "My mother made a boxed lunch.",
+     "pt-BR": "Minha mãe fez uma marmita.",
+     "es": "Mi madre preparó un bento."
+    },
+    "audio": "w_obentou"
+   }
+  },
+  {
+   "id": "ja:word:okashi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おかし",
+   "reading": "okashi",
+   "translations": {
+    "en": "sweets, snacks",
+    "pt-BR": "doces, petiscos",
+    "es": "dulces"
+   },
+   "example": {
+    "sentence": "こども は おかし が すき です。",
+    "reading": "kodomo wa okashi ga suki desu.",
+    "translations": {
+     "en": "Children like sweets.",
+     "pt-BR": "As crianças gostam de doces.",
+     "es": "A los niños les gustan los dulces."
+    },
+    "audio": "w_okashi"
+   }
+  },
+  {
+   "id": "ja:word:osake",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おさけ",
+   "reading": "osake",
+   "translations": {
+    "en": "alcohol, sake",
+    "pt-BR": "bebida alcoólica, saquê",
+    "es": "alcohol, sake"
+   },
+   "example": {
+    "sentence": "ちち は おさけ を のみません。",
+    "reading": "chichi wa osake o nomimasen.",
+    "translations": {
+     "en": "My father doesn't drink alcohol.",
+     "pt-BR": "Meu pai não bebe.",
+     "es": "Mi padre no bebe alcohol."
+    },
+    "audio": "w_osake"
+   }
+  },
+  {
+   "id": "ja:word:karee",
+   "language": "ja",
+   "script": "katakana",
+   "text": "カレー",
+   "reading": "karee",
+   "translations": {
+    "en": "curry",
+    "pt-BR": "curry",
+    "es": "curry"
+   },
+   "example": {
+    "sentence": "カレー が だいすき です。",
+    "reading": "karee ga daisuki desu.",
+    "translations": {
+     "en": "I love curry.",
+     "pt-BR": "Adoro curry.",
+     "es": "Me encanta el curry."
+    },
+    "audio": "w_karee"
+   }
+  },
+  {
+   "id": "ja:word:gyuuniku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぎゅうにく",
+   "reading": "gyuuniku",
+   "translations": {
+    "en": "beef",
+    "pt-BR": "carne de boi",
+    "es": "ternera"
+   },
+   "example": {
+    "sentence": "ぎゅうにく を ひゃく グラム ください。",
+    "reading": "gyuuniku o hyaku guramu kudasai.",
+    "translations": {
+     "en": "A hundred grams of beef, please.",
+     "pt-BR": "Cem gramas de carne de boi, por favor.",
+     "es": "Cien gramos de ternera, por favor."
+    },
+    "audio": "w_gyuuniku"
+   }
+  },
+  {
+   "id": "ja:word:butaniku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぶたにく",
+   "reading": "butaniku",
+   "translations": {
+    "en": "pork",
+    "pt-BR": "carne de porco",
+    "es": "cerdo"
+   },
+   "example": {
+    "sentence": "ぶたにく で カレー を つくります。",
+    "reading": "butaniku de karee o tsukurimasu.",
+    "translations": {
+     "en": "I make curry with pork.",
+     "pt-BR": "Faço curry com carne de porco.",
+     "es": "Hago curry con cerdo."
+    },
+    "audio": "w_butaniku"
+   }
+  },
+  {
+   "id": "ja:word:toriniku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とりにく",
+   "reading": "toriniku",
+   "translations": {
+    "en": "chicken (meat)",
+    "pt-BR": "frango",
+    "es": "pollo"
+   },
+   "example": {
+    "sentence": "とりにく は やすい です。",
+    "reading": "toriniku wa yasui desu.",
+    "translations": {
+     "en": "Chicken is cheap.",
+     "pt-BR": "O frango é barato.",
+     "es": "El pollo es barato."
+    },
+    "audio": "w_toriniku"
+   }
+  },
+  {
+   "id": "ja:word:koucha",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こうちゃ",
+   "reading": "koucha",
+   "translations": {
+    "en": "black tea",
+    "pt-BR": "chá preto",
+    "es": "té negro"
+   },
+   "example": {
+    "sentence": "こうちゃ に ミルク を いれます。",
+    "reading": "koucha ni miruku o iremasu.",
+    "translations": {
+     "en": "I put milk in black tea.",
+     "pt-BR": "Coloco leite no chá preto.",
+     "es": "Le pongo leche al té negro."
+    },
+    "audio": "w_koucha"
+   }
+  },
+  {
+   "id": "ja:word:koohii",
+   "language": "ja",
+   "script": "katakana",
+   "text": "コーヒー",
+   "reading": "koohii",
+   "translations": {
+    "en": "coffee",
+    "pt-BR": "café",
+    "es": "café"
+   },
+   "example": {
+    "sentence": "コーヒー を いっぱい ください。",
+    "reading": "koohii o ippai kudasai.",
+    "translations": {
+     "en": "A cup of coffee, please.",
+     "pt-BR": "Um café, por favor.",
+     "es": "Un café, por favor."
+    },
+    "audio": "w_koohii"
+   }
+  },
+  {
+   "id": "ja:word:satou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さとう",
+   "reading": "satou",
+   "translations": {
+    "en": "sugar",
+    "pt-BR": "açúcar",
+    "es": "azúcar"
+   },
+   "example": {
+    "sentence": "さとう は いりません。",
+    "reading": "satou wa irimasen.",
+    "translations": {
+     "en": "I don't need sugar.",
+     "pt-BR": "Não precisa de açúcar.",
+     "es": "No necesito azúcar."
+    },
+    "audio": "w_satou"
+   }
+  },
+  {
+   "id": "ja:word:shio",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しお",
+   "reading": "shio",
+   "translations": {
+    "en": "salt",
+    "pt-BR": "sal",
+    "es": "sal"
+   },
+   "example": {
+    "sentence": "しお を すこし いれて ください。",
+    "reading": "shio o sukoshi irete kudasai.",
+    "translations": {
+     "en": "Please add a little salt.",
+     "pt-BR": "Coloque um pouco de sal, por favor.",
+     "es": "Pon un poco de sal, por favor."
+    },
+    "audio": "w_shio"
+   }
+  },
+  {
+   "id": "ja:word:shouyu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しょうゆ",
+   "reading": "shouyu",
+   "translations": {
+    "en": "soy sauce",
+    "pt-BR": "molho de soja (shoyu)",
+    "es": "salsa de soja"
+   },
+   "example": {
+    "sentence": "すし に しょうゆ を つけます。",
+    "reading": "sushi ni shouyu o tsukemasu.",
+    "translations": {
+     "en": "I dip sushi in soy sauce.",
+     "pt-BR": "Molho o sushi no shoyu.",
+     "es": "Mojo el sushi en salsa de soja."
+    },
+    "audio": "w_shouyu"
+   }
+  },
+  {
+   "id": "ja:word:bataa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "バター",
+   "reading": "bataa",
+   "translations": {
+    "en": "butter",
+    "pt-BR": "manteiga",
+    "es": "mantequilla"
+   },
+   "example": {
+    "sentence": "パン に バター を ぬります。",
+    "reading": "pan ni bataa o nurimasu.",
+    "translations": {
+     "en": "I spread butter on bread.",
+     "pt-BR": "Passo manteiga no pão.",
+     "es": "Unto mantequilla en el pan."
+    },
+    "audio": "w_bataa"
+   }
+  },
+  {
+   "id": "ja:word:tabemono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たべもの",
+   "reading": "tabemono",
+   "translations": {
+    "en": "food",
+    "pt-BR": "comida",
+    "es": "comida"
+   },
+   "example": {
+    "sentence": "すき な たべもの は なん です か。",
+    "reading": "suki na tabemono wa nan desu ka.",
+    "translations": {
+     "en": "What is your favorite food?",
+     "pt-BR": "Qual é sua comida favorita?",
+     "es": "¿Cuál es tu comida favorita?"
+    },
+    "audio": "w_tabemono"
+   }
+  },
+  {
+   "id": "ja:word:nomimono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "のみもの",
+   "reading": "nomimono",
+   "translations": {
+    "en": "drink",
+    "pt-BR": "bebida",
+    "es": "bebida"
+   },
+   "example": {
+    "sentence": "のみもの は なに が いい です か。",
+    "reading": "nomimono wa nani ga ii desu ka.",
+    "translations": {
+     "en": "What would you like to drink?",
+     "pt-BR": "O que você quer beber?",
+     "es": "¿Qué quieres beber?"
+    },
+    "audio": "w_nomimono"
+   }
+  },
+  {
+   "id": "ja:word:ryouri",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "りょうり",
+   "reading": "ryouri",
+   "translations": {
+    "en": "cooking, dish",
+    "pt-BR": "comida, culinária",
+    "es": "cocina, plato"
+   },
+   "example": {
+    "sentence": "はは の りょうり は おいしい です。",
+    "reading": "haha no ryouri wa oishii desu.",
+    "translations": {
+     "en": "My mother's cooking is delicious.",
+     "pt-BR": "A comida da minha mãe é deliciosa.",
+     "es": "La comida de mi madre es deliciosa."
+    },
+    "audio": "w_ryouri"
+   }
+  },
+  {
+   "id": "ja:word:osara",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おさら",
+   "reading": "osara",
+   "translations": {
+    "en": "plate",
+    "pt-BR": "prato",
+    "es": "plato"
+   },
+   "example": {
+    "sentence": "おさら を あらいます。",
+    "reading": "osara o araimasu.",
+    "translations": {
+     "en": "I wash the plates.",
+     "pt-BR": "Lavo os pratos.",
+     "es": "Lavo los platos."
+    },
+    "audio": "w_osara"
+   }
+  },
+  {
+   "id": "ja:word:chawan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちゃわん",
+   "reading": "chawan",
+   "translations": {
+    "en": "rice bowl",
+    "pt-BR": "tigela de arroz",
+    "es": "cuenco de arroz"
+   },
+   "example": {
+    "sentence": "ちゃわん に ごはん を いれます。",
+    "reading": "chawan ni gohan o iremasu.",
+    "translations": {
+     "en": "I put rice in the bowl.",
+     "pt-BR": "Coloco arroz na tigela.",
+     "es": "Pongo arroz en el cuenco."
+    },
+    "audio": "w_chawan"
+   }
+  },
+  {
+   "id": "ja:word:hashi_chopsticks",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はし",
+   "reading": "hashi",
+   "translations": {
+    "en": "chopsticks",
+    "pt-BR": "hashi (pauzinhos)",
+    "es": "palillos"
+   },
+   "example": {
+    "sentence": "はし で ごはん を たべます。",
+    "reading": "hashi de gohan o tabemasu.",
+    "translations": {
+     "en": "I eat rice with chopsticks.",
+     "pt-BR": "Como arroz de hashi.",
+     "es": "Como arroz con palillos."
+    },
+    "audio": "w_hashi_chopsticks"
+   }
+  },
+  {
+   "id": "ja:word:hashi_bridge",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はし",
+   "reading": "hashi",
+   "translations": {
+    "en": "bridge",
+    "pt-BR": "ponte",
+    "es": "puente"
+   },
+   "example": {
+    "sentence": "かわ に ながい はし が あります。",
+    "reading": "kawa ni nagai hashi ga arimasu.",
+    "translations": {
+     "en": "There is a long bridge over the river.",
+     "pt-BR": "Há uma ponte longa sobre o rio.",
+     "es": "Hay un puente largo sobre el río."
+    },
+    "audio": "w_hashi_bridge"
+   }
+  },
+  {
+   "id": "ja:word:supuun",
+   "language": "ja",
+   "script": "katakana",
+   "text": "スプーン",
+   "reading": "supuun",
+   "translations": {
+    "en": "spoon",
+    "pt-BR": "colher",
+    "es": "cuchara"
+   },
+   "example": {
+    "sentence": "スプーン で スープ を のみます。",
+    "reading": "supuun de suupu o nomimasu.",
+    "translations": {
+     "en": "I eat soup with a spoon.",
+     "pt-BR": "Tomo sopa de colher.",
+     "es": "Tomo la sopa con cuchara."
+    },
+    "audio": "w_supuun"
+   }
+  },
+  {
+   "id": "ja:word:fooku",
+   "language": "ja",
+   "script": "katakana",
+   "text": "フォーク",
+   "reading": "fooku",
+   "translations": {
+    "en": "fork",
+    "pt-BR": "garfo",
+    "es": "tenedor"
+   },
+   "example": {
+    "sentence": "フォーク を ください。",
+    "reading": "fooku o kudasai.",
+    "translations": {
+     "en": "A fork, please.",
+     "pt-BR": "Um garfo, por favor.",
+     "es": "Un tenedor, por favor."
+    },
+    "audio": "w_fooku"
+   }
+  },
+  {
+   "id": "ja:word:kappu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "カップ",
+   "reading": "kappu",
+   "translations": {
+    "en": "cup",
+    "pt-BR": "xícara",
+    "es": "taza"
+   },
+   "example": {
+    "sentence": "カップ に こうちゃ を いれます。",
+    "reading": "kappu ni koucha o iremasu.",
+    "translations": {
+     "en": "I pour tea into the cup.",
+     "pt-BR": "Coloco chá na xícara.",
+     "es": "Sirvo té en la taza."
+    },
+    "audio": "w_kappu"
+   }
+  },
+  {
+   "id": "ja:word:koppu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "コップ",
+   "reading": "koppu",
+   "translations": {
+    "en": "glass",
+    "pt-BR": "copo",
+    "es": "vaso"
+   },
+   "example": {
+    "sentence": "コップ に みず を いれて ください。",
+    "reading": "koppu ni mizu o irete kudasai.",
+    "translations": {
+     "en": "Please put water in the glass.",
+     "pt-BR": "Coloque água no copo, por favor.",
+     "es": "Pon agua en el vaso, por favor."
+    },
+    "audio": "w_koppu"
+   }
+  },
+  {
+   "id": "ja:word:reizouko",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "れいぞうこ",
+   "reading": "reizouko",
+   "translations": {
+    "en": "refrigerator",
+    "pt-BR": "geladeira",
+    "es": "nevera"
+   },
+   "example": {
+    "sentence": "ぎゅうにゅう は れいぞうこ に あります。",
+    "reading": "gyuunyuu wa reizouko ni arimasu.",
+    "translations": {
+     "en": "The milk is in the refrigerator.",
+     "pt-BR": "O leite está na geladeira.",
+     "es": "La leche está en la nevera."
+    },
+    "audio": "w_reizouko"
+   }
+  },
+  {
+   "id": "ja:word:kabin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かびん",
+   "reading": "kabin",
+   "translations": {
+    "en": "vase",
+    "pt-BR": "vaso de flores",
+    "es": "florero"
+   },
+   "example": {
+    "sentence": "かびん に はな を いれました。",
+    "reading": "kabin ni hana o iremashita.",
+    "translations": {
+     "en": "I put flowers in the vase.",
+     "pt-BR": "Coloquei flores no vaso.",
+     "es": "Puse flores en el florero."
+    },
+    "audio": "w_kabin"
+   }
+  },
+  {
+   "id": "ja:word:haizara",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はいざら",
+   "reading": "haizara",
+   "translations": {
+    "en": "ashtray",
+    "pt-BR": "cinzeiro",
+    "es": "cenicero"
+   },
+   "example": {
+    "sentence": "はいざら は ありません。",
+    "reading": "haizara wa arimasen.",
+    "translations": {
+     "en": "There's no ashtray.",
+     "pt-BR": "Não há cinzeiro.",
+     "es": "No hay cenicero."
+    },
+    "audio": "w_haizara"
+   }
+  },
+  {
+   "id": "ja:word:tabako",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たばこ",
+   "reading": "tabako",
+   "translations": {
+    "en": "cigarette",
+    "pt-BR": "cigarro",
+    "es": "cigarrillo"
+   },
+   "example": {
+    "sentence": "ここ で たばこ を すわないで ください。",
+    "reading": "koko de tabako o suwanaide kudasai.",
+    "translations": {
+     "en": "Please don't smoke here.",
+     "pt-BR": "Não fume aqui, por favor.",
+     "es": "No fumes aquí, por favor."
+    },
+    "audio": "w_tabako"
+   }
+  },
+  {
+   "id": "ja:word:matchi",
+   "language": "ja",
+   "script": "katakana",
+   "text": "マッチ",
+   "reading": "matchi",
+   "translations": {
+    "en": "match",
+    "pt-BR": "fósforo",
+    "es": "cerilla"
+   },
+   "example": {
+    "sentence": "マッチ で ひ を つけます。",
+    "reading": "matchi de hi o tsukemasu.",
+    "translations": {
+     "en": "I light a fire with a match.",
+     "pt-BR": "Acendo o fogo com um fósforo.",
+     "es": "Enciendo el fuego con una cerilla."
+    },
+    "audio": "w_matchi"
+   }
+  },
+  {
+   "id": "ja:word:teeburu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "テーブル",
+   "reading": "teeburu",
+   "translations": {
+    "en": "table",
+    "pt-BR": "mesa",
+    "es": "mesa"
+   },
+   "example": {
+    "sentence": "テーブル の うえ に はな が あります。",
+    "reading": "teeburu no ue ni hana ga arimasu.",
+    "translations": {
+     "en": "There are flowers on the table.",
+     "pt-BR": "Há flores na mesa.",
+     "es": "Hay flores sobre la mesa."
+    },
+    "audio": "w_teeburu"
+   }
+  },
+  {
+   "id": "ja:word:beddo",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ベッド",
+   "reading": "beddo",
+   "translations": {
+    "en": "bed",
+    "pt-BR": "cama",
+    "es": "cama"
+   },
+   "example": {
+    "sentence": "ベッド で ねます。",
+    "reading": "beddo de nemasu.",
+    "translations": {
+     "en": "I sleep in a bed.",
+     "pt-BR": "Durmo numa cama.",
+     "es": "Duermo en una cama."
+    },
+    "audio": "w_beddo"
+   }
+  },
+  {
+   "id": "ja:word:sutoobu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ストーブ",
+   "reading": "sutoobu",
+   "translations": {
+    "en": "heater",
+    "pt-BR": "aquecedor",
+    "es": "estufa"
+   },
+   "example": {
+    "sentence": "さむい から ストーブ を つけます。",
+    "reading": "samui kara sutoobu o tsukemasu.",
+    "translations": {
+     "en": "It's cold, so I turn on the heater.",
+     "pt-BR": "Está frio, então ligo o aquecedor.",
+     "es": "Hace frío, así que enciendo la estufa."
+    },
+    "audio": "w_sutoobu"
+   }
+  },
+  {
+   "id": "ja:word:denki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "でんき",
+   "reading": "denki",
+   "translations": {
+    "en": "electricity, light",
+    "pt-BR": "eletricidade, luz",
+    "es": "electricidad, luz"
+   },
+   "example": {
+    "sentence": "でんき を けして ください。",
+    "reading": "denki o keshite kudasai.",
+    "translations": {
+     "en": "Please turn off the light.",
+     "pt-BR": "Apague a luz, por favor.",
+     "es": "Apaga la luz, por favor."
+    },
+    "audio": "w_denki"
+   }
+  },
+  {
+   "id": "ja:word:hondana",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ほんだな",
+   "reading": "hondana",
+   "translations": {
+    "en": "bookshelf",
+    "pt-BR": "estante de livros",
+    "es": "estantería"
+   },
+   "example": {
+    "sentence": "ほんだな に じしょ が あります。",
+    "reading": "hondana ni jisho ga arimasu.",
+    "translations": {
+     "en": "There's a dictionary on the bookshelf.",
+     "pt-BR": "Há um dicionário na estante.",
+     "es": "Hay un diccionario en la estantería."
+    },
+    "audio": "w_hondana"
+   }
+  },
+  {
+   "id": "ja:word:hako",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はこ",
+   "reading": "hako",
+   "translations": {
+    "en": "box",
+    "pt-BR": "caixa",
+    "es": "caja"
+   },
+   "example": {
+    "sentence": "はこ の なか に ねこ が います。",
+    "reading": "hako no naka ni neko ga imasu.",
+    "translations": {
+     "en": "There's a cat in the box.",
+     "pt-BR": "Há um gato dentro da caixa.",
+     "es": "Hay un gato dentro de la caja."
+    },
+    "audio": "w_hako"
+   }
+  },
+  {
+   "id": "ja:word:kagi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かぎ",
+   "reading": "kagi",
+   "translations": {
+    "en": "key",
+    "pt-BR": "chave",
+    "es": "llave"
+   },
+   "example": {
+    "sentence": "かぎ を かけて ください。",
+    "reading": "kagi o kakete kudasai.",
+    "translations": {
+     "en": "Please lock it.",
+     "pt-BR": "Tranque, por favor.",
+     "es": "Cierra con llave, por favor."
+    },
+    "audio": "w_kagi"
+   }
+  },
+  {
+   "id": "ja:word:saifu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "さいふ",
+   "reading": "saifu",
+   "translations": {
+    "en": "wallet",
+    "pt-BR": "carteira",
+    "es": "cartera"
+   },
+   "example": {
+    "sentence": "さいふ に おかね が ありません。",
+    "reading": "saifu ni okane ga arimasen.",
+    "translations": {
+     "en": "There's no money in my wallet.",
+     "pt-BR": "Não tem dinheiro na carteira.",
+     "es": "No hay dinero en la cartera."
+    },
+    "audio": "w_saifu"
+   }
+  },
+  {
+   "id": "ja:word:sekken",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せっけん",
+   "reading": "sekken",
+   "translations": {
+    "en": "soap",
+    "pt-BR": "sabonete",
+    "es": "jabón"
+   },
+   "example": {
+    "sentence": "せっけん で て を あらいます。",
+    "reading": "sekken de te o araimasu.",
+    "translations": {
+     "en": "I wash my hands with soap.",
+     "pt-BR": "Lavo as mãos com sabonete.",
+     "es": "Me lavo las manos con jabón."
+    },
+    "audio": "w_sekken"
+   }
+  },
+  {
+   "id": "ja:word:shawaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "シャワー",
+   "reading": "shawaa",
+   "translations": {
+    "en": "shower",
+    "pt-BR": "chuveiro",
+    "es": "ducha"
+   },
+   "example": {
+    "sentence": "シャワー が こわれました。",
+    "reading": "shawaa ga kowaremashita.",
+    "translations": {
+     "en": "The shower broke.",
+     "pt-BR": "O chuveiro quebrou.",
+     "es": "La ducha se rompió."
+    },
+    "audio": "w_shawaa"
+   }
+  },
+  {
+   "id": "ja:word:mono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もの",
+   "reading": "mono",
+   "translations": {
+    "en": "thing",
+    "pt-BR": "coisa",
+    "es": "cosa"
+   },
+   "example": {
+    "sentence": "かいたい もの が あります。",
+    "reading": "kaitai mono ga arimasu.",
+    "translations": {
+     "en": "There is something I want to buy.",
+     "pt-BR": "Tem uma coisa que eu quero comprar.",
+     "es": "Hay algo que quiero comprar."
+    },
+    "audio": "w_mono"
+   }
+  },
+  {
+   "id": "ja:word:nimotsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にもつ",
+   "reading": "nimotsu",
+   "translations": {
+    "en": "luggage",
+    "pt-BR": "bagagem",
+    "es": "equipaje"
+   },
+   "example": {
+    "sentence": "にもつ を もちましょう か。",
+    "reading": "nimotsu o mochimashou ka.",
+    "translations": {
+     "en": "Shall I carry your luggage?",
+     "pt-BR": "Quer que eu carregue a bagagem?",
+     "es": "¿Te llevo el equipaje?"
+    },
+    "audio": "w_nimotsu"
+   }
+  },
+  {
+   "id": "ja:word:kaimono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かいもの",
+   "reading": "kaimono",
+   "translations": {
+    "en": "shopping",
+    "pt-BR": "compras",
+    "es": "compras"
+   },
+   "example": {
+    "sentence": "デパート へ かいもの に いきます。",
+    "reading": "depaato e kaimono ni ikimasu.",
+    "translations": {
+     "en": "I go shopping at the department store.",
+     "pt-BR": "Vou às compras na loja de departamentos.",
+     "es": "Voy de compras a los grandes almacenes."
+    },
+    "audio": "w_kaimono"
+   }
+  },
+  {
+   "id": "ja:word:hanbun",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はんぶん",
+   "reading": "hanbun",
+   "translations": {
+    "en": "half",
+    "pt-BR": "metade",
+    "es": "mitad"
+   },
+   "example": {
+    "sentence": "ケーキ を はんぶん たべました。",
+    "reading": "keeki o hanbun tabemashita.",
+    "translations": {
+     "en": "I ate half of the cake.",
+     "pt-BR": "Comi metade do bolo.",
+     "es": "Me comí la mitad del pastel."
+    },
+    "audio": "w_hanbun"
+   }
+  }
+ ]
+}

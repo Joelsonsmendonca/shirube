@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shirube_core/shirube_core.dart';
 
+import 'support/audio_clips.dart';
 import 'support/test_content.dart';
 
 void main() {
@@ -34,8 +35,7 @@ void main() {
     final content = testContent();
     for (final word in content.readingVocab.values.where((w) => w.isSaveable)) {
       final slug = word.audio ?? word.id.split(':').last;
-      expect(File('assets/audio/word_$slug.mp3').lengthSync(), greaterThan(0),
-          reason: word.id);
+      expect(hasClip('word_$slug'), isTrue, reason: word.id);
     }
     final stories = content.readings.where((r) => r.readingLevel == 2);
     expect(stories, hasLength(8));
@@ -71,14 +71,28 @@ void main() {
     };
     final missing = <String>[
       for (final id in ids)
-        if (!File('assets/audio/sentence_$id.mp3').existsSync()) id,
+        if (!hasClip('sentence_$id')) id,
     ];
     expect(missing, isEmpty);
 
     final missingWordClips = <String>[
       for (final clip in content.readingDictionary.clips.values.toSet())
-        if (!File('assets/audio/word_$clip.mp3').existsSync()) clip,
+        if (!hasClip('word_$clip')) clip,
     ];
     expect(missingWordClips, isEmpty);
+  });
+
+  test('the audio library holds exactly the clips the manifest names', () {
+    final named = bundledAudio.clips.values.map((p) => p.split('/').last);
+    final files = Directory('assets/audio/library')
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last);
+    expect(files.toSet(), named.toSet());
+    final loose = Directory('assets/audio')
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last);
+    expect(loose, <String>['manifest.json']);
   });
 }

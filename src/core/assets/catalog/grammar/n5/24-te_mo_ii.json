@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:te_mo_ii",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 24,
+    "titles": {
+      "en": "〜てもいいです: you may do it",
+      "pt-BR": "〜てもいいです: pode fazer",
+      "es": "〜てもいいです: puedes hacerlo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its て form and add もいいです: it gives permission.",
+          "pt-BR": "Coloque o verbo na forma て e acrescente もいいです: isso dá permissão.",
+          "es": "Pon el verbo en forma て y añade もいいです: así das permiso."
+        },
+        "pattern": "Vて + もいいです"
+      },
+      {
+        "body": {
+          "en": "Add か to ask for permission: may I do it? A friendly answer is はい、どうぞ.",
+          "pt-BR": "Acrescente か para pedir permissão: posso fazer? Uma resposta gentil é はい、どうぞ.",
+          "es": "Añade か para pedir permiso: ¿puedo hacerlo? Una respuesta amable es はい、どうぞ."
+        },
+        "pattern": "Vて + もいいですか"
+      },
+      {
+        "body": {
+          "en": "Some て forms: みる becomes みて, すわる becomes すわって, つかう becomes つかって.",
+          "pt-BR": "Algumas formas て: みる vira みて, すわる vira すわって, つかう vira つかって.",
+          "es": "Algunas formas て: みる pasa a みて, すわる pasa a すわって, つかう pasa a つかって."
+        },
+        "pattern": "すわる → すわって"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "ここ に すわっても いい です か。",
+        "audio": "te_mo_ii_1",
+        "tokens": [
+          {
+            "surface": "ここ",
+            "reading": "koko",
+            "gloss": {
+              "en": "here",
+              "pt-BR": "aqui",
+              "es": "aquí"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks where something is",
+              "pt-BR": "marca onde algo está",
+              "es": "marca dónde está algo"
+            }
+          },
+          {
+            "surface": "すわっても",
+            "reading": "suwatte mo",
+            "gloss": {
+              "en": "sit (て form + も)",
+              "pt-BR": "sentar (forma て + も)",
+              "es": "sentarse (forma て + も)"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "is fine",
+              "pt-BR": "tudo bem",
+              "es": "está bien"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "May I sit here?",
+          "pt-BR": "Posso me sentar aqui?",
+          "es": "¿Puedo sentarme aquí?"
+        }
+      },
+      {
+        "sentence": "この ペン を つかっても いい です か。",
+        "audio": "te_mo_ii_2",
+        "tokens": [
+          {
+            "surface": "この",
+            "reading": "kono",
+            "gloss": {
+              "en": "this",
+              "pt-BR": "este",
+              "es": "este"
+            }
+          },
+          {
+            "surface": "ペン",
+            "reading": "pen",
+            "gloss": {
+              "en": "pen",
+              "pt-BR": "caneta",
+              "es": "bolígrafo"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "つかっても",
+            "reading": "tsukatte mo",
+            "gloss": {
+              "en": "use (て form + も)",
+              "pt-BR": "usar (forma て + も)",
+              "es": "usar (forma て + も)"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "is fine",
+              "pt-BR": "tudo bem",
+              "es": "está bien"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "か",
+            "reading": "ka",
+            "gloss": {
+              "en": "makes a question",
+              "pt-BR": "faz uma pergunta",
+              "es": "hace una pregunta"
+            }
+          }
+        ],
+        "translations": {
+          "en": "May I use this pen?",
+          "pt-BR": "Posso usar esta caneta?",
+          "es": "¿Puedo usar este bolígrafo?"
+        }
+      },
+      {
+        "sentence": "まど を あけても いい です よ。",
+        "audio": "te_mo_ii_3",
+        "tokens": [
+          {
+            "surface": "まど",
+            "reading": "mado",
+            "gloss": {
+              "en": "window",
+              "pt-BR": "janela",
+              "es": "ventana"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あけても",
+            "reading": "akete mo",
+            "gloss": {
+              "en": "open (て form + も)",
+              "pt-BR": "abrir (forma て + も)",
+              "es": "abrir (forma て + も)"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "is fine",
+              "pt-BR": "tudo bem",
+              "es": "está bien"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "よ",
+            "reading": "yo",
+            "gloss": {
+              "en": "tells something new",
+              "pt-BR": "informa algo novo",
+              "es": "informa algo nuevo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You may open the window.",
+          "pt-BR": "Pode abrir a janela.",
+          "es": "Puedes abrir la ventana."
+        }
+      },
+      {
+        "sentence": "しゃしん を とっても いい です。",
+        "audio": "te_mo_ii_4",
+        "tokens": [
+          {
+            "surface": "しゃしん",
+            "reading": "shashin",
+            "gloss": {
+              "en": "photo",
+              "pt-BR": "foto",
+              "es": "foto"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "とっても",
+            "reading": "totte mo",
+            "gloss": {
+              "en": "take (て form + も)",
+              "pt-BR": "tirar (forma て + も)",
+              "es": "tomar (forma て + も)"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "is fine",
+              "pt-BR": "tudo bem",
+              "es": "está bien"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You may take photos.",
+          "pt-BR": "Pode tirar fotos.",
+          "es": "Puedes tomar fotos."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_mo_ii:drill_1",
+        "prompt": {
+          "en": "Complete: may I sit here?",
+          "pt-BR": "Complete: posso me sentar aqui?",
+          "es": "Completa: ¿puedo sentarme aquí?"
+        },
+        "sentence": "ここ に すわって＿いい です か。",
+        "options": [
+          "も",
+          "を",
+          "に"
+        ],
+        "answer": "も",
+        "why": {
+          "en": "The て form plus も plus いい asks for permission.",
+          "pt-BR": "A forma て mais も mais いい pede permissão.",
+          "es": "La forma て más も más いい pide permiso."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_mo_ii:drill_2",
+        "prompt": {
+          "en": "Complete: may I use this pen?",
+          "pt-BR": "Complete: posso usar esta caneta?",
+          "es": "Completa: ¿puedo usar este bolígrafo?"
+        },
+        "sentence": "この ペン を つかっ＿も いい です か。",
+        "options": [
+          "て",
+          "た",
+          "ない"
+        ],
+        "answer": "て",
+        "why": {
+          "en": "つかう becomes つかって before もいい.",
+          "pt-BR": "つかう vira つかって antes de もいい.",
+          "es": "つかう pasa a つかって antes de もいい."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_mo_ii:drill_3",
+        "prompt": {
+          "en": "Complete: you may take photos.",
+          "pt-BR": "Complete: pode tirar fotos.",
+          "es": "Completa: puedes tomar fotos."
+        },
+        "sentence": "しゃしん を とっても ＿ です。",
+        "options": [
+          "いい",
+          "すき",
+          "おおきい"
+        ],
+        "answer": "いい",
+        "why": {
+          "en": "もいいです is the fixed phrase that gives permission.",
+          "pt-BR": "もいいです é a expressão fixa que dá permissão.",
+          "es": "もいいです es la expresión fija que da permiso."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_mo_ii:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ここ に すわっても いい です か。",
+        "options": [
+          {
+            "en": "May I sit here?",
+            "pt-BR": "Posso me sentar aqui?",
+            "es": "¿Puedo sentarme aquí?"
+          },
+          {
+            "en": "I sat here.",
+            "pt-BR": "Eu me sentei aqui.",
+            "es": "Me senté aquí."
+          },
+          {
+            "en": "Please don't sit here.",
+            "pt-BR": "Por favor, não se sente aqui.",
+            "es": "Por favor, no te sientes aquí."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "May I sit here?",
+          "pt-BR": "Posso me sentar aqui?",
+          "es": "¿Puedo sentarme aquí?"
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_mo_ii:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "まど を あけても いい です よ。",
+        "options": [
+          {
+            "en": "Please close the window.",
+            "pt-BR": "Por favor, feche a janela.",
+            "es": "Por favor, cierra la ventana."
+          },
+          {
+            "en": "You may open the window.",
+            "pt-BR": "Pode abrir a janela.",
+            "es": "Puedes abrir la ventana."
+          },
+          {
+            "en": "I opened the window.",
+            "pt-BR": "Eu abri a janela.",
+            "es": "Abrí la ventana."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "You may open the window.",
+          "pt-BR": "Pode abrir a janela.",
+          "es": "Puedes abrir la ventana."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_mo_ii:build_1",
+        "prompt": {
+          "en": "Build the sentence: May I use this pen?",
+          "pt-BR": "Monte a frase: Posso usar esta caneta?",
+          "es": "Arma la frase: ¿Puedo usar este bolígrafo?"
+        },
+        "blocks": [
+          "この",
+          "ペン",
+          "を",
+          "つかっても",
+          "いい",
+          "です",
+          "か"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "を marks what you use: the pen.",
+          "pt-BR": "を marca o que você usa: a caneta.",
+          "es": "を marca lo que usas: el bolígrafo."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_mo_ii:build_2",
+        "prompt": {
+          "en": "Build the sentence: You may take photos.",
+          "pt-BR": "Monte a frase: Pode tirar fotos.",
+          "es": "Arma la frase: Puedes tomar fotos."
+        },
+        "blocks": [
+          "しゃしん",
+          "を",
+          "とっても",
+          "いい",
+          "です"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "とって is the て form of とる.",
+          "pt-BR": "とって é a forma て de とる.",
+          "es": "とって es la forma て de とる."
+        }
+      }
+    ]
+  }
+}

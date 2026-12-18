@@ -26,7 +26,7 @@ Flutter/Dart unified client + pure Dart domain + optional Go backend under `src/
 │   └── decisions/              # ADRs recording approved owner decisions
 ├── src/
 │   ├── core/                   # Pure Dart domain (shirube_core — ZERO Flutter/UI/DB driver deps)
-│   │   ├── assets/kanjivg/     # Embedded real KanjiVG SVGs for the kana, with dakuten and small ya/yu/yo, and grade 1 kanji (CC BY-SA 3.0)
+│   │   ├── assets/kanjivg/     # Embedded real KanjiVG SVGs for the kana, with dakuten and small ya/yu/yo, grade 1 kanji and the JLPT N5 kanji (CC BY-SA 3.0)
 │   │   └── lib/src/
 │   │       ├── catalog/        # Language/script-agnostic catalog (92 Kana, Dakuten, Yoon, Confusable Pairs, Dynamic Mini-Words, Offline Zero-Beginner Grammar)
 │   │       ├── srs/            # Pure Dart FSRS-5 engine + local civil-date streaks + append-only review log reducer
@@ -85,7 +85,7 @@ Flutter/Dart unified client + pure Dart domain + optional Go backend under `src/
 - **Every UI decision must maximize learning and retention:**
   - **One cognitive task per screen:** remove decorative clutter during recall so working memory stays focused on the character, sound, and stroke motion.
   - **Visual continuity across the 3 steps:** anchor the mnemonic shape, KanjiVG stroke guides, and freehand canvas in the same spatial frame so visual association transfers directly into motor memory.
-  - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good`).
+  - **Zero-friction, zero-punishment feedback:** instant audio playback, clear stroke start/direction cues, 1-tap Ghost Hint without penalty, and calm visual overlay comparison before self-rating (`Again / Hard / Good / Easy`, the same four ratings as Anki).
   - **Built for daily 40-minute cadence:** make starting the next batch or due FSRS review a single thumb/stylus tap, keep controls ergonomically reachable for S Pen use without accidental palm hits, and keep typography crisp and legible across `pt-BR`, `en`, `es`, and future community locales.
 
 ## Workflow & Discipline

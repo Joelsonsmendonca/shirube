@@ -71,6 +71,19 @@ final class ExerciseTask extends ReviewTask {
 /// Today's review session: due writing, plus the words and lesson answers
 /// that came due, interleaved so writing is never less than half.
 class ReviewPlan {
+  /// One task per item: the first list's task wins, so a weak point and a
+  /// recent mistake on the same item are practised once.
+  static List<ReviewTask> mergeTasks(
+    List<ReviewTask> first,
+    List<ReviewTask> second,
+  ) {
+    final seen = <String>{};
+    return <ReviewTask>[
+      for (final task in <ReviewTask>[...first, ...second])
+        if (seen.add(task.itemId)) task,
+    ];
+  }
+
   const ReviewPlan._(this.tasks, this.dueCount);
 
   /// Words and lesson answers each enter review at most this many a day;

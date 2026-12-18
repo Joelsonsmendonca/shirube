@@ -68,6 +68,15 @@ class WordExploreView extends StatelessWidget {
                 word.reading,
                 style: TextStyle(fontSize: 14, color: palette.inkSecondary),
               ),
+              if (word.politeForm != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  c.t('words.polite_form', <String, Object>{
+                    'form': word.politeForm!,
+                  }),
+                  style: TextStyle(fontSize: 14, color: palette.inkSecondary),
+                ),
+              ],
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () => c.playWordAudio(word.id),

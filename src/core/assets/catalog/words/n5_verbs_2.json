@@ -1,0 +1,986 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:suru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "する",
+   "reading": "suru",
+   "translations": {
+    "en": "to do",
+    "pt-BR": "fazer",
+    "es": "hacer"
+   },
+   "example": {
+    "sentence": "まいばん しゅくだい を します。",
+    "reading": "maiban shukudai o shimasu.",
+    "translations": {
+     "en": "I do homework every night.",
+     "pt-BR": "Faço a lição de casa toda noite.",
+     "es": "Hago la tarea cada noche."
+    },
+    "audio": "w_suru"
+   },
+   "politeForm": "します"
+  },
+  {
+   "id": "ja:word:yaru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やる",
+   "reading": "yaru",
+   "translations": {
+    "en": "to do (casual)",
+    "pt-BR": "fazer (informal)",
+    "es": "hacer (informal)"
+   },
+   "example": {
+    "sentence": "あとで やります。",
+    "reading": "atode yarimasu.",
+    "translations": {
+     "en": "I'll do it later.",
+     "pt-BR": "Faço depois.",
+     "es": "Lo hago después."
+    },
+    "audio": "w_yaru"
+   },
+   "politeForm": "やります"
+  },
+  {
+   "id": "ja:word:suwaru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "すわる",
+   "reading": "suwaru",
+   "translations": {
+    "en": "to sit",
+    "pt-BR": "sentar",
+    "es": "sentarse"
+   },
+   "example": {
+    "sentence": "いす に すわります。",
+    "reading": "isu ni suwarimasu.",
+    "translations": {
+     "en": "I sit on the chair.",
+     "pt-BR": "Sento na cadeira.",
+     "es": "Me siento en la silla."
+    },
+    "audio": "w_suwaru"
+   },
+   "politeForm": "すわります"
+  },
+  {
+   "id": "ja:word:tatsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たつ",
+   "reading": "tatsu",
+   "translations": {
+    "en": "to stand",
+    "pt-BR": "ficar de pé",
+    "es": "ponerse de pie"
+   },
+   "example": {
+    "sentence": "みんな たちます。",
+    "reading": "minna tachimasu.",
+    "translations": {
+     "en": "Everyone stands up.",
+     "pt-BR": "Todos se levantam.",
+     "es": "Todos se ponen de pie."
+    },
+    "audio": "w_tatsu"
+   },
+   "politeForm": "たちます"
+  },
+  {
+   "id": "ja:word:dasu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だす",
+   "reading": "dasu",
+   "translations": {
+    "en": "to take out; to send",
+    "pt-BR": "tirar; enviar",
+    "es": "sacar; enviar"
+   },
+   "example": {
+    "sentence": "ポスト に てがみ を だします。",
+    "reading": "posuto ni tegami o dashimasu.",
+    "translations": {
+     "en": "I mail a letter.",
+     "pt-BR": "Coloco uma carta no correio.",
+     "es": "Echo una carta al buzón."
+    },
+    "audio": "w_dasu"
+   },
+   "politeForm": "だします"
+  },
+  {
+   "id": "ja:word:tanomu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たのむ",
+   "reading": "tanomu",
+   "translations": {
+    "en": "to ask (a favor)",
+    "pt-BR": "pedir (um favor)",
+    "es": "pedir (un favor)"
+   },
+   "example": {
+    "sentence": "ともだち に しごと を たのみます。",
+    "reading": "tomodachi ni shigoto o tanomimasu.",
+    "translations": {
+     "en": "I ask a friend for help with work.",
+     "pt-BR": "Peço ajuda no trabalho a um amigo.",
+     "es": "Le pido ayuda con el trabajo a un amigo."
+    },
+    "audio": "w_tanomu"
+   },
+   "politeForm": "たのみます"
+  },
+  {
+   "id": "ja:word:chigau",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ちがう",
+   "reading": "chigau",
+   "translations": {
+    "en": "to be different, wrong",
+    "pt-BR": "ser diferente, estar errado",
+    "es": "ser diferente, estar mal"
+   },
+   "example": {
+    "sentence": "いいえ、ちがいます。",
+    "reading": "iie, chigaimasu.",
+    "translations": {
+     "en": "No, that's not right.",
+     "pt-BR": "Não, não é isso.",
+     "es": "No, no es así."
+    },
+    "audio": "w_chigau"
+   },
+   "politeForm": "ちがいます"
+  },
+  {
+   "id": "ja:word:tsukau",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つかう",
+   "reading": "tsukau",
+   "translations": {
+    "en": "to use",
+    "pt-BR": "usar",
+    "es": "usar"
+   },
+   "example": {
+    "sentence": "はし を つかいます。",
+    "reading": "hashi o tsukaimasu.",
+    "translations": {
+     "en": "I use chopsticks.",
+     "pt-BR": "Uso hashi.",
+     "es": "Uso palillos."
+    },
+    "audio": "w_tsukau"
+   },
+   "politeForm": "つかいます"
+  },
+  {
+   "id": "ja:word:tsukareru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つかれる",
+   "reading": "tsukareru",
+   "translations": {
+    "en": "to get tired",
+    "pt-BR": "cansar",
+    "es": "cansarse"
+   },
+   "example": {
+    "sentence": "たくさん あるいて つかれました。",
+    "reading": "takusan aruite tsukaremashita.",
+    "translations": {
+     "en": "I walked a lot and got tired.",
+     "pt-BR": "Andei muito e me cansei.",
+     "es": "Caminé mucho y me cansé."
+    },
+    "audio": "w_tsukareru"
+   }
+  },
+  {
+   "id": "ja:word:tsuku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つく",
+   "reading": "tsuku",
+   "translations": {
+    "en": "to arrive",
+    "pt-BR": "chegar",
+    "es": "llegar"
+   },
+   "example": {
+    "sentence": "でんしゃ は くじ に つきます。",
+    "reading": "densha wa kuji ni tsukimasu.",
+    "translations": {
+     "en": "The train arrives at nine.",
+     "pt-BR": "O trem chega às nove.",
+     "es": "El tren llega a las nueve."
+    },
+    "audio": "w_tsuku"
+   },
+   "politeForm": "つきます"
+  },
+  {
+   "id": "ja:word:tsukuru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つくる",
+   "reading": "tsukuru",
+   "translations": {
+    "en": "to make",
+    "pt-BR": "fazer, preparar",
+    "es": "hacer, preparar"
+   },
+   "example": {
+    "sentence": "はは は ケーキ を つくります。",
+    "reading": "haha wa keeki o tsukurimasu.",
+    "translations": {
+     "en": "My mother makes a cake.",
+     "pt-BR": "Minha mãe faz um bolo.",
+     "es": "Mi madre hace un pastel."
+    },
+    "audio": "w_tsukuru"
+   },
+   "politeForm": "つくります"
+  },
+  {
+   "id": "ja:word:tsutomeru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "つとめる",
+   "reading": "tsutomeru",
+   "translations": {
+    "en": "to work for",
+    "pt-BR": "trabalhar em (empresa)",
+    "es": "trabajar en (empresa)"
+   },
+   "example": {
+    "sentence": "ちち は ぎんこう に つとめて います。",
+    "reading": "chichi wa ginkou ni tsutomete imasu.",
+    "translations": {
+     "en": "My father works at a bank.",
+     "pt-BR": "Meu pai trabalha num banco.",
+     "es": "Mi padre trabaja en un banco."
+    },
+    "audio": "w_tsutomeru"
+   }
+  },
+  {
+   "id": "ja:word:dekakeru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "でかける",
+   "reading": "dekakeru",
+   "translations": {
+    "en": "to go out",
+    "pt-BR": "sair",
+    "es": "salir"
+   },
+   "example": {
+    "sentence": "にちようび に でかけます。",
+    "reading": "nichiyoubi ni dekakemasu.",
+    "translations": {
+     "en": "I go out on Sunday.",
+     "pt-BR": "Saio no domingo.",
+     "es": "Salgo el domingo."
+    },
+    "audio": "w_dekakeru"
+   },
+   "politeForm": "でかけます"
+  },
+  {
+   "id": "ja:word:dekiru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "できる",
+   "reading": "dekiru",
+   "translations": {
+    "en": "can, be able to",
+    "pt-BR": "conseguir, poder",
+    "es": "poder, saber hacer"
+   },
+   "example": {
+    "sentence": "あに は スペインご が できます。",
+    "reading": "ani wa supeingo ga dekimasu.",
+    "translations": {
+     "en": "My older brother can speak Spanish.",
+     "pt-BR": "Meu irmão mais velho sabe espanhol.",
+     "es": "Mi hermano mayor sabe español."
+    },
+    "audio": "w_dekiru"
+   },
+   "politeForm": "できます"
+  },
+  {
+   "id": "ja:word:deru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "でる",
+   "reading": "deru",
+   "translations": {
+    "en": "to go out, leave",
+    "pt-BR": "sair",
+    "es": "salir"
+   },
+   "example": {
+    "sentence": "はちじ に いえ を でます。",
+    "reading": "hachiji ni ie o demasu.",
+    "translations": {
+     "en": "I leave home at eight.",
+     "pt-BR": "Saio de casa às oito.",
+     "es": "Salgo de casa a las ocho."
+    },
+    "audio": "w_deru"
+   },
+   "politeForm": "でます"
+  },
+  {
+   "id": "ja:word:hairu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はいる",
+   "reading": "hairu",
+   "translations": {
+    "en": "to enter",
+    "pt-BR": "entrar",
+    "es": "entrar"
+   },
+   "example": {
+    "sentence": "へや に はいります。",
+    "reading": "heya ni hairimasu.",
+    "translations": {
+     "en": "I enter the room.",
+     "pt-BR": "Entro no quarto.",
+     "es": "Entro en la habitación."
+    },
+    "audio": "w_hairu"
+   },
+   "politeForm": "はいります"
+  },
+  {
+   "id": "ja:word:tobu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とぶ",
+   "reading": "tobu",
+   "translations": {
+    "en": "to fly",
+    "pt-BR": "voar",
+    "es": "volar"
+   },
+   "example": {
+    "sentence": "とり が そら を とびます。",
+    "reading": "tori ga sora o tobimasu.",
+    "translations": {
+     "en": "Birds fly in the sky.",
+     "pt-BR": "Os pássaros voam no céu.",
+     "es": "Los pájaros vuelan en el cielo."
+    },
+    "audio": "w_tobu"
+   },
+   "politeForm": "とびます"
+  },
+  {
+   "id": "ja:word:tomaru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とまる",
+   "reading": "tomaru",
+   "translations": {
+    "en": "to stop",
+    "pt-BR": "parar",
+    "es": "detenerse"
+   },
+   "example": {
+    "sentence": "この でんしゃ は つぎ の えき に とまります。",
+    "reading": "kono densha wa tsugi no eki ni tomarimasu.",
+    "translations": {
+     "en": "This train stops at the next station.",
+     "pt-BR": "Este trem para na próxima estação.",
+     "es": "Este tren para en la próxima estación."
+    },
+    "audio": "w_tomaru"
+   },
+   "politeForm": "とまります"
+  },
+  {
+   "id": "ja:word:toru_take",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とる",
+   "reading": "toru",
+   "translations": {
+    "en": "to take",
+    "pt-BR": "pegar",
+    "es": "tomar, coger"
+   },
+   "example": {
+    "sentence": "その しお を とります。",
+    "reading": "sono shio o torimasu.",
+    "translations": {
+     "en": "I take that salt.",
+     "pt-BR": "Pego esse sal.",
+     "es": "Tomo esa sal."
+    },
+    "audio": "w_toru_take"
+   },
+   "politeForm": "とります"
+  },
+  {
+   "id": "ja:word:toru_photo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "とる",
+   "reading": "toru",
+   "translations": {
+    "en": "to take (a photo)",
+    "pt-BR": "tirar (foto)",
+    "es": "sacar (foto)"
+   },
+   "example": {
+    "sentence": "やま の しゃしん を とります。",
+    "reading": "yama no shashin o torimasu.",
+    "translations": {
+     "en": "I take a photo of the mountain.",
+     "pt-BR": "Tiro uma foto da montanha.",
+     "es": "Saco una foto de la montaña."
+    },
+    "audio": "w_toru_photo"
+   },
+   "politeForm": "とります"
+  },
+  {
+   "id": "ja:word:naku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なく",
+   "reading": "naku",
+   "translations": {
+    "en": "to cry (animal), chirp",
+    "pt-BR": "cantar, miar, latir",
+    "es": "cantar, maullar, ladrar"
+   },
+   "example": {
+    "sentence": "とり が ないて います。",
+    "reading": "tori ga naite imasu.",
+    "translations": {
+     "en": "A bird is singing.",
+     "pt-BR": "Um pássaro está cantando.",
+     "es": "Un pájaro está cantando."
+    },
+    "audio": "w_naku"
+   }
+  },
+  {
+   "id": "ja:word:nakusu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なくす",
+   "reading": "nakusu",
+   "translations": {
+    "en": "to lose",
+    "pt-BR": "perder",
+    "es": "perder"
+   },
+   "example": {
+    "sentence": "さいふ を なくしました。",
+    "reading": "saifu o nakushimashita.",
+    "translations": {
+     "en": "I lost my wallet.",
+     "pt-BR": "Perdi a carteira.",
+     "es": "Perdí la cartera."
+    },
+    "audio": "w_nakusu"
+   }
+  },
+  {
+   "id": "ja:word:narau",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ならう",
+   "reading": "narau",
+   "translations": {
+    "en": "to learn",
+    "pt-BR": "aprender (com alguém)",
+    "es": "aprender"
+   },
+   "example": {
+    "sentence": "ピアノ を ならって います。",
+    "reading": "piano o naratte imasu.",
+    "translations": {
+     "en": "I'm taking piano lessons.",
+     "pt-BR": "Estou aprendendo piano.",
+     "es": "Estoy aprendiendo piano."
+    },
+    "audio": "w_narau"
+   }
+  },
+  {
+   "id": "ja:word:narabu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ならぶ",
+   "reading": "narabu",
+   "translations": {
+    "en": "to line up",
+    "pt-BR": "fazer fila, enfileirar-se",
+    "es": "hacer fila"
+   },
+   "example": {
+    "sentence": "みせ の まえ に ならびます。",
+    "reading": "mise no mae ni narabimasu.",
+    "translations": {
+     "en": "I line up in front of the shop.",
+     "pt-BR": "Faço fila na frente da loja.",
+     "es": "Hago fila delante de la tienda."
+    },
+    "audio": "w_narabu"
+   },
+   "politeForm": "ならびます"
+  },
+  {
+   "id": "ja:word:naraberu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ならべる",
+   "reading": "naraberu",
+   "translations": {
+    "en": "to line up (things)",
+    "pt-BR": "enfileirar, arrumar",
+    "es": "alinear, colocar"
+   },
+   "example": {
+    "sentence": "テーブル に おさら を ならべます。",
+    "reading": "teeburu ni osara o narabemasu.",
+    "translations": {
+     "en": "I set the plates on the table.",
+     "pt-BR": "Arrumo os pratos na mesa.",
+     "es": "Coloco los platos en la mesa."
+    },
+    "audio": "w_naraberu"
+   },
+   "politeForm": "ならべます"
+  },
+  {
+   "id": "ja:word:naru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "なる",
+   "reading": "naru",
+   "translations": {
+    "en": "to become",
+    "pt-BR": "tornar-se",
+    "es": "convertirse"
+   },
+   "example": {
+    "sentence": "あに は いしゃ に なります。",
+    "reading": "ani wa isha ni narimasu.",
+    "translations": {
+     "en": "My older brother will become a doctor.",
+     "pt-BR": "Meu irmão mais velho vai virar médico.",
+     "es": "Mi hermano mayor será médico."
+    },
+    "audio": "w_naru"
+   },
+   "politeForm": "なります"
+  },
+  {
+   "id": "ja:word:noboru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "のぼる",
+   "reading": "noboru",
+   "translations": {
+    "en": "to climb",
+    "pt-BR": "subir, escalar",
+    "es": "subir, escalar"
+   },
+   "example": {
+    "sentence": "なつ に ふじさん に のぼります。",
+    "reading": "natsu ni fujisan ni noborimasu.",
+    "translations": {
+     "en": "I climb Mount Fuji in summer.",
+     "pt-BR": "No verão subo o monte Fuji.",
+     "es": "En verano subo al monte Fuji."
+    },
+    "audio": "w_noboru"
+   },
+   "politeForm": "のぼります"
+  },
+  {
+   "id": "ja:word:noru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "のる",
+   "reading": "noru",
+   "translations": {
+    "en": "to ride, get on",
+    "pt-BR": "pegar (veículo), subir em",
+    "es": "subir, montar"
+   },
+   "example": {
+    "sentence": "まいあさ バス に のります。",
+    "reading": "maiasa basu ni norimasu.",
+    "translations": {
+     "en": "I take the bus every morning.",
+     "pt-BR": "Pego o ônibus toda manhã.",
+     "es": "Tomo el autobús cada mañana."
+    },
+    "audio": "w_noru"
+   },
+   "politeForm": "のります"
+  },
+  {
+   "id": "ja:word:hashiru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はしる",
+   "reading": "hashiru",
+   "translations": {
+    "en": "to run",
+    "pt-BR": "correr",
+    "es": "correr"
+   },
+   "example": {
+    "sentence": "こうえん で はしります。",
+    "reading": "kouen de hashirimasu.",
+    "translations": {
+     "en": "I run in the park.",
+     "pt-BR": "Corro no parque.",
+     "es": "Corro en el parque."
+    },
+    "audio": "w_hashiru"
+   },
+   "politeForm": "はしります"
+  },
+  {
+   "id": "ja:word:hataraku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "はたらく",
+   "reading": "hataraku",
+   "translations": {
+    "en": "to work",
+    "pt-BR": "trabalhar",
+    "es": "trabajar"
+   },
+   "example": {
+    "sentence": "あに は みせ で はたらきます。",
+    "reading": "ani wa mise de hatarakimasu.",
+    "translations": {
+     "en": "My older brother works at a shop.",
+     "pt-BR": "Meu irmão mais velho trabalha numa loja.",
+     "es": "Mi hermano mayor trabaja en una tienda."
+    },
+    "audio": "w_hataraku"
+   },
+   "politeForm": "はたらきます"
+  },
+  {
+   "id": "ja:word:hiku_pull",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひく",
+   "reading": "hiku",
+   "translations": {
+    "en": "to pull; to catch (a cold)",
+    "pt-BR": "puxar; pegar (resfriado)",
+    "es": "tirar; coger (un resfriado)"
+   },
+   "example": {
+    "sentence": "かぜ を ひきました。",
+    "reading": "kaze o hikimashita.",
+    "translations": {
+     "en": "I caught a cold.",
+     "pt-BR": "Peguei um resfriado.",
+     "es": "Me resfrié."
+    },
+    "audio": "w_hiku_pull"
+   }
+  },
+  {
+   "id": "ja:word:hiku_play",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ひく",
+   "reading": "hiku",
+   "translations": {
+    "en": "to play (an instrument)",
+    "pt-BR": "tocar (instrumento)",
+    "es": "tocar (instrumento)"
+   },
+   "example": {
+    "sentence": "あね は ギター を ひきます。",
+    "reading": "ane wa gitaa o hikimasu.",
+    "translations": {
+     "en": "My older sister plays the guitar.",
+     "pt-BR": "Minha irmã mais velha toca violão.",
+     "es": "Mi hermana mayor toca la guitarra."
+    },
+    "audio": "w_hiku_play"
+   },
+   "politeForm": "ひきます"
+  },
+  {
+   "id": "ja:word:magaru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "まがる",
+   "reading": "magaru",
+   "translations": {
+    "en": "to turn",
+    "pt-BR": "virar",
+    "es": "girar"
+   },
+   "example": {
+    "sentence": "かど を ひだり に まがります。",
+    "reading": "kado o hidari ni magarimasu.",
+    "translations": {
+     "en": "I turn left at the corner.",
+     "pt-BR": "Viro à esquerda na esquina.",
+     "es": "Giro a la izquierda en la esquina."
+    },
+    "audio": "w_magaru"
+   },
+   "politeForm": "まがります"
+  },
+  {
+   "id": "ja:word:migaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みがく",
+   "reading": "migaku",
+   "translations": {
+    "en": "to brush, polish",
+    "pt-BR": "escovar, polir",
+    "es": "cepillar, pulir"
+   },
+   "example": {
+    "sentence": "ねる まえ に は を みがきます。",
+    "reading": "neru mae ni wa o migakimasu.",
+    "translations": {
+     "en": "I brush my teeth before bed.",
+     "pt-BR": "Escovo os dentes antes de dormir.",
+     "es": "Me cepillo los dientes antes de dormir."
+    },
+    "audio": "w_migaku"
+   },
+   "politeForm": "みがきます"
+  },
+  {
+   "id": "ja:word:miseru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "みせる",
+   "reading": "miseru",
+   "translations": {
+    "en": "to show",
+    "pt-BR": "mostrar",
+    "es": "mostrar"
+   },
+   "example": {
+    "sentence": "ともだち に しゃしん を みせます。",
+    "reading": "tomodachi ni shashin o misemasu.",
+    "translations": {
+     "en": "I show my friend a photo.",
+     "pt-BR": "Mostro uma foto ao meu amigo.",
+     "es": "Le muestro una foto a mi amigo."
+    },
+    "audio": "w_miseru"
+   },
+   "politeForm": "みせます"
+  },
+  {
+   "id": "ja:word:motsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もつ",
+   "reading": "motsu",
+   "translations": {
+    "en": "to hold, have",
+    "pt-BR": "segurar, ter",
+    "es": "sostener, tener"
+   },
+   "example": {
+    "sentence": "かさ を もって います か。",
+    "reading": "kasa o motte imasu ka.",
+    "translations": {
+     "en": "Do you have an umbrella?",
+     "pt-BR": "Você tem guarda-chuva?",
+     "es": "¿Tienes paraguas?"
+    },
+    "audio": "w_motsu"
+   }
+  },
+  {
+   "id": "ja:word:yasumu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やすむ",
+   "reading": "yasumu",
+   "translations": {
+    "en": "to rest; to be absent",
+    "pt-BR": "descansar; faltar",
+    "es": "descansar; faltar"
+   },
+   "example": {
+    "sentence": "きょう は がっこう を やすみます。",
+    "reading": "kyou wa gakkou o yasumimasu.",
+    "translations": {
+     "en": "I'm staying home from school today.",
+     "pt-BR": "Hoje vou faltar à escola.",
+     "es": "Hoy falto a la escuela."
+    },
+    "audio": "w_yasumu"
+   },
+   "politeForm": "やすみます"
+  },
+  {
+   "id": "ja:word:yuku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆく",
+   "reading": "yuku",
+   "translations": {
+    "en": "to go (literary)",
+    "pt-BR": "ir (literário)",
+    "es": "ir (literario)"
+   },
+   "example": {
+    "sentence": "あした とうきょう へ ゆきます。",
+    "reading": "ashita toukyou e yukimasu.",
+    "translations": {
+     "en": "I'm going to Tokyo tomorrow.",
+     "pt-BR": "Amanhã vou para Tóquio.",
+     "es": "Mañana voy a Tokio."
+    },
+    "audio": "w_yuku"
+   },
+   "politeForm": "ゆきます"
+  },
+  {
+   "id": "ja:word:yobu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "よぶ",
+   "reading": "yobu",
+   "translations": {
+    "en": "to call",
+    "pt-BR": "chamar",
+    "es": "llamar"
+   },
+   "example": {
+    "sentence": "タクシー を よびます。",
+    "reading": "takushii o yobimasu.",
+    "translations": {
+     "en": "I'll call a taxi.",
+     "pt-BR": "Vou chamar um táxi.",
+     "es": "Voy a llamar un taxi."
+    },
+    "audio": "w_yobu"
+   },
+   "politeForm": "よびます"
+  },
+  {
+   "id": "ja:word:wakaru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わかる",
+   "reading": "wakaru",
+   "translations": {
+    "en": "to understand",
+    "pt-BR": "entender",
+    "es": "entender"
+   },
+   "example": {
+    "sentence": "すこし にほんご が わかります。",
+    "reading": "sukoshi nihongo ga wakarimasu.",
+    "translations": {
+     "en": "I understand a little Japanese.",
+     "pt-BR": "Entendo um pouco de japonês.",
+     "es": "Entiendo un poco de japonés."
+    },
+    "audio": "w_wakaru"
+   },
+   "politeForm": "わかります"
+  },
+  {
+   "id": "ja:word:wasureru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わすれる",
+   "reading": "wasureru",
+   "translations": {
+    "en": "to forget",
+    "pt-BR": "esquecer",
+    "es": "olvidar"
+   },
+   "example": {
+    "sentence": "かさ を わすれました。",
+    "reading": "kasa o wasuremashita.",
+    "translations": {
+     "en": "I forgot my umbrella.",
+     "pt-BR": "Esqueci o guarda-chuva.",
+     "es": "Olvidé el paraguas."
+    },
+    "audio": "w_wasureru"
+   }
+  },
+  {
+   "id": "ja:word:watasu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わたす",
+   "reading": "watasu",
+   "translations": {
+    "en": "to hand over",
+    "pt-BR": "entregar",
+    "es": "entregar"
+   },
+   "example": {
+    "sentence": "せんせい に しゅくだい を わたします。",
+    "reading": "sensei ni shukudai o watashimasu.",
+    "translations": {
+     "en": "I hand my homework to the teacher.",
+     "pt-BR": "Entrego a lição ao professor.",
+     "es": "Le entrego la tarea al profesor."
+    },
+    "audio": "w_watasu"
+   },
+   "politeForm": "わたします"
+  },
+  {
+   "id": "ja:word:wataru",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "わたる",
+   "reading": "wataru",
+   "translations": {
+    "en": "to cross",
+    "pt-BR": "atravessar",
+    "es": "cruzar"
+   },
+   "example": {
+    "sentence": "はし を わたります。",
+    "reading": "hashi o watarimasu.",
+    "translations": {
+     "en": "I cross the bridge.",
+     "pt-BR": "Atravesso a ponte.",
+     "es": "Cruzo el puente."
+    },
+    "audio": "w_wataru"
+   },
+   "politeForm": "わたります"
+  }
+ ]
+}

@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:sugiru",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 38,
+    "titles": {
+      "en": "〜すぎる: too much",
+      "pt-BR": "〜すぎる: demais",
+      "es": "〜すぎる: demasiado"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "すぎる means too much. Add it to the ます stem of a verb: たべすぎる is to eat too much.",
+          "pt-BR": "すぎる quer dizer demais. Junte ao radical ます do verbo: たべすぎる é comer demais.",
+          "es": "すぎる quiere decir demasiado. Únelo a la raíz ます del verbo: たべすぎる es comer demasiado."
+        },
+        "pattern": "Vます stem + すぎる"
+      },
+      {
+        "body": {
+          "en": "An い adjective drops い: たかい becomes たかすぎる, too expensive.",
+          "pt-BR": "Um adjetivo い perde o い: たかい vira たかすぎる, caro demais.",
+          "es": "Un adjetivo い pierde la い: たかい pasa a たかすぎる, demasiado caro."
+        },
+        "pattern": "いA − い + すぎる"
+      },
+      {
+        "body": {
+          "en": "すぎる changes like any る verb: すぎます, すぎました.",
+          "pt-BR": "すぎる muda como qualquer verbo る: すぎます, すぎました.",
+          "es": "すぎる cambia como cualquier verbo る: すぎます, すぎました."
+        },
+        "pattern": "たかすぎます"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "きのう たべすぎました。",
+        "audio": "sugiru_1",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "たべすぎました",
+            "reading": "tabesugimashita",
+            "gloss": {
+              "en": "ate too much",
+              "pt-BR": "comi demais",
+              "es": "comí demasiado"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I ate too much yesterday.",
+          "pt-BR": "Comi demais ontem.",
+          "es": "Ayer comí demasiado."
+        }
+      },
+      {
+        "sentence": "この かばん は たかすぎます。",
+        "audio": "sugiru_2",
+        "tokens": [
+          {
+            "surface": "この",
+            "reading": "kono",
+            "gloss": {
+              "en": "this",
+              "pt-BR": "esta",
+              "es": "este"
+            }
+          },
+          {
+            "surface": "かばん",
+            "reading": "kaban",
+            "gloss": {
+              "en": "bag",
+              "pt-BR": "bolsa",
+              "es": "bolso"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "たかすぎます",
+            "reading": "takasugimasu",
+            "gloss": {
+              "en": "is too expensive",
+              "pt-BR": "é cara demais",
+              "es": "es demasiado caro"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This bag is too expensive.",
+          "pt-BR": "Esta bolsa é cara demais.",
+          "es": "Este bolso es demasiado caro."
+        }
+      },
+      {
+        "sentence": "この コーヒー は あつすぎます。",
+        "audio": "sugiru_3",
+        "tokens": [
+          {
+            "surface": "この",
+            "reading": "kono",
+            "gloss": {
+              "en": "this",
+              "pt-BR": "este",
+              "es": "este"
+            }
+          },
+          {
+            "surface": "コーヒー",
+            "reading": "koohii",
+            "gloss": {
+              "en": "coffee",
+              "pt-BR": "café",
+              "es": "café"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "あつすぎます",
+            "reading": "atsusugimasu",
+            "gloss": {
+              "en": "is too hot",
+              "pt-BR": "está quente demais",
+              "es": "está demasiado caliente"
+            }
+          }
+        ],
+        "translations": {
+          "en": "This coffee is too hot.",
+          "pt-BR": "Este café está quente demais.",
+          "es": "Este café está demasiado caliente."
+        }
+      },
+      {
+        "sentence": "ゆうべ おさけ を のみすぎました。",
+        "audio": "sugiru_4",
+        "tokens": [
+          {
+            "surface": "ゆうべ",
+            "reading": "yuube",
+            "gloss": {
+              "en": "last night",
+              "pt-BR": "ontem à noite",
+              "es": "anoche"
+            }
+          },
+          {
+            "surface": "おさけ",
+            "reading": "osake",
+            "gloss": {
+              "en": "alcohol",
+              "pt-BR": "bebida alcoólica",
+              "es": "alcohol"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "のみすぎました",
+            "reading": "nomisugimashita",
+            "gloss": {
+              "en": "drank too much",
+              "pt-BR": "bebi demais",
+              "es": "bebí demasiado"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I drank too much last night.",
+          "pt-BR": "Bebi demais ontem à noite.",
+          "es": "Anoche bebí demasiado."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:sugiru:drill_1",
+        "prompt": {
+          "en": "Complete: I ate too much yesterday.",
+          "pt-BR": "Complete: comi demais ontem.",
+          "es": "Completa: ayer comí demasiado."
+        },
+        "sentence": "きのう たべ＿ました。",
+        "options": [
+          "すぎ",
+          "たく",
+          "すき"
+        ],
+        "answer": "すぎ",
+        "why": {
+          "en": "たべ is the ます stem, then すぎました.",
+          "pt-BR": "たべ é o radical ます, depois すぎました.",
+          "es": "たべ es la raíz ます, luego すぎました."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:sugiru:drill_2",
+        "prompt": {
+          "en": "Complete: this bag is too expensive.",
+          "pt-BR": "Complete: esta bolsa é cara demais.",
+          "es": "Completa: este bolso es demasiado caro."
+        },
+        "sentence": "この かばん は たか＿ます。",
+        "options": [
+          "すぎ",
+          "く",
+          "い"
+        ],
+        "answer": "すぎ",
+        "why": {
+          "en": "たかい drops い and takes すぎます.",
+          "pt-BR": "たかい perde o い e leva すぎます.",
+          "es": "たかい pierde la い y lleva すぎます."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:sugiru:drill_3",
+        "prompt": {
+          "en": "Complete: I drank too much last night.",
+          "pt-BR": "Complete: bebi demais ontem à noite.",
+          "es": "Completa: anoche bebí demasiado."
+        },
+        "sentence": "ゆうべ おさけ を ＿すぎました。",
+        "options": [
+          "のみ",
+          "のむ",
+          "のんで"
+        ],
+        "answer": "のみ",
+        "why": {
+          "en": "すぎる attaches to the ます stem のみ.",
+          "pt-BR": "すぎる se junta ao radical ます のみ.",
+          "es": "すぎる se une a la raíz ます のみ."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:sugiru:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "きのう たべすぎました。",
+        "options": [
+          {
+            "en": "I didn't eat yesterday.",
+            "pt-BR": "Não comi ontem.",
+            "es": "Ayer no comí."
+          },
+          {
+            "en": "I ate too much yesterday.",
+            "pt-BR": "Comi demais ontem.",
+            "es": "Ayer comí demasiado."
+          },
+          {
+            "en": "I like eating.",
+            "pt-BR": "Gosto de comer.",
+            "es": "Me gusta comer."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I ate too much yesterday.",
+          "pt-BR": "Comi demais ontem.",
+          "es": "Ayer comí demasiado."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:sugiru:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "この コーヒー は あつすぎます。",
+        "options": [
+          {
+            "en": "This coffee is too hot.",
+            "pt-BR": "Este café está quente demais.",
+            "es": "Este café está demasiado caliente."
+          },
+          {
+            "en": "This coffee is cold.",
+            "pt-BR": "Este café está frio.",
+            "es": "Este café está frío."
+          },
+          {
+            "en": "This coffee is cheap.",
+            "pt-BR": "Este café é barato.",
+            "es": "Este café es barato."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "This coffee is too hot.",
+          "pt-BR": "Este café está quente demais.",
+          "es": "Este café está demasiado caliente."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:sugiru:build_1",
+        "prompt": {
+          "en": "Build the sentence: This bag is too expensive.",
+          "pt-BR": "Monte a frase: Esta bolsa é cara demais.",
+          "es": "Arma la frase: Este bolso es demasiado caro."
+        },
+        "blocks": [
+          "この",
+          "かばん",
+          "は",
+          "たかすぎます"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "は marks the topic: this bag.",
+          "pt-BR": "は marca o tópico: esta bolsa.",
+          "es": "は marca el tema: este bolso."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:sugiru:build_2",
+        "prompt": {
+          "en": "Build the sentence: I drank too much last night.",
+          "pt-BR": "Monte a frase: Bebi demais ontem à noite.",
+          "es": "Arma la frase: Anoche bebí demasiado."
+        },
+        "blocks": [
+          "ゆうべ",
+          "おさけ",
+          "を",
+          "のみすぎました"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "を marks what was drunk.",
+          "pt-BR": "を marca o que foi bebido.",
+          "es": "を marca lo que se bebió."
+        }
+      }
+    ]
+  }
+}

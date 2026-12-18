@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:kara_reason",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 29,
+    "titles": {
+      "en": "〜から: because",
+      "pt-BR": "〜から: porque",
+      "es": "〜から: porque"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put から after a sentence to give the reason: A から B means B because A.",
+          "pt-BR": "Coloque から depois de uma frase para dar o motivo: A から B quer dizer B porque A.",
+          "es": "Pon から después de una frase para dar el motivo: A から B quiere decir B porque A."
+        },
+        "pattern": "A から、B"
+      },
+      {
+        "body": {
+          "en": "The reason comes first and the result second, the reverse of English.",
+          "pt-BR": "O motivo vem primeiro e o resultado depois, ao contrário do português.",
+          "es": "El motivo va primero y el resultado después, al revés que en español."
+        },
+        "pattern": "あつい です から、まど を あけます"
+      },
+      {
+        "body": {
+          "en": "You know から as from: after a place or a time it means from, after a sentence it means because.",
+          "pt-BR": "Você já conhece から como de: depois de lugar ou hora quer dizer de, depois de uma frase quer dizer porque.",
+          "es": "Ya conoces から como desde: tras un lugar o una hora quiere decir desde, tras una frase quiere decir porque."
+        },
+        "pattern": "がっこう から ↔ あつい から"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "あつい です から、 まど を あけます。",
+        "audio": "kara_reason_1",
+        "tokens": [
+          {
+            "surface": "あつい",
+            "reading": "atsui",
+            "gloss": {
+              "en": "hot",
+              "pt-BR": "quente",
+              "es": "caluroso"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "から",
+            "reading": "kara",
+            "gloss": {
+              "en": "because (gives the reason)",
+              "pt-BR": "porque (dá o motivo)",
+              "es": "porque (da el motivo)"
+            }
+          },
+          {
+            "surface": "まど",
+            "reading": "mado",
+            "gloss": {
+              "en": "window",
+              "pt-BR": "janela",
+              "es": "ventana"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あけます",
+            "reading": "akemasu",
+            "gloss": {
+              "en": "open",
+              "pt-BR": "abro",
+              "es": "abro"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It's hot, so I'll open the window.",
+          "pt-BR": "Está calor, então vou abrir a janela.",
+          "es": "Hace calor, así que abriré la ventana."
+        }
+      },
+      {
+        "sentence": "あめ です から、 うち に います。",
+        "audio": "kara_reason_2",
+        "tokens": [
+          {
+            "surface": "あめ",
+            "reading": "ame",
+            "gloss": {
+              "en": "rain",
+              "pt-BR": "chuva",
+              "es": "lluvia"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "から",
+            "reading": "kara",
+            "gloss": {
+              "en": "because (gives the reason)",
+              "pt-BR": "porque (dá o motivo)",
+              "es": "porque (da el motivo)"
+            }
+          },
+          {
+            "surface": "うち",
+            "reading": "uchi",
+            "gloss": {
+              "en": "home",
+              "pt-BR": "casa",
+              "es": "casa"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks where something is",
+              "pt-BR": "marca onde algo está",
+              "es": "marca dónde está algo"
+            }
+          },
+          {
+            "surface": "います",
+            "reading": "imasu",
+            "gloss": {
+              "en": "stay",
+              "pt-BR": "fico",
+              "es": "me quedo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It's raining, so I'm staying home.",
+          "pt-BR": "Está chovendo, então vou ficar em casa.",
+          "es": "Está lloviendo, así que me quedo en casa."
+        }
+      },
+      {
+        "sentence": "じかん が ありません から、 タクシー で いきます。",
+        "audio": "kara_reason_3",
+        "tokens": [
+          {
+            "surface": "じかん",
+            "reading": "jikan",
+            "gloss": {
+              "en": "time",
+              "pt-BR": "tempo",
+              "es": "tiempo"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "ありません",
+            "reading": "arimasen",
+            "gloss": {
+              "en": "there is not",
+              "pt-BR": "não há",
+              "es": "no hay"
+            }
+          },
+          {
+            "surface": "から",
+            "reading": "kara",
+            "gloss": {
+              "en": "because (gives the reason)",
+              "pt-BR": "porque (dá o motivo)",
+              "es": "porque (da el motivo)"
+            }
+          },
+          {
+            "surface": "タクシー",
+            "reading": "takushii",
+            "gloss": {
+              "en": "taxi",
+              "pt-BR": "táxi",
+              "es": "taxi"
+            }
+          },
+          {
+            "surface": "で",
+            "reading": "de",
+            "gloss": {
+              "en": "marks the means",
+              "pt-BR": "marca o meio",
+              "es": "marca el medio"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "vou",
+              "es": "voy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have no time, so I'll go by taxi.",
+          "pt-BR": "Não tenho tempo, então vou de táxi.",
+          "es": "No tengo tiempo, así que iré en taxi."
+        }
+      },
+      {
+        "sentence": "つかれました から、 はやく ねます。",
+        "audio": "kara_reason_4",
+        "tokens": [
+          {
+            "surface": "つかれました",
+            "reading": "tsukaremashita",
+            "gloss": {
+              "en": "got tired",
+              "pt-BR": "fiquei cansado",
+              "es": "me cansé"
+            }
+          },
+          {
+            "surface": "から",
+            "reading": "kara",
+            "gloss": {
+              "en": "because (gives the reason)",
+              "pt-BR": "porque (dá o motivo)",
+              "es": "porque (da el motivo)"
+            }
+          },
+          {
+            "surface": "はやく",
+            "reading": "hayaku",
+            "gloss": {
+              "en": "early",
+              "pt-BR": "cedo",
+              "es": "temprano"
+            }
+          },
+          {
+            "surface": "ねます",
+            "reading": "nemasu",
+            "gloss": {
+              "en": "go to bed",
+              "pt-BR": "vou dormir",
+              "es": "me acuesto"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I'm tired, so I'll go to bed early.",
+          "pt-BR": "Estou cansado, então vou dormir cedo.",
+          "es": "Estoy cansado, así que me acostaré temprano."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:kara_reason:drill_1",
+        "prompt": {
+          "en": "Complete: it's hot, so I'll open the window.",
+          "pt-BR": "Complete: está calor, então vou abrir a janela.",
+          "es": "Completa: hace calor, así que abriré la ventana."
+        },
+        "sentence": "あつい です ＿、まど を あけます。",
+        "options": [
+          "から",
+          "まで",
+          "より"
+        ],
+        "answer": "から",
+        "why": {
+          "en": "から after a sentence gives the reason.",
+          "pt-BR": "から depois de uma frase dá o motivo.",
+          "es": "から después de una frase da el motivo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:kara_reason:drill_2",
+        "prompt": {
+          "en": "Complete: I'm tired, so I'll go to bed early.",
+          "pt-BR": "Complete: estou cansado, então vou dormir cedo.",
+          "es": "Completa: estoy cansado, así que me acostaré temprano."
+        },
+        "sentence": "つかれました ＿、はやく ねます。",
+        "options": [
+          "から",
+          "てから",
+          "まえに"
+        ],
+        "answer": "から",
+        "why": {
+          "en": "てから means after doing; から after a whole sentence means because.",
+          "pt-BR": "てから quer dizer depois de fazer; から depois de uma frase inteira quer dizer porque.",
+          "es": "てから quiere decir después de hacer; から tras una frase entera quiere decir porque."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:kara_reason:drill_3",
+        "prompt": {
+          "en": "Complete: it's raining, so I'm staying home.",
+          "pt-BR": "Complete: está chovendo, então vou ficar em casa.",
+          "es": "Completa: está lloviendo, así que me quedo en casa."
+        },
+        "sentence": "あめ です から、うち ＿ います。",
+        "options": [
+          "に",
+          "を",
+          "で"
+        ],
+        "answer": "に",
+        "why": {
+          "en": "います takes に for the place where you are.",
+          "pt-BR": "います usa に para o lugar onde você está.",
+          "es": "います usa に para el lugar donde estás."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:kara_reason:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あつい です から、 まど を あけます。",
+        "options": [
+          {
+            "en": "It's hot, so I'll open the window.",
+            "pt-BR": "Está calor, então vou abrir a janela.",
+            "es": "Hace calor, así que abriré la ventana."
+          },
+          {
+            "en": "I opened the window, so it is hot.",
+            "pt-BR": "Eu abri a janela, então está calor.",
+            "es": "Abrí la ventana, así que hace calor."
+          },
+          {
+            "en": "It gets hot after I open the window.",
+            "pt-BR": "Fica quente depois que abro a janela.",
+            "es": "Hace calor después de abrir la ventana."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "It's hot, so I'll open the window.",
+          "pt-BR": "Está calor, então vou abrir a janela.",
+          "es": "Hace calor, así que abriré la ventana."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:kara_reason:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "じかん が ありません から、 タクシー で いきます。",
+        "options": [
+          {
+            "en": "I have time, so I'll walk.",
+            "pt-BR": "Tenho tempo, então vou a pé.",
+            "es": "Tengo tiempo, así que iré a pie."
+          },
+          {
+            "en": "I have no time, so I'll go by taxi.",
+            "pt-BR": "Não tenho tempo, então vou de táxi.",
+            "es": "No tengo tiempo, así que iré en taxi."
+          },
+          {
+            "en": "I don't like taxis.",
+            "pt-BR": "Não gosto de táxi.",
+            "es": "No me gustan los taxis."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I have no time, so I'll go by taxi.",
+          "pt-BR": "Não tenho tempo, então vou de táxi.",
+          "es": "No tengo tiempo, así que iré en taxi."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:kara_reason:build_1",
+        "prompt": {
+          "en": "Build the sentence: It's raining, so I'm staying home.",
+          "pt-BR": "Monte a frase: Está chovendo, então vou ficar em casa.",
+          "es": "Arma la frase: Está lloviendo, así que me quedo en casa."
+        },
+        "blocks": [
+          "あめ",
+          "です",
+          "から",
+          "うち",
+          "に",
+          "います"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "から comes right after the reason.",
+          "pt-BR": "から vem logo depois do motivo.",
+          "es": "から va justo después del motivo."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:kara_reason:build_2",
+        "prompt": {
+          "en": "Build the sentence: I'm tired, so I'll go to bed early.",
+          "pt-BR": "Monte a frase: Estou cansado, então vou dormir cedo.",
+          "es": "Arma la frase: Estoy cansado, así que me acostaré temprano."
+        },
+        "blocks": [
+          "つかれました",
+          "から",
+          "はやく",
+          "ねます"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "The reason つかれました comes first.",
+          "pt-BR": "O motivo つかれました vem primeiro.",
+          "es": "El motivo つかれました va primero."
+        }
+      }
+    ]
+  }
+}

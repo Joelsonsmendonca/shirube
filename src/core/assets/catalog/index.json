@@ -17,7 +17,20 @@
     "words/colors.json",
     "words/adjectives.json",
     "words/verbs.json",
-    "words/leisure.json"
+    "words/leisure.json",
+    "words/n5_pointing.json",
+    "words/n5_expressions.json",
+    "words/n5_counting.json",
+    "words/n5_calendar.json",
+    "words/n5_people.json",
+    "words/n5_places.json",
+    "words/n5_positions.json",
+    "words/n5_adjectives.json",
+    "words/n5_verbs_1.json",
+    "words/n5_verbs_2.json",
+    "words/n5_food.json",
+    "words/n5_clothes_body.json",
+    "words/n5_study_hobbies.json"
   ],
   "grammar": [
     "grammar/pre-n5/01-wa_desu.json",
@@ -39,14 +52,40 @@
     "grammar/n5/17-question_words.json",
     "grammar/n5/18-tsu_counter.json",
     "grammar/n5/19-te_kudasai.json",
-    "grammar/n5/20-adjectives_past.json"
+    "grammar/n5/20-adjectives_past.json",
+    "grammar/n5/21-te_iru.json",
+    "grammar/n5/22-nai_de_kudasai.json",
+    "grammar/n5/23-koto_ga_aru.json",
+    "grammar/n5/24-te_mo_ii.json",
+    "grammar/n5/25-te_wa_ikemasen.json",
+    "grammar/n5/26-mashou_ka.json",
+    "grammar/n5/27-te_kara.json",
+    "grammar/n5/28-mae_ni.json",
+    "grammar/n5/29-kara_reason.json",
+    "grammar/n5/30-node.json",
+    "grammar/n5/31-n_desu.json",
+    "grammar/n5/32-deshou.json",
+    "grammar/n5/33-no_ga_suki.json",
+    "grammar/n5/34-jouzu_heta.json",
+    "grammar/n5/35-hou_ga_yori.json",
+    "grammar/n5/36-naka_de_ichiban.json",
+    "grammar/n5/37-naru.json",
+    "grammar/n5/38-sugiru.json",
+    "grammar/n5/39-hou_ga_ii.json",
+    "grammar/n5/40-ni_iku.json",
+    "grammar/n5/41-tsumori.json",
+    "grammar/n5/42-tari_tari.json",
+    "grammar/n5/43-ya.json",
+    "grammar/n5/44-nakucha.json",
+    "grammar/n5/45-mada_te_imasen.json"
   ],
   "writing": [
     "writing/01-how_japanese_works.json",
     "writing/02-dakuten.json",
     "writing/03-small_tsu_long_vowels.json",
     "writing/04-yoon.json",
-    "writing/05-particle_readings.json"
+    "writing/05-particle_readings.json",
+    "writing/06-small_vowels.json"
   ],
   "readingVocab": "reading/vocab.json",
   "readingDictionary": "reading/dictionary.json",
@@ -66,6 +105,7 @@
     "reading/13-urashima.json"
   ],
   "kanji": [
-    "kanji/grade1.json"
+    "kanji/grade1.json",
+    "kanji/n5.json"
   ]
 }

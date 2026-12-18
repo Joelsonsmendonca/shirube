@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:te_iru",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 21,
+    "titles": {
+      "en": "〜ている: an action happening now",
+      "pt-BR": "〜ている: ação acontecendo agora",
+      "es": "〜ている: acción en curso"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its て form and add います: the action is happening now.",
+          "pt-BR": "Coloque o verbo na forma て e acrescente います: a ação está acontecendo agora.",
+          "es": "Pon el verbo en forma て y añade います: la acción está ocurriendo ahora."
+        },
+        "pattern": "Vて + います"
+      },
+      {
+        "body": {
+          "en": "The same form describes a state that continues. あめ が ふっています means it is raining.",
+          "pt-BR": "A mesma forma descreve um estado que continua. あめ が ふっています significa está chovendo.",
+          "es": "La misma forma describe un estado que continúa. あめ が ふっています significa está lloviendo."
+        },
+        "pattern": "あめ が ふっています"
+      },
+      {
+        "body": {
+          "en": "いま (now) makes the moment explicit, but the sentence is already read as ongoing without it.",
+          "pt-BR": "いま (agora) deixa o momento explícito, mas a frase já é lida como em andamento sem ele.",
+          "es": "いま (ahora) hace explícito el momento, pero la frase ya se lee como en curso sin él."
+        },
+        "pattern": "いま + Vて います"
+      },
+      {
+        "body": {
+          "en": "Do not confuse this with いる/います alone, which means to be somewhere (lesson 9). ている is an action in progress.",
+          "pt-BR": "Não confunda com いる/います sozinho, que significa estar em algum lugar (lição 9). ている é uma ação em andamento.",
+          "es": "No lo confundas con いる/います solo, que significa estar en algún lugar (lección 9). ている es una acción en curso."
+        },
+        "pattern": "いる (lugar) ≠ Vて いる (ação)"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "わたし は いま ほん を よんでいます。",
+        "audio": "te_iru_1",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "いま",
+            "reading": "ima",
+            "gloss": {
+              "en": "now",
+              "pt-BR": "agora",
+              "es": "ahora"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "よんでいます",
+            "reading": "yonde imasu",
+            "gloss": {
+              "en": "is reading",
+              "pt-BR": "está lendo",
+              "es": "está leyendo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am reading a book now.",
+          "pt-BR": "Eu estou lendo um livro agora.",
+          "es": "Estoy leyendo un libro ahora."
+        }
+      },
+      {
+        "sentence": "たなか さん は いま ねています。",
+        "audio": "te_iru_2",
+        "tokens": [
+          {
+            "surface": "たなか",
+            "reading": "tanaka",
+            "gloss": {
+              "en": "Tanaka",
+              "pt-BR": "Tanaka",
+              "es": "Tanaka"
+            }
+          },
+          {
+            "surface": "さん",
+            "reading": "san",
+            "gloss": {
+              "en": "Mr. / Ms.",
+              "pt-BR": "Sr. / Sra.",
+              "es": "Sr. / Sra."
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "いま",
+            "reading": "ima",
+            "gloss": {
+              "en": "now",
+              "pt-BR": "agora",
+              "es": "ahora"
+            }
+          },
+          {
+            "surface": "ねています",
+            "reading": "nete imasu",
+            "gloss": {
+              "en": "is sleeping",
+              "pt-BR": "está dormindo",
+              "es": "está durmiendo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Tanaka is sleeping now.",
+          "pt-BR": "Tanaka está dormindo agora.",
+          "es": "Tanaka está durmiendo ahora."
+        }
+      },
+      {
+        "sentence": "あめ が ふっています。",
+        "audio": "te_iru_3",
+        "tokens": [
+          {
+            "surface": "あめ",
+            "reading": "ame",
+            "gloss": {
+              "en": "rain",
+              "pt-BR": "chuva",
+              "es": "lluvia"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "ふっています",
+            "reading": "futte imasu",
+            "gloss": {
+              "en": "is falling",
+              "pt-BR": "está caindo",
+              "es": "está cayendo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It is raining.",
+          "pt-BR": "Está chovendo.",
+          "es": "Está lloviendo."
+        }
+      },
+      {
+        "sentence": "わたし は にほんご を べんきょうしています。",
+        "audio": "te_iru_4",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o assunto",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "にほんご",
+            "reading": "nihongo",
+            "gloss": {
+              "en": "Japanese",
+              "pt-BR": "japonês",
+              "es": "japonés"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "べんきょうしています",
+            "reading": "benkyou shite imasu",
+            "gloss": {
+              "en": "is studying",
+              "pt-BR": "está estudando",
+              "es": "está estudiando"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I am studying Japanese.",
+          "pt-BR": "Eu estou estudando japonês.",
+          "es": "Estoy estudiando japonés."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_iru:drill_1",
+        "prompt": {
+          "en": "Complete: it is raining.",
+          "pt-BR": "Complete: está chovendo.",
+          "es": "Completa: está lloviendo."
+        },
+        "sentence": "あめ が ふって＿。",
+        "options": [
+          "います",
+          "でした",
+          "ください"
+        ],
+        "answer": "います",
+        "why": {
+          "en": "て form plus います makes an action in progress.",
+          "pt-BR": "A forma て mais います marca uma ação em andamento.",
+          "es": "La forma て más います marca una acción en curso."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_iru:drill_2",
+        "prompt": {
+          "en": "Complete: Tanaka is sleeping.",
+          "pt-BR": "Complete: Tanaka está dormindo.",
+          "es": "Completa: Tanaka está durmiendo."
+        },
+        "sentence": "たなか さん は いま ねて＿。",
+        "options": [
+          "います",
+          "ました",
+          "ないで"
+        ],
+        "answer": "います",
+        "why": {
+          "en": "ねて + います = ねています, the ongoing form.",
+          "pt-BR": "ねて + います = ねています, a forma em andamento.",
+          "es": "ねて + います = ねています, la forma en curso."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:te_iru:drill_3",
+        "prompt": {
+          "en": "Complete: I am speaking Japanese.",
+          "pt-BR": "Complete: estou falando japonês.",
+          "es": "Completa: estoy hablando japonés."
+        },
+        "sentence": "わたし は にほんご を はなして＿。",
+        "options": [
+          "います",
+          "ください",
+          "でした"
+        ],
+        "answer": "います",
+        "why": {
+          "en": "はなして + います = はなしています, is speaking.",
+          "pt-BR": "はなして + います = はなしています, está falando.",
+          "es": "はなして + います = はなしています, está hablando."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_iru:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あめ が ふっています。",
+        "options": [
+          {
+            "en": "It is raining.",
+            "pt-BR": "Está chovendo.",
+            "es": "Está lloviendo."
+          },
+          {
+            "en": "It rained.",
+            "pt-BR": "Choveu.",
+            "es": "Llovió."
+          },
+          {
+            "en": "It will rain.",
+            "pt-BR": "Vai chover.",
+            "es": "Va a llover."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "It is raining.",
+          "pt-BR": "Está chovendo.",
+          "es": "Está lloviendo."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:te_iru:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "たなか さん は いま ねています。",
+        "options": [
+          {
+            "en": "Tanaka is sleeping now.",
+            "pt-BR": "Tanaka está dormindo agora.",
+            "es": "Tanaka está durmiendo ahora."
+          },
+          {
+            "en": "Tanaka slept.",
+            "pt-BR": "Tanaka dormiu.",
+            "es": "Tanaka durmió."
+          },
+          {
+            "en": "Tanaka wants to sleep.",
+            "pt-BR": "Tanaka quer dormir.",
+            "es": "Tanaka quiere dormir."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Tanaka is sleeping now.",
+          "pt-BR": "Tanaka está dormindo agora.",
+          "es": "Tanaka está durmiendo ahora."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_iru:build_1",
+        "prompt": {
+          "en": "Build the sentence: I am reading a book now.",
+          "pt-BR": "Monte a frase: Eu estou lendo um livro agora.",
+          "es": "Arma la frase: Estoy leyendo un libro ahora."
+        },
+        "blocks": [
+          "わたし",
+          "は",
+          "いま",
+          "ほん",
+          "を",
+          "よんでいます"
+        ],
+        "extra": [
+          "たべます"
+        ],
+        "why": {
+          "en": "よんでいます is the ongoing form of よむ.",
+          "pt-BR": "よんでいます é a forma em andamento de よむ.",
+          "es": "よんでいます es la forma en curso de よむ."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:te_iru:build_2",
+        "prompt": {
+          "en": "Build the sentence: It is raining.",
+          "pt-BR": "Monte a frase: Está chovendo.",
+          "es": "Arma la frase: Está lloviendo."
+        },
+        "blocks": [
+          "あめ",
+          "が",
+          "ふっています"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "The subject of rain takes が.",
+          "pt-BR": "O sujeito da chuva leva が.",
+          "es": "El sujeto de la lluvia lleva が."
+        }
+      }
+    ]
+  }
+}

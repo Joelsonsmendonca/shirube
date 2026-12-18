@@ -13,9 +13,9 @@ void main() {
 
     expect(find.text('Palavras reais desbloqueadas'), findsOneWidget);
     expect(find.text('Toque em cada kana para ouvir o som.'), findsOneWidget);
-    expect(c.unlockedMiniWords, hasLength(7));
-    expect(find.text('Todas (7)'), findsOneWidget);
-    expect(find.text('A praticar (5)'), findsOneWidget);
+    expect(c.unlockedMiniWords, hasLength(14));
+    expect(find.text('Todas (14)'), findsOneWidget);
+    expect(find.text('A praticar (12)'), findsOneWidget);
     expect(find.text('Feitas (2)'), findsOneWidget);
     expect(find.byTooltip('Você já lê esta palavra'), findsNWidgets(2));
   });
@@ -26,7 +26,7 @@ void main() {
     await pumpMiniWords(tester, c);
 
     expect(find.text('Feitas (0)'), findsOneWidget);
-    expect(find.text('A praticar (7)'), findsOneWidget);
+    expect(find.text('A praticar (14)'), findsOneWidget);
   });
 
   testWidgets('All lists every word and is the initial filter', (tester) async {
@@ -48,10 +48,10 @@ void main() {
     await c.recordWordAnswer(ie, correct: true);
     await pumpMiniWords(tester, c);
 
-    await selectFilter(tester, 'A praticar (5)');
+    await selectFilter(tester, 'A praticar (12)');
     expect(translation(ai), findsNothing);
     expect(translation(ie), findsNothing);
-    expect(find.byTooltip('Praticar'), findsNWidgets(5));
+    expect(find.byTooltip('Praticar'), findsNWidgets(12));
     expect(find.byTooltip('Você já lê esta palavra'), findsNothing);
 
     await selectFilter(tester, 'Feitas (2)');
@@ -60,8 +60,8 @@ void main() {
     expect(find.byTooltip('Praticar'), findsNWidgets(2));
     expect(find.byTooltip('Você já lê esta palavra'), findsNWidgets(2));
 
-    await selectFilter(tester, 'Todas (7)');
-    expect(find.byTooltip('Praticar'), findsNWidgets(7));
+    await selectFilter(tester, 'Todas (14)');
+    expect(find.byTooltip('Praticar'), findsNWidgets(14));
   });
 
   testWidgets('an empty filter shows the no-matches message', (tester) async {
@@ -80,9 +80,9 @@ void main() {
     final (c, _) = await bootMiniWords();
     await pumpMiniWords(tester, c);
 
-    await search(tester, 'あお');
+    await search(tester, 'あおい');
     expect(find.byTooltip('Praticar'), findsOneWidget);
-    expect(translation(wordBySlug(c, 'ao')), findsOneWidget);
+    expect(translation(wordBySlug(c, 'aoi')), findsOneWidget);
 
     await search(tester, 'iie');
     expect(find.byTooltip('Praticar'), findsOneWidget);
@@ -97,10 +97,10 @@ void main() {
     final (c, _) = await bootMiniWords();
     await pumpMiniWords(tester, c);
 
-    await search(tester, '  AZUL ');
+    await search(tester, '  CASA ');
 
     expect(find.byTooltip('Praticar'), findsOneWidget);
-    expect(translation(wordBySlug(c, 'ao')), findsOneWidget);
+    expect(translation(wordBySlug(c, 'ie')), findsOneWidget);
   });
 
   testWidgets('a search with no hit shows the no-matches message',
@@ -131,7 +131,7 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
         isEmpty);
     expect(find.byTooltip('Limpar'), findsNothing);
-    expect(find.byTooltip('Praticar'), findsNWidgets(7));
+    expect(find.byTooltip('Praticar'), findsNWidgets(14));
   });
 
   testWidgets('search and filter combine', (tester) async {

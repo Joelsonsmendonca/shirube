@@ -1,4 +1,5 @@
 export 'src/ai/ai_tutor_contract.dart';
+export 'src/catalog/audio_manifest.dart';
 export 'src/catalog/confusable_drill.dart';
 export 'src/catalog/grammar_progress.dart';
 export 'src/catalog/kana_catalog.dart';

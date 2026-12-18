@@ -1,4 +1,5 @@
 const Map<String, String> esBundle = <String, String>{
+  'words.polite_form': 'Forma cortés: {form}',
   'words.save_reading': 'Guardar palabra',
   'words.saved_reading': 'Guardada',
   'words.my_words': 'Mis palabras',
@@ -68,6 +69,8 @@ const Map<String, String> esBundle = <String, String>{
   'nav.words': 'Palabras',
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
+  'home.next_step': 'Siguiente paso',
+  'home.more_training': 'Más práctica',
   'home.streak_day': 'Racha de {days} día',
   'home.streak_days': 'Racha de {days} días',
   'home.batches_title': 'Unidades de kana',
@@ -76,8 +79,8 @@ const Map<String, String> esBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Pares confusos',
   'home.batch_items_count': '{count} caracteres',
+  'study.step_of': 'Paso {current} de {total}',
   'study.start_session': 'Empezar práctica',
-  'study.continue_batch': 'Continuar grupo',
   'study.due_summary': '{count} repasos pendientes hoy',
   'study.batch_progress': '{done}/{total} completados',
   'study.step_mnemonic': 'Pista visual y sonido',
@@ -411,6 +414,7 @@ const Map<String, String> esBundle = <String, String>{
   'lesson.exit': 'Salir de la clase',
   'lesson.progress': 'Pantalla {n} de {total}',
   'grammar.completed': 'Completada',
+  'grammar.level_pre_n5': 'Antes del N5',
   'words.practice': 'Practicar',
   'words.draw': 'Escribir a mano',
   'words.drill_listen': 'Escucha y elige lo que significa la palabra.',
@@ -557,10 +561,6 @@ const Map<String, String> esBundle = <String, String>{
   'review.short_subtitle': 'Unos cinco minutos: los próximos {count} repasos.',
   'review.short_empty':
       'No hay nada pendiente ahora, así que no hay sesión corta para empezar.',
-  'review.mistakes_title': 'Errores recientes',
-  'review.mistakes_subtitle':
-      'Caracteres que olvidaste en los últimos 7 días y no has recordado después.',
-  'review.mistakes_empty': 'No tienes errores recientes para practicar.',
   'review.weak_title': 'Practicar puntos débiles',
   'review.weak_subtitle':
       'Enfócate en los caracteres y palabras que más fallas.',
@@ -653,9 +653,8 @@ const Map<String, String> esBundle = <String, String>{
   'cues.all_script': 'Todos ({count})',
   'cues.empty': 'Termina la primera fila o cambia a Todos para explorar.',
   'cues.tap_to_flip': 'Toca para alternar entre dibujo y kana puro',
-  'cues.quick_quiz': 'Practicar lectura',
-  'sprint.title': 'Práctica de lectura',
-  'sprint.short': 'Práctica de lectura',
+  'sprint.title': 'Práctica de sonidos',
+  'sprint.short': 'Práctica de sonidos',
   'sprint.subtitle':
       'Practica reconocer los kanas que ya estudiaste, a tu ritmo.',
   'sprint.scope_all': 'Todo estudiado',

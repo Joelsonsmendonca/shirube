@@ -168,8 +168,8 @@ void main() {
 
   test('the shipped files load and carry pt-BR, en and es everywhere', () {
     final content = loadTestContent();
-    expect(content.words, hasLength(195));
-    expect(content.lessons, hasLength(20));
+    expect(content.words, hasLength(760));
+    expect(content.lessons, hasLength(45));
     for (final w in content.words) {
       for (final l in <String>['pt-BR', 'en', 'es']) {
         expect(w.translations[l], isNotNull, reason: '${w.id} $l');

@@ -8,7 +8,7 @@ import 'catalog_files.dart';
 import 'learner_db.dart';
 import 'progress_report.dart';
 
-const String shirubeMcpVersion = '0.6.0';
+const String shirubeMcpVersion = '0.7.0';
 
 /// Read-only: every call reads the database fresh, because the learner may
 /// be studying in the app at the same time.

@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:mae_ni",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 28,
+    "titles": {
+      "en": "〜まえに: before doing it",
+      "pt-BR": "〜まえに: antes de fazer",
+      "es": "〜まえに: antes de hacerlo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Put the verb in its dictionary form and add まえに: before doing it.",
+          "pt-BR": "Coloque o verbo na forma de dicionário e acrescente まえに: antes de fazer.",
+          "es": "Pon el verbo en forma de diccionario y añade まえに: antes de hacerlo."
+        },
+        "pattern": "Vる + まえに"
+      },
+      {
+        "body": {
+          "en": "With a noun, add の: しごと の まえに means before work.",
+          "pt-BR": "Com um substantivo, acrescente の: しごと の まえに quer dizer antes do trabalho.",
+          "es": "Con un sustantivo, añade の: しごと の まえに quiere decir antes del trabajo."
+        },
+        "pattern": "N + の + まえに"
+      },
+      {
+        "body": {
+          "en": "The verb before まえに stays in the dictionary form, even when the sentence is in the past.",
+          "pt-BR": "O verbo antes de まえに fica na forma de dicionário, mesmo com a frase no passado.",
+          "es": "El verbo antes de まえに queda en forma de diccionario, aunque la frase esté en pasado."
+        },
+        "pattern": "いく まえに … しました"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "ねる まえに ほん を よみます。",
+        "audio": "mae_ni_1",
+        "tokens": [
+          {
+            "surface": "ねる",
+            "reading": "neru",
+            "gloss": {
+              "en": "go to bed",
+              "pt-BR": "dormir",
+              "es": "acostarse"
+            }
+          },
+          {
+            "surface": "まえに",
+            "reading": "mae ni",
+            "gloss": {
+              "en": "before",
+              "pt-BR": "antes de",
+              "es": "antes de"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "よみます",
+            "reading": "yomimasu",
+            "gloss": {
+              "en": "read",
+              "pt-BR": "leio",
+              "es": "leo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I read a book before going to bed.",
+          "pt-BR": "Eu leio um livro antes de dormir.",
+          "es": "Leo un libro antes de acostarme."
+        }
+      },
+      {
+        "sentence": "ごはん を たべる まえに て を あらいます。",
+        "audio": "mae_ni_2",
+        "tokens": [
+          {
+            "surface": "ごはん",
+            "reading": "gohan",
+            "gloss": {
+              "en": "meal",
+              "pt-BR": "refeição",
+              "es": "comida"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "たべる",
+            "reading": "taberu",
+            "gloss": {
+              "en": "eat",
+              "pt-BR": "comer",
+              "es": "comer"
+            }
+          },
+          {
+            "surface": "まえに",
+            "reading": "mae ni",
+            "gloss": {
+              "en": "before",
+              "pt-BR": "antes de",
+              "es": "antes de"
+            }
+          },
+          {
+            "surface": "て",
+            "reading": "te",
+            "gloss": {
+              "en": "hand",
+              "pt-BR": "mão",
+              "es": "mano"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あらいます",
+            "reading": "araimasu",
+            "gloss": {
+              "en": "wash",
+              "pt-BR": "lavo",
+              "es": "lavo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I wash my hands before eating.",
+          "pt-BR": "Eu lavo as mãos antes de comer.",
+          "es": "Me lavo las manos antes de comer."
+        }
+      },
+      {
+        "sentence": "しごと の まえに コーヒー を のみます。",
+        "audio": "mae_ni_3",
+        "tokens": [
+          {
+            "surface": "しごと",
+            "reading": "shigoto",
+            "gloss": {
+              "en": "work",
+              "pt-BR": "trabalho",
+              "es": "trabajo"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "まえに",
+            "reading": "mae ni",
+            "gloss": {
+              "en": "before",
+              "pt-BR": "antes de",
+              "es": "antes de"
+            }
+          },
+          {
+            "surface": "コーヒー",
+            "reading": "koohii",
+            "gloss": {
+              "en": "coffee",
+              "pt-BR": "café",
+              "es": "café"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "のみます",
+            "reading": "nomimasu",
+            "gloss": {
+              "en": "drink",
+              "pt-BR": "bebo",
+              "es": "bebo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I drink coffee before work.",
+          "pt-BR": "Eu tomo café antes do trabalho.",
+          "es": "Tomo café antes del trabajo."
+        }
+      },
+      {
+        "sentence": "にほん に いく まえに にほんご を べんきょうしました。",
+        "audio": "mae_ni_4",
+        "tokens": [
+          {
+            "surface": "にほん",
+            "reading": "nihon",
+            "gloss": {
+              "en": "Japan",
+              "pt-BR": "Japão",
+              "es": "Japón"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "いく",
+            "reading": "iku",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "ir",
+              "es": "ir"
+            }
+          },
+          {
+            "surface": "まえに",
+            "reading": "mae ni",
+            "gloss": {
+              "en": "before",
+              "pt-BR": "antes de",
+              "es": "antes de"
+            }
+          },
+          {
+            "surface": "にほんご",
+            "reading": "nihongo",
+            "gloss": {
+              "en": "Japanese",
+              "pt-BR": "japonês",
+              "es": "japonés"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "べんきょうしました",
+            "reading": "benkyoushimashita",
+            "gloss": {
+              "en": "studied",
+              "pt-BR": "estudei",
+              "es": "estudié"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I studied Japanese before going to Japan.",
+          "pt-BR": "Estudei japonês antes de ir ao Japão.",
+          "es": "Estudié japonés antes de ir a Japón."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mae_ni:drill_1",
+        "prompt": {
+          "en": "Complete: I read a book before going to bed.",
+          "pt-BR": "Complete: leio um livro antes de dormir.",
+          "es": "Completa: leo un libro antes de acostarme."
+        },
+        "sentence": "ねる ＿ ほん を よみます。",
+        "options": [
+          "まえに",
+          "から",
+          "まで"
+        ],
+        "answer": "まえに",
+        "why": {
+          "en": "まえに after a verb means before doing it.",
+          "pt-BR": "まえに depois de um verbo quer dizer antes de fazer.",
+          "es": "まえに después de un verbo quiere decir antes de hacerlo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mae_ni:drill_2",
+        "prompt": {
+          "en": "Complete: I drink coffee before work.",
+          "pt-BR": "Complete: tomo café antes do trabalho.",
+          "es": "Completa: tomo café antes del trabajo."
+        },
+        "sentence": "しごと ＿ まえに コーヒー を のみます。",
+        "options": [
+          "の",
+          "を",
+          "に"
+        ],
+        "answer": "の",
+        "why": {
+          "en": "A noun takes の before まえに.",
+          "pt-BR": "Um substantivo leva の antes de まえに.",
+          "es": "Un sustantivo lleva の antes de まえに."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mae_ni:drill_3",
+        "prompt": {
+          "en": "Complete: I studied Japanese before going to Japan.",
+          "pt-BR": "Complete: estudei japonês antes de ir ao Japão.",
+          "es": "Completa: estudié japonés antes de ir a Japón."
+        },
+        "sentence": "にほん に ＿ まえに にほんご を べんきょうしました。",
+        "options": [
+          "いく",
+          "いった",
+          "いって"
+        ],
+        "answer": "いく",
+        "why": {
+          "en": "The verb stays in the dictionary form before まえに.",
+          "pt-BR": "O verbo fica na forma de dicionário antes de まえに.",
+          "es": "El verbo queda en forma de diccionario antes de まえに."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mae_ni:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ごはん を たべる まえに て を あらいます。",
+        "options": [
+          {
+            "en": "I wash my hands before eating.",
+            "pt-BR": "Eu lavo as mãos antes de comer.",
+            "es": "Me lavo las manos antes de comer."
+          },
+          {
+            "en": "After eating, I wash my hands.",
+            "pt-BR": "Depois de comer, lavo as mãos.",
+            "es": "Después de comer, me lavo las manos."
+          },
+          {
+            "en": "I don't wash my hands.",
+            "pt-BR": "Eu não lavo as mãos.",
+            "es": "No me lavo las manos."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "I wash my hands before eating.",
+          "pt-BR": "Eu lavo as mãos antes de comer.",
+          "es": "Me lavo las manos antes de comer."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mae_ni:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "にほん に いく まえに にほんご を べんきょうしました。",
+        "options": [
+          {
+            "en": "I studied Japanese in Japan.",
+            "pt-BR": "Estudei japonês no Japão.",
+            "es": "Estudié japonés en Japón."
+          },
+          {
+            "en": "I want to go to Japan.",
+            "pt-BR": "Quero ir ao Japão.",
+            "es": "Quiero ir a Japón."
+          },
+          {
+            "en": "I studied Japanese before going to Japan.",
+            "pt-BR": "Estudei japonês antes de ir ao Japão.",
+            "es": "Estudié japonés antes de ir a Japón."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I studied Japanese before going to Japan.",
+          "pt-BR": "Estudei japonês antes de ir ao Japão.",
+          "es": "Estudié japonés antes de ir a Japón."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mae_ni:build_1",
+        "prompt": {
+          "en": "Build the sentence: I read a book before going to bed.",
+          "pt-BR": "Monte a frase: Eu leio um livro antes de dormir.",
+          "es": "Arma la frase: Leo un libro antes de acostarme."
+        },
+        "blocks": [
+          "ねる",
+          "まえに",
+          "ほん",
+          "を",
+          "よみます"
+        ],
+        "extra": [
+          "で"
+        ],
+        "why": {
+          "en": "まえに comes right after the verb ねる.",
+          "pt-BR": "まえに vem logo depois do verbo ねる.",
+          "es": "まえに va justo después del verbo ねる."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mae_ni:build_2",
+        "prompt": {
+          "en": "Build the sentence: I drink coffee before work.",
+          "pt-BR": "Monte a frase: Eu tomo café antes do trabalho.",
+          "es": "Arma la frase: Tomo café antes del trabajo."
+        },
+        "blocks": [
+          "しごと",
+          "の",
+          "まえに",
+          "コーヒー",
+          "を",
+          "のみます"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "の joins the noun しごと to まえに.",
+          "pt-BR": "の liga o substantivo しごと a まえに.",
+          "es": "の une el sustantivo しごと a まえに."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:writing:small_vowels",
+    "language": "ja",
+    "kind": "writing",
+    "level": "intro",
+    "order": 6,
+    "titles": {
+      "en": "Small ァ ィ ゥ ェ ォ in katakana",
+      "pt-BR": "ァ ィ ゥ ェ ォ pequenos no katakana",
+      "es": "ァ ィ ゥ ェ ォ pequeñas en katakana"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Katakana writes sounds Japanese did not have, like fo and ti. A small vowel changes the kana before it.",
+          "pt-BR": "O katakana escreve sons que o japonês não tinha, como fo e ti. Uma vogal pequena muda o kana de antes.",
+          "es": "El katakana escribe sonidos que el japonés no tenía, como fo y ti. Una vocal pequeña cambia el kana anterior."
+        },
+        "pattern": "フォーク"
+      },
+      {
+        "body": {
+          "en": "フ plus a small ォ is one sound, fo. フォーク reads foo-ku, fork.",
+          "pt-BR": "フ mais um ォ pequeno é um som só, fo. フォーク se lê foo-ku, garfo.",
+          "es": "フ más una ォ pequeña es un solo sonido, fo. フォーク se lee foo-ku, tenedor."
+        },
+        "pattern": "フォ"
+      },
+      {
+        "body": {
+          "en": "テ plus a small ィ is ti, as in パーティー, paatii, party.",
+          "pt-BR": "テ mais um ィ pequeno é ti, como em パーティー, paatii, festa.",
+          "es": "テ más una ィ pequeña es ti, como en パーティー, paatii, fiesta."
+        },
+        "pattern": "パーティー"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "フォーク",
+        "audio": "small_vowels_1",
+        "tokens": [
+          {
+            "surface": "フォーク",
+            "reading": "fooku",
+            "gloss": {
+              "en": "fork",
+              "pt-BR": "garfo",
+              "es": "tenedor"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Fork: フォ is one sound, fo.",
+          "pt-BR": "Garfo: フォ é um som só, fo.",
+          "es": "Tenedor: フォ es un solo sonido, fo."
+        }
+      },
+      {
+        "sentence": "フィルム",
+        "audio": "small_vowels_2",
+        "tokens": [
+          {
+            "surface": "フィルム",
+            "reading": "firumu",
+            "gloss": {
+              "en": "film",
+              "pt-BR": "filme",
+              "es": "carrete"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Film: フィ is one sound, fi.",
+          "pt-BR": "Filme: フィ é um som só, fi.",
+          "es": "Carrete: フィ es un solo sonido, fi."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:small_vowels:q1",
+        "prompt": {
+          "en": "Listen and pick the word.",
+          "pt-BR": "Ouça e escolha a palavra.",
+          "es": "Escucha y elige la palabra."
+        },
+        "audio": "small_vowels_fooku",
+        "options": [
+          "フォーク",
+          "フオーク"
+        ],
+        "answer": "フォーク",
+        "why": {
+          "en": "You heard one sound, fo, so the ォ is small.",
+          "pt-BR": "Você ouviu um som só, fo, então o ォ é pequeno.",
+          "es": "Escuchaste un solo sonido, fo, así que la ォ es pequeña."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:writing:small_vowels:q2",
+        "prompt": {
+          "en": "Listen and pick the word.",
+          "pt-BR": "Ouça e escolha a palavra.",
+          "es": "Escucha y elige la palabra."
+        },
+        "audio": "small_vowels_paatii",
+        "options": [
+          "パーティー",
+          "パーテー"
+        ],
+        "answer": "パーティー",
+        "why": {
+          "en": "You heard ti, and テ with a small ィ writes ti.",
+          "pt-BR": "Você ouviu ti, e テ com ィ pequeno escreve ti.",
+          "es": "Escuchaste ti, y テ con ィ pequeña escribe ti."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:writing:small_vowels:q3",
+        "prompt": {
+          "en": "How is フィ read?",
+          "pt-BR": "Como se lê フィ?",
+          "es": "¿Cómo se lee フィ?"
+        },
+        "sentence": "フィルム",
+        "options": [
+          {
+            "en": "fi",
+            "pt-BR": "fi",
+            "es": "fi"
+          },
+          {
+            "en": "fu-i",
+            "pt-BR": "fu-i",
+            "es": "fu-i"
+          },
+          {
+            "en": "hi",
+            "pt-BR": "hi",
+            "es": "hi"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The small ィ joins フ into a single sound, fi.",
+          "pt-BR": "O ィ pequeno junta com フ num som só, fi.",
+          "es": "La ィ pequeña se une a フ en un solo sonido, fi."
+        }
+      }
+    ],
+    "before": "ja:katakana:yoon_1",
+    "teaches": [
+      "ァ",
+      "ィ",
+      "ゥ",
+      "ェ",
+      "ォ"
+    ]
+  }
+}

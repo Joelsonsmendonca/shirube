@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:deshou",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 32,
+    "titles": {
+      "en": "〜でしょう: probably",
+      "pt-BR": "〜でしょう: provavelmente",
+      "es": "〜でしょう: probablemente"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Add でしょう at the end to say something is probably true.",
+          "pt-BR": "Acrescente でしょう no fim para dizer que algo provavelmente é verdade.",
+          "es": "Añade でしょう al final para decir que algo probablemente es cierto."
+        },
+        "pattern": "… でしょう"
+      },
+      {
+        "body": {
+          "en": "Weather reports use it all the time: あした は あめ でしょう means it will probably rain tomorrow.",
+          "pt-BR": "A previsão do tempo usa muito: あした は あめ でしょう quer dizer amanhã deve chover.",
+          "es": "El pronóstico del tiempo lo usa mucho: あした は あめ でしょう quiere decir mañana probablemente lloverá."
+        },
+        "pattern": "あした は あめ でしょう"
+      },
+      {
+        "body": {
+          "en": "Verbs and い adjectives go straight before でしょう in their plain form, without です.",
+          "pt-BR": "Verbos e adjetivos い vão direto antes de でしょう na forma simples, sem です.",
+          "es": "Verbos y adjetivos い van directo antes de でしょう en forma simple, sin です."
+        },
+        "pattern": "たかい でしょう"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "あした は あめ でしょう。",
+        "audio": "deshou_1",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "あめ",
+            "reading": "ame",
+            "gloss": {
+              "en": "rain",
+              "pt-BR": "chuva",
+              "es": "lluvia"
+            }
+          },
+          {
+            "surface": "でしょう",
+            "reading": "deshou",
+            "gloss": {
+              "en": "probably",
+              "pt-BR": "provavelmente",
+              "es": "probablemente"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It will probably rain tomorrow.",
+          "pt-BR": "Amanhã deve chover.",
+          "es": "Mañana probablemente lloverá."
+        }
+      },
+      {
+        "sentence": "あの みせ は たかい でしょう。",
+        "audio": "deshou_2",
+        "tokens": [
+          {
+            "surface": "あの",
+            "reading": "ano",
+            "gloss": {
+              "en": "that",
+              "pt-BR": "aquela",
+              "es": "esa"
+            }
+          },
+          {
+            "surface": "みせ",
+            "reading": "mise",
+            "gloss": {
+              "en": "shop",
+              "pt-BR": "loja",
+              "es": "tienda"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "たかい",
+            "reading": "takai",
+            "gloss": {
+              "en": "expensive",
+              "pt-BR": "cara",
+              "es": "cara"
+            }
+          },
+          {
+            "surface": "でしょう",
+            "reading": "deshou",
+            "gloss": {
+              "en": "probably",
+              "pt-BR": "provavelmente",
+              "es": "probablemente"
+            }
+          }
+        ],
+        "translations": {
+          "en": "That shop is probably expensive.",
+          "pt-BR": "Aquela loja deve ser cara.",
+          "es": "Esa tienda probablemente es cara."
+        }
+      },
+      {
+        "sentence": "せんせい は もう かえった でしょう。",
+        "audio": "deshou_3",
+        "tokens": [
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "もう",
+            "reading": "mou",
+            "gloss": {
+              "en": "already",
+              "pt-BR": "já",
+              "es": "ya"
+            }
+          },
+          {
+            "surface": "かえった",
+            "reading": "kaetta",
+            "gloss": {
+              "en": "went home",
+              "pt-BR": "foi para casa",
+              "es": "se fue a casa"
+            }
+          },
+          {
+            "surface": "でしょう",
+            "reading": "deshou",
+            "gloss": {
+              "en": "probably",
+              "pt-BR": "provavelmente",
+              "es": "probablemente"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The teacher has probably gone home already.",
+          "pt-BR": "O professor já deve ter ido para casa.",
+          "es": "El profesor probablemente ya se fue a casa."
+        }
+      },
+      {
+        "sentence": "あした は さむい でしょう ね。",
+        "audio": "deshou_4",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "さむい",
+            "reading": "samui",
+            "gloss": {
+              "en": "cold",
+              "pt-BR": "frio",
+              "es": "frío"
+            }
+          },
+          {
+            "surface": "でしょう",
+            "reading": "deshou",
+            "gloss": {
+              "en": "probably",
+              "pt-BR": "provavelmente",
+              "es": "probablemente"
+            }
+          },
+          {
+            "surface": "ね",
+            "reading": "ne",
+            "gloss": {
+              "en": "right? (seeks agreement)",
+              "pt-BR": "né? (busca concordância)",
+              "es": "¿verdad? (busca acuerdo)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It'll probably be cold tomorrow, won't it?",
+          "pt-BR": "Amanhã deve fazer frio, né?",
+          "es": "Mañana hará frío, ¿verdad?"
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshou:drill_1",
+        "prompt": {
+          "en": "Complete: it will probably rain tomorrow.",
+          "pt-BR": "Complete: amanhã deve chover.",
+          "es": "Completa: mañana probablemente lloverá."
+        },
+        "sentence": "あした は あめ ＿。",
+        "options": [
+          "でしょう",
+          "ましょう",
+          "ません"
+        ],
+        "answer": "でしょう",
+        "why": {
+          "en": "でしょう means probably.",
+          "pt-BR": "でしょう quer dizer provavelmente.",
+          "es": "でしょう quiere decir probablemente."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshou:drill_2",
+        "prompt": {
+          "en": "Complete: that shop is probably expensive.",
+          "pt-BR": "Complete: aquela loja deve ser cara.",
+          "es": "Completa: esa tienda probablemente es cara."
+        },
+        "sentence": "あの みせ は ＿ でしょう。",
+        "options": [
+          "たかい",
+          "たかいです",
+          "たかく"
+        ],
+        "answer": "たかい",
+        "why": {
+          "en": "An い adjective goes straight before でしょう, without です.",
+          "pt-BR": "Um adjetivo い vai direto antes de でしょう, sem です.",
+          "es": "Un adjetivo い va directo antes de でしょう, sin です."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:deshou:drill_3",
+        "prompt": {
+          "en": "Complete: the teacher has probably gone home already.",
+          "pt-BR": "Complete: o professor já deve ter ido para casa.",
+          "es": "Completa: el profesor probablemente ya se fue a casa."
+        },
+        "sentence": "せんせい は もう ＿ でしょう。",
+        "options": [
+          "かえった",
+          "かえって",
+          "かえります"
+        ],
+        "answer": "かえった",
+        "why": {
+          "en": "The plain past かえった goes before でしょう.",
+          "pt-BR": "O passado simples かえった vem antes de でしょう.",
+          "es": "El pasado simple かえった va antes de でしょう."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:deshou:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "あした は あめ でしょう。",
+        "options": [
+          {
+            "en": "It rained yesterday.",
+            "pt-BR": "Choveu ontem.",
+            "es": "Llovió ayer."
+          },
+          {
+            "en": "Let's go out tomorrow in the rain.",
+            "pt-BR": "Vamos sair amanhã na chuva.",
+            "es": "Salgamos mañana bajo la lluvia."
+          },
+          {
+            "en": "It will probably rain tomorrow.",
+            "pt-BR": "Amanhã deve chover.",
+            "es": "Mañana probablemente lloverá."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "It will probably rain tomorrow.",
+          "pt-BR": "Amanhã deve chover.",
+          "es": "Mañana probablemente lloverá."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:deshou:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "せんせい は もう かえった でしょう。",
+        "options": [
+          {
+            "en": "The teacher is coming now.",
+            "pt-BR": "O professor está vindo agora.",
+            "es": "El profesor viene ahora."
+          },
+          {
+            "en": "The teacher has probably gone home already.",
+            "pt-BR": "O professor já deve ter ido para casa.",
+            "es": "El profesor probablemente ya se fue a casa."
+          },
+          {
+            "en": "The teacher went home yesterday.",
+            "pt-BR": "O professor foi para casa ontem.",
+            "es": "El profesor se fue a casa ayer."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "The teacher has probably gone home already.",
+          "pt-BR": "O professor já deve ter ido para casa.",
+          "es": "El profesor probablemente ya se fue a casa."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:deshou:build_1",
+        "prompt": {
+          "en": "Build the sentence: That shop is probably expensive.",
+          "pt-BR": "Monte a frase: Aquela loja deve ser cara.",
+          "es": "Arma la frase: Esa tienda probablemente es cara."
+        },
+        "blocks": [
+          "あの",
+          "みせ",
+          "は",
+          "たかい",
+          "でしょう"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "でしょう comes at the very end.",
+          "pt-BR": "でしょう vem bem no final.",
+          "es": "でしょう va al final."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:deshou:build_2",
+        "prompt": {
+          "en": "Build the sentence: It'll probably be cold tomorrow, won't it?",
+          "pt-BR": "Monte a frase: Amanhã deve fazer frio, né?",
+          "es": "Arma la frase: Mañana hará frío, ¿verdad?"
+        },
+        "blocks": [
+          "あした",
+          "は",
+          "さむい",
+          "でしょう",
+          "ね"
+        ],
+        "extra": [
+          "か"
+        ],
+        "why": {
+          "en": "ね after でしょう asks the listener to agree.",
+          "pt-BR": "ね depois de でしょう pede que o ouvinte concorde.",
+          "es": "ね después de でしょう pide que el oyente esté de acuerdo."
+        }
+      }
+    ]
+  }
+}

@@ -110,13 +110,13 @@ void main() {
     expect(find.text('Mostrar tradução'), findsOneWidget);
     expect(find.text('Ocultar tradução'), findsNothing);
     expect(find.text('Toque para ver a leitura e o significado'),
-        findsNWidgets(7));
+        findsNWidgets(14));
     expect(translation(ai), findsNothing);
     expect(find.byType(WordVisualBadge), findsNothing);
     expect(find.text(ai.example!.sentence), findsNothing);
     // The word itself and its actions stay available while hidden.
-    expect(find.byType(KanaMoraBar), findsNWidgets(7));
-    expect(find.byTooltip('Praticar'), findsNWidgets(7));
+    expect(find.byType(KanaMoraBar), findsNWidgets(14));
+    expect(find.byTooltip('Praticar'), findsNWidgets(14));
 
     await tester.tap(find.descendant(
         of: tileOf(ai),
@@ -124,7 +124,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Toque para ver a leitura e o significado'),
-        findsNWidgets(6));
+        findsNWidgets(13));
     expect(translation(ai), findsOneWidget);
     expect(find.text(ai.example!.sentence), findsOneWidget);
     expect(find.byType(WordVisualBadge), findsOneWidget);
@@ -145,13 +145,13 @@ void main() {
     await tester.tap(find.text('Mostrar tradução'));
     await tester.pumpAndSettle();
     expect(translation(ai), findsOneWidget);
-    expect(find.byType(WordVisualBadge), findsNWidgets(7));
+    expect(find.byType(WordVisualBadge), findsNWidgets(14));
 
     await tester.tap(find.text('Ocultar tradução'));
     await tester.pumpAndSettle();
 
     expect(find.text('Toque para ver a leitura e o significado'),
-        findsNWidgets(7));
+        findsNWidgets(14));
     expect(translation(ai), findsNothing);
   });
 
@@ -172,6 +172,6 @@ void main() {
 
     expect(translation(ai), findsOneWidget);
     expect(find.text('Toque para ver a leitura e o significado'),
-        findsNWidgets(6));
+        findsNWidgets(13));
   });
 }

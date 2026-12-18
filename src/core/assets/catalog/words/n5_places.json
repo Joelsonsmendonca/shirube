@@ -1,0 +1,819 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:apaato",
+   "language": "ja",
+   "script": "katakana",
+   "text": "アパート",
+   "reading": "apaato",
+   "translations": {
+    "en": "apartment",
+    "pt-BR": "apartamento",
+    "es": "apartamento"
+   },
+   "example": {
+    "sentence": "アパート に すんで います。",
+    "reading": "apaato ni sunde imasu.",
+    "translations": {
+     "en": "I live in an apartment.",
+     "pt-BR": "Moro num apartamento.",
+     "es": "Vivo en un apartamento."
+    },
+    "audio": "w_apaato"
+   }
+  },
+  {
+   "id": "ja:word:iriguchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "いりぐち",
+   "reading": "iriguchi",
+   "translations": {
+    "en": "entrance",
+    "pt-BR": "entrada",
+    "es": "entrada"
+   },
+   "example": {
+    "sentence": "いりぐち は こちら です。",
+    "reading": "iriguchi wa kochira desu.",
+    "translations": {
+     "en": "The entrance is this way.",
+     "pt-BR": "A entrada é por aqui.",
+     "es": "La entrada es por aquí."
+    },
+    "audio": "w_iriguchi"
+   }
+  },
+  {
+   "id": "ja:word:deguchi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "でぐち",
+   "reading": "deguchi",
+   "translations": {
+    "en": "exit",
+    "pt-BR": "saída",
+    "es": "salida"
+   },
+   "example": {
+    "sentence": "でぐち は どこ です か。",
+    "reading": "deguchi wa doko desu ka.",
+    "translations": {
+     "en": "Where is the exit?",
+     "pt-BR": "Onde fica a saída?",
+     "es": "¿Dónde está la salida?"
+    },
+    "audio": "w_deguchi"
+   }
+  },
+  {
+   "id": "ja:word:eigakan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "えいがかん",
+   "reading": "eigakan",
+   "translations": {
+    "en": "movie theater",
+    "pt-BR": "cinema",
+    "es": "cine"
+   },
+   "example": {
+    "sentence": "えいがかん で えいが を みました。",
+    "reading": "eigakan de eiga o mimashita.",
+    "translations": {
+     "en": "I saw a movie at the movie theater.",
+     "pt-BR": "Vi um filme no cinema.",
+     "es": "Vi una película en el cine."
+    },
+    "audio": "w_eigakan"
+   }
+  },
+  {
+   "id": "ja:word:kaisha",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かいしゃ",
+   "reading": "kaisha",
+   "translations": {
+    "en": "company",
+    "pt-BR": "empresa",
+    "es": "empresa"
+   },
+   "example": {
+    "sentence": "あに は かいしゃ に つとめて います。",
+    "reading": "ani wa kaisha ni tsutomete imasu.",
+    "translations": {
+     "en": "My older brother works for a company.",
+     "pt-BR": "Meu irmão mais velho trabalha numa empresa.",
+     "es": "Mi hermano mayor trabaja en una empresa."
+    },
+    "audio": "w_kaisha"
+   }
+  },
+  {
+   "id": "ja:word:kaidan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "かいだん",
+   "reading": "kaidan",
+   "translations": {
+    "en": "stairs",
+    "pt-BR": "escada",
+    "es": "escalera"
+   },
+   "example": {
+    "sentence": "かいだん で にかい へ いきます。",
+    "reading": "kaidan de nikai e ikimasu.",
+    "translations": {
+     "en": "I take the stairs to the second floor.",
+     "pt-BR": "Subo pela escada até o segundo andar.",
+     "es": "Subo por la escalera al segundo piso."
+    },
+    "audio": "w_kaidan"
+   }
+  },
+  {
+   "id": "ja:word:gakkou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "がっこう",
+   "reading": "gakkou",
+   "translations": {
+    "en": "school",
+    "pt-BR": "escola",
+    "es": "escuela"
+   },
+   "example": {
+    "sentence": "がっこう は はちじ から です。",
+    "reading": "gakkou wa hachiji kara desu.",
+    "translations": {
+     "en": "School starts at eight.",
+     "pt-BR": "A escola começa às oito.",
+     "es": "La escuela empieza a las ocho."
+    },
+    "audio": "w_gakkou"
+   }
+  },
+  {
+   "id": "ja:word:kissaten",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きっさてん",
+   "reading": "kissaten",
+   "translations": {
+    "en": "café",
+    "pt-BR": "cafeteria",
+    "es": "cafetería"
+   },
+   "example": {
+    "sentence": "きっさてん で コーヒー を のみました。",
+    "reading": "kissaten de koohii o nomimashita.",
+    "translations": {
+     "en": "I had coffee at a café.",
+     "pt-BR": "Tomei café numa cafeteria.",
+     "es": "Tomé café en una cafetería."
+    },
+    "audio": "w_kissaten"
+   }
+  },
+  {
+   "id": "ja:word:kyoushitsu",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "きょうしつ",
+   "reading": "kyoushitsu",
+   "translations": {
+    "en": "classroom",
+    "pt-BR": "sala de aula",
+    "es": "aula"
+   },
+   "example": {
+    "sentence": "きょうしつ に だれ も いません。",
+    "reading": "kyoushitsu ni dare mo imasen.",
+    "translations": {
+     "en": "There is no one in the classroom.",
+     "pt-BR": "Não há ninguém na sala de aula.",
+     "es": "No hay nadie en el aula."
+    },
+    "audio": "w_kyoushitsu"
+   }
+  },
+  {
+   "id": "ja:word:ginkou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぎんこう",
+   "reading": "ginkou",
+   "translations": {
+    "en": "bank",
+    "pt-BR": "banco",
+    "es": "banco"
+   },
+   "example": {
+    "sentence": "ぎんこう で おかね を だしました。",
+    "reading": "ginkou de okane o dashimashita.",
+    "translations": {
+     "en": "I took money out at the bank.",
+     "pt-BR": "Saquei dinheiro no banco.",
+     "es": "Saqué dinero en el banco."
+    },
+    "audio": "w_ginkou"
+   }
+  },
+  {
+   "id": "ja:word:genkan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "げんかん",
+   "reading": "genkan",
+   "translations": {
+    "en": "entrance hall",
+    "pt-BR": "entrada da casa",
+    "es": "recibidor"
+   },
+   "example": {
+    "sentence": "げんかん で くつ を ぬいで ください。",
+    "reading": "genkan de kutsu o nuide kudasai.",
+    "translations": {
+     "en": "Please take off your shoes at the entrance.",
+     "pt-BR": "Tire os sapatos na entrada, por favor.",
+     "es": "Quítate los zapatos en la entrada, por favor."
+    },
+    "audio": "w_genkan"
+   }
+  },
+  {
+   "id": "ja:word:kouen",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こうえん",
+   "reading": "kouen",
+   "translations": {
+    "en": "park",
+    "pt-BR": "parque",
+    "es": "parque"
+   },
+   "example": {
+    "sentence": "こうえん で いぬ と あそびます。",
+    "reading": "kouen de inu to asobimasu.",
+    "translations": {
+     "en": "I play with my dog in the park.",
+     "pt-BR": "Brinco com meu cachorro no parque.",
+     "es": "Juego con mi perro en el parque."
+    },
+    "audio": "w_kouen"
+   }
+  },
+  {
+   "id": "ja:word:kousaten",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こうさてん",
+   "reading": "kousaten",
+   "translations": {
+    "en": "intersection",
+    "pt-BR": "cruzamento",
+    "es": "cruce"
+   },
+   "example": {
+    "sentence": "つぎ の こうさてん を みぎ に まがって ください。",
+    "reading": "tsugi no kousaten o migi ni magatte kudasai.",
+    "translations": {
+     "en": "Please turn right at the next intersection.",
+     "pt-BR": "Vire à direita no próximo cruzamento, por favor.",
+     "es": "Gira a la derecha en el próximo cruce, por favor."
+    },
+    "audio": "w_kousaten"
+   }
+  },
+  {
+   "id": "ja:word:kouban",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こうばん",
+   "reading": "kouban",
+   "translations": {
+    "en": "police box",
+    "pt-BR": "posto policial",
+    "es": "puesto de policía"
+   },
+   "example": {
+    "sentence": "こうばん で みち を ききました。",
+    "reading": "kouban de michi o kikimashita.",
+    "translations": {
+     "en": "I asked for directions at the police box.",
+     "pt-BR": "Pedi informação no posto policial.",
+     "es": "Pregunté el camino en el puesto de policía."
+    },
+    "audio": "w_kouban"
+   }
+  },
+  {
+   "id": "ja:word:shokudou",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "しょくどう",
+   "reading": "shokudou",
+   "translations": {
+    "en": "cafeteria, dining hall",
+    "pt-BR": "refeitório",
+    "es": "comedor"
+   },
+   "example": {
+    "sentence": "がっこう の しょくどう で ひるごはん を たべます。",
+    "reading": "gakkou no shokudou de hirugohan o tabemasu.",
+    "translations": {
+     "en": "I eat lunch in the school cafeteria.",
+     "pt-BR": "Almoço no refeitório da escola.",
+     "es": "Almuerzo en el comedor de la escuela."
+    },
+    "audio": "w_shokudou"
+   }
+  },
+  {
+   "id": "ja:word:taishikan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たいしかん",
+   "reading": "taishikan",
+   "translations": {
+    "en": "embassy",
+    "pt-BR": "embaixada",
+    "es": "embajada"
+   },
+   "example": {
+    "sentence": "ブラジル の たいしかん は どこ です か。",
+    "reading": "burajiru no taishikan wa doko desu ka.",
+    "translations": {
+     "en": "Where is the Brazilian embassy?",
+     "pt-BR": "Onde fica a embaixada do Brasil?",
+     "es": "¿Dónde está la embajada de Brasil?"
+    },
+    "audio": "w_taishikan"
+   }
+  },
+  {
+   "id": "ja:word:daigaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だいがく",
+   "reading": "daigaku",
+   "translations": {
+    "en": "university",
+    "pt-BR": "universidade",
+    "es": "universidad"
+   },
+   "example": {
+    "sentence": "あね は だいがく で べんきょうして います。",
+    "reading": "ane wa daigaku de benkyoushite imasu.",
+    "translations": {
+     "en": "My older sister studies at university.",
+     "pt-BR": "Minha irmã mais velha estuda na universidade.",
+     "es": "Mi hermana mayor estudia en la universidad."
+    },
+    "audio": "w_daigaku"
+   }
+  },
+  {
+   "id": "ja:word:daidokoro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "だいどころ",
+   "reading": "daidokoro",
+   "translations": {
+    "en": "kitchen",
+    "pt-BR": "cozinha",
+    "es": "cocina"
+   },
+   "example": {
+    "sentence": "はは は だいどころ に います。",
+    "reading": "haha wa daidokoro ni imasu.",
+    "translations": {
+     "en": "My mother is in the kitchen.",
+     "pt-BR": "Minha mãe está na cozinha.",
+     "es": "Mi madre está en la cocina."
+    },
+    "audio": "w_daidokoro"
+   }
+  },
+  {
+   "id": "ja:word:tatemono",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "たてもの",
+   "reading": "tatemono",
+   "translations": {
+    "en": "building",
+    "pt-BR": "prédio",
+    "es": "edificio"
+   },
+   "example": {
+    "sentence": "あの たかい たてもの は なん です か。",
+    "reading": "ano takai tatemono wa nan desu ka.",
+    "translations": {
+     "en": "What is that tall building?",
+     "pt-BR": "O que é aquele prédio alto?",
+     "es": "¿Qué es ese edificio alto?"
+    },
+    "audio": "w_tatemono"
+   }
+  },
+  {
+   "id": "ja:word:toshokan",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "としょかん",
+   "reading": "toshokan",
+   "translations": {
+    "en": "library",
+    "pt-BR": "biblioteca",
+    "es": "biblioteca"
+   },
+   "example": {
+    "sentence": "としょかん で ほん を かりました。",
+    "reading": "toshokan de hon o karimashita.",
+    "translations": {
+     "en": "I borrowed a book from the library.",
+     "pt-BR": "Peguei um livro emprestado na biblioteca.",
+     "es": "Saqué un libro de la biblioteca."
+    },
+    "audio": "w_toshokan"
+   }
+  },
+  {
+   "id": "ja:word:depaato",
+   "language": "ja",
+   "script": "katakana",
+   "text": "デパート",
+   "reading": "depaato",
+   "translations": {
+    "en": "department store",
+    "pt-BR": "loja de departamentos",
+    "es": "grandes almacenes"
+   },
+   "example": {
+    "sentence": "デパート で ふく を かいました。",
+    "reading": "depaato de fuku o kaimashita.",
+    "translations": {
+     "en": "I bought clothes at the department store.",
+     "pt-BR": "Comprei roupas na loja de departamentos.",
+     "es": "Compré ropa en los grandes almacenes."
+    },
+    "audio": "w_depaato"
+   }
+  },
+  {
+   "id": "ja:word:niwa",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "にわ",
+   "reading": "niwa",
+   "translations": {
+    "en": "garden",
+    "pt-BR": "jardim",
+    "es": "jardín"
+   },
+   "example": {
+    "sentence": "にわ に はな が さいて います。",
+    "reading": "niwa ni hana ga saite imasu.",
+    "translations": {
+     "en": "Flowers are blooming in the garden.",
+     "pt-BR": "Há flores desabrochando no jardim.",
+     "es": "Hay flores abiertas en el jardín."
+    },
+    "audio": "w_niwa"
+   }
+  },
+  {
+   "id": "ja:word:byouin",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "びょういん",
+   "reading": "byouin",
+   "translations": {
+    "en": "hospital",
+    "pt-BR": "hospital",
+    "es": "hospital"
+   },
+   "example": {
+    "sentence": "きのう びょういん へ いきました。",
+    "reading": "kinou byouin e ikimashita.",
+    "translations": {
+     "en": "I went to the hospital yesterday.",
+     "pt-BR": "Fui ao hospital ontem.",
+     "es": "Ayer fui al hospital."
+    },
+    "audio": "w_byouin"
+   }
+  },
+  {
+   "id": "ja:word:puuru",
+   "language": "ja",
+   "script": "katakana",
+   "text": "プール",
+   "reading": "puuru",
+   "translations": {
+    "en": "swimming pool",
+    "pt-BR": "piscina",
+    "es": "piscina"
+   },
+   "example": {
+    "sentence": "なつ は プール で およぎます。",
+    "reading": "natsu wa puuru de oyogimasu.",
+    "translations": {
+     "en": "In summer I swim in the pool.",
+     "pt-BR": "No verão nado na piscina.",
+     "es": "En verano nado en la piscina."
+    },
+    "audio": "w_puuru"
+   }
+  },
+  {
+   "id": "ja:word:posuto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ポスト",
+   "reading": "posuto",
+   "translations": {
+    "en": "mailbox",
+    "pt-BR": "caixa de correio",
+    "es": "buzón"
+   },
+   "example": {
+    "sentence": "ポスト に てがみ を いれました。",
+    "reading": "posuto ni tegami o iremashita.",
+    "translations": {
+     "en": "I put the letter in the mailbox.",
+     "pt-BR": "Coloquei a carta na caixa de correio.",
+     "es": "Eché la carta al buzón."
+    },
+    "audio": "w_posuto"
+   }
+  },
+  {
+   "id": "ja:word:mon",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "もん",
+   "reading": "mon",
+   "translations": {
+    "en": "gate",
+    "pt-BR": "portão",
+    "es": "portón"
+   },
+   "example": {
+    "sentence": "がっこう の もん の まえ で まって います。",
+    "reading": "gakkou no mon no mae de matte imasu.",
+    "translations": {
+     "en": "I'm waiting in front of the school gate.",
+     "pt-BR": "Estou esperando na frente do portão da escola.",
+     "es": "Estoy esperando delante del portón de la escuela."
+    },
+    "audio": "w_mon"
+   }
+  },
+  {
+   "id": "ja:word:yaoya",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "やおや",
+   "reading": "yaoya",
+   "translations": {
+    "en": "greengrocer",
+    "pt-BR": "quitanda",
+    "es": "verdulería"
+   },
+   "example": {
+    "sentence": "やおや で やさい を かいました。",
+    "reading": "yaoya de yasai o kaimashita.",
+    "translations": {
+     "en": "I bought vegetables at the greengrocer's.",
+     "pt-BR": "Comprei verduras na quitanda.",
+     "es": "Compré verduras en la verdulería."
+    },
+    "audio": "w_yaoya"
+   }
+  },
+  {
+   "id": "ja:word:yuubinkyoku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ゆうびんきょく",
+   "reading": "yuubinkyoku",
+   "translations": {
+    "en": "post office",
+    "pt-BR": "correio",
+    "es": "oficina de correos"
+   },
+   "example": {
+    "sentence": "ゆうびんきょく で きって を かいました。",
+    "reading": "yuubinkyoku de kitte o kaimashita.",
+    "translations": {
+     "en": "I bought stamps at the post office.",
+     "pt-BR": "Comprei selos no correio.",
+     "es": "Compré sellos en la oficina de correos."
+    },
+    "audio": "w_yuubinkyoku"
+   }
+  },
+  {
+   "id": "ja:word:resutoran",
+   "language": "ja",
+   "script": "katakana",
+   "text": "レストラン",
+   "reading": "resutoran",
+   "translations": {
+    "en": "restaurant",
+    "pt-BR": "restaurante",
+    "es": "restaurante"
+   },
+   "example": {
+    "sentence": "レストラン で ばんごはん を たべました。",
+    "reading": "resutoran de bangohan o tabemashita.",
+    "translations": {
+     "en": "I had dinner at a restaurant.",
+     "pt-BR": "Jantei num restaurante.",
+     "es": "Cené en un restaurante."
+    },
+    "audio": "w_resutoran"
+   }
+  },
+  {
+   "id": "ja:word:rouka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ろうか",
+   "reading": "rouka",
+   "translations": {
+    "en": "hallway",
+    "pt-BR": "corredor",
+    "es": "pasillo"
+   },
+   "example": {
+    "sentence": "ろうか を はしらないで ください。",
+    "reading": "rouka o hashiranaide kudasai.",
+    "translations": {
+     "en": "Please don't run in the hallway.",
+     "pt-BR": "Não corra no corredor, por favor.",
+     "es": "No corras en el pasillo, por favor."
+    },
+    "audio": "w_rouka"
+   }
+  },
+  {
+   "id": "ja:word:tokoro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ところ",
+   "reading": "tokoro",
+   "translations": {
+    "en": "place",
+    "pt-BR": "lugar",
+    "es": "lugar"
+   },
+   "example": {
+    "sentence": "しずか な ところ に すみたい です。",
+    "reading": "shizuka na tokoro ni sumitai desu.",
+    "translations": {
+     "en": "I want to live in a quiet place.",
+     "pt-BR": "Quero morar num lugar tranquilo.",
+     "es": "Quiero vivir en un lugar tranquilo."
+    },
+    "audio": "w_tokoro"
+   }
+  },
+  {
+   "id": "ja:word:mura",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "むら",
+   "reading": "mura",
+   "translations": {
+    "en": "village",
+    "pt-BR": "vila, aldeia",
+    "es": "pueblo, aldea"
+   },
+   "example": {
+    "sentence": "おじいさん は ちいさい むら に すんで います。",
+    "reading": "ojiisan wa chiisai mura ni sunde imasu.",
+    "translations": {
+     "en": "My grandfather lives in a small village.",
+     "pt-BR": "Meu avô mora numa pequena vila.",
+     "es": "Mi abuelo vive en un pueblo pequeño."
+    },
+    "audio": "w_mura"
+   }
+  },
+  {
+   "id": "ja:word:to_door",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "と",
+   "reading": "to",
+   "translations": {
+    "en": "door",
+    "pt-BR": "porta",
+    "es": "puerta"
+   },
+   "example": {
+    "sentence": "と を しめて ください。",
+    "reading": "to o shimete kudasai.",
+    "translations": {
+     "en": "Please close the door.",
+     "pt-BR": "Feche a porta, por favor.",
+     "es": "Cierra la puerta, por favor."
+    },
+    "audio": "w_to_door"
+   }
+  },
+  {
+   "id": "ja:word:otearai",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おてあらい",
+   "reading": "otearai",
+   "translations": {
+    "en": "restroom",
+    "pt-BR": "banheiro",
+    "es": "baño"
+   },
+   "example": {
+    "sentence": "おてあらい は どこ です か。",
+    "reading": "otearai wa doko desu ka.",
+    "translations": {
+     "en": "Where is the restroom?",
+     "pt-BR": "Onde fica o banheiro?",
+     "es": "¿Dónde está el baño?"
+    },
+    "audio": "w_otearai"
+   }
+  },
+  {
+   "id": "ja:word:erebeetaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "エレベーター",
+   "reading": "erebeetaa",
+   "translations": {
+    "en": "elevator",
+    "pt-BR": "elevador",
+    "es": "ascensor"
+   },
+   "example": {
+    "sentence": "エレベーター で ごかい へ いきます。",
+    "reading": "erebeetaa de gokai e ikimasu.",
+    "translations": {
+     "en": "I take the elevator to the fifth floor.",
+     "pt-BR": "Vou de elevador até o quinto andar.",
+     "es": "Subo en ascensor al quinto piso."
+    },
+    "audio": "w_erebeetaa"
+   }
+  },
+  {
+   "id": "ja:word:ofuro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おふろ",
+   "reading": "ofuro",
+   "translations": {
+    "en": "bath",
+    "pt-BR": "banho de banheira",
+    "es": "baño"
+   },
+   "example": {
+    "sentence": "まいばん おふろ に はいります。",
+    "reading": "maiban ofuro ni hairimasu.",
+    "translations": {
+     "en": "I take a bath every night.",
+     "pt-BR": "Tomo banho de banheira toda noite.",
+     "es": "Me baño cada noche."
+    },
+    "audio": "w_ofuro"
+   }
+  },
+  {
+   "id": "ja:word:furo",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ふろ",
+   "reading": "furo",
+   "translations": {
+    "en": "bath, bathtub",
+    "pt-BR": "banheira",
+    "es": "bañera"
+   },
+   "example": {
+    "sentence": "この いえ の ふろ は ひろい です。",
+    "reading": "kono ie no furo wa hiroi desu.",
+    "translations": {
+     "en": "The bathtub in this house is big.",
+     "pt-BR": "A banheira desta casa é grande.",
+     "es": "La bañera de esta casa es grande."
+    },
+    "audio": "w_furo"
+   }
+  }
+ ]
+}

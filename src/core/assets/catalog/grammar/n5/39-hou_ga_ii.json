@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:hou_ga_ii",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 39,
+    "titles": {
+      "en": "〜ほうがいい: you had better",
+      "pt-BR": "〜ほうがいい: é melhor",
+      "es": "〜ほうがいい: es mejor"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To give advice, use the た form plus ほう が いい: you had better do it.",
+          "pt-BR": "Para dar um conselho, use a forma た mais ほう が いい: é melhor fazer.",
+          "es": "Para dar un consejo, usa la forma た más ほう が いい: es mejor hacerlo."
+        },
+        "pattern": "Vた + ほう が いいです"
+      },
+      {
+        "body": {
+          "en": "To advise against something, use the ない form: ない ほう が いい.",
+          "pt-BR": "Para aconselhar a não fazer, use a forma ない: ない ほう が いい.",
+          "es": "Para aconsejar no hacerlo, usa la forma ない: ない ほう が いい."
+        },
+        "pattern": "Vない + ほう が いいです"
+      },
+      {
+        "body": {
+          "en": "Add よ to sound caring when you give advice.",
+          "pt-BR": "Acrescente よ para soar atencioso ao dar o conselho.",
+          "es": "Añade よ para sonar atento al dar el consejo."
+        },
+        "pattern": "やすんだ ほう が いい です よ"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "くすり を のんだ ほう が いい です よ。",
+        "audio": "hou_ga_ii_1",
+        "tokens": [
+          {
+            "surface": "くすり",
+            "reading": "kusuri",
+            "gloss": {
+              "en": "medicine",
+              "pt-BR": "remédio",
+              "es": "medicina"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "のんだ",
+            "reading": "nonda",
+            "gloss": {
+              "en": "took (た form)",
+              "pt-BR": "tomou (forma た)",
+              "es": "tomaste (forma た)"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "way (option)",
+              "pt-BR": "opção",
+              "es": "opción"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "good",
+              "pt-BR": "bom",
+              "es": "bueno"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "よ",
+            "reading": "yo",
+            "gloss": {
+              "en": "tells something new",
+              "pt-BR": "informa algo novo",
+              "es": "informa algo nuevo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You'd better take some medicine.",
+          "pt-BR": "É melhor você tomar um remédio.",
+          "es": "Es mejor que tomes una medicina."
+        }
+      },
+      {
+        "sentence": "はやく ねた ほう が いい です。",
+        "audio": "hou_ga_ii_2",
+        "tokens": [
+          {
+            "surface": "はやく",
+            "reading": "hayaku",
+            "gloss": {
+              "en": "early",
+              "pt-BR": "cedo",
+              "es": "temprano"
+            }
+          },
+          {
+            "surface": "ねた",
+            "reading": "neta",
+            "gloss": {
+              "en": "went to bed (た form)",
+              "pt-BR": "dormiu (forma た)",
+              "es": "te acostaste (forma た)"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "way (option)",
+              "pt-BR": "opção",
+              "es": "opción"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "good",
+              "pt-BR": "bom",
+              "es": "bueno"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You'd better go to bed early.",
+          "pt-BR": "É melhor você dormir cedo.",
+          "es": "Es mejor que te acuestes temprano."
+        }
+      },
+      {
+        "sentence": "あまり たべない ほう が いい です。",
+        "audio": "hou_ga_ii_3",
+        "tokens": [
+          {
+            "surface": "あまり",
+            "reading": "amari",
+            "gloss": {
+              "en": "(not) much",
+              "pt-BR": "(não) muito",
+              "es": "(no) mucho"
+            }
+          },
+          {
+            "surface": "たべない",
+            "reading": "tabenai",
+            "gloss": {
+              "en": "not eat",
+              "pt-BR": "não comer",
+              "es": "no comer"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "way (option)",
+              "pt-BR": "opção",
+              "es": "opción"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "good",
+              "pt-BR": "bom",
+              "es": "bueno"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You'd better not eat much.",
+          "pt-BR": "É melhor não comer muito.",
+          "es": "Es mejor no comer mucho."
+        }
+      },
+      {
+        "sentence": "よる ひとりで あるかない ほう が いい です よ。",
+        "audio": "hou_ga_ii_4",
+        "tokens": [
+          {
+            "surface": "よる",
+            "reading": "yoru",
+            "gloss": {
+              "en": "night",
+              "pt-BR": "noite",
+              "es": "noche"
+            }
+          },
+          {
+            "surface": "ひとりで",
+            "reading": "hitori de",
+            "gloss": {
+              "en": "alone",
+              "pt-BR": "sozinho",
+              "es": "solo"
+            }
+          },
+          {
+            "surface": "あるかない",
+            "reading": "arukanai",
+            "gloss": {
+              "en": "not walk",
+              "pt-BR": "não andar",
+              "es": "no caminar"
+            }
+          },
+          {
+            "surface": "ほう",
+            "reading": "hou",
+            "gloss": {
+              "en": "way (option)",
+              "pt-BR": "opção",
+              "es": "opción"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "いい",
+            "reading": "ii",
+            "gloss": {
+              "en": "good",
+              "pt-BR": "bom",
+              "es": "bueno"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          },
+          {
+            "surface": "よ",
+            "reading": "yo",
+            "gloss": {
+              "en": "tells something new",
+              "pt-BR": "informa algo novo",
+              "es": "informa algo nuevo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "You'd better not walk alone at night.",
+          "pt-BR": "É melhor não andar sozinho à noite.",
+          "es": "Es mejor no caminar solo de noche."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_ii:drill_1",
+        "prompt": {
+          "en": "Complete: you'd better take some medicine.",
+          "pt-BR": "Complete: é melhor você tomar um remédio.",
+          "es": "Completa: es mejor que tomes una medicina."
+        },
+        "sentence": "くすり を のんだ ＿ が いい です よ。",
+        "options": [
+          "ほう",
+          "より",
+          "まえ"
+        ],
+        "answer": "ほう",
+        "why": {
+          "en": "ほう が いい gives advice.",
+          "pt-BR": "ほう が いい dá um conselho.",
+          "es": "ほう が いい da un consejo."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_ii:drill_2",
+        "prompt": {
+          "en": "Complete: you'd better go to bed early.",
+          "pt-BR": "Complete: é melhor você dormir cedo.",
+          "es": "Completa: es mejor que te acuestes temprano."
+        },
+        "sentence": "はやく ＿ ほう が いい です。",
+        "options": [
+          "ねた",
+          "ねて",
+          "ねます"
+        ],
+        "answer": "ねた",
+        "why": {
+          "en": "Advice to do something uses the た form.",
+          "pt-BR": "O conselho para fazer usa a forma た.",
+          "es": "El consejo para hacer algo usa la forma た."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:hou_ga_ii:drill_3",
+        "prompt": {
+          "en": "Complete: you'd better not eat much.",
+          "pt-BR": "Complete: é melhor não comer muito.",
+          "es": "Completa: es mejor no comer mucho."
+        },
+        "sentence": "あまり たべ＿ ほう が いい です。",
+        "options": [
+          "ない",
+          "た",
+          "て"
+        ],
+        "answer": "ない",
+        "why": {
+          "en": "Advice not to do something uses the ない form.",
+          "pt-BR": "O conselho para não fazer usa a forma ない.",
+          "es": "El consejo para no hacer algo usa la forma ない."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:hou_ga_ii:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "くすり を のんだ ほう が いい です よ。",
+        "options": [
+          {
+            "en": "You'd better take some medicine.",
+            "pt-BR": "É melhor você tomar um remédio.",
+            "es": "Es mejor que tomes una medicina."
+          },
+          {
+            "en": "I took some medicine.",
+            "pt-BR": "Tomei um remédio.",
+            "es": "Tomé una medicina."
+          },
+          {
+            "en": "Medicine is bad for you.",
+            "pt-BR": "Remédio faz mal.",
+            "es": "La medicina hace daño."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "You'd better take some medicine.",
+          "pt-BR": "É melhor você tomar um remédio.",
+          "es": "Es mejor que tomes una medicina."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:hou_ga_ii:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "よる ひとりで あるかない ほう が いい です よ。",
+        "options": [
+          {
+            "en": "Let's walk together at night.",
+            "pt-BR": "Vamos caminhar juntos à noite.",
+            "es": "Caminemos juntos de noche."
+          },
+          {
+            "en": "I walk alone at night.",
+            "pt-BR": "Ando sozinho à noite.",
+            "es": "Camino solo de noche."
+          },
+          {
+            "en": "You'd better not walk alone at night.",
+            "pt-BR": "É melhor não andar sozinho à noite.",
+            "es": "Es mejor no caminar solo de noche."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "You'd better not walk alone at night.",
+          "pt-BR": "É melhor não andar sozinho à noite.",
+          "es": "Es mejor no caminar solo de noche."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:hou_ga_ii:build_1",
+        "prompt": {
+          "en": "Build the sentence: You'd better go to bed early.",
+          "pt-BR": "Monte a frase: É melhor você dormir cedo.",
+          "es": "Arma la frase: Es mejor que te acuestes temprano."
+        },
+        "blocks": [
+          "はやく",
+          "ねた",
+          "ほう",
+          "が",
+          "いい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "ねた is the た form before ほう が いい.",
+          "pt-BR": "ねた é a forma た antes de ほう が いい.",
+          "es": "ねた es la forma た antes de ほう が いい."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:hou_ga_ii:build_2",
+        "prompt": {
+          "en": "Build the sentence: You'd better not eat much.",
+          "pt-BR": "Monte a frase: É melhor não comer muito.",
+          "es": "Arma la frase: Es mejor no comer mucho."
+        },
+        "blocks": [
+          "あまり",
+          "たべない",
+          "ほう",
+          "が",
+          "いい",
+          "です"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "ない ほう が いい advises against it.",
+          "pt-BR": "ない ほう が いい aconselha a não fazer.",
+          "es": "ない ほう が いい aconseja no hacerlo."
+        }
+      }
+    ]
+  }
+}

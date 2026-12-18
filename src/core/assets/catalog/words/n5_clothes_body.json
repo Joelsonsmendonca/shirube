@@ -1,0 +1,555 @@
+{
+ "schemaVersion": 1,
+ "words": [
+  {
+   "id": "ja:word:uwagi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "うわぎ",
+   "reading": "uwagi",
+   "translations": {
+    "en": "jacket",
+    "pt-BR": "casaco, blusa",
+    "es": "chaqueta"
+   },
+   "example": {
+    "sentence": "うわぎ を ぬいで ください。",
+    "reading": "uwagi o nuide kudasai.",
+    "translations": {
+     "en": "Please take off your jacket.",
+     "pt-BR": "Tire o casaco, por favor.",
+     "es": "Quítate la chaqueta, por favor."
+    },
+    "audio": "w_uwagi"
+   }
+  },
+  {
+   "id": "ja:word:kooto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "コート",
+   "reading": "kooto",
+   "translations": {
+    "en": "coat",
+    "pt-BR": "casaco",
+    "es": "abrigo"
+   },
+   "example": {
+    "sentence": "ふゆ は コート を きます。",
+    "reading": "fuyu wa kooto o kimasu.",
+    "translations": {
+     "en": "I wear a coat in winter.",
+     "pt-BR": "No inverno uso casaco.",
+     "es": "En invierno me pongo abrigo."
+    },
+    "audio": "w_kooto"
+   }
+  },
+  {
+   "id": "ja:word:seetaa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "セーター",
+   "reading": "seetaa",
+   "translations": {
+    "en": "sweater",
+    "pt-BR": "suéter",
+    "es": "suéter"
+   },
+   "example": {
+    "sentence": "あたたかい セーター です ね。",
+    "reading": "atatakai seetaa desu ne.",
+    "translations": {
+     "en": "It's a warm sweater.",
+     "pt-BR": "É um suéter quentinho.",
+     "es": "Es un suéter calentito."
+    },
+    "audio": "w_seetaa"
+   }
+  },
+  {
+   "id": "ja:word:sukaato",
+   "language": "ja",
+   "script": "katakana",
+   "text": "スカート",
+   "reading": "sukaato",
+   "translations": {
+    "en": "skirt",
+    "pt-BR": "saia",
+    "es": "falda"
+   },
+   "example": {
+    "sentence": "あかい スカート を かいました。",
+    "reading": "akai sukaato o kaimashita.",
+    "translations": {
+     "en": "I bought a red skirt.",
+     "pt-BR": "Comprei uma saia vermelha.",
+     "es": "Compré una falda roja."
+    },
+    "audio": "w_sukaato"
+   }
+  },
+  {
+   "id": "ja:word:kutsushita",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "くつした",
+   "reading": "kutsushita",
+   "translations": {
+    "en": "socks",
+    "pt-BR": "meias",
+    "es": "calcetines"
+   },
+   "example": {
+    "sentence": "くつした を はきます。",
+    "reading": "kutsushita o hakimasu.",
+    "translations": {
+     "en": "I put on socks.",
+     "pt-BR": "Calço as meias.",
+     "es": "Me pongo los calcetines."
+    },
+    "audio": "w_kutsushita"
+   }
+  },
+  {
+   "id": "ja:word:surippa",
+   "language": "ja",
+   "script": "katakana",
+   "text": "スリッパ",
+   "reading": "surippa",
+   "translations": {
+    "en": "slippers",
+    "pt-BR": "chinelos",
+    "es": "zapatillas"
+   },
+   "example": {
+    "sentence": "スリッパ を はいて ください。",
+    "reading": "surippa o haite kudasai.",
+    "translations": {
+     "en": "Please put on slippers.",
+     "pt-BR": "Calce os chinelos, por favor.",
+     "es": "Ponte las zapatillas, por favor."
+    },
+    "audio": "w_surippa"
+   }
+  },
+  {
+   "id": "ja:word:sebiro",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せびろ",
+   "reading": "sebiro",
+   "translations": {
+    "en": "business suit",
+    "pt-BR": "terno",
+    "es": "traje"
+   },
+   "example": {
+    "sentence": "ちち は せびろ を きて います。",
+    "reading": "chichi wa sebiro o kite imasu.",
+    "translations": {
+     "en": "My father is wearing a suit.",
+     "pt-BR": "Meu pai está de terno.",
+     "es": "Mi padre lleva traje."
+    },
+    "audio": "w_sebiro"
+   }
+  },
+  {
+   "id": "ja:word:waishatsu",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ワイシャツ",
+   "reading": "waishatsu",
+   "translations": {
+    "en": "dress shirt",
+    "pt-BR": "camisa social",
+    "es": "camisa"
+   },
+   "example": {
+    "sentence": "しろい ワイシャツ を きます。",
+    "reading": "shiroi waishatsu o kimasu.",
+    "translations": {
+     "en": "I wear a white dress shirt.",
+     "pt-BR": "Visto uma camisa social branca.",
+     "es": "Me pongo una camisa blanca."
+    },
+    "audio": "w_waishatsu"
+   }
+  },
+  {
+   "id": "ja:word:youfuku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ようふく",
+   "reading": "youfuku",
+   "translations": {
+    "en": "clothes (Western)",
+    "pt-BR": "roupa (ocidental)",
+    "es": "ropa (occidental)"
+   },
+   "example": {
+    "sentence": "あたらしい ようふく を かいました。",
+    "reading": "atarashii youfuku o kaimashita.",
+    "translations": {
+     "en": "I bought new clothes.",
+     "pt-BR": "Comprei roupas novas.",
+     "es": "Compré ropa nueva."
+    },
+    "audio": "w_youfuku"
+   }
+  },
+  {
+   "id": "ja:word:boushi",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "ぼうし",
+   "reading": "boushi",
+   "translations": {
+    "en": "hat",
+    "pt-BR": "chapéu, boné",
+    "es": "sombrero, gorra"
+   },
+   "example": {
+    "sentence": "ぼうし を かぶって ください。",
+    "reading": "boushi o kabutte kudasai.",
+    "translations": {
+     "en": "Please wear a hat.",
+     "pt-BR": "Use um chapéu, por favor.",
+     "es": "Ponte un sombrero, por favor."
+    },
+    "audio": "w_boushi"
+   }
+  },
+  {
+   "id": "ja:word:megane",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "めがね",
+   "reading": "megane",
+   "translations": {
+    "en": "glasses",
+    "pt-BR": "óculos",
+    "es": "gafas"
+   },
+   "example": {
+    "sentence": "めがね を かけて います。",
+    "reading": "megane o kakete imasu.",
+    "translations": {
+     "en": "I wear glasses.",
+     "pt-BR": "Uso óculos.",
+     "es": "Llevo gafas."
+    },
+    "audio": "w_megane"
+   }
+  },
+  {
+   "id": "ja:word:hankachi",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ハンカチ",
+   "reading": "hankachi",
+   "translations": {
+    "en": "handkerchief",
+    "pt-BR": "lenço",
+    "es": "pañuelo"
+   },
+   "example": {
+    "sentence": "ハンカチ で て を ふきます。",
+    "reading": "hankachi de te o fukimasu.",
+    "translations": {
+     "en": "I dry my hands with a handkerchief.",
+     "pt-BR": "Seco as mãos com o lenço.",
+     "es": "Me seco las manos con el pañuelo."
+    },
+    "audio": "w_hankachi"
+   }
+  },
+  {
+   "id": "ja:word:poketto",
+   "language": "ja",
+   "script": "katakana",
+   "text": "ポケット",
+   "reading": "poketto",
+   "translations": {
+    "en": "pocket",
+    "pt-BR": "bolso (da roupa)",
+    "es": "bolsillo"
+   },
+   "example": {
+    "sentence": "ポケット に かぎ が あります。",
+    "reading": "poketto ni kagi ga arimasu.",
+    "translations": {
+     "en": "The key is in my pocket.",
+     "pt-BR": "A chave está no bolso.",
+     "es": "La llave está en el bolsillo."
+    },
+    "audio": "w_poketto"
+   }
+  },
+  {
+   "id": "ja:word:sentaku",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せんたく",
+   "reading": "sentaku",
+   "translations": {
+    "en": "laundry",
+    "pt-BR": "lavar roupa",
+    "es": "colada"
+   },
+   "example": {
+    "sentence": "にちようび に せんたく を します。",
+    "reading": "nichiyoubi ni sentaku o shimasu.",
+    "translations": {
+     "en": "I do laundry on Sunday.",
+     "pt-BR": "Lavo roupa no domingo.",
+     "es": "Hago la colada el domingo."
+    },
+    "audio": "w_sentaku"
+   }
+  },
+  {
+   "id": "ja:word:souji",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "そうじ",
+   "reading": "souji",
+   "translations": {
+    "en": "cleaning",
+    "pt-BR": "limpeza",
+    "es": "limpieza"
+   },
+   "example": {
+    "sentence": "まいあさ へや の そうじ を します。",
+    "reading": "maiasa heya no souji o shimasu.",
+    "translations": {
+     "en": "I clean my room every morning.",
+     "pt-BR": "Limpo o quarto toda manhã.",
+     "es": "Limpio la habitación cada mañana."
+    },
+    "audio": "w_souji"
+   }
+  },
+  {
+   "id": "ja:word:karada",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "からだ",
+   "reading": "karada",
+   "translations": {
+    "en": "body",
+    "pt-BR": "corpo",
+    "es": "cuerpo"
+   },
+   "example": {
+    "sentence": "からだ に いい です。",
+    "reading": "karada ni ii desu.",
+    "translations": {
+     "en": "It's good for your body.",
+     "pt-BR": "Faz bem para o corpo.",
+     "es": "Es bueno para el cuerpo."
+    },
+    "audio": "w_karada"
+   }
+  },
+  {
+   "id": "ja:word:te",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "て",
+   "reading": "te",
+   "translations": {
+    "en": "hand",
+    "pt-BR": "mão",
+    "es": "mano"
+   },
+   "example": {
+    "sentence": "て を あげて ください。",
+    "reading": "te o agete kudasai.",
+    "translations": {
+     "en": "Please raise your hand.",
+     "pt-BR": "Levante a mão, por favor.",
+     "es": "Levanta la mano, por favor."
+    },
+    "audio": "w_te"
+   }
+  },
+  {
+   "id": "ja:word:me",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "め",
+   "reading": "me",
+   "translations": {
+    "en": "eye",
+    "pt-BR": "olho",
+    "es": "ojo"
+   },
+   "example": {
+    "sentence": "ねこ の め は きれい です。",
+    "reading": "neko no me wa kirei desu.",
+    "translations": {
+     "en": "The cat's eyes are pretty.",
+     "pt-BR": "Os olhos do gato são bonitos.",
+     "es": "Los ojos del gato son bonitos."
+    },
+    "audio": "w_me"
+   }
+  },
+  {
+   "id": "ja:word:ha_tooth",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "は",
+   "reading": "ha",
+   "translations": {
+    "en": "tooth",
+    "pt-BR": "dente",
+    "es": "diente"
+   },
+   "example": {
+    "sentence": "は が いたい です。",
+    "reading": "wa ga itai desu.",
+    "translations": {
+     "en": "I have a toothache.",
+     "pt-BR": "Estou com dor de dente.",
+     "es": "Me duele un diente."
+    },
+    "audio": "w_ha_tooth"
+   }
+  },
+  {
+   "id": "ja:word:onaka",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "おなか",
+   "reading": "onaka",
+   "translations": {
+    "en": "stomach",
+    "pt-BR": "barriga",
+    "es": "barriga"
+   },
+   "example": {
+    "sentence": "おなか が すきました。",
+    "reading": "onaka ga sukimashita.",
+    "translations": {
+     "en": "I'm hungry.",
+     "pt-BR": "Estou com fome.",
+     "es": "Tengo hambre."
+    },
+    "audio": "w_onaka"
+   }
+  },
+  {
+   "id": "ja:word:se_height",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せ",
+   "reading": "se",
+   "translations": {
+    "en": "height; back",
+    "pt-BR": "altura; costas",
+    "es": "estatura; espalda"
+   },
+   "example": {
+    "sentence": "あに は せ が たかい です。",
+    "reading": "ani wa se ga takai desu.",
+    "translations": {
+     "en": "My older brother is tall.",
+     "pt-BR": "Meu irmão mais velho é alto.",
+     "es": "Mi hermano mayor es alto."
+    },
+    "audio": "w_se_height"
+   }
+  },
+  {
+   "id": "ja:word:sei_height",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "せい",
+   "reading": "sei",
+   "translations": {
+    "en": "height",
+    "pt-BR": "altura",
+    "es": "estatura"
+   },
+   "example": {
+    "sentence": "せい が のびました。",
+    "reading": "sei ga nobimashita.",
+    "translations": {
+     "en": "I got taller.",
+     "pt-BR": "Fiquei mais alto.",
+     "es": "Crecí de estatura."
+    },
+    "audio": "w_sei_height"
+   }
+  },
+  {
+   "id": "ja:word:koe",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "こえ",
+   "reading": "koe",
+   "translations": {
+    "en": "voice",
+    "pt-BR": "voz",
+    "es": "voz"
+   },
+   "example": {
+    "sentence": "おおきい こえ で はなして ください。",
+    "reading": "ookii koe de hanashite kudasai.",
+    "translations": {
+     "en": "Please speak in a loud voice.",
+     "pt-BR": "Fale em voz alta, por favor.",
+     "es": "Habla en voz alta, por favor."
+    },
+    "audio": "w_koe"
+   }
+  },
+  {
+   "id": "ja:word:kusuri",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "くすり",
+   "reading": "kusuri",
+   "translations": {
+    "en": "medicine",
+    "pt-BR": "remédio",
+    "es": "medicina"
+   },
+   "example": {
+    "sentence": "ごはん の あと に くすり を のみます。",
+    "reading": "gohan no ato ni kusuri o nomimasu.",
+    "translations": {
+     "en": "I take medicine after meals.",
+     "pt-BR": "Tomo remédio depois das refeições.",
+     "es": "Tomo la medicina después de comer."
+    },
+    "audio": "w_kusuri"
+   }
+  },
+  {
+   "id": "ja:word:byouki",
+   "language": "ja",
+   "script": "hiragana",
+   "text": "びょうき",
+   "reading": "byouki",
+   "translations": {
+    "en": "illness",
+    "pt-BR": "doença",
+    "es": "enfermedad"
+   },
+   "example": {
+    "sentence": "はは は びょうき です。",
+    "reading": "haha wa byouki desu.",
+    "translations": {
+     "en": "My mother is sick.",
+     "pt-BR": "Minha mãe está doente.",
+     "es": "Mi madre está enferma."
+    },
+    "audio": "w_byouki"
+   }
+  }
+ ]
+}

@@ -7,8 +7,8 @@
     "level": "pre-N5",
     "order": 5,
     "titles": {
-      "en": "も and と: too and and",
-      "pt-BR": "も e と: também e e",
+      "en": "も and と: 'too' and 'and'",
+      "pt-BR": "も e と: 'também' e 'e' (lista)",
       "es": "も y と: también e y"
     },
     "steps": [
@@ -420,7 +420,8 @@
         "audio": "mo_to_1",
         "options": [
           "わたし も がくせい です。",
-          "わたし は がくせい です。"
+          "わたし は がくせい です。",
+          "いぬ と ねこ です。"
         ],
         "answer": "わたし も がくせい です。",
         "why": {

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:node",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 30,
+    "titles": {
+      "en": "〜ので: because (softer)",
+      "pt-BR": "〜ので: porque (mais suave)",
+      "es": "〜ので: porque (más suave)"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "ので also gives a reason, but it sounds softer and more polite than から.",
+          "pt-BR": "ので também dá um motivo, mas soa mais suave e educado que から.",
+          "es": "ので también da un motivo, pero suena más suave y educado que から."
+        },
+        "pattern": "A ので、B"
+      },
+      {
+        "body": {
+          "en": "Before ので a noun or a な adjective takes な: あめ な ので.",
+          "pt-BR": "Antes de ので, um substantivo ou adjetivo な leva な: あめ な ので.",
+          "es": "Antes de ので, un sustantivo o adjetivo な lleva な: あめ な ので."
+        },
+        "pattern": "N + な + ので"
+      },
+      {
+        "body": {
+          "en": "Use ので for excuses and requests: it explains without pushing.",
+          "pt-BR": "Use ので para desculpas e pedidos: explica sem pressionar.",
+          "es": "Usa ので para excusas y peticiones: explica sin presionar."
+        },
+        "pattern": "びょうき な ので、やすみます"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "あめ な ので、 でかけません。",
+        "audio": "node_1",
+        "tokens": [
+          {
+            "surface": "あめ",
+            "reading": "ame",
+            "gloss": {
+              "en": "rain",
+              "pt-BR": "chuva",
+              "es": "lluvia"
+            }
+          },
+          {
+            "surface": "な",
+            "reading": "na",
+            "gloss": {
+              "en": "links the noun to what follows",
+              "pt-BR": "liga o substantivo ao que vem depois",
+              "es": "une el sustantivo a lo que sigue"
+            }
+          },
+          {
+            "surface": "ので",
+            "reading": "node",
+            "gloss": {
+              "en": "because (soft reason)",
+              "pt-BR": "porque (motivo suave)",
+              "es": "porque (motivo suave)"
+            }
+          },
+          {
+            "surface": "でかけません",
+            "reading": "dekakemasen",
+            "gloss": {
+              "en": "do not go out",
+              "pt-BR": "não saio",
+              "es": "no salgo"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It's raining, so I won't go out.",
+          "pt-BR": "Está chovendo, então não vou sair.",
+          "es": "Está lloviendo, así que no saldré."
+        }
+      },
+      {
+        "sentence": "びょうき な ので、 がっこう を やすみます。",
+        "audio": "node_2",
+        "tokens": [
+          {
+            "surface": "びょうき",
+            "reading": "byouki",
+            "gloss": {
+              "en": "sick",
+              "pt-BR": "doente",
+              "es": "enfermo"
+            }
+          },
+          {
+            "surface": "な",
+            "reading": "na",
+            "gloss": {
+              "en": "links the noun to what follows",
+              "pt-BR": "liga o substantivo ao que vem depois",
+              "es": "une el sustantivo a lo que sigue"
+            }
+          },
+          {
+            "surface": "ので",
+            "reading": "node",
+            "gloss": {
+              "en": "because (soft reason)",
+              "pt-BR": "porque (motivo suave)",
+              "es": "porque (motivo suave)"
+            }
+          },
+          {
+            "surface": "がっこう",
+            "reading": "gakkou",
+            "gloss": {
+              "en": "school",
+              "pt-BR": "escola",
+              "es": "escuela"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "やすみます",
+            "reading": "yasumimasu",
+            "gloss": {
+              "en": "stay away from",
+              "pt-BR": "falto",
+              "es": "falto a"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I'm sick, so I'll miss school.",
+          "pt-BR": "Estou doente, então vou faltar à escola.",
+          "es": "Estoy enfermo, así que faltaré a la escuela."
+        }
+      },
+      {
+        "sentence": "えき が ちかい ので、 あるいて いきます。",
+        "audio": "node_3",
+        "tokens": [
+          {
+            "surface": "えき",
+            "reading": "eki",
+            "gloss": {
+              "en": "station",
+              "pt-BR": "estação",
+              "es": "estación"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "ちかい",
+            "reading": "chikai",
+            "gloss": {
+              "en": "close",
+              "pt-BR": "perto",
+              "es": "cerca"
+            }
+          },
+          {
+            "surface": "ので",
+            "reading": "node",
+            "gloss": {
+              "en": "because (soft reason)",
+              "pt-BR": "porque (motivo suave)",
+              "es": "porque (motivo suave)"
+            }
+          },
+          {
+            "surface": "あるいて",
+            "reading": "aruite",
+            "gloss": {
+              "en": "walking",
+              "pt-BR": "a pé",
+              "es": "a pie"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "vou",
+              "es": "voy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The station is close, so I'll walk.",
+          "pt-BR": "A estação é perto, então vou a pé.",
+          "es": "La estación está cerca, así que iré a pie."
+        }
+      },
+      {
+        "sentence": "あした テスト が ある ので、 べんきょうします。",
+        "audio": "node_4",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "テスト",
+            "reading": "tesuto",
+            "gloss": {
+              "en": "test",
+              "pt-BR": "prova",
+              "es": "examen"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "ある",
+            "reading": "aru",
+            "gloss": {
+              "en": "there is",
+              "pt-BR": "há",
+              "es": "hay"
+            }
+          },
+          {
+            "surface": "ので",
+            "reading": "node",
+            "gloss": {
+              "en": "because (soft reason)",
+              "pt-BR": "porque (motivo suave)",
+              "es": "porque (motivo suave)"
+            }
+          },
+          {
+            "surface": "べんきょうします",
+            "reading": "benkyoushimasu",
+            "gloss": {
+              "en": "study",
+              "pt-BR": "estudo",
+              "es": "estudio"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I have a test tomorrow, so I'll study.",
+          "pt-BR": "Tenho prova amanhã, então vou estudar.",
+          "es": "Tengo un examen mañana, así que estudiaré."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:node:drill_1",
+        "prompt": {
+          "en": "Complete: it's raining, so I won't go out.",
+          "pt-BR": "Complete: está chovendo, então não vou sair.",
+          "es": "Completa: está lloviendo, así que no saldré."
+        },
+        "sentence": "あめ ＿ ので、でかけません。",
+        "options": [
+          "な",
+          "だ",
+          "の"
+        ],
+        "answer": "な",
+        "why": {
+          "en": "A noun takes な before ので.",
+          "pt-BR": "Um substantivo leva な antes de ので.",
+          "es": "Un sustantivo lleva な antes de ので."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:node:drill_2",
+        "prompt": {
+          "en": "Complete: the station is close, so I'll walk.",
+          "pt-BR": "Complete: a estação é perto, então vou a pé.",
+          "es": "Completa: la estación está cerca, así que iré a pie."
+        },
+        "sentence": "えき が ちかい ＿、あるいて いきます。",
+        "options": [
+          "ので",
+          "のに",
+          "まで"
+        ],
+        "answer": "ので",
+        "why": {
+          "en": "ので gives the reason softly.",
+          "pt-BR": "ので dá o motivo com suavidade.",
+          "es": "ので da el motivo con suavidad."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:node:drill_3",
+        "prompt": {
+          "en": "Complete: I have a test tomorrow, so I'll study.",
+          "pt-BR": "Complete: tenho prova amanhã, então vou estudar.",
+          "es": "Completa: tengo un examen mañana, así que estudiaré."
+        },
+        "sentence": "あした テスト が ＿ ので、べんきょうします。",
+        "options": [
+          "ある",
+          "あって",
+          "あれ"
+        ],
+        "answer": "ある",
+        "why": {
+          "en": "The verb before ので is in its plain form.",
+          "pt-BR": "O verbo antes de ので fica na forma simples.",
+          "es": "El verbo antes de ので va en forma simple."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:node:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "びょうき な ので、 がっこう を やすみます。",
+        "options": [
+          {
+            "en": "I'm sick because I went to school.",
+            "pt-BR": "Estou doente porque fui à escola.",
+            "es": "Estoy enfermo porque fui a la escuela."
+          },
+          {
+            "en": "I'm going to school even though I'm sick.",
+            "pt-BR": "Vou à escola mesmo doente.",
+            "es": "Voy a la escuela aunque estoy enfermo."
+          },
+          {
+            "en": "I'm sick, so I'll miss school.",
+            "pt-BR": "Estou doente, então vou faltar à escola.",
+            "es": "Estoy enfermo, así que faltaré a la escuela."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I'm sick, so I'll miss school.",
+          "pt-BR": "Estou doente, então vou faltar à escola.",
+          "es": "Estoy enfermo, así que faltaré a la escuela."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:node:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "えき が ちかい ので、 あるいて いきます。",
+        "options": [
+          {
+            "en": "The station is close, so I'll walk.",
+            "pt-BR": "A estação é perto, então vou a pé.",
+            "es": "La estación está cerca, así que iré a pie."
+          },
+          {
+            "en": "The station is far, so I'll take the bus.",
+            "pt-BR": "A estação é longe, então vou de ônibus.",
+            "es": "La estación está lejos, así que iré en autobús."
+          },
+          {
+            "en": "I walked to the station.",
+            "pt-BR": "Fui a pé até a estação.",
+            "es": "Caminé hasta la estación."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The station is close, so I'll walk.",
+          "pt-BR": "A estação é perto, então vou a pé.",
+          "es": "La estación está cerca, así que iré a pie."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:node:build_1",
+        "prompt": {
+          "en": "Build the sentence: It's raining, so I won't go out.",
+          "pt-BR": "Monte a frase: Está chovendo, então não vou sair.",
+          "es": "Arma la frase: Está lloviendo, así que no saldré."
+        },
+        "blocks": [
+          "あめ",
+          "な",
+          "ので",
+          "でかけません"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "な links あめ to ので.",
+          "pt-BR": "な liga あめ a ので.",
+          "es": "な une あめ con ので."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:node:build_2",
+        "prompt": {
+          "en": "Build the sentence: I have a test tomorrow, so I'll study.",
+          "pt-BR": "Monte a frase: Tenho prova amanhã, então vou estudar.",
+          "es": "Arma la frase: Tengo un examen mañana, así que estudiaré."
+        },
+        "blocks": [
+          "あした",
+          "テスト",
+          "が",
+          "ある",
+          "ので",
+          "べんきょうします"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "ある stays in its plain form before ので.",
+          "pt-BR": "ある fica na forma simples antes de ので.",
+          "es": "ある queda en forma simple antes de ので."
+        }
+      }
+    ]
+  }
+}

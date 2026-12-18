@@ -121,7 +121,9 @@ class _GrammarScreenState extends State<GrammarScreen> {
                 : completed
                     ? c.t('grammar.completed')
                     : missingKana.isEmpty
-                        ? lesson.level
+                        ? (lesson.level == 'pre-N5'
+                            ? c.t('grammar.level_pre_n5')
+                            : lesson.level)
                         : c.t('grammar.available_missing', <String, Object>{
                             'kana': missingKana.join(' '),
                           }),

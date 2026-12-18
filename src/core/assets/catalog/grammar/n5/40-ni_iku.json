@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:ni_iku",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 40,
+    "titles": {
+      "en": "〜にいく: going to do something",
+      "pt-BR": "〜にいく: ir fazer algo",
+      "es": "〜にいく: ir a hacer algo"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To go somewhere to do something, put the ます stem of the verb before に いく.",
+          "pt-BR": "Para ir a algum lugar fazer algo, coloque o radical ます do verbo antes de に いく.",
+          "es": "Para ir a un lugar a hacer algo, pon la raíz ます del verbo antes de に いく."
+        },
+        "pattern": "Vます stem + に いきます"
+      },
+      {
+        "body": {
+          "en": "The place takes へ and comes first: こうえん へ あそび に いきます.",
+          "pt-BR": "O lugar leva へ e vem primeiro: こうえん へ あそび に いきます.",
+          "es": "El lugar lleva へ y va primero: こうえん へ あそび に いきます."
+        },
+        "pattern": "place へ + stem に いきます"
+      },
+      {
+        "body": {
+          "en": "A noun of action works too: かいもの に いきます means I go shopping.",
+          "pt-BR": "Um substantivo de ação também serve: かいもの に いきます quer dizer vou fazer compras.",
+          "es": "Un sustantivo de acción también sirve: かいもの に いきます quiere decir voy de compras."
+        },
+        "pattern": "かいもの に いきます"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "こうえん へ あそび に いきます。",
+        "audio": "ni_iku_1",
+        "tokens": [
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction",
+              "pt-BR": "marca a direção",
+              "es": "marca la dirección"
+            }
+          },
+          {
+            "surface": "あそび",
+            "reading": "asobi",
+            "gloss": {
+              "en": "play (ます stem)",
+              "pt-BR": "brincar (radical ます)",
+              "es": "jugar (raíz ます)"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the purpose",
+              "pt-BR": "marca o objetivo",
+              "es": "marca el propósito"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "vou",
+              "es": "voy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I go to the park to play.",
+          "pt-BR": "Vou ao parque brincar.",
+          "es": "Voy al parque a jugar."
+        }
+      },
+      {
+        "sentence": "デパート へ くつ を かい に いきました。",
+        "audio": "ni_iku_2",
+        "tokens": [
+          {
+            "surface": "デパート",
+            "reading": "depaato",
+            "gloss": {
+              "en": "department store",
+              "pt-BR": "loja de departamentos",
+              "es": "grandes almacenes"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction",
+              "pt-BR": "marca a direção",
+              "es": "marca la dirección"
+            }
+          },
+          {
+            "surface": "くつ",
+            "reading": "kutsu",
+            "gloss": {
+              "en": "shoes",
+              "pt-BR": "sapatos",
+              "es": "zapatos"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "かい",
+            "reading": "kai",
+            "gloss": {
+              "en": "buy (ます stem)",
+              "pt-BR": "comprar (radical ます)",
+              "es": "comprar (raíz ます)"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the purpose",
+              "pt-BR": "marca o objetivo",
+              "es": "marca el propósito"
+            }
+          },
+          {
+            "surface": "いきました",
+            "reading": "ikimashita",
+            "gloss": {
+              "en": "went",
+              "pt-BR": "fui",
+              "es": "fui"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I went to the department store to buy shoes.",
+          "pt-BR": "Fui à loja de departamentos comprar sapatos.",
+          "es": "Fui a los grandes almacenes a comprar zapatos."
+        }
+      },
+      {
+        "sentence": "ともだち が うち へ あそび に きました。",
+        "audio": "ni_iku_3",
+        "tokens": [
+          {
+            "surface": "ともだち",
+            "reading": "tomodachi",
+            "gloss": {
+              "en": "friend",
+              "pt-BR": "amigo",
+              "es": "amigo"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "うち",
+            "reading": "uchi",
+            "gloss": {
+              "en": "my home",
+              "pt-BR": "minha casa",
+              "es": "mi casa"
+            }
+          },
+          {
+            "surface": "へ",
+            "reading": "e",
+            "gloss": {
+              "en": "marks the direction",
+              "pt-BR": "marca a direção",
+              "es": "marca la dirección"
+            }
+          },
+          {
+            "surface": "あそび",
+            "reading": "asobi",
+            "gloss": {
+              "en": "visit (ます stem)",
+              "pt-BR": "visitar (radical ます)",
+              "es": "visitar (raíz ます)"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the purpose",
+              "pt-BR": "marca o objetivo",
+              "es": "marca el propósito"
+            }
+          },
+          {
+            "surface": "きました",
+            "reading": "kimashita",
+            "gloss": {
+              "en": "came",
+              "pt-BR": "veio",
+              "es": "vino"
+            }
+          }
+        ],
+        "translations": {
+          "en": "A friend came over to my house.",
+          "pt-BR": "Um amigo veio à minha casa me visitar.",
+          "es": "Un amigo vino a mi casa de visita."
+        }
+      },
+      {
+        "sentence": "あした かいもの に いきます。",
+        "audio": "ni_iku_4",
+        "tokens": [
+          {
+            "surface": "あした",
+            "reading": "ashita",
+            "gloss": {
+              "en": "tomorrow",
+              "pt-BR": "amanhã",
+              "es": "mañana"
+            }
+          },
+          {
+            "surface": "かいもの",
+            "reading": "kaimono",
+            "gloss": {
+              "en": "shopping",
+              "pt-BR": "compras",
+              "es": "compras"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the purpose",
+              "pt-BR": "marca o objetivo",
+              "es": "marca el propósito"
+            }
+          },
+          {
+            "surface": "いきます",
+            "reading": "ikimasu",
+            "gloss": {
+              "en": "go",
+              "pt-BR": "vou",
+              "es": "voy"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I'm going shopping tomorrow.",
+          "pt-BR": "Amanhã vou fazer compras.",
+          "es": "Mañana voy de compras."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ni_iku:drill_1",
+        "prompt": {
+          "en": "Complete: I go to the park to play.",
+          "pt-BR": "Complete: vou ao parque brincar.",
+          "es": "Completa: voy al parque a jugar."
+        },
+        "sentence": "こうえん へ あそび ＿ いきます。",
+        "options": [
+          "に",
+          "を",
+          "で"
+        ],
+        "answer": "に",
+        "why": {
+          "en": "に after the stem marks the purpose.",
+          "pt-BR": "に depois do radical marca o objetivo.",
+          "es": "に después de la raíz marca el propósito."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ni_iku:drill_2",
+        "prompt": {
+          "en": "Complete: I went to the department store to buy shoes.",
+          "pt-BR": "Complete: fui à loja comprar sapatos.",
+          "es": "Completa: fui a los grandes almacenes a comprar zapatos."
+        },
+        "sentence": "デパート へ くつ を ＿ に いきました。",
+        "options": [
+          "かい",
+          "かう",
+          "かって"
+        ],
+        "answer": "かい",
+        "why": {
+          "en": "The ます stem かい goes before に.",
+          "pt-BR": "O radical ます かい vem antes de に.",
+          "es": "La raíz ます かい va antes de に."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:ni_iku:drill_3",
+        "prompt": {
+          "en": "Complete: I'm going shopping tomorrow.",
+          "pt-BR": "Complete: amanhã vou fazer compras.",
+          "es": "Completa: mañana voy de compras."
+        },
+        "sentence": "あした かいもの ＿ いきます。",
+        "options": [
+          "に",
+          "が",
+          "と"
+        ],
+        "answer": "に",
+        "why": {
+          "en": "A noun of action also takes に before いきます.",
+          "pt-BR": "Um substantivo de ação também leva に antes de いきます.",
+          "es": "Un sustantivo de acción también lleva に antes de いきます."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ni_iku:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "デパート へ くつ を かい に いきました。",
+        "options": [
+          {
+            "en": "I sold shoes at the department store.",
+            "pt-BR": "Vendi sapatos na loja de departamentos.",
+            "es": "Vendí zapatos en los grandes almacenes."
+          },
+          {
+            "en": "I went to the department store to buy shoes.",
+            "pt-BR": "Fui à loja de departamentos comprar sapatos.",
+            "es": "Fui a los grandes almacenes a comprar zapatos."
+          },
+          {
+            "en": "I want new shoes.",
+            "pt-BR": "Quero sapatos novos.",
+            "es": "Quiero zapatos nuevos."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "I went to the department store to buy shoes.",
+          "pt-BR": "Fui à loja de departamentos comprar sapatos.",
+          "es": "Fui a los grandes almacenes a comprar zapatos."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:ni_iku:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "ともだち が うち へ あそび に きました。",
+        "options": [
+          {
+            "en": "A friend came over to my house.",
+            "pt-BR": "Um amigo veio à minha casa me visitar.",
+            "es": "Un amigo vino a mi casa de visita."
+          },
+          {
+            "en": "I went to my friend's house.",
+            "pt-BR": "Fui à casa do meu amigo.",
+            "es": "Fui a casa de mi amigo."
+          },
+          {
+            "en": "My friend went home.",
+            "pt-BR": "Meu amigo foi para casa.",
+            "es": "Mi amigo se fue a casa."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "A friend came over to my house.",
+          "pt-BR": "Um amigo veio à minha casa me visitar.",
+          "es": "Un amigo vino a mi casa de visita."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ni_iku:build_1",
+        "prompt": {
+          "en": "Build the sentence: I go to the park to play.",
+          "pt-BR": "Monte a frase: Vou ao parque brincar.",
+          "es": "Arma la frase: Voy al parque a jugar."
+        },
+        "blocks": [
+          "こうえん",
+          "へ",
+          "あそび",
+          "に",
+          "いきます"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "へ marks where you go and に marks why.",
+          "pt-BR": "へ marca aonde você vai e に marca para quê.",
+          "es": "へ marca adónde vas y に marca para qué."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:ni_iku:build_2",
+        "prompt": {
+          "en": "Build the sentence: I'm going shopping tomorrow.",
+          "pt-BR": "Monte a frase: Amanhã vou fazer compras.",
+          "es": "Arma la frase: Mañana voy de compras."
+        },
+        "blocks": [
+          "あした",
+          "かいもの",
+          "に",
+          "いきます"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "かいもの に いきます means go shopping.",
+          "pt-BR": "かいもの に いきます quer dizer ir às compras.",
+          "es": "かいもの に いきます quiere decir ir de compras."
+        }
+      }
+    ]
+  }
+}

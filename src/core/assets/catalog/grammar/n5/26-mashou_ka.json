@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:mashou_ka",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 26,
+    "titles": {
+      "en": "〜ましょうか: shall I do it?",
+      "pt-BR": "〜ましょうか: quer que eu faça?",
+      "es": "〜ましょうか: ¿lo hago yo?"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "Swap ます for ましょうか to offer help: shall I do it for you?",
+          "pt-BR": "Troque ます por ましょうか para oferecer ajuda: quer que eu faça?",
+          "es": "Cambia ます por ましょうか para ofrecer ayuda: ¿lo hago yo?"
+        },
+        "pattern": "もちます → もちましょうか"
+      },
+      {
+        "body": {
+          "en": "ましょう alone means let us; with か it becomes an offer or a gentle suggestion.",
+          "pt-BR": "ましょう sozinho quer dizer vamos; com か vira uma oferta ou sugestão gentil.",
+          "es": "ましょう solo quiere decir vamos; con か se vuelve una oferta o sugerencia amable."
+        },
+        "pattern": "いきましょう ↔ いきましょうか"
+      },
+      {
+        "body": {
+          "en": "Accept with はい、おねがいします and refuse kindly with いいえ、だいじょうぶです.",
+          "pt-BR": "Aceite com はい、おねがいします e recuse com gentileza com いいえ、だいじょうぶです.",
+          "es": "Acepta con はい、おねがいします y rechaza con amabilidad con いいえ、だいじょうぶです."
+        },
+        "pattern": "はい、おねがいします"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "かばん を もちましょうか。",
+        "audio": "mashou_ka_1",
+        "tokens": [
+          {
+            "surface": "かばん",
+            "reading": "kaban",
+            "gloss": {
+              "en": "bag",
+              "pt-BR": "bolsa",
+              "es": "bolsa"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "もちましょうか",
+            "reading": "mochimashouka",
+            "gloss": {
+              "en": "shall I carry?",
+              "pt-BR": "quer que eu carregue?",
+              "es": "¿la llevo?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Shall I carry your bag?",
+          "pt-BR": "Quer que eu carregue sua bolsa?",
+          "es": "¿Te llevo la bolsa?"
+        }
+      },
+      {
+        "sentence": "まど を あけましょうか。",
+        "audio": "mashou_ka_2",
+        "tokens": [
+          {
+            "surface": "まど",
+            "reading": "mado",
+            "gloss": {
+              "en": "window",
+              "pt-BR": "janela",
+              "es": "ventana"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あけましょうか",
+            "reading": "akemashouka",
+            "gloss": {
+              "en": "shall I open?",
+              "pt-BR": "quer que eu abra?",
+              "es": "¿la abro?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Shall I open the window?",
+          "pt-BR": "Quer que eu abra a janela?",
+          "es": "¿Abro la ventana?"
+        }
+      },
+      {
+        "sentence": "しゃしん を とりましょうか。",
+        "audio": "mashou_ka_3",
+        "tokens": [
+          {
+            "surface": "しゃしん",
+            "reading": "shashin",
+            "gloss": {
+              "en": "photo",
+              "pt-BR": "foto",
+              "es": "foto"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "とりましょうか",
+            "reading": "torimashouka",
+            "gloss": {
+              "en": "shall I take?",
+              "pt-BR": "quer que eu tire?",
+              "es": "¿la saco?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Shall I take a photo for you?",
+          "pt-BR": "Quer que eu tire uma foto?",
+          "es": "¿Te saco una foto?"
+        }
+      },
+      {
+        "sentence": "いっしょに いきましょうか。",
+        "audio": "mashou_ka_4",
+        "tokens": [
+          {
+            "surface": "いっしょに",
+            "reading": "issho ni",
+            "gloss": {
+              "en": "together",
+              "pt-BR": "juntos",
+              "es": "juntos"
+            }
+          },
+          {
+            "surface": "いきましょうか",
+            "reading": "ikimashouka",
+            "gloss": {
+              "en": "shall we go?",
+              "pt-BR": "vamos?",
+              "es": "¿vamos?"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Shall we go together?",
+          "pt-BR": "Vamos juntos?",
+          "es": "¿Vamos juntos?"
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashou_ka:drill_1",
+        "prompt": {
+          "en": "Complete: shall I carry your bag?",
+          "pt-BR": "Complete: quer que eu carregue sua bolsa?",
+          "es": "Completa: ¿te llevo la bolsa?"
+        },
+        "sentence": "かばん を もちましょう＿。",
+        "options": [
+          "か",
+          "ね",
+          "よ"
+        ],
+        "answer": "か",
+        "why": {
+          "en": "か turns let us into an offer: shall I?",
+          "pt-BR": "か transforma o vamos em oferta: quer que eu faça?",
+          "es": "か convierte el vamos en una oferta: ¿lo hago yo?"
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashou_ka:drill_2",
+        "prompt": {
+          "en": "Complete: shall I open the window?",
+          "pt-BR": "Complete: quer que eu abra a janela?",
+          "es": "Completa: ¿abro la ventana?"
+        },
+        "sentence": "まど を あけ＿か。",
+        "options": [
+          "ましょう",
+          "ません",
+          "ました"
+        ],
+        "answer": "ましょう",
+        "why": {
+          "en": "あけます becomes あけましょう, then か.",
+          "pt-BR": "あけます vira あけましょう e depois か.",
+          "es": "あけます pasa a あけましょう y luego か."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:mashou_ka:drill_3",
+        "prompt": {
+          "en": "Accept the offer politely.",
+          "pt-BR": "Aceite a oferta com educação.",
+          "es": "Acepta la oferta con educación."
+        },
+        "sentence": "はい、＿。",
+        "options": [
+          "おねがいします",
+          "いけません",
+          "ください"
+        ],
+        "answer": "おねがいします",
+        "why": {
+          "en": "おねがいします accepts an offer politely.",
+          "pt-BR": "おねがいします aceita uma oferta com educação.",
+          "es": "おねがいします acepta una oferta con educación."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashou_ka:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "かばん を もちましょうか。",
+        "options": [
+          {
+            "en": "Please carry my bag.",
+            "pt-BR": "Por favor, carregue minha bolsa.",
+            "es": "Por favor, lleva mi bolsa."
+          },
+          {
+            "en": "Shall I carry your bag?",
+            "pt-BR": "Quer que eu carregue sua bolsa?",
+            "es": "¿Te llevo la bolsa?"
+          },
+          {
+            "en": "I carried the bag.",
+            "pt-BR": "Eu carreguei a bolsa.",
+            "es": "Llevé la bolsa."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "Shall I carry your bag?",
+          "pt-BR": "Quer que eu carregue sua bolsa?",
+          "es": "¿Te llevo la bolsa?"
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:mashou_ka:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "しゃしん を とりましょうか。",
+        "options": [
+          {
+            "en": "Shall I take a photo for you?",
+            "pt-BR": "Quer que eu tire uma foto?",
+            "es": "¿Te saco una foto?"
+          },
+          {
+            "en": "Let's not take photos.",
+            "pt-BR": "Não vamos tirar fotos.",
+            "es": "No saquemos fotos."
+          },
+          {
+            "en": "Did you take a photo?",
+            "pt-BR": "Você tirou uma foto?",
+            "es": "¿Sacaste una foto?"
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "Shall I take a photo for you?",
+          "pt-BR": "Quer que eu tire uma foto?",
+          "es": "¿Te saco una foto?"
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashou_ka:build_1",
+        "prompt": {
+          "en": "Build the sentence: Shall I open the window?",
+          "pt-BR": "Monte a frase: Quer que eu abra a janela?",
+          "es": "Arma la frase: ¿Abro la ventana?"
+        },
+        "blocks": [
+          "まど",
+          "を",
+          "あけましょうか"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "を marks what gets opened: the window.",
+          "pt-BR": "を marca o que é aberto: a janela.",
+          "es": "を marca lo que se abre: la ventana."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:mashou_ka:build_2",
+        "prompt": {
+          "en": "Build the sentence: Shall we go together?",
+          "pt-BR": "Monte a frase: Vamos juntos?",
+          "es": "Arma la frase: ¿Vamos juntos?"
+        },
+        "blocks": [
+          "いっしょに",
+          "いきましょうか"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "いっしょに means together and comes before the verb.",
+          "pt-BR": "いっしょに quer dizer juntos e vem antes do verbo.",
+          "es": "いっしょに quiere decir juntos y va antes del verbo."
+        }
+      }
+    ]
+  }
+}

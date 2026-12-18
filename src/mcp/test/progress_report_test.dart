@@ -84,7 +84,7 @@ void main() {
       ),
     );
     final lessons = unlocked['grammarLessons']! as List<Object?>;
-    expect(lessons, hasLength(20));
+    expect(lessons, hasLength(45));
     expect(
       (lessons.first! as Map<String, Object?>).keys,
       containsAll(<String>['title', 'unlocked', 'completed', 'missingKana']),

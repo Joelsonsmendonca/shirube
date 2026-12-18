@@ -1,4 +1,5 @@
 const Map<String, String> ptBrBundle = <String, String>{
+  'words.polite_form': 'Forma educada: {form}',
   'words.save_reading': 'Salvar palavra',
   'words.saved_reading': 'Salva',
   'words.my_words': 'Minhas palavras',
@@ -68,6 +69,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'nav.words': 'Palavras',
   'nav.grammar': 'Gramática',
   'nav.settings': 'Ajustes',
+  'home.next_step': 'Próximo passo',
+  'home.more_training': 'Mais treino',
   'home.streak_day': '{days} dia seguido',
   'home.streak_days': '{days} dias seguidos',
   'home.batches_title': 'Unidades de Kana',
@@ -76,8 +79,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Pares confusos',
   'home.batch_items_count': '{count} caracteres',
+  'study.step_of': 'Etapa {current} de {total}',
   'study.start_session': 'Começar prática',
-  'study.continue_batch': 'Continuar lote',
   'study.due_summary': '{count} revisões pendentes hoje',
   'study.batch_progress': '{done}/{total} concluídos',
   'study.step_mnemonic': 'Dica visual e som',
@@ -410,6 +413,7 @@ const Map<String, String> ptBrBundle = <String, String>{
   'lesson.exit': 'Sair da aula',
   'lesson.progress': 'Tela {n} de {total}',
   'grammar.completed': 'Concluída',
+  'grammar.level_pre_n5': 'Antes do N5',
   'words.practice': 'Praticar',
   'words.draw': 'Escrever à mão',
   'words.drill_listen': 'Ouça e escolha o que a palavra quer dizer.',
@@ -555,10 +559,6 @@ const Map<String, String> ptBrBundle = <String, String>{
       'Cerca de cinco minutos: as próximas {count} revisões.',
   'review.short_empty':
       'Nada para revisar agora, então não há sessão curta para começar.',
-  'review.mistakes_title': 'Erros recentes',
-  'review.mistakes_subtitle':
-      'Caracteres que você esqueceu nos últimos 7 dias e ainda não acertou depois.',
-  'review.mistakes_empty': 'Você não tem erros recentes para treinar.',
   'review.weak_title': 'Treinar pontos fracos',
   'review.weak_subtitle': 'Foque nos caracteres e palavras que você mais erra.',
   'review.weak_empty':
@@ -648,9 +648,8 @@ const Map<String, String> ptBrBundle = <String, String>{
   'cues.all_script': 'Todos ({count})',
   'cues.empty': 'Estude a primeira fileira ou toque em Todos para explorar.',
   'cues.tap_to_flip': 'Toque para alternar entre desenho e kana puro',
-  'cues.quick_quiz': 'Treinar leitura',
-  'sprint.title': 'Treino de leitura',
-  'sprint.short': 'Treino de leitura',
+  'sprint.title': 'Treino de sons',
+  'sprint.short': 'Treino de sons',
   'sprint.subtitle':
       'Pratique reconhecer os kanas que você já estudou, no seu ritmo.',
   'sprint.scope_all': 'Tudo estudado',

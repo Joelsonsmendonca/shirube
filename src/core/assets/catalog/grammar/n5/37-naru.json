@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:naru",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 37,
+    "titles": {
+      "en": "〜く / 〜になる: becoming",
+      "pt-BR": "〜く / 〜になる: ficar, virar",
+      "es": "〜く / 〜になる: volverse"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "なる means to become. An い adjective changes い to く: さむい becomes さむく なる.",
+          "pt-BR": "なる quer dizer ficar ou virar. Um adjetivo い troca い por く: さむい vira さむく なる.",
+          "es": "なる quiere decir volverse. Un adjetivo い cambia い por く: さむい pasa a さむく なる."
+        },
+        "pattern": "いA → 〜く + なる"
+      },
+      {
+        "body": {
+          "en": "A noun or a な adjective takes に: げんき に なる, せんせい に なる.",
+          "pt-BR": "Um substantivo ou adjetivo な leva に: げんき に なる, せんせい に なる.",
+          "es": "Un sustantivo o adjetivo な lleva に: げんき に なる, せんせい に なる."
+        },
+        "pattern": "N / なA + に + なる"
+      },
+      {
+        "body": {
+          "en": "In the past, なりました tells a change that has already happened.",
+          "pt-BR": "No passado, なりました conta uma mudança que já aconteceu.",
+          "es": "En pasado, なりました cuenta un cambio que ya ocurrió."
+        },
+        "pattern": "さむく なりました"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "さむく なりました ね。",
+        "audio": "naru_1",
+        "tokens": [
+          {
+            "surface": "さむく",
+            "reading": "samuku",
+            "gloss": {
+              "en": "cold (く form)",
+              "pt-BR": "frio (forma く)",
+              "es": "frío (forma く)"
+            }
+          },
+          {
+            "surface": "なりました",
+            "reading": "narimashita",
+            "gloss": {
+              "en": "became",
+              "pt-BR": "ficou",
+              "es": "se volvió"
+            }
+          },
+          {
+            "surface": "ね",
+            "reading": "ne",
+            "gloss": {
+              "en": "right? (seeks agreement)",
+              "pt-BR": "né? (busca concordância)",
+              "es": "¿verdad? (busca acuerdo)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "It's gotten cold, hasn't it?",
+          "pt-BR": "Ficou frio, né?",
+          "es": "Se puso frío, ¿verdad?"
+        }
+      },
+      {
+        "sentence": "へや が あかるく なりました。",
+        "audio": "naru_2",
+        "tokens": [
+          {
+            "surface": "へや",
+            "reading": "heya",
+            "gloss": {
+              "en": "room",
+              "pt-BR": "quarto",
+              "es": "habitación"
+            }
+          },
+          {
+            "surface": "が",
+            "reading": "ga",
+            "gloss": {
+              "en": "marks the subject",
+              "pt-BR": "marca o sujeito",
+              "es": "marca el sujeto"
+            }
+          },
+          {
+            "surface": "あかるく",
+            "reading": "akaruku",
+            "gloss": {
+              "en": "bright (く form)",
+              "pt-BR": "claro (forma く)",
+              "es": "luminoso (forma く)"
+            }
+          },
+          {
+            "surface": "なりました",
+            "reading": "narimashita",
+            "gloss": {
+              "en": "became",
+              "pt-BR": "ficou",
+              "es": "se volvió"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The room got bright.",
+          "pt-BR": "O quarto ficou claro.",
+          "es": "La habitación se iluminó."
+        }
+      },
+      {
+        "sentence": "わたし は せんせい に なりたい です。",
+        "audio": "naru_3",
+        "tokens": [
+          {
+            "surface": "わたし",
+            "reading": "watashi",
+            "gloss": {
+              "en": "I",
+              "pt-BR": "eu",
+              "es": "yo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "せんせい",
+            "reading": "sensei",
+            "gloss": {
+              "en": "teacher",
+              "pt-BR": "professor",
+              "es": "profesor"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks what something becomes",
+              "pt-BR": "marca no que algo se transforma",
+              "es": "marca en qué se convierte algo"
+            }
+          },
+          {
+            "surface": "なりたい",
+            "reading": "naritai",
+            "gloss": {
+              "en": "want to become",
+              "pt-BR": "quero virar",
+              "es": "quiero ser"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "I want to become a teacher.",
+          "pt-BR": "Quero ser professor.",
+          "es": "Quiero ser profesor."
+        }
+      },
+      {
+        "sentence": "こども は げんき に なりました。",
+        "audio": "naru_4",
+        "tokens": [
+          {
+            "surface": "こども",
+            "reading": "kodomo",
+            "gloss": {
+              "en": "child",
+              "pt-BR": "criança",
+              "es": "niño"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "げんき",
+            "reading": "genki",
+            "gloss": {
+              "en": "healthy",
+              "pt-BR": "bem de saúde",
+              "es": "sano"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks what something becomes",
+              "pt-BR": "marca no que algo se transforma",
+              "es": "marca en qué se convierte algo"
+            }
+          },
+          {
+            "surface": "なりました",
+            "reading": "narimashita",
+            "gloss": {
+              "en": "became",
+              "pt-BR": "ficou",
+              "es": "se volvió"
+            }
+          }
+        ],
+        "translations": {
+          "en": "The child got well.",
+          "pt-BR": "A criança ficou boa.",
+          "es": "El niño se puso bien."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naru:drill_1",
+        "prompt": {
+          "en": "Complete: it's gotten cold, hasn't it?",
+          "pt-BR": "Complete: ficou frio, né?",
+          "es": "Completa: se puso frío, ¿verdad?"
+        },
+        "sentence": "さむ＿ なりました ね。",
+        "options": [
+          "く",
+          "に",
+          "い"
+        ],
+        "answer": "く",
+        "why": {
+          "en": "An い adjective changes い to く before なる.",
+          "pt-BR": "Um adjetivo い troca い por く antes de なる.",
+          "es": "Un adjetivo い cambia い por く antes de なる."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naru:drill_2",
+        "prompt": {
+          "en": "Complete: I want to become a teacher.",
+          "pt-BR": "Complete: quero ser professor.",
+          "es": "Completa: quiero ser profesor."
+        },
+        "sentence": "わたし は せんせい ＿ なりたい です。",
+        "options": [
+          "に",
+          "く",
+          "を"
+        ],
+        "answer": "に",
+        "why": {
+          "en": "A noun takes に before なる.",
+          "pt-BR": "Um substantivo leva に antes de なる.",
+          "es": "Un sustantivo lleva に antes de なる."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:naru:drill_3",
+        "prompt": {
+          "en": "Complete: the child got well.",
+          "pt-BR": "Complete: a criança ficou boa.",
+          "es": "Completa: el niño se puso bien."
+        },
+        "sentence": "こども は げんき ＿ なりました。",
+        "options": [
+          "に",
+          "く",
+          "で"
+        ],
+        "answer": "に",
+        "why": {
+          "en": "げんき is a な adjective, so it takes に.",
+          "pt-BR": "げんき é adjetivo な, então leva に.",
+          "es": "げんき es adjetivo な, así que lleva に."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:naru:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "へや が あかるく なりました。",
+        "options": [
+          {
+            "en": "The room got bright.",
+            "pt-BR": "O quarto ficou claro.",
+            "es": "La habitación se iluminó."
+          },
+          {
+            "en": "The room is dark.",
+            "pt-BR": "O quarto está escuro.",
+            "es": "La habitación está oscura."
+          },
+          {
+            "en": "Please light up the room.",
+            "pt-BR": "Por favor, ilumine o quarto.",
+            "es": "Por favor, ilumina la habitación."
+          }
+        ],
+        "answer": 0,
+        "why": {
+          "en": "The room got bright.",
+          "pt-BR": "O quarto ficou claro.",
+          "es": "La habitación se iluminó."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:naru:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "わたし は せんせい に なりたい です。",
+        "options": [
+          {
+            "en": "I am a teacher.",
+            "pt-BR": "Sou professor.",
+            "es": "Soy profesor."
+          },
+          {
+            "en": "I want to meet the teacher.",
+            "pt-BR": "Quero encontrar o professor.",
+            "es": "Quiero ver al profesor."
+          },
+          {
+            "en": "I want to become a teacher.",
+            "pt-BR": "Quero ser professor.",
+            "es": "Quiero ser profesor."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "I want to become a teacher.",
+          "pt-BR": "Quero ser professor.",
+          "es": "Quiero ser profesor."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:naru:build_1",
+        "prompt": {
+          "en": "Build the sentence: The room got bright.",
+          "pt-BR": "Monte a frase: O quarto ficou claro.",
+          "es": "Arma la frase: La habitación se iluminó."
+        },
+        "blocks": [
+          "へや",
+          "が",
+          "あかるく",
+          "なりました"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "あかるい becomes あかるく before なりました.",
+          "pt-BR": "あかるい vira あかるく antes de なりました.",
+          "es": "あかるい pasa a あかるく antes de なりました."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:naru:build_2",
+        "prompt": {
+          "en": "Build the sentence: The child got well.",
+          "pt-BR": "Monte a frase: A criança ficou boa.",
+          "es": "Arma la frase: El niño se puso bien."
+        },
+        "blocks": [
+          "こども",
+          "は",
+          "げんき",
+          "に",
+          "なりました"
+        ],
+        "extra": [
+          "を"
+        ],
+        "why": {
+          "en": "に links げんき to なりました.",
+          "pt-BR": "に liga げんき a なりました.",
+          "es": "に une げんき con なりました."
+        }
+      }
+    ]
+  }
+}

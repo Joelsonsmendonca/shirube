@@ -147,11 +147,11 @@ void main() {
     final lessons = loadTestContent().lessons;
 
     test(
-        'provides 20 structured offline lessons in order with trilingual support and FSRS drills',
+        'provides 45 structured offline lessons in order with trilingual support and FSRS drills',
         () {
-      expect(lessons.length, 20);
+      expect(lessons.length, 45);
       expect(lessons.map((l) => l.order),
-          orderedEquals(List<int>.generate(20, (i) => i + 1)));
+          orderedEquals(List<int>.generate(45, (i) => i + 1)));
       expect(lessons.map((l) => l.id).toSet().length, lessons.length);
 
       final ids = <String>{};

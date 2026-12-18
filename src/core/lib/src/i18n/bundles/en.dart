@@ -1,4 +1,5 @@
 const Map<String, String> enBundle = <String, String>{
+  'words.polite_form': 'Polite form: {form}',
   'words.save_reading': 'Save word',
   'words.saved_reading': 'Saved',
   'words.my_words': 'My words',
@@ -67,6 +68,8 @@ const Map<String, String> enBundle = <String, String>{
   'nav.words': 'Words',
   'nav.grammar': 'Grammar',
   'nav.settings': 'Settings',
+  'home.next_step': 'Next step',
+  'home.more_training': 'More practice',
   'home.streak_day': '{days} day streak',
   'home.streak_days': '{days} day streak',
   'home.batches_title': 'Kana units',
@@ -75,8 +78,8 @@ const Map<String, String> enBundle = <String, String>{
   'home.kanji': 'Kanji',
   'home.confusables': 'Confusable pairs',
   'home.batch_items_count': '{count} characters',
+  'study.step_of': 'Step {current} of {total}',
   'study.start_session': 'Start practice',
-  'study.continue_batch': 'Continue batch',
   'study.due_summary': '{count} reviews due today',
   'study.batch_progress': '{done}/{total} completed',
   'study.step_mnemonic': 'Visual hint & sound',
@@ -398,6 +401,7 @@ const Map<String, String> enBundle = <String, String>{
   'lesson.exit': 'Leave lesson',
   'lesson.progress': 'Screen {n} of {total}',
   'grammar.completed': 'Done',
+  'grammar.level_pre_n5': 'Before N5',
   'words.practice': 'Practise',
   'words.draw': 'Write by hand',
   'words.drill_listen': 'Listen and pick what the word means.',
@@ -540,10 +544,6 @@ const Map<String, String> enBundle = <String, String>{
   'review.short_subtitle': 'About five minutes: the next {count} reviews.',
   'review.short_empty':
       'Nothing is due right now, so there is no short session to start.',
-  'review.mistakes_title': 'Recent mistakes',
-  'review.mistakes_subtitle':
-      'Characters you forgot in the last 7 days and have not remembered since.',
-  'review.mistakes_empty': 'You have no recent mistakes to practise.',
   'review.weak_title': 'Practise weak spots',
   'review.weak_subtitle': 'Focus on the characters and words you miss most.',
   'review.weak_empty':
@@ -635,9 +635,8 @@ const Map<String, String> enBundle = <String, String>{
   'cues.all_script': 'All ({count})',
   'cues.empty': 'Finish your first row or switch to All to browse every hint.',
   'cues.tap_to_flip': 'Tap to toggle illustration and plain kana',
-  'cues.quick_quiz': 'Practise reading',
-  'sprint.title': 'Reading practice',
-  'sprint.short': 'Reading practice',
+  'sprint.title': 'Sound practice',
+  'sprint.short': 'Sound practice',
   'sprint.subtitle':
       'Practise recognizing the kana you studied, at your own pace.',
   'sprint.scope_all': 'All studied',

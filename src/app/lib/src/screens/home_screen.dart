@@ -83,15 +83,12 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _openRecentMistakes(BuildContext context) => _openCustomReview(
-        context,
-        widget.controller.recentMistakeTasks(),
-        'review.mistakes_empty',
-      );
-
   Future<void> _openWeakPoints(BuildContext context) async {
     final c = widget.controller;
-    final tasks = c.weakPointReviewTasks();
+    final tasks = ReviewPlan.mergeTasks(
+      c.weakPointReviewTasks(),
+      c.recentMistakeTasks(),
+    );
     if (tasks.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(c.t('review.weak_empty'))),
@@ -217,21 +214,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {
                   Navigator.of(ctx).pop();
                   _openWeakPoints(context);
-                },
-              ),
-              ListTile(
-                key: const Key('review.recent_mistakes'),
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.history_rounded, color: palette.hankoSeal),
-                title: Text(c.t('review.mistakes_title')),
-                subtitle: Text(
-                  c.t('review.mistakes_subtitle'),
-                  style: TextStyle(fontSize: 12.5, color: palette.inkSecondary),
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  _openRecentMistakes(context);
                 },
               ),
             ],
@@ -572,34 +554,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
-                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('sprint.short'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openVisualCues(context, script: script),
-                      icon:
-                          const Icon(Icons.lightbulb_outline_rounded, size: 18),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('cues.title'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                ],
+              _MoreTrainingTile(
+                controller: c,
+                onOpenSprint: () => _openSprint(context),
+                onOpenCues: () => _openVisualCues(context, script: script),
               ),
               if (suggested != null) ...<Widget>[
                 const SizedBox(height: 12),
@@ -643,7 +603,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 22),
             ],
-            if (!isDesktop && script != 'kanji') ...<Widget>[
+            if (!isDesktop &&
+                script != 'kanji' &&
+                !c.hiraganaComplete) ...<Widget>[
               _PlacementCard(
                 controller: c,
                 script: script,
@@ -665,34 +627,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 onOpenReview: () => _openReview(context),
                 onOpenFilter: () => _showReviewOptionsSheet(context),
                 onOpenWeakPoints: () => _openWeakPoints(context),
-                onOpenMistakes: () => _openRecentMistakes(context),
               ),
               const SizedBox(height: 10),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openSprint(context),
-                      icon: const Icon(Icons.menu_book_rounded, size: 17),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('sprint.short'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openVisualCues(context, script: script),
-                      icon:
-                          const Icon(Icons.lightbulb_outline_rounded, size: 17),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(c.t('cues.title'), maxLines: 1),
-                      ),
-                    ),
-                  ),
-                ],
+              _MoreTrainingTile(
+                controller: c,
+                onOpenSprint: () => _openSprint(context),
+                onOpenCues: () => _openVisualCues(context, script: script),
               ),
               const SizedBox(height: 12),
               _NotebookSideCard(
@@ -712,7 +652,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 12),
                 _ListenCard(controller: c),
               ],
-              if (script != 'kanji') ...<Widget>[
+              if (script != 'kanji' && !c.hiraganaComplete) ...<Widget>[
                 const SizedBox(height: 12),
                 _PlacementCard(
                   controller: c,
@@ -740,7 +680,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: Image.asset(
-                            'assets/images/shirube_logo.png',
+                            'assets/images/shirube_logo.webp',
                             width: 38,
                             height: 38,
                             cacheWidth: 114,
@@ -825,7 +765,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             setState(() => _selectedScript = next.first);
                           },
                         ),
-                        if (!c.kanjiOpen)
+                        if (!c.kanjiOpen && !c.hiraganaComplete)
                           TextButton.icon(
                             onPressed: () => _openPlacement(context, script),
                             icon: const Icon(Icons.lock_open_rounded, size: 15),
@@ -998,9 +938,7 @@ class _WindingUnitPath extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final palette = context.palette;
-    final startLabel = c.batchProgress.completedBatchIds.isEmpty
-        ? c.t('study.start_session')
-        : c.t('study.continue_batch');
+    final startLabel = c.t('home.next_step');
 
     final rows = <Widget>[];
     for (var i = 0; i < unit.batches.length; i++) {
@@ -1229,14 +1167,12 @@ class _ReviewCard extends StatelessWidget {
     required this.onOpenReview,
     required this.onOpenFilter,
     required this.onOpenWeakPoints,
-    required this.onOpenMistakes,
   });
 
   final AppController controller;
   final VoidCallback onOpenReview;
   final VoidCallback onOpenFilter;
   final VoidCallback onOpenWeakPoints;
-  final VoidCallback onOpenMistakes;
 
   @override
   Widget build(BuildContext context) {
@@ -1340,12 +1276,6 @@ class _ReviewCard extends StatelessWidget {
                   onPressed: onOpenWeakPoints,
                   icon: const Icon(Icons.track_changes_rounded, size: 16),
                   label: Text(c.t('review.weak_title')),
-                ),
-                OutlinedButton.icon(
-                  key: const Key('home.recent_mistakes'),
-                  onPressed: onOpenMistakes,
-                  icon: const Icon(Icons.history_rounded, size: 16),
-                  label: Text(c.t('review.mistakes_title')),
                 ),
               ],
             ),
@@ -1621,6 +1551,39 @@ class _UpdateBanner extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _MoreTrainingTile extends StatelessWidget {
+  const _MoreTrainingTile({
+    required this.controller,
+    required this.onOpenSprint,
+    required this.onOpenCues,
+  });
+
+  final AppController controller;
+  final VoidCallback onOpenSprint;
+  final VoidCallback onOpenCues;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    return ExpansionTile(
+      key: const Key('home.more_training'),
+      title: Text(c.t('home.more_training')),
+      children: <Widget>[
+        ListTile(
+          leading: const Icon(Icons.graphic_eq_rounded),
+          title: Text(c.t('sprint.short')),
+          onTap: onOpenSprint,
+        ),
+        ListTile(
+          leading: const Icon(Icons.lightbulb_outline_rounded),
+          title: Text(c.t('cues.title')),
+          onTap: onOpenCues,
+        ),
+      ],
     );
   }
 }

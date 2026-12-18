@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 2,
+  "lesson": {
+    "id": "ja:grammar:tari_tari",
+    "language": "ja",
+    "kind": "grammar",
+    "level": "N5",
+    "order": 42,
+    "titles": {
+      "en": "〜たり〜たりする: things like",
+      "pt-BR": "〜たり〜たりする: coisas como",
+      "es": "〜たり〜たりする: cosas como"
+    },
+    "steps": [
+      {
+        "body": {
+          "en": "To list a few actions among others, use the た form plus り for each one, then する.",
+          "pt-BR": "Para listar algumas ações entre outras, use a forma た mais り em cada uma e depois する.",
+          "es": "Para enumerar algunas acciones entre otras, usa la forma た más り en cada una y luego する."
+        },
+        "pattern": "Vたり Vたり します"
+      },
+      {
+        "body": {
+          "en": "It means things like: you name two examples and there may be more.",
+          "pt-BR": "Quer dizer coisas como: você cita dois exemplos e pode haver mais.",
+          "es": "Quiere decir cosas como: nombras dos ejemplos y puede haber más."
+        },
+        "pattern": "よんだり みたり"
+      },
+      {
+        "body": {
+          "en": "The tense goes on the final する: しました for the past.",
+          "pt-BR": "O tempo vai no する final: しました para o passado.",
+          "es": "El tiempo va en el する final: しました para el pasado."
+        },
+        "pattern": "…たり …たり しました"
+      }
+    ],
+    "examples": [
+      {
+        "sentence": "にちようび は そうじ を したり せんたく を したり します。",
+        "audio": "tari_tari_1",
+        "tokens": [
+          {
+            "surface": "にちようび",
+            "reading": "nichiyoubi",
+            "gloss": {
+              "en": "Sunday",
+              "pt-BR": "domingo",
+              "es": "domingo"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "そうじ",
+            "reading": "souji",
+            "gloss": {
+              "en": "cleaning",
+              "pt-BR": "limpeza",
+              "es": "limpieza"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "したり",
+            "reading": "shitari",
+            "gloss": {
+              "en": "do (among others)",
+              "pt-BR": "fazer (entre outras)",
+              "es": "hacer (entre otras)"
+            }
+          },
+          {
+            "surface": "せんたく",
+            "reading": "sentaku",
+            "gloss": {
+              "en": "laundry",
+              "pt-BR": "roupa para lavar",
+              "es": "colada"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "したり",
+            "reading": "shitari",
+            "gloss": {
+              "en": "do (among others)",
+              "pt-BR": "fazer (entre outras)",
+              "es": "hacer (entre otras)"
+            }
+          },
+          {
+            "surface": "します",
+            "reading": "shimasu",
+            "gloss": {
+              "en": "do",
+              "pt-BR": "faço",
+              "es": "hago"
+            }
+          }
+        ],
+        "translations": {
+          "en": "On Sundays I do things like cleaning and laundry.",
+          "pt-BR": "Aos domingos faço coisas como limpeza e lavar roupa.",
+          "es": "Los domingos hago cosas como limpiar y lavar la ropa."
+        }
+      },
+      {
+        "sentence": "やすみ の ひ は ほん を よんだり テレビ を みたり します。",
+        "audio": "tari_tari_2",
+        "tokens": [
+          {
+            "surface": "やすみ",
+            "reading": "yasumi",
+            "gloss": {
+              "en": "day off",
+              "pt-BR": "folga",
+              "es": "día libre"
+            }
+          },
+          {
+            "surface": "の",
+            "reading": "no",
+            "gloss": {
+              "en": "links two nouns",
+              "pt-BR": "liga dois substantivos",
+              "es": "une dos sustantivos"
+            }
+          },
+          {
+            "surface": "ひ",
+            "reading": "hi",
+            "gloss": {
+              "en": "day",
+              "pt-BR": "dia",
+              "es": "día"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "ほん",
+            "reading": "hon",
+            "gloss": {
+              "en": "book",
+              "pt-BR": "livro",
+              "es": "libro"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "よんだり",
+            "reading": "yondari",
+            "gloss": {
+              "en": "read (among others)",
+              "pt-BR": "ler (entre outras)",
+              "es": "leer (entre otras)"
+            }
+          },
+          {
+            "surface": "テレビ",
+            "reading": "terebi",
+            "gloss": {
+              "en": "TV",
+              "pt-BR": "TV",
+              "es": "tele"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "みたり",
+            "reading": "mitari",
+            "gloss": {
+              "en": "watch (among others)",
+              "pt-BR": "ver (entre outras)",
+              "es": "ver (entre otras)"
+            }
+          },
+          {
+            "surface": "します",
+            "reading": "shimasu",
+            "gloss": {
+              "en": "do",
+              "pt-BR": "faço",
+              "es": "hago"
+            }
+          }
+        ],
+        "translations": {
+          "en": "On my days off I read books, watch TV and so on.",
+          "pt-BR": "Nos dias de folga leio livros, vejo TV e coisas assim.",
+          "es": "En mis días libres leo libros, veo la tele y cosas así."
+        }
+      },
+      {
+        "sentence": "きのう は こうえん を あるいたり しゃしん を とったり しました。",
+        "audio": "tari_tari_3",
+        "tokens": [
+          {
+            "surface": "きのう",
+            "reading": "kinou",
+            "gloss": {
+              "en": "yesterday",
+              "pt-BR": "ontem",
+              "es": "ayer"
+            }
+          },
+          {
+            "surface": "は",
+            "reading": "wa",
+            "gloss": {
+              "en": "marks the topic",
+              "pt-BR": "marca o tópico",
+              "es": "marca el tema"
+            }
+          },
+          {
+            "surface": "こうえん",
+            "reading": "kouen",
+            "gloss": {
+              "en": "park",
+              "pt-BR": "parque",
+              "es": "parque"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "あるいたり",
+            "reading": "aruitari",
+            "gloss": {
+              "en": "walk (among others)",
+              "pt-BR": "andar (entre outras)",
+              "es": "caminar (entre otras)"
+            }
+          },
+          {
+            "surface": "しゃしん",
+            "reading": "shashin",
+            "gloss": {
+              "en": "photo",
+              "pt-BR": "foto",
+              "es": "foto"
+            }
+          },
+          {
+            "surface": "を",
+            "reading": "o",
+            "gloss": {
+              "en": "marks the object",
+              "pt-BR": "marca o objeto",
+              "es": "marca el objeto"
+            }
+          },
+          {
+            "surface": "とったり",
+            "reading": "tottari",
+            "gloss": {
+              "en": "take (among others)",
+              "pt-BR": "tirar (entre outras)",
+              "es": "tomar (entre otras)"
+            }
+          },
+          {
+            "surface": "しました",
+            "reading": "shimashita",
+            "gloss": {
+              "en": "did",
+              "pt-BR": "fiz",
+              "es": "hice"
+            }
+          }
+        ],
+        "translations": {
+          "en": "Yesterday I walked in the park, took photos and so on.",
+          "pt-BR": "Ontem andei pelo parque, tirei fotos e coisas assim.",
+          "es": "Ayer caminé por el parque, tomé fotos y cosas así."
+        }
+      },
+      {
+        "sentence": "なつやすみ に およいだり やま に のぼったり したい です。",
+        "audio": "tari_tari_4",
+        "tokens": [
+          {
+            "surface": "なつやすみ",
+            "reading": "natsuyasumi",
+            "gloss": {
+              "en": "summer vacation",
+              "pt-BR": "férias de verão",
+              "es": "vacaciones de verano"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the time",
+              "pt-BR": "marca o tempo",
+              "es": "marca el tiempo"
+            }
+          },
+          {
+            "surface": "およいだり",
+            "reading": "oyoidari",
+            "gloss": {
+              "en": "swim (among others)",
+              "pt-BR": "nadar (entre outras)",
+              "es": "nadar (entre otras)"
+            }
+          },
+          {
+            "surface": "やま",
+            "reading": "yama",
+            "gloss": {
+              "en": "mountain",
+              "pt-BR": "montanha",
+              "es": "montaña"
+            }
+          },
+          {
+            "surface": "に",
+            "reading": "ni",
+            "gloss": {
+              "en": "marks the destination",
+              "pt-BR": "marca o destino",
+              "es": "marca el destino"
+            }
+          },
+          {
+            "surface": "のぼったり",
+            "reading": "nobottari",
+            "gloss": {
+              "en": "climb (among others)",
+              "pt-BR": "subir (entre outras)",
+              "es": "subir (entre otras)"
+            }
+          },
+          {
+            "surface": "したい",
+            "reading": "shitai",
+            "gloss": {
+              "en": "want to do",
+              "pt-BR": "quero fazer",
+              "es": "quiero hacer"
+            }
+          },
+          {
+            "surface": "です",
+            "reading": "desu",
+            "gloss": {
+              "en": "is (polite)",
+              "pt-BR": "é (educado)",
+              "es": "es (cortés)"
+            }
+          }
+        ],
+        "translations": {
+          "en": "In the summer vacation I want to swim, climb mountains and so on.",
+          "pt-BR": "Nas férias de verão quero nadar, subir montanhas e coisas assim.",
+          "es": "En las vacaciones de verano quiero nadar, subir montañas y cosas así."
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tari_tari:drill_1",
+        "prompt": {
+          "en": "Complete: I read books, watch TV and so on.",
+          "pt-BR": "Complete: leio livros, vejo TV e coisas assim.",
+          "es": "Completa: leo libros, veo la tele y cosas así."
+        },
+        "sentence": "ほん を よんだ＿ テレビ を みたり します。",
+        "options": [
+          "り",
+          "ら",
+          "て"
+        ],
+        "answer": "り",
+        "why": {
+          "en": "Each action takes the た form plus り.",
+          "pt-BR": "Cada ação leva a forma た mais り.",
+          "es": "Cada acción lleva la forma た más り."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tari_tari:drill_2",
+        "prompt": {
+          "en": "Complete: I do things like cleaning and laundry.",
+          "pt-BR": "Complete: faço coisas como limpeza e lavar roupa.",
+          "es": "Completa: hago cosas como limpiar y lavar la ropa."
+        },
+        "sentence": "そうじ を したり せんたく を したり ＿。",
+        "options": [
+          "します",
+          "あります",
+          "です"
+        ],
+        "answer": "します",
+        "why": {
+          "en": "The list ends with する.",
+          "pt-BR": "A lista termina com する.",
+          "es": "La lista termina con する."
+        }
+      },
+      {
+        "type": "choose",
+        "srsItemId": "ja:grammar:tari_tari:drill_3",
+        "prompt": {
+          "en": "Complete: I walked in the park, took photos and so on.",
+          "pt-BR": "Complete: andei pelo parque, tirei fotos e coisas assim.",
+          "es": "Completa: caminé por el parque, tomé fotos y cosas así."
+        },
+        "sentence": "こうえん を ＿ しゃしん を とったり しました。",
+        "options": [
+          "あるいたり",
+          "あるいて",
+          "あるく"
+        ],
+        "answer": "あるいたり",
+        "why": {
+          "en": "Every action in the list takes たり.",
+          "pt-BR": "Toda ação da lista leva たり.",
+          "es": "Toda acción de la lista lleva たり."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tari_tari:meaning_1",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "やすみ の ひ は ほん を よんだり テレビ を みたり します。",
+        "options": [
+          {
+            "en": "On my days off I only read books.",
+            "pt-BR": "Nos dias de folga só leio livros.",
+            "es": "En mis días libres solo leo libros."
+          },
+          {
+            "en": "I don't watch TV on my days off.",
+            "pt-BR": "Não vejo TV nos dias de folga.",
+            "es": "No veo la tele en mis días libres."
+          },
+          {
+            "en": "On my days off I read books, watch TV and so on.",
+            "pt-BR": "Nos dias de folga leio livros, vejo TV e coisas assim.",
+            "es": "En mis días libres leo libros, veo la tele y cosas así."
+          }
+        ],
+        "answer": 2,
+        "why": {
+          "en": "On my days off I read books, watch TV and so on.",
+          "pt-BR": "Nos dias de folga leio livros, vejo TV e coisas assim.",
+          "es": "En mis días libres leo libros, veo la tele y cosas así."
+        }
+      },
+      {
+        "type": "meaning",
+        "srsItemId": "ja:grammar:tari_tari:meaning_2",
+        "prompt": {
+          "en": "What does this sentence mean?",
+          "pt-BR": "O que esta frase quer dizer?",
+          "es": "¿Qué quiere decir esta frase?"
+        },
+        "sentence": "なつやすみ に およいだり やま に のぼったり したい です。",
+        "options": [
+          {
+            "en": "I swam and climbed a mountain last summer.",
+            "pt-BR": "Nadei e subi uma montanha no verão passado.",
+            "es": "Nadé y subí una montaña el verano pasado."
+          },
+          {
+            "en": "In the summer vacation I want to swim, climb mountains and so on.",
+            "pt-BR": "Nas férias de verão quero nadar, subir montanhas e coisas assim.",
+            "es": "En las vacaciones de verano quiero nadar, subir montañas y cosas así."
+          },
+          {
+            "en": "I don't like summer vacation.",
+            "pt-BR": "Não gosto das férias de verão.",
+            "es": "No me gustan las vacaciones de verano."
+          }
+        ],
+        "answer": 1,
+        "why": {
+          "en": "In the summer vacation I want to swim, climb mountains and so on.",
+          "pt-BR": "Nas férias de verão quero nadar, subir montanhas e coisas assim.",
+          "es": "En las vacaciones de verano quiero nadar, subir montañas y cosas así."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tari_tari:build_1",
+        "prompt": {
+          "en": "Build the sentence: On Sundays I do things like cleaning and laundry.",
+          "pt-BR": "Monte a frase: Aos domingos faço coisas como limpeza e lavar roupa.",
+          "es": "Arma la frase: Los domingos hago cosas como limpiar y lavar la ropa."
+        },
+        "blocks": [
+          "にちようび",
+          "は",
+          "そうじ",
+          "を",
+          "したり",
+          "せんたく",
+          "を",
+          "したり",
+          "します"
+        ],
+        "extra": [
+          "が"
+        ],
+        "why": {
+          "en": "Both actions take たり, then します.",
+          "pt-BR": "As duas ações levam たり, depois します.",
+          "es": "Las dos acciones llevan たり, luego します."
+        }
+      },
+      {
+        "type": "build",
+        "srsItemId": "ja:grammar:tari_tari:build_2",
+        "prompt": {
+          "en": "Build the sentence: Yesterday I walked in the park, took photos and so on.",
+          "pt-BR": "Monte a frase: Ontem andei pelo parque, tirei fotos e coisas assim.",
+          "es": "Arma la frase: Ayer caminé por el parque, tomé fotos y cosas así."
+        },
+        "blocks": [
+          "きのう",
+          "は",
+          "こうえん",
+          "を",
+          "あるいたり",
+          "しゃしん",
+          "を",
+          "とったり",
+          "しました"
+        ],
+        "extra": [
+          "に"
+        ],
+        "why": {
+          "en": "The tense goes on the final しました.",
+          "pt-BR": "O tempo vai no しました final.",
+          "es": "El tiempo va en el しました final."
+        }
+      }
+    ]
+  }
+}

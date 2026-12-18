@@ -26,8 +26,8 @@
 Shirube is designed to **complement Anki — not replace it**. It gives zero-beginners and self-learners a quiet, structured daily path that works completely in airplane mode:
 
 - **92 Hiragana & Katakana (including dakuten, handakuten, and small ゃ/ゅ/ょ):** visual mnemonics, offline pronunciation audio, real **KanjiVG** stroke-order guides, and gentle freehand recall without punishment.
-- **5 writing lessons & 20 interactive grammar lessons:** short explanation screens you can step back through or revisit mid-exercise, example sentences with offline audio and tap-a-word glosses, and choose / understand / sentence-building exercises.
-- **195 everyday words & 80 first-grade Kanji:** unlocked as you learn the characters, each with example sentences, readings, offline audio, and guided stroke writing.
+- **6 writing lessons & 45 interactive grammar lessons:** short explanation screens you can step back through or revisit mid-exercise, example sentences with offline audio and tap-a-word glosses, and choose / understand / sentence-building exercises.
+- **760 everyday words & 110 Kanji, covering the whole JLPT N5 list (Tanos):** unlocked as you learn the characters, each with example sentences, readings, offline audio, and guided stroke writing.
 - **Stage-closing short readings:** read a short Japanese passage with audio and 3 comprehension questions at the end of each stage.
 - **FSRS-5 spaced repetition & confusable-pairs drills:** daily reviews scheduled on your local civil date, 2-minute drills for lookalikes (`ぬ/め`, `シ/ツ`, `ソ/ン`), and a native Android home-screen widget.
 - **First-class Anki companion:** 1-tap idempotent export to **AnkiDroid** (Android), **AnkiConnect** (Desktop), or `.tsv` — zero duplicate notes.
@@ -36,11 +36,12 @@ Shirube is designed to **complement Anki — not replace it**. It gives zero-beg
 
 ## Install
 
+- **Android (Google Play):** [Shirube on Google Play](https://play.google.com/store/apps/details?id=org.shirube.shirube_app), currently in closed testing, so the page opens only for enrolled testers.
 - **Android (ARM64 APK):** Download the latest `.apk` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest) or import this GitHub repository into [Obtainium](https://obtainium.imranr.dev/) to track APK updates.
-- **Linux (x64):** `.deb` package or portable `.tar.gz` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
+- **Linux (x64):** `.deb` package or portable `.tar.gz` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest). The portable build plays its AAC audio through GStreamer, so it needs the good plugins and an AAC decoder (`gst-libav` or the bad plugins), which the `.deb` installs for you.
 - **Windows (x64):** `.exe` installer from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
 - **macOS:** Universal `.dmg` from [GitHub Releases](https://github.com/Joelsonsmendonca/shirube/releases/latest).
-- **Google Play build variant:** use `--flavor play --dart-define=DISABLE_SELF_UPDATE=true` with `flutter build appbundle --release` (or `flutter build apk --release`) to omit Play-restricted permissions (`REQUEST_INSTALL_PACKAGES`, `SCHEDULE_EXACT_ALARM`) and disable the built-in GitHub Releases update checker. This command builds an artifact; it does not submit the app to Google Play or F-Droid. Direct GitHub builds use `--flavor direct`.
+- **Google Play build:** the Play release is built by `flutter build appbundle --release --flavor play --dart-define=DISABLE_SELF_UPDATE=true`, which omits Play-restricted permissions (`REQUEST_INSTALL_PACKAGES`, `SCHEDULE_EXACT_ALARM`) and disables the built-in GitHub Releases update checker. Direct GitHub builds use `--flavor direct`.
 
 ## Core Principles
 
