@@ -1,0 +1,26 @@
+{
+  "version": "0.7.0",
+  "notes": {
+    "pt-BR": [
+      "Cobre toda a lista do JLPT N5: 760 palavras com frase de exemplo e áudio, 45 lições de gramática e 110 kanji.",
+      "Nova lição de escrita sobre os kana pequenos do katakana, como em フォーク e パーティー.",
+      "Exercícios de escuta com três opções e um único botão para o próximo passo na tela inicial.",
+      "O cartão de palavra mostra a forma educada dos verbos, e a avaliação Fácil aparece depois do traçado livre.",
+      "Áudio mais leve, sem perder qualidade."
+    ],
+    "en": [
+      "Covers the whole JLPT N5 list: 760 words with example sentences and audio, 45 grammar lessons and 110 kanji.",
+      "New writing lesson on small katakana vowels, as in フォーク and パーティー.",
+      "Listening exercises with three options and a single next-step button on the home screen.",
+      "The word card shows the polite form of verbs, and the Easy rating appears after freehand writing.",
+      "Lighter audio with the same quality."
+    ],
+    "es": [
+      "Cubre toda la lista del JLPT N5: 760 palabras con frase de ejemplo y audio, 45 lecciones de gramática y 110 kanji.",
+      "Nueva lección de escritura sobre las vocales pequeñas del katakana, como en フォーク y パーティー.",
+      "Ejercicios de escucha con tres opciones y un único botón para el siguiente paso en la pantalla de inicio.",
+      "La tarjeta de palabra muestra la forma cortés de los verbos, y la valoración Fácil aparece después de la escritura libre.",
+      "Audio más ligero con la misma calidad."
+    ]
+  }
+}
