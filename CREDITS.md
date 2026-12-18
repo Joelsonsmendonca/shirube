@@ -17,7 +17,7 @@ Shirube builds on the remarkable work of the open-source Japanese linguistic and
 
 ### Typography & Offline Audio
 - **Noto Sans JP & Noto Serif JP:** Google Fonts, licensed under the [SIL Open Font License 1.1 (OFL-1.1)](https://scripts.sil.org/OFL), bundled offline in `src/app/assets/fonts/`.
-- **Offline Kana, Mini-Word & Kanji Pronunciation Audio:** Reproducibly generated via `src/app/tool/generate_kana_audio.py` (`ja-JP-NanamiNeural`) and bundled offline in `src/app/assets/audio/`.
+- **Offline Kana, Mini-Word & Kanji Pronunciation Audio:** Reproducibly generated via `src/app/tool/generate_kana_audio.py` (`ja-JP-NanamiNeural`), packed by `src/app/tool/build_audio_library.py`, and bundled offline in `src/app/assets/audio/`.
 
 ## Algorithms, Frameworks & Open-Source Ecosystems
 
@@ -38,4 +38,4 @@ Original graded retellings of traditional Japanese tales. Plot references access
 
 The ten original sumi-e scene illustrations were generated with OpenAI ImageGen and released under CC0 1.0. See the [artwork provenance and prompts](src/app/assets/images/stories/ART.md).
 
-Story pronunciation uses the same NanamiNeural voice via edge-tts. Redistribution rights for this service still require confirmation before release.
+Story pronunciation uses the same NanamiNeural voice via edge-tts.
