@@ -91,6 +91,7 @@
     "reading/13-urashima.json"
   ],
   "kanji": [
-    "kanji/grade1.json"
+    "kanji/grade1.json",
+    "kanji/n5.json"
   ]
 }

@@ -133,9 +133,9 @@ void main() {
       }
     });
 
-    test('are the 80 first-grade kanji in 16 batches of five', () {
-      expect(content.kanji, hasLength(80));
-      expect(content.kanjiBatches, hasLength(16));
+    test('are the 80 first-grade and 30 N5 kanji in 22 batches of five', () {
+      expect(content.kanji, hasLength(110));
+      expect(content.kanjiBatches, hasLength(22));
       for (final batch in content.kanjiBatches) {
         expect(batch.itemIds, hasLength(5), reason: batch.id);
         expect(batch.script, 'kanji');
@@ -166,7 +166,7 @@ void main() {
       expect(scripts.indexOf('kanji'),
           greaterThan(scripts.lastIndexOf('hiragana')));
       expect(catalog.items.where((StudyItem i) => i.script == 'kanji'),
-          hasLength(80));
+          hasLength(110));
     });
   });
 

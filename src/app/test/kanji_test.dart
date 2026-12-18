@@ -75,7 +75,7 @@ void main() {
     final stage =
         c.studyPath.stages.firstWhere((s) => s.kind == StudyStageKind.kanji);
     expect(stage.available, isTrue);
-    expect(stage.total, 80);
+    expect(stage.total, 110);
   });
 
   test('a kanji plays its own audio and a kana keeps the kana audio', () async {

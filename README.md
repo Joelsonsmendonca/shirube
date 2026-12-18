@@ -27,7 +27,7 @@ Shirube is designed to **complement Anki — not replace it**. It gives zero-beg
 
 - **92 Hiragana & Katakana (including dakuten, handakuten, and small ゃ/ゅ/ょ):** visual mnemonics, offline pronunciation audio, real **KanjiVG** stroke-order guides, and gentle freehand recall without punishment.
 - **5 writing lessons & 20 interactive grammar lessons:** short explanation screens you can step back through or revisit mid-exercise, example sentences with offline audio and tap-a-word glosses, and choose / understand / sentence-building exercises.
-- **195 everyday words & 80 first-grade Kanji:** unlocked as you learn the characters, each with example sentences, readings, offline audio, and guided stroke writing.
+- **195 everyday words & 110 Kanji (first grade plus the rest of JLPT N5):** unlocked as you learn the characters, each with example sentences, readings, offline audio, and guided stroke writing.
 - **Stage-closing short readings:** read a short Japanese passage with audio and 3 comprehension questions at the end of each stage.
 - **FSRS-5 spaced repetition & confusable-pairs drills:** daily reviews scheduled on your local civil date, 2-minute drills for lookalikes (`ぬ/め`, `シ/ツ`, `ソ/ン`), and a native Android home-screen widget.
 - **First-class Anki companion:** 1-tap idempotent export to **AnkiDroid** (Android), **AnkiConnect** (Desktop), or `.tsv` — zero duplicate notes.

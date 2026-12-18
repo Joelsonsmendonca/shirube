@@ -1,0 +1,882 @@
+{
+ "schemaVersion": 1,
+ "level": "n5",
+ "kanji": [
+  {
+   "symbol": "今",
+   "reading": "いま",
+   "on": [
+    "コン"
+   ],
+   "kun": [
+    "いま"
+   ],
+   "meanings": {
+    "en": "now",
+    "pt-BR": "agora",
+    "es": "ahora"
+   },
+   "mnemonics": {
+    "en": "A roof over one short stroke: this very moment under the roof.",
+    "pt-BR": "Um telhado sobre um traço curto: este exato momento debaixo do telhado.",
+    "es": "Un techo sobre un trazo corto: este mismo momento bajo el techo."
+   },
+   "example": {
+    "written": "今日",
+    "kana": "きょう",
+    "meanings": {
+     "en": "today",
+     "pt-BR": "hoje",
+     "es": "hoy"
+    }
+   }
+  },
+  {
+   "symbol": "午",
+   "reading": "ご",
+   "on": [
+    "ゴ"
+   ],
+   "kun": [],
+   "meanings": {
+    "en": "noon",
+    "pt-BR": "meio-dia",
+    "es": "mediodía"
+   },
+   "mnemonics": {
+    "en": "A sundial pole with its shadow crossing in the middle: noon.",
+    "pt-BR": "Um relógio de sol com a sombra cruzando no meio: meio-dia.",
+    "es": "Un reloj de sol con la sombra cruzando en el medio: mediodía."
+   },
+   "example": {
+    "written": "午前",
+    "kana": "ごぜん",
+    "meanings": {
+     "en": "morning (a.m.)",
+     "pt-BR": "manhã (antes do meio-dia)",
+     "es": "mañana (a. m.)"
+    }
+   }
+  },
+  {
+   "symbol": "前",
+   "reading": "まえ",
+   "on": [
+    "ゼン"
+   ],
+   "kun": [
+    "まえ"
+   ],
+   "meanings": {
+    "en": "before, front",
+    "pt-BR": "antes, frente",
+    "es": "antes, delante"
+   },
+   "mnemonics": {
+    "en": "Horns over a moon (月) and a knife (刂): the one who walks in front.",
+    "pt-BR": "Chifres sobre uma lua (月) e uma faca (刂): quem caminha na frente.",
+    "es": "Cuernos sobre una luna (月) y un cuchillo (刂): el que camina delante."
+   },
+   "example": {
+    "written": "名前",
+    "kana": "なまえ",
+    "meanings": {
+     "en": "name",
+     "pt-BR": "nome",
+     "es": "nombre"
+    }
+   }
+  },
+  {
+   "symbol": "後",
+   "reading": "あと",
+   "on": [
+    "ゴ",
+    "コウ"
+   ],
+   "kun": [
+    "あと",
+    "うし.ろ",
+    "のち"
+   ],
+   "meanings": {
+    "en": "after, behind",
+    "pt-BR": "depois, atrás",
+    "es": "después, detrás"
+   },
+   "mnemonics": {
+    "en": "Small steps on a road (彳) dragging a thread behind: coming after.",
+    "pt-BR": "Passos curtos numa estrada (彳) arrastando um fio atrás: vir depois.",
+    "es": "Pasos cortos en un camino (彳) arrastrando un hilo detrás: venir después."
+   },
+   "example": {
+    "written": "午後",
+    "kana": "ごご",
+    "meanings": {
+     "en": "afternoon (p.m.)",
+     "pt-BR": "tarde (depois do meio-dia)",
+     "es": "tarde (p. m.)"
+    }
+   }
+  },
+  {
+   "symbol": "半",
+   "reading": "はん",
+   "on": [
+    "ハン"
+   ],
+   "kun": [
+    "なか.ば"
+   ],
+   "meanings": {
+    "en": "half",
+    "pt-BR": "metade",
+    "es": "mitad"
+   },
+   "mnemonics": {
+    "en": "A cow cut straight down the middle by one long stroke: half.",
+    "pt-BR": "Uma vaca cortada bem no meio por um traço longo: metade.",
+    "es": "Una vaca cortada justo por la mitad con un trazo largo: mitad."
+   },
+   "example": {
+    "written": "半分",
+    "kana": "はんぶん",
+    "meanings": {
+     "en": "half",
+     "pt-BR": "metade",
+     "es": "mitad"
+    }
+   }
+  },
+  {
+   "symbol": "時",
+   "reading": "じ",
+   "on": [
+    "ジ"
+   ],
+   "kun": [
+    "とき"
+   ],
+   "meanings": {
+    "en": "time, o'clock",
+    "pt-BR": "hora, tempo",
+    "es": "hora, tiempo"
+   },
+   "mnemonics": {
+    "en": "The sun (日) beside a temple (寺) whose bell rings the hours.",
+    "pt-BR": "O sol (日) ao lado de um templo (寺) cujo sino marca as horas.",
+    "es": "El sol (日) junto a un templo (寺) cuya campana marca las horas."
+   },
+   "example": {
+    "written": "時間",
+    "kana": "じかん",
+    "meanings": {
+     "en": "time (how long)",
+     "pt-BR": "tempo (duração)",
+     "es": "tiempo (duración)"
+    }
+   }
+  },
+  {
+   "symbol": "間",
+   "reading": "あいだ",
+   "on": [
+    "カン",
+    "ケン"
+   ],
+   "kun": [
+    "あいだ",
+    "ま"
+   ],
+   "meanings": {
+    "en": "between, interval",
+    "pt-BR": "entre, intervalo",
+    "es": "entre, intervalo"
+   },
+   "mnemonics": {
+    "en": "The sun (日) shining through the gap of a gate (門): between.",
+    "pt-BR": "O sol (日) brilhando pela fresta de um portão (門): entre.",
+    "es": "El sol (日) brillando por la rendija de un portón (門): entre."
+   },
+   "example": {
+    "written": "人間",
+    "kana": "にんげん",
+    "meanings": {
+     "en": "human being",
+     "pt-BR": "ser humano",
+     "es": "ser humano"
+    }
+   }
+  },
+  {
+   "symbol": "毎",
+   "reading": "まい",
+   "on": [
+    "マイ"
+   ],
+   "kun": [],
+   "meanings": {
+    "en": "every",
+    "pt-BR": "cada",
+    "es": "cada"
+   },
+   "mnemonics": {
+    "en": "A mother (母) with a hat on, doing the same chores every day.",
+    "pt-BR": "Uma mãe (母) de chapéu fazendo as mesmas tarefas todo dia.",
+    "es": "Una madre (母) con sombrero haciendo las mismas tareas cada día."
+   },
+   "example": {
+    "written": "毎日",
+    "kana": "まいにち",
+    "meanings": {
+     "en": "every day",
+     "pt-BR": "todo dia",
+     "es": "cada día"
+    }
+   }
+  },
+  {
+   "symbol": "何",
+   "reading": "なに",
+   "on": [
+    "カ"
+   ],
+   "kun": [
+    "なに",
+    "なん"
+   ],
+   "meanings": {
+    "en": "what",
+    "pt-BR": "o que",
+    "es": "qué"
+   },
+   "mnemonics": {
+    "en": "A person (人) next to an odd shape, asking: what is that?",
+    "pt-BR": "Uma pessoa (人) ao lado de uma forma estranha perguntando: o que é isso?",
+    "es": "Una persona (人) junto a una forma rara preguntando: ¿qué es eso?"
+   },
+   "example": {
+    "written": "何時",
+    "kana": "なんじ",
+    "meanings": {
+     "en": "what time",
+     "pt-BR": "que horas",
+     "es": "qué hora"
+    }
+   }
+  },
+  {
+   "symbol": "万",
+   "reading": "まん",
+   "on": [
+    "マン",
+    "バン"
+   ],
+   "kun": [],
+   "meanings": {
+    "en": "ten thousand",
+    "pt-BR": "dez mil",
+    "es": "diez mil"
+   },
+   "mnemonics": {
+    "en": "One bar on top and a long hook below: counting all the way to ten thousand.",
+    "pt-BR": "Uma barra em cima e um gancho comprido embaixo: contar até dez mil.",
+    "es": "Una barra arriba y un gancho largo abajo: contar hasta diez mil."
+   },
+   "example": {
+    "written": "一万円",
+    "kana": "いちまんえん",
+    "meanings": {
+     "en": "ten thousand yen",
+     "pt-BR": "dez mil ienes",
+     "es": "diez mil yenes"
+    }
+   }
+  },
+  {
+   "symbol": "東",
+   "reading": "ひがし",
+   "on": [
+    "トウ"
+   ],
+   "kun": [
+    "ひがし"
+   ],
+   "meanings": {
+    "en": "east",
+    "pt-BR": "leste",
+    "es": "este"
+   },
+   "mnemonics": {
+    "en": "The sun (日) rising behind a tree (木): the east.",
+    "pt-BR": "O sol (日) nascendo atrás de uma árvore (木): o leste.",
+    "es": "El sol (日) saliendo detrás de un árbol (木): el este."
+   },
+   "example": {
+    "written": "東口",
+    "kana": "ひがしぐち",
+    "meanings": {
+     "en": "east exit",
+     "pt-BR": "saída leste",
+     "es": "salida este"
+    }
+   }
+  },
+  {
+   "symbol": "西",
+   "reading": "にし",
+   "on": [
+    "セイ",
+    "サイ"
+   ],
+   "kun": [
+    "にし"
+   ],
+   "meanings": {
+    "en": "west",
+    "pt-BR": "oeste",
+    "es": "oeste"
+   },
+   "mnemonics": {
+    "en": "A bird settling into its nest as the sun goes down: the west.",
+    "pt-BR": "Um pássaro se ajeitando no ninho enquanto o sol se põe: o oeste.",
+    "es": "Un pájaro acomodándose en su nido mientras se pone el sol: el oeste."
+   },
+   "example": {
+    "written": "西口",
+    "kana": "にしぐち",
+    "meanings": {
+     "en": "west exit",
+     "pt-BR": "saída oeste",
+     "es": "salida oeste"
+    }
+   }
+  },
+  {
+   "symbol": "南",
+   "reading": "みなみ",
+   "on": [
+    "ナン"
+   ],
+   "kun": [
+    "みなみ"
+   ],
+   "meanings": {
+    "en": "south",
+    "pt-BR": "sul",
+    "es": "sur"
+   },
+   "mnemonics": {
+    "en": "A warm tent with ten (十) on top, open to the sunny south.",
+    "pt-BR": "Uma tenda quente com dez (十) em cima, aberta para o sul ensolarado.",
+    "es": "Una tienda cálida con diez (十) encima, abierta al sur soleado."
+   },
+   "example": {
+    "written": "南口",
+    "kana": "みなみぐち",
+    "meanings": {
+     "en": "south exit",
+     "pt-BR": "saída sul",
+     "es": "salida sur"
+    }
+   }
+  },
+  {
+   "symbol": "北",
+   "reading": "きた",
+   "on": [
+    "ホク"
+   ],
+   "kun": [
+    "きた"
+   ],
+   "meanings": {
+    "en": "north",
+    "pt-BR": "norte",
+    "es": "norte"
+   },
+   "mnemonics": {
+    "en": "Two people sitting back to back, turning away from the cold north.",
+    "pt-BR": "Duas pessoas sentadas de costas uma para a outra, fugindo do norte frio.",
+    "es": "Dos personas sentadas espalda con espalda, huyendo del norte frío."
+   },
+   "example": {
+    "written": "北口",
+    "kana": "きたぐち",
+    "meanings": {
+     "en": "north exit",
+     "pt-BR": "saída norte",
+     "es": "salida norte"
+    }
+   }
+  },
+  {
+   "symbol": "外",
+   "reading": "そと",
+   "on": [
+    "ガイ",
+    "ゲ"
+   ],
+   "kun": [
+    "そと",
+    "ほか"
+   ],
+   "meanings": {
+    "en": "outside",
+    "pt-BR": "fora",
+    "es": "fuera"
+   },
+   "mnemonics": {
+    "en": "Evening (夕) and a fortune mark (卜): readings done outside at night.",
+    "pt-BR": "Fim de tarde (夕) e uma marca de sorte (卜): previsões feitas lá fora à noite.",
+    "es": "Atardecer (夕) y una marca de fortuna (卜): predicciones hechas afuera de noche."
+   },
+   "example": {
+    "written": "外国",
+    "kana": "がいこく",
+    "meanings": {
+     "en": "foreign country",
+     "pt-BR": "país estrangeiro",
+     "es": "país extranjero"
+    }
+   }
+  },
+  {
+   "symbol": "父",
+   "reading": "ちち",
+   "on": [
+    "フ"
+   ],
+   "kun": [
+    "ちち"
+   ],
+   "meanings": {
+    "en": "father",
+    "pt-BR": "pai",
+    "es": "padre"
+   },
+   "mnemonics": {
+    "en": "Two crossed axes in the strong hands of a father.",
+    "pt-BR": "Dois machados cruzados nas mãos fortes de um pai.",
+    "es": "Dos hachas cruzadas en las manos fuertes de un padre."
+   },
+   "example": {
+    "written": "お父さん",
+    "kana": "おとうさん",
+    "meanings": {
+     "en": "father",
+     "pt-BR": "pai",
+     "es": "padre"
+    }
+   }
+  },
+  {
+   "symbol": "母",
+   "reading": "はは",
+   "on": [
+    "ボ"
+   ],
+   "kun": [
+    "はは"
+   ],
+   "meanings": {
+    "en": "mother",
+    "pt-BR": "mãe",
+    "es": "madre"
+   },
+   "mnemonics": {
+    "en": "A woman (女) with two dots: a mother caring for her baby.",
+    "pt-BR": "Uma mulher (女) com dois pontos: uma mãe cuidando do bebê.",
+    "es": "Una mujer (女) con dos puntos: una madre cuidando a su bebé."
+   },
+   "example": {
+    "written": "お母さん",
+    "kana": "おかあさん",
+    "meanings": {
+     "en": "mother",
+     "pt-BR": "mãe",
+     "es": "madre"
+    }
+   }
+  },
+  {
+   "symbol": "友",
+   "reading": "とも",
+   "on": [
+    "ユウ"
+   ],
+   "kun": [
+    "とも"
+   ],
+   "meanings": {
+    "en": "friend",
+    "pt-BR": "amigo",
+    "es": "amigo"
+   },
+   "mnemonics": {
+    "en": "Two hands reaching out to each other: friends.",
+    "pt-BR": "Duas mãos se estendendo uma para a outra: amigos.",
+    "es": "Dos manos que se tienden una a la otra: amigos."
+   },
+   "example": {
+    "written": "友だち",
+    "kana": "ともだち",
+    "meanings": {
+     "en": "friend",
+     "pt-BR": "amigo",
+     "es": "amigo"
+    }
+   }
+  },
+  {
+   "symbol": "国",
+   "reading": "くに",
+   "on": [
+    "コク"
+   ],
+   "kun": [
+    "くに"
+   ],
+   "meanings": {
+    "en": "country",
+    "pt-BR": "país",
+    "es": "país"
+   },
+   "mnemonics": {
+    "en": "A king's jewel (玉) guarded inside borders: a country.",
+    "pt-BR": "Uma joia do rei (玉) guardada dentro de fronteiras: um país.",
+    "es": "Una joya del rey (玉) guardada dentro de fronteras: un país."
+   },
+   "example": {
+    "written": "中国",
+    "kana": "ちゅうごく",
+    "meanings": {
+     "en": "China",
+     "pt-BR": "China",
+     "es": "China"
+    }
+   }
+  },
+  {
+   "symbol": "長",
+   "reading": "ながい",
+   "on": [
+    "チョウ"
+   ],
+   "kun": [
+    "なが.い"
+   ],
+   "meanings": {
+    "en": "long, chief",
+    "pt-BR": "longo, chefe",
+    "es": "largo, jefe"
+   },
+   "mnemonics": {
+    "en": "An old man with long hair flowing in the wind: long.",
+    "pt-BR": "Um velho de cabelo comprido voando ao vento: longo.",
+    "es": "Un anciano de pelo largo al viento: largo."
+   },
+   "example": {
+    "written": "長い",
+    "kana": "ながい",
+    "meanings": {
+     "en": "long",
+     "pt-BR": "longo",
+     "es": "largo"
+    }
+   }
+  },
+  {
+   "symbol": "行",
+   "reading": "いく",
+   "on": [
+    "コウ",
+    "ギョウ"
+   ],
+   "kun": [
+    "い.く",
+    "おこな.う"
+   ],
+   "meanings": {
+    "en": "go",
+    "pt-BR": "ir",
+    "es": "ir"
+   },
+   "mnemonics": {
+    "en": "A crossroads seen from above: the place you go through.",
+    "pt-BR": "Um cruzamento visto de cima: o lugar por onde você vai.",
+    "es": "Un cruce visto desde arriba: el lugar por donde vas."
+   },
+   "example": {
+    "written": "行く",
+    "kana": "いく",
+    "meanings": {
+     "en": "to go",
+     "pt-BR": "ir",
+     "es": "ir"
+    }
+   }
+  },
+  {
+   "symbol": "来",
+   "reading": "くる",
+   "on": [
+    "ライ"
+   ],
+   "kun": [
+    "く.る"
+   ],
+   "meanings": {
+    "en": "come",
+    "pt-BR": "vir",
+    "es": "venir"
+   },
+   "mnemonics": {
+    "en": "A tree (木) heavy with grain that comes back every year.",
+    "pt-BR": "Uma árvore (木) carregada de grãos que volta todo ano.",
+    "es": "Un árbol (木) cargado de grano que vuelve cada año."
+   },
+   "example": {
+    "written": "来年",
+    "kana": "らいねん",
+    "meanings": {
+     "en": "next year",
+     "pt-BR": "ano que vem",
+     "es": "el próximo año"
+    }
+   }
+  },
+  {
+   "symbol": "食",
+   "reading": "たべる",
+   "on": [
+    "ショク"
+   ],
+   "kun": [
+    "た.べる"
+   ],
+   "meanings": {
+    "en": "eat",
+    "pt-BR": "comer",
+    "es": "comer"
+   },
+   "mnemonics": {
+    "en": "A roof over a full rice bowl: a meal to eat.",
+    "pt-BR": "Um telhado sobre uma tigela cheia de arroz: uma refeição para comer.",
+    "es": "Un techo sobre un tazón lleno de arroz: una comida para comer."
+   },
+   "example": {
+    "written": "食べる",
+    "kana": "たべる",
+    "meanings": {
+     "en": "to eat",
+     "pt-BR": "comer",
+     "es": "comer"
+    }
+   }
+  },
+  {
+   "symbol": "書",
+   "reading": "かく",
+   "on": [
+    "ショ"
+   ],
+   "kun": [
+    "か.く"
+   ],
+   "meanings": {
+    "en": "write",
+    "pt-BR": "escrever",
+    "es": "escribir"
+   },
+   "mnemonics": {
+    "en": "A hand holding a brush (聿) above a page: writing.",
+    "pt-BR": "Uma mão segurando um pincel (聿) sobre a página: escrever.",
+    "es": "Una mano sosteniendo un pincel (聿) sobre la página: escribir."
+   },
+   "example": {
+    "written": "書く",
+    "kana": "かく",
+    "meanings": {
+     "en": "to write",
+     "pt-BR": "escrever",
+     "es": "escribir"
+    }
+   }
+  },
+  {
+   "symbol": "読",
+   "reading": "よむ",
+   "on": [
+    "ドク"
+   ],
+   "kun": [
+    "よ.む"
+   ],
+   "meanings": {
+    "en": "read",
+    "pt-BR": "ler",
+    "es": "leer"
+   },
+   "mnemonics": {
+    "en": "Words (言) next to someone selling (売): reading the labels aloud.",
+    "pt-BR": "Palavras (言) ao lado de alguém vendendo (売): ler os rótulos em voz alta.",
+    "es": "Palabras (言) junto a alguien que vende (売): leer las etiquetas en voz alta."
+   },
+   "example": {
+    "written": "読む",
+    "kana": "よむ",
+    "meanings": {
+     "en": "to read",
+     "pt-BR": "ler",
+     "es": "leer"
+    }
+   }
+  },
+  {
+   "symbol": "話",
+   "reading": "はなす",
+   "on": [
+    "ワ"
+   ],
+   "kun": [
+    "はな.す",
+    "はなし"
+   ],
+   "meanings": {
+    "en": "talk, story",
+    "pt-BR": "falar, conversa",
+    "es": "hablar, charla"
+   },
+   "mnemonics": {
+    "en": "Words (言) coming off a tongue (舌): talking.",
+    "pt-BR": "Palavras (言) saindo da língua (舌): falar.",
+    "es": "Palabras (言) saliendo de la lengua (舌): hablar."
+   },
+   "example": {
+    "written": "電話",
+    "kana": "でんわ",
+    "meanings": {
+     "en": "telephone",
+     "pt-BR": "telefone",
+     "es": "teléfono"
+    }
+   }
+  },
+  {
+   "symbol": "聞",
+   "reading": "きく",
+   "on": [
+    "ブン",
+    "モン"
+   ],
+   "kun": [
+    "き.く"
+   ],
+   "meanings": {
+    "en": "hear, ask",
+    "pt-BR": "ouvir, perguntar",
+    "es": "oír, preguntar"
+   },
+   "mnemonics": {
+    "en": "An ear (耳) pressed to a gate (門): listening.",
+    "pt-BR": "Uma orelha (耳) encostada no portão (門): ouvir.",
+    "es": "Una oreja (耳) pegada a un portón (門): escuchar."
+   },
+   "example": {
+    "written": "聞く",
+    "kana": "きく",
+    "meanings": {
+     "en": "to listen, to ask",
+     "pt-BR": "ouvir, perguntar",
+     "es": "escuchar, preguntar"
+    }
+   }
+  },
+  {
+   "symbol": "語",
+   "reading": "ご",
+   "on": [
+    "ゴ"
+   ],
+   "kun": [
+    "かた.る"
+   ],
+   "meanings": {
+    "en": "language, word",
+    "pt-BR": "língua, palavra",
+    "es": "idioma, palabra"
+   },
+   "mnemonics": {
+    "en": "Words (言) from five (五) mouths (口): a language.",
+    "pt-BR": "Palavras (言) de cinco (五) bocas (口): uma língua.",
+    "es": "Palabras (言) de cinco (五) bocas (口): un idioma."
+   },
+   "example": {
+    "written": "日本語",
+    "kana": "にほんご",
+    "meanings": {
+     "en": "Japanese (language)",
+     "pt-BR": "japonês (língua)",
+     "es": "japonés (idioma)"
+    }
+   }
+  },
+  {
+   "symbol": "電",
+   "reading": "でん",
+   "on": [
+    "デン"
+   ],
+   "kun": [],
+   "meanings": {
+    "en": "electricity",
+    "pt-BR": "eletricidade",
+    "es": "electricidad"
+   },
+   "mnemonics": {
+    "en": "Rain (雨) over a field with a zigzag tail: lightning, electricity.",
+    "pt-BR": "Chuva (雨) sobre um campo com uma cauda em zigue-zague: raio, eletricidade.",
+    "es": "Lluvia (雨) sobre un campo con una cola en zigzag: rayo, electricidad."
+   },
+   "example": {
+    "written": "電車",
+    "kana": "でんしゃ",
+    "meanings": {
+     "en": "train",
+     "pt-BR": "trem",
+     "es": "tren"
+    }
+   }
+  },
+  {
+   "symbol": "高",
+   "reading": "たかい",
+   "on": [
+    "コウ"
+   ],
+   "kun": [
+    "たか.い"
+   ],
+   "meanings": {
+    "en": "tall, expensive",
+    "pt-BR": "alto, caro",
+    "es": "alto, caro"
+   },
+   "mnemonics": {
+    "en": "A tall tower with a roof, a window (口) and a gate: high.",
+    "pt-BR": "Uma torre alta com telhado, janela (口) e portão: alto.",
+    "es": "Una torre alta con techo, ventana (口) y portón: alto."
+   },
+   "example": {
+    "written": "高い",
+    "kana": "たかい",
+    "meanings": {
+     "en": "tall, expensive",
+     "pt-BR": "alto, caro",
+     "es": "alto, caro"
+    }
+   }
+  }
+ ]
+}
